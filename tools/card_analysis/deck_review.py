@@ -23,7 +23,7 @@ import json
 import sys
 from collections import Counter
 
-from . import common, deck_archetype, deck_probability, deck_service
+from . import common, deck_archetype, deck_packages, deck_probability, deck_service
 
 ROLE_BY_VERB = {
     "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
@@ -316,6 +316,8 @@ def review(payload):
             "roles": roles,
             "role_detail": list(profile.values()),
             "primary_role": primary,
+            "effect": text,
+            "access_tax": record.get("access_tax") or 0,
         })
 
     findings = []
@@ -329,7 +331,14 @@ def review(payload):
     early = (base.get("curve") or {}).get("early_le2") or 0
     high_cost = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 6)
     opening_probability = deck_probability.opening_report(cards)
+    package_graph = deck_packages.build(cards)
     findings.extend(quick_findings(total, early, role_counts, low, high_cost))
+    for package in package_graph:
+        if package["status"] == "不完整" and package["axis"] != "weather":
+            findings.append({
+                "code": "PACKAGE_INCOMPLETE", "severity": "warn",
+                "message": "包不完整：%s（%s）" % (package["label"], package["note"]),
+            })
     if opening_probability["p_no_early"] >= 35:
         findings.append({
             "code": "OPENING_RISK", "severity": "warn",
@@ -536,6 +545,7 @@ def review(payload):
         "role_primary_weighted": {key: round(value, 1) for key, value in role_primary_weighted.items()},
         "type_counts": dict(type_counts),
         "packages": packages,
+        "package_graph": package_graph,
         "strengths": strengths,
         "weaknesses": weaknesses,
         "verdict": verdict,

@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from . import deck_archetype, deck_probability, deck_review
+from . import deck_archetype, deck_packages, deck_probability, deck_review
 
 SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
 
@@ -52,6 +52,17 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(fit["label"], "控制")
         self.assertEqual(fit["early_status"], "达标")
         self.assertEqual(len(fit["checks"]), 3)
+
+    def test_package_graph_enabler_payoff(self):
+        graph = deck_packages.build([
+            {"card_id": "a", "name": "预报", "count": 2, "effect": "预报：晴天", "primary_role": "draw"},
+            {"card_id": "b", "name": "收益", "count": 2, "effect": "天气牌：造成伤害", "primary_role": "removal"},
+            {"card_id": "c", "name": "增益", "count": 2, "effect": "使友军 +1+1", "primary_role": "buff"},
+        ])
+        weather = [item for item in graph if item["axis"] == "weather"][0]
+        buff = [item for item in graph if item["axis"] == "buff_wide"][0]
+        self.assertEqual(weather["status"], "完整")
+        self.assertEqual(buff["status"], "不完整")
 
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})

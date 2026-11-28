@@ -377,6 +377,7 @@
     var topChanges = payload.top_changes || [];
     var openingProb = payload.opening_probability || {};
     var archetype = payload.archetype || {};
+    var packageGraph = payload.package_graph || [];
     var dimLabels = {
       legality: "合法性", structure: "结构", synergy: "协同",
       consistency: "一致性", direction: "方向"
@@ -462,6 +463,19 @@
           + "</td><td>" + esc(item.unique === undefined ? "-" : item.unique) + "</td><td>"
           + esc(item.status) + "</td></tr>";
       }).join("") + "</tbody></table></section>"
+      + (packageGraph.length ? '<section class="rv-block"><h3>包协同</h3>'
+        + '<table class="review-table"><thead><tr><th>包</th><th>状态</th><th>开牌 → 收益</th></tr></thead><tbody>'
+        + packageGraph.map(function (item) {
+          var enablers = (item.enablers || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          var payoffs = (item.payoffs || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.status) + "</td><td>"
+            + enablers + " → " + payoffs + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">包协同是启发式：开牌/收益都要有，才叫完整；不是胜率。</p></section>' : "")
       + '<section class="rv-block"><h3>使用方向</h3>'
       + '<p><b>' + esc((payload.direction && payload.direction.pace) || "未知") + "</b></p>"
       + '<p>' + esc((payload.direction && payload.direction.plan) || "") + "</p></section>"
