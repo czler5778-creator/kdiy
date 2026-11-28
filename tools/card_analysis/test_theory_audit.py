@@ -52,6 +52,14 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
                         "gambit", "cobelligerents"):
             self.assertNotIn(card_id, partial_ids)
 
+    def test_defense_set_is_zero_prior_assumption(self):
+        partial_ids = {card["id"] for card in self.result["partial"]}
+        assumed = {card["id"]: card for card in self.result["assumed"]}
+        for card_id in ("great_patriotic_war", "monsoon_rot", "no_9_commando"):
+            self.assertNotIn(card_id, partial_ids)
+            self.assertIn(card_id, assumed)
+            self.assertTrue(assumed[card_id]["effect_tags"])
+
     def test_fight_enemy_unit_is_priced_as_assumption(self):
         partial_ids = {card["id"] for card in self.result["partial"]}
         self.assertNotIn("113_schtzen", partial_ids)

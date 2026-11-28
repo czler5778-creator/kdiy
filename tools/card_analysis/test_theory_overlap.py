@@ -24,10 +24,11 @@ class TheoryOverlapTests(unittest.TestCase):
         self.assertEqual(detail[1]["overlap_of"], "double_damage_vs_type")
 
     def test_fixed_defense_is_not_a_positive_buff(self):
-        points, _, unknown = effect_points([{"name": "defense_set", "value": 12}],
-                                           [], 0, 0, "使双方总部的防御力为 12。")
+        points, detail, unknown = effect_points([{"name": "defense_set", "value": 12}],
+                                                [], 0, 0, "使双方总部的防御力为 12。")
         self.assertEqual(points, 0.0)
-        self.assertEqual(unknown, ["defense_set"])
+        self.assertEqual(unknown, [])
+        self.assertEqual(detail[0].get("assumption"), "defense_set_state_dependent_zero_prior")
 
     def test_random_one_of_three_uses_one_option_expectation(self):
         templates = [{"name": "draw", "value": 1},

@@ -330,9 +330,10 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
         if name == "defense_set":
-            unknown.append(name)
             detail.append({"template": name, "class": "state_dependent", "points": 0.0,
-                           "confidence": "low", "note": "设为固定防御值；价值依原防御而变，不能按增益计价"})
+                           "confidence": "low",
+                           "assumption": "defense_set_state_dependent_zero_prior",
+                           "note": "设为固定防御值；价值依原防御而变，暂按 0 点并显式标假设，不冒充增益"})
             continue
         if name == "fight_enemy_unit":
             fight_value = max(1.0, float(attack or 1))

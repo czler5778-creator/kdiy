@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 125,
+  "unknown_cards": 122,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -62624,7 +62624,8 @@
      "class": "state_dependent",
      "points": 0.0,
      "confidence": "low",
-     "note": "设为固定防御值；价值依原防御而变，不能按增益计价"
+     "assumption": "defense_set_state_dependent_zero_prior",
+     "note": "设为固定防御值；价值依原防御而变，暂按 0 点并显式标假设，不冒充增益"
     }
    ],
    "choice_value": 0.0,
@@ -62651,9 +62652,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "defense_set"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -85331,7 +85330,8 @@
      "class": "state_dependent",
      "points": 0.0,
      "confidence": "low",
-     "note": "设为固定防御值；价值依原防御而变，不能按增益计价"
+     "assumption": "defense_set_state_dependent_zero_prior",
+     "note": "设为固定防御值；价值依原防御而变，暂按 0 点并显式标假设，不冒充增益"
     }
    ],
    "choice_value": 0.0,
@@ -85358,9 +85358,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "defense_set"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -88328,7 +88326,8 @@
      "class": "state_dependent",
      "points": 0.0,
      "confidence": "low",
-     "note": "设为固定防御值；价值依原防御而变，不能按增益计价"
+     "assumption": "defense_set_state_dependent_zero_prior",
+     "note": "设为固定防御值；价值依原防御而变，暂按 0 点并显式标假设，不冒充增益"
     }
    ],
    "choice_value": 0.0,
@@ -88355,9 +88354,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "defense_set"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
