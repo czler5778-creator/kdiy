@@ -61,7 +61,7 @@ counter 反制
 
 ```text
 P0/P1a/P1b/P2 tests: 8/8
-P0 + Codex theory: 33/33
+全量：33/33
 SELFTEST OK (54 checks)
 UI probe: 18/18
 ```
