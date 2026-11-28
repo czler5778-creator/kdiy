@@ -1,0 +1,1 @@
+ITEMS-0095 指向修正绕过了事务写：核对差异后受控恢复（日志 before＝手工改动前字节，当前字节整份备份到 platform/local/workpool-recovery/），随后以受控事务重新施加同一处路径修正

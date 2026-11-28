@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "effective_date": "2026-10-07",
+  "decision_source": "docs/tasks/2026-10-07-撤销客户端验收与用户官方报告口径.md",
+  "owner_instructions": [
+    "彻底放弃官方客户端验收方向",
+    "将我的报告直接视为官方报告"
+  ],
+  "official_client_acceptance": {
+    "enabled": false,
+    "required_for_completion": false,
+    "cancelled_items": [
+      "ITEM-0030",
+      "ITEM-0042"
+    ]
+  },
+  "owner_reports": {
+    "authority": "official_report",
+    "client_reverification_required": false,
+    "scope": "用户已提交及后续提交的规则、行为报告；按原报告条件及版本使用，不外推未回答的语义"
+  },
+  "local_validation": {
+    "required": true,
+    "includes": [
+      "版本化规则契约",
+      "逐卡执行覆盖",
+      "正反例与边界",
+      "确定性回放",
+      "整局回归"
+    ]
+  },
+  "legacy_officially_verified_field": "历史客户端核实读数保留；不作为当前验收门槛，不冒称客户端实测"
+}

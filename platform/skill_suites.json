@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "suites": [
+    {
+      "id": "001",
+      "label": "Leonxlnx/taste-skill",
+      "skills": [
+        "design-taste-frontend"
+      ],
+      "description": "网页审美套件：依据品牌、受众和参考风格确定视觉方向，改善排版、留白、层级、素材与动效，减少模板感。主要适合落地页、作品集和网页改版；当前安装包不面向复杂仪表盘、数据表格或多步骤产品界面。"
+    },
+    {
+      "id": "002",
+      "label": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "skills": [
+        "ui-ux-pro-max"
+      ],
+      "description": "界面设计与体验套件：提供配色、字体搭配、布局、组件、图表、交互、响应式和无障碍指导，并结合技术栈辅助实现与审查。适合网页、移动端和桌面界面的设计、开发及修复。"
+    },
+    {
+      "id": "003",
+      "label": "mattpocock/skills",
+      "skills": [
+        "ask-matt",
+        "code-review",
+        "codebase-design",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "grill-with-docs",
+        "implement-spec",
+        "implement",
+        "improve-codebase-architecture",
+        "pr",
+        "prototype",
+        "research",
+        "retro",
+        "setup-matt-pocock-skills",
+        "tdd",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wayfinder",
+        "wizard",
+        "claude-handoff",
+        "loop-me",
+        "setup-ts-deep-modules",
+        "writing-beats",
+        "writing-fragments",
+        "writing-shape",
+        "git-guardrails-claude-code",
+        "migrate-to-shoehorn",
+        "scaffold-exercises",
+        "setup-pre-commit",
+        "grill-me",
+        "grilling",
+        "handoff",
+        "teach",
+        "to-questionnaire",
+        "wait-what",
+        "writing-for-agents"
+      ],
+      "description": "开发工作流套件：覆盖需求梳理、技术调研、规格与任务拆解、代码实现、测试驱动开发、故障定位、代码审查、架构改进和 PR 整理。适合从想法推进到可验证的软件交付，按阶段选择成员。"
+    }
+  ]
+}

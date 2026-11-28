@@ -1,0 +1,81 @@
+{
+  "name": "美法高油",
+  "mode": "classic",
+  "goal": "美法高油：高行动费单位兑现抽牌、回复、跳槽与行动回费，以轰炸机场面和免行动费爆发收尾。",
+  "strategy": {
+    "summary": "主线：高行动费单位是收益来源，骇人补牌、摩洛哥回血、13工兵跳槽、密歇根行动回费，配332/战争债券拉开资源。先部署收益件再出高油单位，前提是不因此失去必要解场节奏。自由法国海军找行动费恰好3的单位，不是全部高油单位。",
+    "resource_plan": "费用分布：≤2 费 11 副本、3–4 费 17 副本、≥5 费 11 副本。跳费来源 8 副本、补牌与生成 14 副本、资源压制 0 副本。资源要点：先解决\"启动件能不能到手上\"，再谈上限。",
+    "win_condition": "主线：高行动费单位是收益来源，骇人补牌、摩洛哥回血、13工兵跳槽、密歇根行动回费，配332/战争债券拉开资源。先部署收益件再出高油单位，前提是不因此失去必要解场节奏。自由法国海军找行动费恰好3的单位，不是全部高油单位。 收尾：高质量轰炸机、虎猫持续场面与B29闪击，生产令/黑手党补飞机；战略轰炸、海上入侵配场面压血。胜利进军把全场行动费降为0可爆发并回复，但也会改变密歇根要求的至少3行动费，需选择本轮更有价值的收益。",
+    "opening": "留牌：优先332工兵跳费、第5胸甲骑兵、骇人步兵团、自由法国海军；13工兵有后续高行动费单位时一起留。对快更重视593减伤、俄亥俄与合适解牌，对慢可更重视跳费和资源件，不默认起手留12费终端。 牌表数量核对（副本数本身不代表必需）：自由法国海军×2、骇人步兵团×3。",
+    "pitfalls": "风险：把高油只当费用负担，或收益件铺太多无单位兑现；降行动费后仍误算高油触发。黑手党群伤要看使用后的剩余指挥点至少5，燃烧弹溢出要看剩余至少2；假战也给敌人补牌，海战可能清己方。 牌表数量核对（副本数本身不代表必需）：燃烧弹×2、海战×1、假战×1。",
+    "corrections": "所有者2026-10-11，最后六套其余适用确认；含第19/20套先前修正：其余适用，完成最终核验\nCodex2026-10-11，绑定当前官方v218牌表的数量注记；战术采用所有者已确认结论：此条为牌表事实注记，不是所有者新增战术回答。",
+    "axes": [
+      {
+        "name": "跳费／高费兑现轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源加速；配对 7 条；收益端 2 张/2 副本，来源端 4 张/8 副本",
+        "notes": "来源：第 13 工兵营、第 332 工兵团、战争债券、美国军事研发；收益：F7F 虎猫、美国军事研发",
+        "sources": [
+          "13th_engineers_battalion",
+          "332nd_engineer_regiment",
+          "war_bonds",
+          "us_military_research"
+        ],
+        "payoffs": [
+          "tigercat",
+          "us_military_research"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "走路／行动收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：场面收益；配对 15 条；收益端 1 张/2 副本，来源端 12 张/19 副本",
+        "notes": "来源：第 13 工兵营、第 332 工兵团、第 593 联合通信连、第 5 胸甲骑兵团；收益：第 2 密歇根州步兵团",
+        "sources": [
+          "13th_engineers_battalion",
+          "332nd_engineer_regiment",
+          "593rd_jasco",
+          "5e_cuirassiers",
+          "8e_marocains",
+          "b29_superfortress",
+          "fifth_ohio",
+          "les_terribles",
+          "production_order",
+          "the_professionals",
+          "thunderbolt",
+          "tigercat"
+        ],
+        "payoffs": [
+          "2nd_michigan"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "高油／行动费用轴",
+        "role": "main",
+        "conditions": "意图：其他；配对 35 条；收益端 5 张/10 副本，来源端 7 张/13 副本",
+        "notes": "来源：第 2 密歇根州步兵团、第 593 联合通信连、第 5 胸甲骑兵团、摩洛哥第 8 散兵团；收益：第 13 工兵营、摩洛哥第 8 散兵团、骇人步兵团、生产令",
+        "sources": [
+          "2nd_michigan",
+          "593rd_jasco",
+          "5e_cuirassiers",
+          "8e_marocains",
+          "b29_superfortress",
+          "les_terribles",
+          "production_order"
+        ],
+        "payoffs": [
+          "13th_engineers_battalion",
+          "8e_marocains",
+          "les_terribles",
+          "production_order",
+          "2nd_michigan"
+        ],
+        "card_ids": []
+      }
+    ]
+  },
+  "code": "%%56|DBbCbEcPdkfGgJoaoctYv6vXvYyv;2lofpCpDq4q6r6rT;bPczo7;",
+  "note": "已答复字段按具体牌表绑定所有者原话；程序结构推导与实测分开，历史保留。"
+}

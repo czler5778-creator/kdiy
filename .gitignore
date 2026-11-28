@@ -1,0 +1,63 @@
+# KDIY public repo ignore rules
+
+# secrets / local machine state
+ai_key.local.json
+desktop/ai.config.local.json
+.czlh/
+**/*.dpapi
+**/*.lock
+
+# generated release artifacts
+dist/
+artifacts/
+export/
+*.zip
+*.log
+
+# unrelated local workspaces
+collab-system/
+collab-system-1366/
+collab-source-export/
+DIY/
+
+# official mechanics corpus: keep only the runtime library used by the app
+data/mechanics/*
+!data/mechanics/library-v219.json
+!data/mechanics/library-v219.sqlite3
+!data/mechanics/derived-relations-v219.json
+
+# caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+*.sqlite3-wal
+*.sqlite3-shm
+.DS_Store
+Thumbs.db
+
+# unrelated local workspaces / IDE / runtime
+_acl-recovery/
+.agents/
+.codex/
+collab/
+extra_input_skill/
+runtime/
+scratch/
+sessions/
+德美手记动画/
+打开网页说明.md
+
+# root diagnostics / unrelated launch files
+_diag_*.png
+.tmp-original-snapshot.json
+scratch_write_probe.txt
+czlh-e2e*.md
+data-audit.json
+AGENTS.md
+打开网页说明.md
+启动协作平台.*
+启动卡牌软件.bat

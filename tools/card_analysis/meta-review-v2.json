@@ -1,0 +1,59 @@
+{
+  "schema": "kdiy.meta-review/2",
+  "reviews": {
+    "turn_start_group_buff_non_french": {
+      "decision": "verified",
+      "sha256": "020e6c1eb1a9f57f1681b574247cbbca8b57500752bbd13d681349b58a4ba106",
+      "reviewer": "Codex",
+      "evidence": "official v219 2e_rmt Chinese and English card text; tools/sim/effects_turn_start_group_buff.py; tools/sim/test_sim_turn_start_group_buff.py; tools/card_analysis/test_meta_effects_v2.py; 2026-11-28 54-test targeted run"
+    },
+    "deploy_leftmost_extra_cp_slot": {
+      "decision": "verified",
+      "sha256": "24ff3b2e073b69888cdc0c1e2282b53c64f2ee0fb910b319ab68bc5923c1af46",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effects_batch_197.py:71-93; tools/sim/test_sim_batch_197.py; official card 14th_brigade_nz; 2026-11-28 21-test targeted run"
+    },
+    "timed_no_orders": {
+      "decision": "verified",
+      "sha256": "937b194ac0dc0fc5f80949d745cbbb443bbea5d408c9e60963c5af687e9437ec",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effects_batch_178.py:39-50; tools/sim/test_sim_batch_178.py; official card elusive_force; 2026-11-28 21-test targeted run"
+    },
+    "timed_no_deploy": {
+      "decision": "verified",
+      "sha256": "55d9179cf8a3760599edbdce24d5e3bb68b0b083bdc9023638e90b6f7d3f85cc",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effects_batch_179.py:47-58; tools/sim/test_sim_batch_179.py; official card u48; 2026-11-28 21-test targeted run"
+    },
+    "cannot_attack_hq": {
+      "decision": "verified",
+      "sha256": "69d01217327fc07be5b000053d278e2eefdb2f2baa7bc3342e37e730616ed320",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effect_lang.py:1665-1675; tools/sim/test_sim_restriction_consumers.py:72-80; all 5 official card texts including fw_200_condor's one-turn duration; 2026-11-28 21-test targeted run"
+    },
+    "cannot_be_targeted_by_order": {
+      "decision": "verified",
+      "sha256": "920a099a066853d35dd6c597f16c2e9fdfb3f3a3de31e5b9e904cbcfe073e414",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effect_lang.py:1647-1655; tools/sim/test_sim_restriction_consumers.py:81-91; all 5 official card texts; 2026-11-28 21-test targeted run"
+    },
+    "retreat_one": {
+      "decision": "verified",
+      "sha256": "1f570511ddc65fc9998c4a4039f29d99735c91ddb6c911f27b6ca76952293d71",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effect_lang.py:243-259; tools/sim/actions.py:2005-2055; all four official card texts; tools/sim/test_sim_effects_targeting.py; tools/card_analysis/test_meta_effects_v2.py; 2026-11-28 30-test simulator run"
+    },
+    "adjacent_filter_attack_aura": {
+      "decision": "verified",
+      "sha256": "7fc22c91f402181db7940dd9d7ec6d50794a560e20c784c93257d154fd0c95ac",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effects_aura.py:849-885; all three official card texts; tools/sim/test_sim_effect_lang.py:293; tools/card_analysis/test_meta_effects_v2.py; 2026-11-28 targeted checks"
+    },
+    "dispatch_marker": {
+      "decision": "verified",
+      "sha256": "1347b379754f04d2221af8bef599b3887c6adfe80acefce4895594e738283e84",
+      "reviewer": "Codex",
+      "evidence": "tools/sim/effects_dispatch_marker.py:1-51; tools/sim/death_rules.py:26,99; tools/sim/deploy_trigger_modifiers.py:23-47; all three official card texts; tools/sim/test_sim_deploy_trigger_modifiers.py and test_sim_death_clause.py; 2026-11-28 44-test run"
+    }
+  }
+}

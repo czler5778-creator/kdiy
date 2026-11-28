@@ -1,0 +1,78 @@
+{
+ "result": "PASS",
+ "rule": "docs/rules/RULE-KARDS-0008-向所有者提问的格式.md",
+ "checked": 10,
+ "problems": [],
+ "items": [
+  {
+   "id": "ITEM-0097-ASK-D3-DELETE",
+   "item_id": "ITEM-0097",
+   "ok": true,
+   "missing": [],
+   "ask_content": "234 个零碎文件（共 125.7KB）是否可以删除；清单在 artifacts/audit/orphan-d3-delete-candidates-423.c"
+  },
+  {
+   "id": "ITEM-0017-ASK-TIMING",
+   "item_id": "ITEM-0017",
+   "ok": true,
+   "missing": [],
+   "ask_content": "三条规则：①支援线满了再下单位怎么算 ②兵种移动/反击矩阵剩下的例外 ③同一版本内对局能否原样重放。"
+  },
+  {
+   "id": "ITEM-0015-ASK-EVAL",
+   "item_id": "ITEM-0015",
+   "ok": true,
+   "missing": [],
+   "ask_content": "挑一个推荐方案，说“行/不行 + 一句为什么”，用于记录一条真实评价。"
+  },
+  {
+   "id": "ITEM-0055-ASK-REALCALL",
+   "item_id": "ITEM-0055",
+   "ok": true,
+   "missing": [],
+   "ask_content": "是否允许花 2 次真实模型调用，验证同一错误请求重复两次的提示是否稳定一致。"
+  },
+  {
+   "id": "ITEM-0046-ASK-PLATFORM-REG",
+   "item_id": "ITEM-0046",
+   "ok": true,
+   "missing": [],
+   "ask_content": "是否采纳源项目的平台台账三节与文档格式？实跑 test_core.py 共 6 段 INAPPLICABLE：DG-10 snapshot sentence s"
+  },
+  {
+   "id": "ITEM-0046-ASK-SKILL-SPLIT",
+   "item_id": "ITEM-0046",
+   "ok": true,
+   "missing": [],
+   "ask_content": "test_skill_split.py 钉住源项目 3 套 skill（requirement-alignment / review-and-correct /"
+  },
+  {
+   "id": "ITEM-0043-ASK-CLOSE",
+   "item_id": "ITEM-0043",
+   "ok": true,
+   "missing": [],
+   "ask_content": "ITEM-0043「时序边界核实专项」两条验收已被 ITEM-0017 完成覆盖：timing-contracts 23 条边界、四条历史问题均有来源、curr"
+  },
+  {
+   "id": "ITEM-0096-ASK-BROWSER-DESC",
+   "item_id": "ITEM-0096",
+   "ok": true,
+   "missing": [],
+   "ask_content": "理解页要不要显示卡组描述？证据：test_understanding.cjs:25 断言 #understanding-content 含 deck.descr"
+  },
+  {
+   "id": "ITEM-0096-ASK-DOC-ARCHIVE",
+   "item_id": "ITEM-0096",
+   "ok": true,
+   "missing": [],
+   "ask_content": "是否批准历史文档归档减重（严格读数）：docs/STATE.md 940,873 字节/2532 行、docs/INDEX.md 353,773 字节/1341"
+  },
+  {
+   "id": "ITEM-0035-ASK-LICENSE",
+   "item_id": "ITEM-0035",
+   "ok": true,
+   "missing": [],
+   "ask_content": "官方数据使用范围：ITEM-0035 要求核实本地研究与发布分发边界、并在官方构筑器/授权客户端导入比对；仓库无官方许可原文归档、无在线导入授权记录。0003 "
+  }
+ ]
+}

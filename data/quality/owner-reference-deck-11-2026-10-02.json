@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source": "项目所有者在当前项目聊天补充第11套美英跳，2026-10-02",
+  "received_at": "2026-10-02",
+  "game_version": null,
+  "mode": null,
+  "strength_evidence": "玩家构筑及思路，未提供对局样本、胜率或原始构筑日期",
+  "decks": [{"id":"us-uk-defensive-ramp","name":"美英跳","code":"%%52|0dbCbEbmbPcOcPDBdkDNEbfGtYv6vXvYyHyv;bKqYv7vUw2w8xA;lg;DR","description":"通过第 2 西非旅检索战争机器，保证即使上手，依靠大量跳费快速度过前期，配合英国回血与小群解来支撑到后期，费用高后，依靠美国质量大单位/大指令来获胜","needs":["tutor","ramp","heal","area_removal","finisher"],"resource_plan":"大量跳费加回血/小群解过渡，进入高费单位与大指令终结","avoid":"跳费收益须扣除前期存活代价；最低费检索依牌库剩余副本/并列候选，不能把手牌副本当成可检索目标"}]
+}

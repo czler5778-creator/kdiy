@@ -1,0 +1,5 @@
+{
+  "release": "1af6add9e872f0e78a2eda73e66da16df980d69fbceb13801f65c9c51aca1583",
+  "game_version": 219,
+  "policy": "按数据升级：release 即数据；目录库/上下文/规则档/绑定由 tools/card_data/upgrade_release.py 重建，规则沿用既有 profile。"
+}

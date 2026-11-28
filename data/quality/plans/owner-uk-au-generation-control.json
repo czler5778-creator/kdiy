@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "uk-au-generation-control",
+  "name": "英澳抽奖",
+  "win_condition": "凭借英国的抗快，小解，群解对快攻进行控制，并且配合澳新的跳费快速到达后期，在通过大量的开发，偷取地方卡牌来补充资源，持续控场，最后依靠流星进行胜利",
+  "base": "control",
+  "weights": {
+    "roles": {
+      "removal": 3.0,
+      "area_removal": 3.0,
+      "ramp": 3.0,
+      "generation": 3.0,
+      "steal": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "removal",
+    "area_removal",
+    "ramp",
+    "generation",
+    "steal",
+    "finisher"
+  ],
+  "resource_plan": "跳费进入后期，开发/偷取续资源",
+  "avoid": "随机生成与确定检索不能给相同稳定性分",
+  "synergies": [
+    {
+      "enabler": "nzans",
+      "beneficiaries": [
+        "meteor",
+        "royal_research",
+        "the_rock_of_gibraltar"
+      ],
+      "role": "ramp_long_game",
+      "weight": 3,
+      "reason": "跳费使持续控场/资源与流星终结可更早进入部署阶段"
+    },
+    {
+      "enabler": "meteor",
+      "beneficiaries": [
+        "the_land_girls",
+        "monty",
+        "m3a3_honey"
+      ],
+      "role": "recycle_finisher",
+      "weight": 2,
+      "reason": "流星攻击后回库成长依赖续资源与存活，不能把原始模板当最终斩杀值"
+    }
+  ],
+  "reference_id": "d9cef29433d6e7527e389b26a3a27edcb3fc404ac41840bd5c0b00cc052b4f89",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

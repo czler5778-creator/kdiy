@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "us-au-empty-hand",
+  "name": "美澳空手",
+  "win_condition": "使用美国自控顶，美国不亏牌贴膜，以及美国小单位，配合第 27 机枪营，新西兰第 4 旅等高质量自空手（断水）组件，进行质量铺场快攻，实现多频率，少过牌量来实现资源不匮乏并触发空手特效，来胜利",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "empty_hand": 3.0,
+      "deck_top": 3.0,
+      "cantrip_buff": 3.0,
+      "swarm": 3.0,
+      "draw": 2.5,
+      "frontline_draw": 2.5
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "empty_hand",
+    "deck_top",
+    "cantrip_buff",
+    "swarm"
+  ],
+  "resource_plan": "多次少量补牌、快速卸牌归零触发空手，再补牌持续展开",
+  "avoid": "抽牌与空手不天然冲突；需考察抽牌批次、频率、卸牌成本及归零时点，不能统一奖励或惩罚抽牌总量",
+  "synergies": [
+    {
+      "enabler": "7th_brigade",
+      "beneficiaries": [
+        "175th_infantry_regiment",
+        "for_freedom",
+        "uss_the_sullivans",
+        "4th_brigade_nz"
+      ],
+      "role": "empty_hand_resource_flow",
+      "weight": 3,
+      "reason": "回顶/少量补牌与低费卸牌维持循环；抽牌和空手兼容性依归零顺序而非抽牌总量"
+    },
+    {
+      "enabler": "27th_mg_battalion",
+      "beneficiaries": [
+        "175th_infantry_regiment",
+        "4th_brigade_nz",
+        "1st_defense_battalion"
+      ],
+      "role": "hand_edge_keywords",
+      "weight": 3,
+      "reason": "最左部署赋闪击、最右赋冲击；这是手牌位置条件，不是该营自身空手词条"
+    }
+  ],
+  "reference_id": "ec2f962d56138c08318ef7b915593e3031c3a5c2c3fbc80aa0f1d637523b8ac3",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "b0d922e7a8a24e22b41a7a639f9262ed",
+  "case_id": "item0009-owner_confirmed",
+  "case_sha256": "745f96a5fd2e8b9065265330f84d669bd8e2cd27ee1b600d037fa8100e26aac6",
+  "recorded_at": "2026-10-02T07:52:40.565562+00:00",
+  "kind": "user_decision",
+  "decision": "accepted",
+  "user": "项目所有者",
+  "context": {
+    "source": "data/quality/owner-feedback-2026-10-02.md",
+    "source_sha256": "1b5063fdc03c0838d3644fac21f175fe929058e0a89380b02938080a4b9392bd",
+    "origin": "Owner message in current project chat, 2026-10-02",
+    "scope": "Human strategy opinion, not official rules or battle evidence",
+    "archetype_guidance": {
+      "aggro": [
+        "22_infantry_regiment",
+        "36_kradschtzen"
+      ],
+      "tempo_or_control": [
+        "27_fsiliers"
+      ]
+    },
+    "one_cost_alternatives": [
+      "102_grenadier",
+      "18_infantry_regiment",
+      "30_infantry_regiment"
+    ],
+    "one_cost_scope": "Owner preference when retaining 1-cost curve; these three already have four copies in this sample",
+    "limitation": "Accept substitution direction; exact copy weights require whole-deck strategy"
+  },
+  "reason": "第1步兵团模板弱，接受用所提2费单位替换；三个加入牌在快攻与变速/控制中的权重不同，具体配比仍需结合整个卡组思路"
+}

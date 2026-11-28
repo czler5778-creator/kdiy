@@ -1,0 +1,11 @@
+{
+  "version": "card-rubric-v1",
+  "scope": "可解释卡组适配启发式；权重为工程初值与所有者校准，非胜率、官方强度或模拟器",
+  "styles": {
+    "aggro": {"attack": 1.4, "defense": 0.6, "operation": 0.6, "curve_target": 2, "roles": {"draw": 2.5, "frontline_draw": 5.0, "frontline_buff": 5.5, "discount": 2.0, "removal": 2.0, "hq_damage": 3.0, "heal": 0.3, "buff": 2.0, "generation": 1.0, "veteran": 1.8}, "keywords": {"blitz": 2.5, "shock": 1.5, "guard": 0.4, "ambush": 1.0, "smokescreen": 1.2, "fury": 1.8, "bond": 0.7, "heavyarmor": 0.8}, "types": {"infantry": 0.8, "tank": 1.1, "artillery": 0.0, "fighter": 0.6, "bomber": 0.7, "order": 0.0, "countermeasure": -0.7}},
+    "tempo": {"attack": 1.0, "defense": 1.0, "operation": 0.5, "curve_target": 3, "roles": {"draw": 3.0, "frontline_draw": 3.0, "frontline_buff": 2.5, "discount": 5.0, "removal": 3.0, "hq_damage": 1.5, "heal": 0.8, "buff": 2.0, "generation": 2.0, "veteran": 1.5}, "keywords": {"blitz": 2.0, "shock": 1.2, "guard": 1.0, "ambush": 1.3, "smokescreen": 1.0, "fury": 1.2, "bond": 1.0, "heavyarmor": 1.2}, "types": {"infantry": 0.5, "tank": 0.8, "artillery": 0.6, "fighter": 0.8, "bomber": 0.5, "order": 0.0, "countermeasure": -0.3}},
+    "control": {"attack": 0.6, "defense": 1.4, "operation": 0.3, "curve_target": 4, "roles": {"draw": 4.0, "frontline_draw": 1.2, "frontline_buff": 0.7, "discount": 6.0, "removal": 5.0, "hq_damage": 0.8, "heal": 3.0, "buff": 0.8, "generation": 3.0, "veteran": 1.0}, "keywords": {"blitz": 1.0, "shock": 0.8, "guard": 2.0, "ambush": 1.5, "smokescreen": 0.7, "fury": 0.6, "bond": 1.0, "heavyarmor": 2.0}, "types": {"infantry": 0.2, "tank": 0.3, "artillery": 1.0, "fighter": 0.9, "bomber": 0.5, "order": 0.0, "countermeasure": -0.1}}
+  },
+  "limits": {"stat_cap": 6, "keyword_cap": 5, "effect_cap": 10, "role_saturation_copies": 6, "curve_penalty_per_cost": 0.45, "conditional_discount": 0.6},
+  "calibration": "所有者认可弱1费替换方向；快攻偏前线抽牌/增益，变速控制偏德国单位减费；保留1费可选102/18/30。偏好不等于这些牌在所有卡组里固定排序。"
+}

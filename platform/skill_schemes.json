@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "schemes": [
+    {
+      "id": "1",
+      "label": "网站开发",
+      "skills": [
+        "design-taste-frontend",
+        "ui-ux-pro-max",
+        "ask-matt",
+        "code-review",
+        "codebase-design",
+        "diagnosing-bugs",
+        "domain-modeling",
+        "grill-with-docs",
+        "implement-spec",
+        "implement",
+        "improve-codebase-architecture",
+        "pr",
+        "prototype",
+        "research",
+        "retro",
+        "setup-matt-pocock-skills",
+        "tdd",
+        "to-spec",
+        "to-tickets",
+        "triage",
+        "wayfinder",
+        "wizard",
+        "claude-handoff",
+        "loop-me",
+        "setup-ts-deep-modules",
+        "writing-beats",
+        "writing-fragments",
+        "writing-shape",
+        "git-guardrails-claude-code",
+        "migrate-to-shoehorn",
+        "scaffold-exercises",
+        "setup-pre-commit",
+        "grill-me",
+        "grilling",
+        "handoff",
+        "teach",
+        "to-questionnaire",
+        "wait-what",
+        "writing-for-agents"
+      ]
+    },
+    {
+      "id": "2",
+      "label": "官方对象全集分析（本仓自制）",
+      "skills": [
+        "official-object-pool-analysis"
+      ]
+    }
+  ],
+  "directions": {
+    "DIR-0004": [
+      "1",
+      "2"
+    ],
+    "DIR-0003": [
+      "1",
+      "2"
+    ],
+    "DIR-0002": [
+      "1"
+    ],
+    "DIR-0001": [
+      "1"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "弹药苏",
+  "mode": "standard",
+  "goal": "弹药苏：围绕标准弹药降部署与行动费用运营，以守护、多词条中速场面持续施压；对快先保场面。",
+  "strategy": {
+    "summary": "守护、多词条单位形成中速场面，标准弹药是应优先争取的运营核心，降低手牌和牌库单位部署与行动费用，使后续节奏更密集；提高弹药权重，对快仍先保场面。",
+    "resource_plan": "费用分布：≤2 费 18 副本、3–4 费 14 副本、≥5 费 7 副本。跳费来源 0 副本、补牌与生成 12 副本、资源压制 0 副本。资源要点：以中低费持续铺场维持节奏。",
+    "win_condition": "标准弹药在运营中具有更高优先级，应积极争取，而非仅为一般增强：3费苏联研发选扩展，再6费扩展选标准弹药，降低手牌及牌库单位部署、行动费用。守护、多词条单位形成中速场面；皇家西肯特给其他守护单位加攻和闪击，132团做大，44团补牌，KV-1S放大词条收益。甜心配五年计划帮助续航，胜利旗帜视场面使用。提高弹药权重不等于对快放弃保场面，也未新增必须抽到才可赢的断言。",
+    "opening": "优先海军第3旅、97团、178团、T-70；西非旅找指令，甜心条件留。对慢更重视留研发并争取标准弹药；对快先保场面，不为研发连续空过。 牌表数量核对（副本数本身不代表必需）：T-70×3。",
+    "pitfalls": "避免研发投入过早失场；标准弹药不降低已在场单位费用。P-39可能随机误杀核心，修道院会清己方单词条单位；低血或手牌过满时五年计划危险。 牌表数量核对（副本数本身不代表必需）：五年计划×2。",
+    "corrections": "所有者2026-10-11，第8—11套批量草案确认与弹药权重修正：8，9，无问题，10可以增加一点弹药的权重。11无问题\nCodex2026-10-11，绑定当前官方v218牌表的数量注记；战术采用所有者已确认结论：此条为牌表事实注记，不是所有者新增战术回答。",
+    "axes": [
+      {
+        "name": "亡计／消灭友军轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源收益；配对 9 条；收益端 5 张/8 副本，来源端 2 张/2 副本",
+        "notes": "来源：工兵第 329 营、P-39 小蛇；收益：近卫步兵第 178 团、加特契纳第 289 团、工兵第 329 营、步兵第 55 团；所有者确认守护、多词条中速场面，并要求提高标准弹药权重。",
+        "sources": [
+          "329th_engineer_battalion",
+          "little_cobra"
+        ],
+        "payoffs": [
+          "178th_guard_rifles",
+          "289th_gatchina",
+          "329th_engineer_battalion",
+          "55th_rifles",
+          "97th_rifles"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "补牌／抽牌收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源收益；配对 14 条；收益端 2 张/3 副本，来源端 8 张/14 副本",
+        "notes": "来源：加特契纳第 289 团、第 2 西非旅、西里西亚第 44 团、近卫步兵第 4 团；收益：近卫步兵第 4 团、M3A3 甜心",
+        "sources": [
+          "289th_gatchina",
+          "2nd_west_africa",
+          "44th_silesia",
+          "4th_guards_rifles",
+          "97th_rifles",
+          "five_year_plan",
+          "forward_observers",
+          "m3a3_honey"
+        ],
+        "payoffs": [
+          "4th_guards_rifles",
+          "m3a3_honey"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "守护／组合词条轴",
+        "role": "auxiliary",
+        "conditions": "意图：场面收益；配对 52 条；收益端 4 张/8 副本，来源端 14 张/24 副本",
+        "notes": "来源：鄂木斯克第 132 团、近卫步兵第 178 团、加特契纳第 289 团、西里西亚第 44 团；收益：鄂木斯克第 132 团、西里西亚第 44 团、KV-1S、皇家西肯特郡团",
+        "sources": [
+          "132nd_omsk",
+          "178th_guard_rifles",
+          "289th_gatchina",
+          "44th_silesia",
+          "4th_guards_rifles",
+          "55th_rifles",
+          "61st_kirkenes",
+          "909th_roslavl",
+          "97th_rifles",
+          "kv1s",
+          "little_cobra",
+          "monastyr",
+          "royal_west_kents",
+          "t70"
+        ],
+        "payoffs": [
+          "132nd_omsk",
+          "44th_silesia",
+          "kv1s",
+          "royal_west_kents"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "研发／生成资源轴",
+        "role": "main",
+        "conditions": "意图：资源收益；配对 2 条；收益端 1 张/4 副本，来源端 2 张/3 副本",
+        "notes": "来源：海军步兵第 3 旅、苏联军事研发；收益：第 2 西非旅；所有者要求提高弹药权重：优先争取标准弹药的降部署/行动费用，生成机制不一概等同核心。",
+        "sources": [
+          "3rd_morskoi_pekhoty",
+          "soviet_military_research"
+        ],
+        "payoffs": [
+          "2nd_west_africa"
+        ],
+        "card_ids": []
+      }
+    ]
+  },
+  "code": "%%42|8CjWppqTqYt3tmvfwqwtyXz5;1ViSwowwwxxlzC;1H9txm;DR",
+  "note": "已答复字段按具体牌表绑定所有者原话；程序结构推导与实测分开，历史保留。"
+}

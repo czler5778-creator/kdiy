@@ -1,0 +1,968 @@
+{
+ "schema": "kdiy.derived/1",
+ "generated_at": "2026-11-28T00:11:01+08:00",
+ "total_sources": 132,
+ "total_children": 174,
+ "items": {
+  "102nd_rifles_vet": [
+   {
+    "id": "the_hammer",
+    "name": "铁锤"
+   }
+  ],
+  "121st_infantry_regiment": [
+   {
+    "id": "outrage",
+    "name": "激怒"
+   }
+  ],
+  "1271st_rifles": [
+   {
+    "id": "reserves",
+    "name": "预备役"
+   }
+  ],
+  "151st_infantry_regiment": [
+   {
+    "id": "amphibious_assault",
+    "name": "两栖进攻"
+   },
+   {
+    "id": "expansion",
+    "name": "扩张"
+   },
+   {
+    "id": "for_prosperity",
+    "name": "为了繁荣"
+   }
+  ],
+  "16th_tarnow_regiment": [
+   {
+    "id": "legions",
+    "name": "军团"
+   }
+  ],
+  "178th_guard_rifles": [
+   {
+    "id": "89th_infantry_regiment",
+    "name": "步兵第 89 团"
+   }
+  ],
+  "1st_rifles": [
+   {
+    "id": "2nd_rifles",
+    "name": "摩托化步兵第 2 师"
+   }
+  ],
+  "20_panzergrenadier": [
+   {
+    "id": "panzer_35t",
+    "name": "35(t) 坦克"
+   },
+   {
+    "id": "combined_arms",
+    "name": "协同作战"
+   }
+  ],
+  "272nd_guards": [
+   {
+    "id": "iosef_stalin_ii",
+    "name": "IS-2"
+   }
+  ],
+  "312th_novgorod": [
+   {
+    "id": "6th_motor_rifles",
+    "name": "摩托化步兵第 6 团"
+   }
+  ],
+  "321st_rifle_regiment": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "38th_guard_rifles": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "3rd_morskoi_pekhoty": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   },
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "41st_infantry_regiment": [
+   {
+    "id": "death_from_above",
+    "name": "死神降临"
+   },
+   {
+    "id": "unity_is_strength",
+    "name": "团结就是力量"
+   },
+   {
+    "id": "we_can_do_it",
+    "name": "我们能做到！"
+   }
+  ],
+  "573rd_rifles": [
+   {
+    "id": "16th_rifles",
+    "name": "步兵第 16 团"
+   }
+  ],
+  "5e_cuirassiers": [
+   {
+    "id": "18e_rgiment",
+    "name": "第 18 团"
+   }
+  ],
+  "62nd_armored_infantry": [
+   {
+    "id": "m4_sherman",
+    "name": "M4 谢尔曼"
+   }
+  ],
+  "654th_rifles": [
+   {
+    "id": "t70_b",
+    "name": "T-70"
+   }
+  ],
+  "6th_airborne": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "7075_aluminium": [
+   {
+    "id": "a6m2_zero",
+    "name": "A6M2 零战"
+   }
+  ],
+  "740th_rifle_regiment": [
+   {
+    "id": "arctic_convoy",
+    "name": "北极护航队"
+   },
+   {
+    "id": "burning_sky",
+    "name": "燃烧的天空"
+   },
+   {
+    "id": "the_hammer",
+    "name": "铁锤"
+   }
+  ],
+  "77th_regiment": [
+   {
+    "id": "20th_infantry_regiment",
+    "name": "塞班混成守备队"
+   }
+  ],
+  "866th_rifles": [
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "92_infantry_regiment": [
+   {
+    "id": "blitzkrieg",
+    "name": "闪电战"
+   },
+   {
+    "id": "sky_barons",
+    "name": "空中男爵"
+   },
+   {
+    "id": "tactical_strike",
+    "name": "战术打击"
+   }
+  ],
+  "957_volksgrenadier": [
+   {
+    "id": "production",
+    "name": "生产"
+   }
+  ],
+  "advanced_imperial_rd": [
+   {
+    "id": "7075_aluminium",
+    "name": "7075 铝"
+   },
+   {
+    "id": "imperial_weapon_no_2",
+    "name": "皇国二号兵器"
+   }
+  ],
+  "advanced_reich_rd": [
+   {
+    "id": "type_xxi_uboat",
+    "name": "XXI 级 U 型潜艇"
+   },
+   {
+    "id": "uranprojekt",
+    "name": "铀工程"
+   }
+  ],
+  "advanced_royal_research": [
+   {
+    "id": "bletchley_park",
+    "name": "布莱切利庄园"
+   }
+  ],
+  "advanced_soviet_research": [
+   {
+    "id": "sloped_armor",
+    "name": "倾斜装甲"
+   },
+   {
+    "id": "stalins_organ",
+    "name": "斯大林管风琴"
+   }
+  ],
+  "advanced_us_research": [
+   {
+    "id": "penicillin",
+    "name": "青霉素"
+   },
+   {
+    "id": "manhattan_project",
+    "name": "曼哈顿计划"
+   }
+  ],
+  "aichi_d3a1": [
+   {
+    "id": "aichi_d3a2",
+    "name": "D3A2 九九舰爆"
+   }
+  ],
+  "air_strips": [
+   {
+    "id": "breda_ba_65",
+    "name": "布雷达 Ba.65"
+   },
+   {
+    "id": "rm_roma",
+    "name": "RM 罗马号"
+   }
+  ],
+  "area_bombardment": [
+   {
+    "id": "lancaster_mk_i",
+    "name": "兰开斯特 Mk I"
+   }
+  ],
+  "audacity": [
+   {
+    "id": "aichi_d3a2",
+    "name": "D3A2 九九舰爆"
+   }
+  ],
+  "aunt_frieda": [
+   {
+    "id": "tank_maneuver",
+    "name": "坦克机动"
+   }
+  ],
+  "b25_h": [
+   {
+    "id": "gunship_mission",
+    "name": "炮艇任务"
+   }
+  ],
+  "blitz_doctrine": [
+   {
+    "id": "contest_doctrine",
+    "name": "竞争战法"
+   }
+  ],
+  "blue_and_gray": [
+   {
+    "id": "outrage",
+    "name": "激怒"
+   }
+  ],
+  "bpf": [
+   {
+    "id": "blast",
+    "name": "爆破"
+   },
+   {
+    "id": "plan",
+    "name": "计划"
+   },
+   {
+    "id": "production",
+    "name": "生产"
+   }
+  ],
+  "coldstream_guards": [
+   {
+    "id": "naval_support",
+    "name": "海军支援"
+   }
+  ],
+  "commando_raid": [
+   {
+    "id": "no_10_commando",
+    "name": "第 10 突击队"
+   }
+  ],
+  "danuta": [
+   {
+    "id": "4tp",
+    "name": "4TP"
+   }
+  ],
+  "dark_deeds": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "deep_operation": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "desert_dust": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "do_or_die": [
+   {
+    "id": "blast",
+    "name": "爆破"
+   },
+   {
+    "id": "production",
+    "name": "生产"
+   }
+  ],
+  "emergency_measures": [
+   {
+    "id": "raf_ground_crew",
+    "name": "皇家空军地勤"
+   }
+  ],
+  "entanglement": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "escort_group": [
+   {
+    "id": "materials",
+    "name": "原料"
+   },
+   {
+    "id": "armaments",
+    "name": "军备"
+   }
+  ],
+  "expanded_imperial_rd": [
+   {
+    "id": "long_lance",
+    "name": "氧气鱼雷"
+   },
+   {
+    "id": "advanced_imperial_rd",
+    "name": "高级帝国研发"
+   }
+  ],
+  "expanded_reich_rd": [
+   {
+    "id": "synthetic_oil",
+    "name": "合成机油"
+   },
+   {
+    "id": "advanced_reich_rd",
+    "name": "高级德意志帝国研发"
+   }
+  ],
+  "expanded_royal_research": [
+   {
+    "id": "synthetic_rubber",
+    "name": "合成橡胶"
+   },
+   {
+    "id": "advanced_royal_research",
+    "name": "高级皇家研发"
+   }
+  ],
+  "expanded_soviet_research": [
+   {
+    "id": "standard_ammo",
+    "name": "标准弹药"
+   },
+   {
+    "id": "advanced_soviet_research",
+    "name": "高级苏联研发"
+   }
+  ],
+  "expanded_us_research": [
+   {
+    "id": "pressurized_cabin",
+    "name": "加压舱"
+   },
+   {
+    "id": "advanced_us_research",
+    "name": "高级美国研发"
+   }
+  ],
+  "fiat_br_20": [
+   {
+    "id": "3rd_alpini_regiment",
+    "name": "第 3 山地团"
+   }
+  ],
+  "first_responders": [
+   {
+    "id": "5th_brigade",
+    "name": "第 5 步兵旅"
+   }
+  ],
+  "form_battle_line": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "frontal_assault": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "frontier_force": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "furor": [
+   {
+    "id": "outrage",
+    "name": "激怒"
+   }
+  ],
+  "fw_189": [
+   {
+    "id": "production",
+    "name": "生产"
+   }
+  ],
+  "gunboat_hit": [
+   {
+    "id": "gunboat_run",
+    "name": "炮艇出击"
+   }
+  ],
+  "gunboat_raid": [
+   {
+    "id": "gunboat_hit",
+    "name": "炮艇命中"
+   }
+  ],
+  "hampshire_regiment": [
+   {
+    "id": "convoy_hx_175",
+    "name": "HX 175 护航队"
+   },
+   {
+    "id": "the_desert_rats",
+    "name": "沙漠之鼠"
+   },
+   {
+    "id": "fortification",
+    "name": "防御工事"
+   }
+  ],
+  "happy_time": [
+   {
+    "id": "plan",
+    "name": "计划"
+   }
+  ],
+  "heartland_defense": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "heinkel_he_115": [
+   {
+    "id": "spoils_of_war",
+    "name": "战利品"
+   }
+  ],
+  "hms_hermes": [
+   {
+    "id": "swordfish_mk_i",
+    "name": "剑鱼 Mk I"
+   }
+  ],
+  "hms_illustrious": [
+   {
+    "id": "swordfish_mk_i",
+    "name": "剑鱼 Mk I"
+   }
+  ],
+  "home_defense": [
+   {
+    "id": "type_3_chinu",
+    "name": "三式中战车"
+   },
+   {
+    "id": "aichi_d3a2",
+    "name": "D3A2 九九舰爆"
+   }
+  ],
+  "home_guard": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "i15_chaika": [
+   {
+    "id": "i16_ishak",
+    "name": "伊-16 毛驴"
+   }
+  ],
+  "imperial_research": [
+   {
+    "id": "balloon_bombs",
+    "name": "气球炸弹"
+   },
+   {
+    "id": "expanded_imperial_rd",
+    "name": "扩展帝国研发"
+   }
+  ],
+  "infantry_regiment_56": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "iron_victory": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "irregular_recruits": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   },
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "jger_battalion_2": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "ju_87_b2": [
+   {
+    "id": "dive_bombing",
+    "name": "俯冲轰炸"
+   }
+  ],
+  "manchester_ia": [
+   {
+    "id": "precision_bombing",
+    "name": "精准轰炸"
+   }
+  ],
+  "men_of_steel": [
+   {
+    "id": "the_hammer",
+    "name": "铁锤"
+   }
+  ],
+  "middlesex_regiment": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "mobile_defense": [
+   {
+    "id": "t70_b",
+    "name": "T-70"
+   }
+  ],
+  "naval_task_force": [
+   {
+    "id": "naval_bombardment",
+    "name": "海军轰炸"
+   },
+   {
+    "id": "supply_shipment",
+    "name": "运输补给"
+   }
+  ],
+  "night_raid": [
+   {
+    "id": "no_10_commando",
+    "name": "第 10 突击队"
+   }
+  ],
+  "night_witches": [
+   {
+    "id": "polikarpov_po2ii",
+    "name": "波-2-II"
+   }
+  ],
+  "no_46_commando": [
+   {
+    "id": "blast",
+    "name": "爆破"
+   },
+   {
+    "id": "plan",
+    "name": "计划"
+   }
+  ],
+  "no_surrender": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "order_of_the_day": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "outrage": [
+   {
+    "id": "retribution_l",
+    "name": "惩戒"
+   }
+  ],
+  "panzerzug_61_bp42": [
+   {
+    "id": "59_panzergrenadier",
+    "name": "第 59 装甲掷弹兵团"
+   }
+  ],
+  "parachute_assault": [
+   {
+    "id": "506th_airborne",
+    "name": "第 506 空降步兵团"
+   }
+  ],
+  "pb2y_coronado": [
+   {
+    "id": "brewster_f2a",
+    "name": "F2A 水牛"
+   }
+  ],
+  "plan_west": [
+   {
+    "id": "legions",
+    "name": "军团"
+   }
+  ],
+  "planned_attack": [
+   {
+    "id": "plan",
+    "name": "计划"
+   },
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "polikarpov_po2ii": [
+   {
+    "id": "from_the_people",
+    "name": "来自人民"
+   }
+  ],
+  "pressurized_cabin": [
+   {
+    "id": "b29_superfortress",
+    "name": "B-29 超级堡垒"
+   }
+  ],
+  "production_order": [
+   {
+    "id": "b24d",
+    "name": "B-24D"
+   },
+   {
+    "id": "b24j",
+    "name": "B-24J"
+   }
+  ],
+  "protected_convoy": [
+   {
+    "id": "production",
+    "name": "生产"
+   },
+   {
+    "id": "plan",
+    "name": "计划"
+   }
+  ],
+  "pzl_23_karas": [
+   {
+    "id": "section_ii",
+    "name": "总参二局"
+   }
+  ],
+  "rally_caledonia": [
+   {
+    "id": "routed_troops",
+    "name": "溃军"
+   }
+  ],
+  "rapid_response": [
+   {
+    "id": "legions",
+    "name": "军团"
+   }
+  ],
+  "red_dawn": [
+   {
+    "id": "from_the_people",
+    "name": "来自人民"
+   }
+  ],
+  "reich_research": [
+   {
+    "id": "v1_flying_bomb",
+    "name": "V-1 飞行炸弹"
+   },
+   {
+    "id": "expanded_reich_rd",
+    "name": "扩展德意志帝国研发"
+   }
+  ],
+  "reserves": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "retribution_g": [
+   {
+    "id": "retribution_l",
+    "name": "惩戒"
+   }
+  ],
+  "royal_research": [
+   {
+    "id": "radar",
+    "name": "雷达"
+   },
+   {
+    "id": "expanded_royal_research",
+    "name": "扩展皇家研发"
+   }
+  ],
+  "saar_offensive": [
+   {
+    "id": "cross_of_lorraine",
+    "name": "洛林十字"
+   }
+  ],
+  "salpa_line": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "scouting_party": [
+   {
+    "id": "33rd_recon",
+    "name": "搜索第三十三联队"
+   }
+  ],
+  "screening_force": [
+   {
+    "id": "brewster_f2a",
+    "name": "F2A 水牛"
+   },
+   {
+    "id": "sbd_3_dauntless",
+    "name": "SBD 3 无畏"
+   }
+  ],
+  "siberian_transfer": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "ski_troops": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "slashers": [
+   {
+    "id": "garrison",
+    "name": "卫戍"
+   }
+  ],
+  "sloped_armor": [
+   {
+    "id": "iosef_stalin_ii",
+    "name": "IS-2"
+   }
+  ],
+  "sortie": [
+   {
+    "id": "frappe",
+    "name": "攻击"
+   }
+  ],
+  "soviet_military_research": [
+   {
+    "id": "aerosani",
+    "name": "气动雪橇"
+   },
+   {
+    "id": "expanded_soviet_research",
+    "name": "扩展苏联研发"
+   }
+  ],
+  "stirling_mk_i_s3": [
+   {
+    "id": "gladiator_escort",
+    "name": "角斗士护航机"
+   }
+  ],
+  "stretch_the_line": [
+   {
+    "id": "legions",
+    "name": "军团"
+   }
+  ],
+  "strike_from_the_woods": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "stz5_katyusha": [
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "t60": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "tank_maneuver": [
+   {
+    "id": "air_support",
+    "name": "空中支援"
+   }
+  ],
+  "the_peoples_army": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵"
+   }
+  ],
+  "the_regulars_vet": [
+   {
+    "id": "unity_is_strength",
+    "name": "团结就是力量"
+   }
+  ],
+  "the_white_death": [
+   {
+    "id": "sissi",
+    "name": "游击队员"
+   }
+  ],
+  "tigercat": [
+   {
+    "id": "sbd_3_dauntless",
+    "name": "SBD 3 无畏"
+   }
+  ],
+  "tractor_factories": [
+   {
+    "id": "t34_1942_b",
+    "name": "T-34 1942"
+   }
+  ],
+  "tropic_lightning_vet": [
+   {
+    "id": "a_few_good_men",
+    "name": "好人寥寥"
+   },
+   {
+    "id": "duress",
+    "name": "胁迫"
+   },
+   {
+    "id": "for_freedom",
+    "name": "为了自由"
+   }
+  ],
+  "type_94_tk": [
+   {
+    "id": "surprise_attack",
+    "name": "偷袭"
+   }
+  ],
+  "underground_state": [
+   {
+    "id": "legions",
+    "name": "军团"
+   }
+  ],
+  "universal_carrier": [
+   {
+    "id": "plan",
+    "name": "计划"
+   },
+   {
+    "id": "blast",
+    "name": "爆破"
+   }
+  ],
+  "us_military_research": [
+   {
+    "id": "depth_charges",
+    "name": "深水炸弹"
+   },
+   {
+    "id": "expanded_us_research",
+    "name": "扩展美国研发"
+   }
+  ]
+ }
+}

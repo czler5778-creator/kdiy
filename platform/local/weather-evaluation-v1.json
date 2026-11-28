@@ -1,0 +1,669 @@
+{
+ "schema": "kdiy.weather.catalogue/1",
+ "entry_ids": [
+  "blue_sky",
+  "mist",
+  "gale"
+ ],
+ "forecast_shape": {
+  "tiers": [
+   2,
+   4,
+   6
+  ],
+  "variants_per_tier": 3,
+  "shown_per_forecast": 3,
+  "chosen_per_forecast": 1,
+  "delivery": "next_friendly_turn_after_draw",
+  "max_weather_plays_per_side_turn": 1,
+  "deck_slots_for_generated_weather": 0
+ },
+ "variants": [
+  {
+   "id": "wx_blue_sky_2a",
+   "direction": "blue_sky",
+   "tier": 2,
+   "variant": "a",
+   "name": "热浪",
+   "effect": "使所有陆军具有 +2 攻击力，空军具有 +3 攻击力，直到回合结束。"
+  },
+  {
+   "id": "wx_blue_sky_2b",
+   "direction": "blue_sky",
+   "tier": 2,
+   "variant": "b",
+   "name": "热浪",
+   "effect": "使所有友方单位具有 +1 攻击力和 -1 行动花费，直到回合结束。"
+  },
+  {
+   "id": "wx_blue_sky_2c",
+   "direction": "blue_sky",
+   "tier": 2,
+   "variant": "c",
+   "name": "热浪",
+   "effect": "本回合，友方单位部署时，使其随机对 1 个敌方目标造成等同于其攻击力的伤害。"
+  },
+  {
+   "id": "wx_blue_sky_4a",
+   "direction": "blue_sky",
+   "tier": 4,
+   "variant": "a",
+   "name": "丛林热",
+   "effect": "本回合，使所有单位获得 +3 攻击力。回合结束后，压制未攻击的友方单位。"
+  },
+  {
+   "id": "wx_blue_sky_4b",
+   "direction": "blue_sky",
+   "tier": 4,
+   "variant": "b",
+   "name": "丛林热",
+   "effect": "本回合，友方单位部署或加入时，使其获得 +2 攻击力和闪击。"
+  },
+  {
+   "id": "wx_blue_sky_4c",
+   "direction": "blue_sky",
+   "tier": 4,
+   "variant": "c",
+   "name": "丛林热",
+   "effect": "将 1 个友方单位的复制加入支援阵线。将其压制，直到回合结束。"
+  },
+  {
+   "id": "wx_blue_sky_6a",
+   "direction": "blue_sky",
+   "tier": 6,
+   "variant": "a",
+   "name": "骄阳",
+   "effect": "将手中所有单位加入战场。将其压制，直到回合结束。"
+  },
+  {
+   "id": "wx_blue_sky_6b",
+   "direction": "blue_sky",
+   "tier": 6,
+   "variant": "b",
+   "name": "骄阳",
+   "effect": "使所有友方单位获得 +3+2。"
+  },
+  {
+   "id": "wx_blue_sky_6c",
+   "direction": "blue_sky",
+   "tier": 6,
+   "variant": "c",
+   "name": "骄阳",
+   "effect": "本回合，友方空军行动花费为 0，攻击时也对敌方总部造成伤害。"
+  },
+  {
+   "id": "wx_mist_2a",
+   "direction": "mist",
+   "tier": 2,
+   "variant": "a",
+   "name": "暴雨",
+   "effect": "增加 6 点防御力，随机分配至所有友方目标。"
+  },
+  {
+   "id": "wx_mist_2b",
+   "direction": "mist",
+   "tier": 2,
+   "variant": "b",
+   "name": "暴雨",
+   "effect": "抑制 1 个单位，抽 1 张牌。"
+  },
+  {
+   "id": "wx_mist_2c",
+   "direction": "mist",
+   "tier": 2,
+   "variant": "c",
+   "name": "暴雨",
+   "effect": "使所有敌方单位获得 -1 攻击力。"
+  },
+  {
+   "id": "wx_mist_4a",
+   "direction": "mist",
+   "tier": 4,
+   "variant": "a",
+   "name": "骤雨",
+   "effect": "使所有友方步兵和总部获得 +3 防御力，使其他友方单位获得 +2 防御力。"
+  },
+  {
+   "id": "wx_mist_4b",
+   "direction": "mist",
+   "tier": 4,
+   "variant": "b",
+   "name": "骤雨",
+   "effect": "压制所有敌方单位。"
+  },
+  {
+   "id": "wx_mist_4c",
+   "direction": "mist",
+   "tier": 4,
+   "variant": "c",
+   "name": "骤雨",
+   "effect": "抽 3 张牌，选择并弃 1 张牌。"
+  },
+  {
+   "id": "wx_mist_6a",
+   "direction": "mist",
+   "tier": 6,
+   "variant": "a",
+   "name": "季风雨",
+   "effect": "双方移除手中和/或场上 2 张花费最高的卡牌。"
+  },
+  {
+   "id": "wx_mist_6b",
+   "direction": "mist",
+   "tier": 6,
+   "variant": "b",
+   "name": "季风雨",
+   "effect": "使所有单位的攻击力、防御力和行动花费为 2。"
+  },
+  {
+   "id": "wx_mist_6c",
+   "direction": "mist",
+   "tier": 6,
+   "variant": "c",
+   "name": "季风雨",
+   "effect": "使所有友方步兵获得 +2+2 并能再次行动。"
+  },
+  {
+   "id": "wx_gale_2a",
+   "direction": "gale",
+   "tier": 2,
+   "variant": "a",
+   "name": "雷暴",
+   "effect": "造成 3 点伤害，随机分配至所有敌方目标。"
+  },
+  {
+   "id": "wx_gale_2b",
+   "direction": "gale",
+   "tier": 2,
+   "variant": "b",
+   "name": "雷暴",
+   "effect": "随机使 1 张敌方手牌获得 +1 花费，随机使 1 张友方卡牌获得 -1 花费。"
+  },
+  {
+   "id": "wx_gale_2c",
+   "direction": "gale",
+   "tier": 2,
+   "variant": "c",
+   "name": "雷暴",
+   "effect": "随机对 1 个敌方单位造成 5 点伤害。"
+  },
+  {
+   "id": "wx_gale_4a",
+   "direction": "gale",
+   "tier": 4,
+   "variant": "a",
+   "name": "热带风暴",
+   "effect": "双方将所有手牌洗入卡组，抽取等同于最大洗入数量的卡牌。"
+  },
+  {
+   "id": "wx_gale_4b",
+   "direction": "gale",
+   "tier": 4,
+   "variant": "b",
+   "name": "热带风暴",
+   "effect": "对 1 个敌方目标造成 3 点伤害，随机对敌方单位重复 2 次，每次造成的伤害 -1。"
+  },
+  {
+   "id": "wx_gale_4c",
+   "direction": "gale",
+   "tier": 4,
+   "variant": "c",
+   "name": "热带风暴",
+   "effect": "随机使 1 个敌方单位撤退，然后随机消灭 1 个敌方单位。"
+  },
+  {
+   "id": "wx_gale_6a",
+   "direction": "gale",
+   "tier": 6,
+   "variant": "a",
+   "name": "旋风",
+   "effect": "抽 3 张牌，对友方总部造成等同于手牌数的伤害。"
+  },
+  {
+   "id": "wx_gale_6b",
+   "direction": "gale",
+   "tier": 6,
+   "variant": "b",
+   "name": "旋风",
+   "effect": "使所有单位撤退。"
+  },
+  {
+   "id": "wx_gale_6c",
+   "direction": "gale",
+   "tier": 6,
+   "variant": "c",
+   "name": "旋风",
+   "effect": "对 1 个敌方单位造成 6 点伤害，对相邻目标造成 2 点伤害。"
+  }
+ ],
+ "calibration": "未校准",
+ "value": null,
+ "generated_from": [
+  "tools/sim/weather_cards.py",
+  "platform/local/card-occupancy-v0.json"
+ ],
+ "source_sha256": "9e1749b22cf477cd84f1fa8d342f7a7adc9db1091786c5e2405ff71bbcb08b27",
+ "occupancy_sha256": "fa552620ae7437146df6d3611bd87514d657d02ce051de147865d42aea0f056b",
+ "linked_cards": {
+  "162nd_regiment": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "rain"
+   ],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "16th_infantry_brigade": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "rain",
+    "storm"
+   ],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "16th_infantry_brigade_vet": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "rain",
+    "storm"
+   ],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "22nd_pioneers": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_observer"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "6th_marine_regiment": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "sunny",
+    "rain"
+   ],
+   "payoff_this_turn": true,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "79th_infantry_regiment": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "sunny"
+   ],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "blue_sky": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "direction_entry"
+   ],
+   "direction": "blue_sky",
+   "playable": false,
+   "deck_eligible": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "0 费入口仅选择预报方向，不是可打出的天气牌"
+  },
+  "coastwatchers": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source",
+    "weather_cost_modifier"
+   ],
+   "forecast_trigger": "on_deploy",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "cruiser_scouts": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_play",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "duck": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_move_frontline",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "gale": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "direction_entry"
+   ],
+   "direction": "gale",
+   "playable": false,
+   "deck_eligible": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "0 费入口仅选择预报方向，不是可打出的天气牌"
+  },
+  "kawanishi_h8k": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source",
+    "forecast_observer"
+   ],
+   "forecast_trigger": "on_deploy",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "kingfisher": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_attack_hq",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "mist": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "direction_entry"
+   ],
+   "direction": "mist",
+   "playable": false,
+   "deck_eligible": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "0 费入口仅选择预报方向，不是可打出的天气牌"
+  },
+  "out_of_the_sun": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "sunny"
+   ],
+   "payoff_this_turn": true,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "overcast": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_play",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "raaf_walrus": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_deploy",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "surprise_engagement": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "weather_payoff"
+   ],
+   "forecast_trigger": null,
+   "payoff_directions": [
+    "rain"
+   ],
+   "payoff_this_turn": true,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": null
+  },
+  "task_force_44": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_play",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "us_weather_bureau": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "optional_choice",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  },
+  "yokosuka_e14y": {
+   "schema": "kdiy.weather/1",
+   "roles": [
+    "forecast_source"
+   ],
+   "forecast_trigger": "on_deploy",
+   "payoff_directions": [],
+   "payoff_this_turn": false,
+   "value": null,
+   "calibration": "未校准",
+   "reason": "需局面、触发频率、天气变体效用与下一回合手牌/使用机会；不能折成固定单卡点数",
+   "forecast_shape": {
+    "tiers": [
+     2,
+     4,
+     6
+    ],
+    "variants_per_tier": 3,
+    "shown_per_forecast": 3,
+    "chosen_per_forecast": 1,
+    "delivery": "next_friendly_turn_after_draw",
+    "max_weather_plays_per_side_turn": 1,
+    "deck_slots_for_generated_weather": 0
+   }
+  }
+ },
+ "summary": {
+  "variants": 27,
+  "linked_cards": 21,
+  "roles": {
+   "weather_payoff": 7,
+   "forecast_observer": 2,
+   "direction_entry": 3,
+   "forecast_source": 10,
+   "weather_cost_modifier": 1
+  }
+ }
+}

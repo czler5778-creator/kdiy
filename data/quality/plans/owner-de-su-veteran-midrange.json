@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "de-su-veteran-midrange",
+  "name": "德苏老兵",
+  "win_condition": "第 102 掷弹兵团作为高质量1费老兵，配合二号坦克 C 型实现，前期高质量施压，配合苏联高质量老兵（过牌老兵），并具有高质量老兵后期（Ta 152，第 7 步枪兵团，Hs 129，虎王坦克，利奥波德 ），是质量中速",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "veteran": 3.0,
+      "veteran_support": 3.0,
+      "draw": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "veteran",
+    "veteran_support",
+    "draw",
+    "finisher"
+  ],
+  "resource_plan": "老兵成长与过牌贯穿前后期",
+  "avoid": "不能只按晋升前攻防比较，要计晋升成本、时机与成长收益",
+  "synergies": [
+    {
+      "enabler": "panzer_iic",
+      "beneficiaries": [
+        "102_grenadier",
+        "182_landwehr",
+        "216th_guards",
+        "511th_regiment",
+        "7_schtzen",
+        "fw_ta_152"
+      ],
+      "role": "veteran_growth",
+      "weight": 4,
+      "reason": "晋升老兵触发额外攻防，各牌晋升条件和时机不同，不能按免费立即晋升计算"
+    }
+  ],
+  "reference_id": "e42fdeda7839600192ffaf639a1fe62bdeafc89a9db93fdb45e3110728bf0fa5",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

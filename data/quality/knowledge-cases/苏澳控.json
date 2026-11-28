@@ -1,0 +1,108 @@
+{
+  "name": "苏澳控",
+  "mode": "standard",
+  "goal": "苏澳控：守护、回复、小解稳定局面，跳费后以群解和高质量单位接管，亡计与位置机制辅助运营。",
+  "strategy": {
+    "summary": "控制主线：守护、回复、小解拖住对手，护理队跳费后用群解和高质量单位接管。亡计是续航工具，手牌位置主要是特混和击退的操作条件。",
+    "resource_plan": "费用分布：≤2 费 13 副本、3–4 费 17 副本、≥5 费 9 副本。跳费来源 5 副本、补牌与生成 10 副本、资源压制 0 副本。资源要点：以中低费持续铺场维持节奏。",
+    "win_condition": "守护、回复与小解稳定局面，跳费后群解和高质量单位接管。喀秋莎通过战斗产爆破解场，KV-1惩罚敌方抽牌并磨总部，T-34抢节奏；胜利旗帜根据目标改造己方场面或弱化敌军。研发深度未指定，不默认每局全开。",
+    "opening": "对快优先97团、178团、第44特混舰队；持续弹幕有合适目标时留。护理队看能否承受当轮投入；对慢更重视护理队跳费和216补牌。高费终端通常换掉。 牌表数量核对（副本数本身不代表必需）：持续弹幕×2、第 44 特混舰队×4。",
+    "pitfalls": "持续弹幕透支下回合2指挥点；55团亡计下回合才回费，216补牌先伤总部。击退进攻非最右会结束回合；修道院也会清己方词条不大于1的单位，战略重心要看己方对应兵种。 牌表数量核对（副本数本身不代表必需）：持续弹幕×2、击退进攻×2、战略重心×1。",
+    "corrections": "所有者2026-10-11，第8—11套批量草案确认与弹药权重修正：8，9，无问题，10可以增加一点弹药的权重。11无问题\nCodex2026-10-11，绑定当前官方v218牌表的数量注记；战术采用所有者已确认结论：此条为牌表事实注记，不是所有者新增战术回答。",
+    "axes": [
+      {
+        "name": "亡计／消灭友军轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源收益；配对 10 条；收益端 6 张/9 副本，来源端 2 张/2 副本",
+        "notes": "来源：工兵第 329 营、伊尔-10；收益：近卫步兵第 178 团、加特契纳第 289 团、工兵第 329 营、步兵第 55 团；所有者确认控制主线，亡计是续航工具。",
+        "sources": [
+          "329th_engineer_battalion",
+          "ilyushin_il10"
+        ],
+        "payoffs": [
+          "178th_guard_rifles",
+          "289th_gatchina",
+          "329th_engineer_battalion",
+          "55th_rifles",
+          "97th_rifles",
+          "ilyushin_il10"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "手牌位置轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源收益；配对 14 条；收益端 2 张/6 副本，来源端 7 张/10 副本",
+        "notes": "来源：近卫步兵第 216 团、加特契纳第 289 团、近卫步兵第 4 团、步兵第 97 团；收益：击退进攻、第 44 特混舰队",
+        "sources": [
+          "216th_guards",
+          "289th_gatchina",
+          "4th_guards_rifles",
+          "97th_rifles",
+          "by_the_sword",
+          "kv1_1941",
+          "the_anzac_spirit"
+        ],
+        "payoffs": [
+          "repel_the_attack",
+          "task_force_44"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "补牌／抽牌收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源收益；配对 12 条；收益端 2 张/2 副本，来源端 7 张/10 副本",
+        "notes": "来源：近卫步兵第 216 团、加特契纳第 289 团、近卫步兵第 4 团、步兵第 97 团；收益：近卫步兵第 4 团、KV-1 1941",
+        "sources": [
+          "216th_guards",
+          "289th_gatchina",
+          "4th_guards_rifles",
+          "97th_rifles",
+          "by_the_sword",
+          "kv1_1941",
+          "the_anzac_spirit"
+        ],
+        "payoffs": [
+          "4th_guards_rifles",
+          "kv1_1941"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "跳费／高费兑现轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源加速；配对 10 条；收益端 5 张/6 副本，来源端 2 张/5 副本",
+        "notes": "来源：新西兰陆军护理队、澳新军团精神；收益：近卫步兵第 178 团、近卫海军步兵第 336 旅、海军步兵第 3 旅、伊尔-10",
+        "sources": [
+          "nzans",
+          "the_anzac_spirit"
+        ],
+        "payoffs": [
+          "178th_guard_rifles",
+          "336th_guards_naval",
+          "3rd_morskoi_pekhoty",
+          "ilyushin_il10",
+          "soviet_military_research"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "受伤／自伤收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：其他；配对 2 条；收益端 1 张/1 副本，来源端 2 张/3 副本",
+        "notes": "来源：近卫步兵第 216 团、步兵第 97 团；收益：步兵第 845 团",
+        "sources": [
+          "216th_guards",
+          "97th_rifles"
+        ],
+        "payoffs": [
+          "845th_rifles"
+        ],
+        "card_ids": []
+      }
+    ]
+  },
+  "code": "%%4a|8C8U9bDZjWpkppqTrjt3tmvewqyXzC;DJE0frthwoycz0;xmyd;y9",
+  "note": "已答复字段按具体牌表绑定所有者原话；程序结构推导与实测分开，历史保留。"
+}

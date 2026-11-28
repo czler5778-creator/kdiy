@@ -1,0 +1,430 @@
+{
+  "schema_version": 1,
+  "policy": "先读全部已归档来源，再决定问什么；凡来源已写明的一律不问，来源可推导的标注依据后不问。",
+  "sources_considered": [
+    "data/mechanics/用户游戏词条规则-2026-10-04.md（所有者词条文档·56条）",
+    "artifacts/mechanics/client-encyclopedia-2026-10-04/manifest.json（所有者客户端词条转录·56条）",
+    "artifacts/mechanics/sources/support-articles-v2.json（官方帮助56篇）",
+    "artifacts/mechanics/sources/*.txt（官网页面快照）",
+    "data/mechanics/player-reports.json（所有者报告；提问前核对实际集合，不依赖历史条数）"
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "title": "两个反制同时满足条件谁先结算",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "official how-to-play: the game will check if your opponent has an activated Countermeasure（只有『检查–触发/忽略』一层）",
+        "owner-rule-document 能力类 no.10/反制：激活后敌方回合达成条件即可触发记述效果",
+        "player-reports PLAYER-027：同一事件满足两个反制时按激活顺序触发（官方报告，版本1.60.27292）",
+        "player-reports PLAYER-034：同类别多反制逐张按当时场面结算"
+      ],
+      "residual": "PLAYER-027/034已答同类别按激活顺序逐张依当前局面结算；跨类别按PLAYER-031/032范围，不重问同一问题",
+      "keywords": [
+        "反制",
+        "countermeasure",
+        "activated Countermeasure"
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "反制与部署效果谁先结算",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "owner-rule-document 综合类 no.17/部署：部署效果会在单位被部署时触发",
+        "owner-rule-document 能力类 no.10/反制：激活后敌方回合达成相应条件即可触发",
+        "official support-27447562351385：EVASIVE ACTION 在敌方部署带部署效果单位时触发并取消该效果",
+        "player-reports PLAYER-031：针对部署的反制→部署→其他反制（官方报告，版本1.60.27292）",
+        "player-reports PLAYER-032：中间的部署指部署效果；先行反制决定其是否触发（本次两次澄清，未另报版本）"
+      ],
+      "residual": "PLAYER-032已答中间一步就是部署效果，PLAYER-034已答同类别反制逐张依当前场面结算；不得外推至所有触发类别",
+      "keywords": [
+        "部署效果",
+        "deployment effect",
+        "反制"
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "多个单位同时被消灭时亡计的执行方式与顺序",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-015：同时，生效时不算离场"
+      ],
+      "residual": "PLAYER-015/029已答同时亡计；涉及反制导致亡计时再按PLAYER-033的反制→亡计→其他链，不重问",
+      "keywords": [
+        "亡计",
+        "Destruction",
+        "被消灭"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q4",
+      "title": "每回合一次/首次类能力的计数与重置时点",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "owner-rule-document 能力类 no.27/触发与 no.24/被动效果：在场时有特殊效果",
+        "official timing patch note: the earlier survival already counts as “the first time”",
+        "player-reports PLAYER-038：每回合首次以回合为基准；每回合一次以单位出现为基准，转换后新计数"
+      ],
+      "residual": "PLAYER-038已答计数基准与转换新实例；嵌套触发消费计数的精确时点未答，只能针对具名新场景调查，不重问整组",
+      "keywords": [
+        "触发",
+        "first time"
+      ]
+    },
+    {
+      "id": "Q5",
+      "title": "两个单位同时受到致死伤害时的处理",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-016：都会，且是同时进行，两者之间不会影响"
+      ],
+      "residual": "PLAYER-016已答同时致死双方均进入消灭流程且互不影响；不重复询问",
+      "keywords": [
+        "同时",
+        "simultaneous",
+        "lethal"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q6",
+      "title": "反击的边界（炮兵被攻击时是否反击、是否有无视反击的例外、反击是否触发受伤类效果）",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-017：被攻击会反击，除轰炸机和炮兵攻击炮兵，是"
+      ],
+      "residual": "PLAYER-017已答其具名反击例外和受伤触发；未列举的特殊卡例外逐卡核对，不重问通用问题",
+      "keywords": [
+        "反击",
+        "counterattack"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q7",
+      "title": "老兵晋升时增益与行动状态的继承",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "owner-rule-document 能力类 no.23/老兵：升为老兵会重置花费、攻击力和防御力",
+        "player-reports PLAYER-037：只重置攻击、防御和行动花费，其余继承"
+      ],
+      "residual": "PLAYER-037已答其余继承；旧词条笼统“花费”与新报告“行动花费”字段差异保留审查，不重新问继承范围",
+      "keywords": [
+        "老兵",
+        "重置花费、攻击力和防御力"
+      ]
+    },
+    {
+      "id": "Q8",
+      "title": "复制体与回手再部署的继承",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-018：均不会保留任何效果，就是白板复制（自己的效果会有）"
+      ],
+      "residual": "PLAYER-018已答白板复制与回手范围；与转换后的计数分别依PLAYER-038，不把复制规则外推",
+      "keywords": [
+        "复制",
+        "回手",
+        "保留原始"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q9",
+      "title": "士气伤害递增计数与协力的关系及重置",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "owner-rule-document 综合类 no.5/士气伤害：第一次1点第二次2点，无法被减少或转移",
+        "owner-rule-document 能力类 no.8/协力：否则总部会受到士气伤害",
+        "player-reports PLAYER-035：共用递增计数一整局内不重置"
+      ],
+      "residual": "R16与PLAYER-035已答共用计数及整局不重置；只剩引擎接线与可重跑核验，不再询问",
+      "keywords": [
+        "士气伤害",
+        "协力"
+      ]
+    },
+    {
+      "id": "Q10",
+      "title": "总部初始防御数值",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-019：是"
+      ],
+      "residual": "PLAYER-019已答20；现行官方how-to-play亦写总部起始20，不再询问",
+      "keywords": [
+        "总部",
+        "Headquarter"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q11",
+      "title": "双方总部同时归零的判定",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-020：当前是谁的回合就是谁输"
+      ],
+      "residual": "PLAYER-020/026已答同时归零胜者；PLAYER-040已答单个效果结算完再检查终局，不再询问",
+      "keywords": [
+        "同时归零",
+        "归零"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q12",
+      "title": "总部防御上限与完全修复",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-021：99为上限，所有的数值都是99为上限（花费，行动花费，攻击，防御）"
+      ],
+      "residual": "PLAYER-021已答数值上限99；PLAYER-022已答总部无完全修复，不再询问",
+      "keywords": [
+        "防御力上限",
+        "30 defense",
+        "99为上限",
+        "数值上限"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q13",
+      "title": "逐卡机制（具体卡条件/结果/例外）",
+      "coverage": "owner_waived",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-025：不需要吧（不逐卡提供）"
+      ],
+      "residual": "所有者不逐卡提供；逐卡语义由 ITEM-0022 承接，93张英文缺失不得视为无能力",
+      "keywords": [
+        "具体卡",
+        "卡名"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q14",
+      "title": "客户端版本与来源分级",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-023：上述 8 条答复全部由所有者本人实际操作得出"
+      ],
+      "residual": "PLAYER-023已答报告来源，PLAYER-026已提供当时版本；新报告未另给版本即留null，不反复索取已取消的客户端验收",
+      "keywords": [
+        "client_version",
+        "都是我打的"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q15",
+      "title": "终局是否可能平局与终局检查时点",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-020/026：当前回合方输，即另一方获胜；所有者明确不再区分平局",
+        "player-reports PLAYER-040：单个多步效果结算完后检查终局"
+      ],
+      "residual": "PLAYER-040已答单个指令/能力的多步效果结算完再检查终局；嵌套独立效果边界未说明，不重问同一场景",
+      "keywords": [
+        "平局",
+        "另一方就赢了",
+        "谁就输"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q16",
+      "title": "总部被完全修复时回到初始值还是99上限",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-022：总部没有完全修复的概念"
+      ],
+      "residual": "已答：总部无“完全修复”概念，修复只对单位成立",
+      "keywords": [
+        "完全修复",
+        "99"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_reply_in_current_chat",
+      "officially_verified": false
+    },
+    {
+      "id": "Q18",
+      "title": "客户端版本号或更新日期",
+      "coverage": "owner_answered",
+      "ask": false,
+      "answered_by": [
+        "player-reports PLAYER-026 + 截图 artifacts/mechanics/client-version-2026-10-04：1.60.27292"
+      ],
+      "residual": "当时客户端版本已提供；客户端轨迹验收方向已取消，不再向所有者索取",
+      "keywords": [
+        "1.60.27292",
+        "client_version"
+      ],
+      "answered_at": "2026-10-04",
+      "answer_source": "owner_supplied_client_screenshot",
+      "officially_verified": false
+    },
+    {"id": "Q19", "title": "反制导致亡计及后续触发的顺序", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-033：反制→亡计→其他依次触发"],
+      "residual": "其他触发源间的通用排序未由本场景覆盖，不再重问本链", "keywords": ["反制-亡计-其他"]},
+    {"id": "Q20", "title": "同类别多反制逐张结算与条件重判", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-034：按激活顺序逐张依据当时场面结算"],
+      "residual": "跨类别顺序仍限于PLAYER-031/032，不再重问同类别链", "keywords": ["按激活顺序触发，一张一张"]},
+    {"id": "Q21", "title": "士气伤害计数何时重置", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-035：同局不重置，协力与空牌库抽牌继续递增"],
+      "residual": "只限一局内，不询问已答重置边界", "keywords": ["一整局内计数不会重置"]},
+    {"id": "Q22", "title": "兵种行动额度及重授关键词", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-036：无奋战/特例不多行动，各兵种额度及奋战攻击次数"],
+      "residual": "冲击重授已由 PLAYER-044 补答；再次行动资格仍按 PLAYER-036，不重问行动额度", "keywords": ["单位若无奋战或特殊说明"]},
+    {"id": "Q23", "title": "老兵晋升继承与重置字段", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-037：仅攻击、防御和行动花费重置，其余继承"],
+      "residual": "旧“花费”与本轮“行动花费”有措辞差异，保留来源冲突并核对字段，不重问继承范围", "keywords": ["升为老兵只重置攻击"]},
+    {"id": "Q24", "title": "首次/每回合一次及转换计数", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-038：首次以回合为基准，一次以单位出现为基准，转换后新计数"],
+      "residual": "嵌套触发占用时点已由PLAYER-042补答，不重问整组", "keywords": ["每回合首次是一回合为基准"]},
+    {"id": "Q25", "title": "开发三选一候选重复与权重", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-039：不能重复、等权重"],
+      "residual": "普通加入满支援阵线行为已由PLAYER-043另答，不重复问开发候选", "keywords": ["开发3选1不能重复"]},
+    {"id": "Q26", "title": "多步效果中途总部归零的终局检查", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-040：结算完后检查终局"],
+      "residual": "只覆盖单个效果；嵌套独立效果边界未明，不重问本场景", "keywords": ["结算完后检查终局"]},
+    {"id": "Q27", "title": "取消部署效果后单位入场及后续反制重判", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-041：单位仍入场，部署效果不触发，后续反制按当前场面重判"],
+      "residual": "该部署场景已答；不外推到其他事件", "keywords": ["会入场，但不触发部署效果"]},
+    {"id": "Q28", "title": "嵌套触发中每回合首次或一次的额度占用时点", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-042：条件满足并开始结算时占用"],
+      "residual": "时点已答；待具体引擎案例验证", "keywords": ["条件满足，开始结算"]},
+    {"id": "Q29", "title": "普通效果向满支援阵线加入单位", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-043：已满则不加入"],
+      "residual": "普通加入已答；延迟返回另按R27/R30，不重问", "keywords": ["已满则不加入"]},
+    {"id": "Q30", "title": "冲击失去后重新获得的豁免机会", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-044：重新获得可再次豁免一次对战伤害"],
+      "residual": "不因此增加行动次数；执行需具名案例验证", "keywords": ["冲击看成“一次豁免对战伤害”"]},
+    {"id": "Q31", "title": "转换新单位后光环与后续触发先后", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-045：先重算新单位光环，再判断后续触发"],
+      "residual": "只覆盖此顺序，转换执行仍须具名案例验证", "keywords": ["按你说的顺序"]},
+    {"id": "Q32", "title": "伏击是否影响非对战伤害", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-046：伏击只影响对战伤害"],
+      "residual": "混合来源通用队列未由此答复确定", "keywords": ["伏击只影响对战伤害"]},
+    {"id": "Q33", "title": "部署效果前反制的分类边界", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-047：选项A，仅规避动作这类取消部署效果的反制"],
+      "residual": "无心漫谈与空袭不属此取消类；结合PLAYER-031位于部署效果后的其他反制阶段，具体执行与亡计交互仍待验证，不重问分类题", "keywords": ["反制部署的反制", "规避动作", "无心漫谈", "空袭"]},
+    {"id": "Q34", "title": "失落船队降低攻击力时的零下限", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-048：攻击力最低为0"],
+      "residual": "只覆盖本卡减攻后攻击力下限，不重问", "keywords": ["失落船队", "最低为0"]},
+    {"id": "Q35", "title": "命中空投点抑制隐蔽单位后是否揭示", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-049：会揭示"],
+      "residual": "揭示已答；隐蔽完整观察模型仍需执行验证", "keywords": ["命中空投点", "会揭示"]},
+    {"id": "Q36", "title": "雷达警报花费相近的候选次序", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-050：先同费再±1、逐级扩大费用差"],
+      "residual": "同最小费用差层按卡面随机；不重问费用次序", "keywords": ["雷达警报", "花费相近"]},
+    {"id": "Q37", "title": "险些得手反制部署效果与指令的结算", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-051：部署单位仍入场但无部署效果，指令仍支付费用并进入弃牌堆但不产生效果"],
+      "residual": "费用、效果和弃牌去向已答，不重复询问", "keywords": ["险些得手", "仍支付费用"]},
+    {"id": "Q38", "title": "未指定落点的加入及满支援阵线", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-052：默认支援阵线；满员不加入且生成单位消失"],
+      "residual": "普通加入通则已答，不再问雷达警报落点", "keywords": ["所有的加入", "支援阵线满了"]}
+    ,{"id": "Q39", "title": "攻击反制先消灭攻击者后原攻击伤害", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-053：反制先消灭攻击者，本次攻击伤害取消"],
+      "residual": "仅覆盖反制在攻击伤害前消灭攻击者；counter_strike 的官方卡名为反袭，先前问题称反击；其他先后场景需独立核对", "keywords": ["攻击伤害取消", "反袭", "防空"]}
+    ,{"id": "Q40", "title": "殊死防守与暂避锋芒同次攻击的存活抽牌", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-054：返回手牌仍算存活，殊死防守抽一张"],
+      "residual": "该具名反制组合已答，不重问", "keywords": ["殊死防守", "暂避锋芒", "算存活"]}
+    ,{"id": "Q41", "title": "发现敌人的占领前线触发边界", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-055：从无前线单位到占领才触发"],
+      "residual": "已占领后的新增单位移入不触发，不重问", "keywords": ["发现敌人", "从没有到占领"]},
+    {"id": "Q42", "title": "敌方回合结束反制与场上回合结束能力的顺序", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-056：反制先于场上单位的回合结束能力"],
+      "residual": "延迟效果的相对顺序未由此答复确定", "keywords": ["先结算反制", "回合结束"]},
+    {"id": "Q43", "title": "敌方占线时的前线空位与加入", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-057：无敌方前线单位且友方可加入时，坦克加入前线"],
+      "residual": "友方已有前线单位但仍有位置可以加入；纠正原问题的不可能场景，不再重复询问", "keywords": ["前线有空位", "占领", "遥远的桥"]},
+    {"id": "Q44", "title": "轻虑浅谋伤害与指令效果及终局检查", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-058：先造成总部伤害，归零后仍结算指令效果"],
+      "residual": "具名顺序已答，不重问", "keywords": ["轻虑浅谋", "前；继续"]},
+    {"id": "Q45", "title": "迎难而上攻击者对战死亡后是否抽牌", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-059：对战中死亡仍抽1张"],
+      "residual": "攻击伤害前取消的事件不由此答复覆盖", "keywords": ["迎难而上", "1抽"]},
+    {"id": "Q46", "title": "极寒陷阱满支援线后的目标", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-060：不加入，仍按原目标攻击"],
+      "residual": "仅具名满线分支", "keywords": ["极寒陷阱", "支援阵线已满"]},
+    {"id": "Q47", "title": "商船队撤退后的原攻击伤害", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-061：撤退成功后取消原攻击伤害"],
+      "residual": "无法撤退时按既有无法撤退规则", "keywords": ["商船队", "伤害取消"]},
+    {"id": "Q48", "title": "友方死亡时反制亡计观察者的顺序", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-062：反制按激活顺序、再亡计、后其他观察者"],
+      "residual": "惩戒再致死的嵌套批次由PLAYER-070另答，不重问三段顺序", "keywords": ["反制", "亡计", "其他死亡观察者"]},
+    {"id": "Q49", "title": "国家消防局首次总部受伤前的生效时点", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-063：首次受伤前已生效"], "residual": "具名回合时点已答", "keywords": ["国家消防局", "首次"]},
+    {"id": "Q50", "title": "营救任务复制手牌满员", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-064：超出复制直接消失"], "residual": "具名容量边界已答", "keywords": ["营救任务", "复制"]},
+    {"id": "Q51", "title": "阻击变为2/2后的受伤与状态", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-065：攻防和受伤重置，其他保留"], "residual": "具名转换边界已答", "keywords": ["阻击", "受伤"]},
+    {"id": "Q52", "title": "腹地防御游击队员面板数值", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-066：等于总部实际受伤量"], "residual": "具名伤害量已答", "keywords": ["腹地防御", "实际受到"]},
+    {"id": "Q53", "title": "决死防御总部相邻落点与满员", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-067：总部右侧；满支援不加入且原攻击继续"], "residual": "右侧格已占而支援未满另问", "keywords": ["决死防御", "总部的右边"]},
+    {"id": "Q54", "title": "友军误伤随机候选及原目标受伤", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-068：含攻击方总部，原目标不受攻击伤害"], "residual": "原目标反击另问", "keywords": ["友军误伤", "总部"]},
+    {"id": "Q55", "title": "闪电袭击的额外抽牌与满手及空牌库", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-069：满手弃牌触发，空牌库不触发"], "residual": "正常回合抽牌不属额外", "keywords": ["闪电袭击", "抽空牌库"]},
+    {"id": "Q56", "title": "惩戒再致死的嵌套队列", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-070：先完整新死亡链，再原单位亡计"], "residual": "仅该具名嵌套链", "keywords": ["惩戒", "新死亡链"]},
+    {"id": "Q57", "title": "决死防御右侧紧邻格已占时插入", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-071：插入总部与右侧单位之间"], "residual": "具名格位移动已答", "keywords": ["决死防御", "插入在总部"]},
+    {"id": "Q58", "title": "友军误伤后原被攻击单位反击", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-072：原被攻击单位可造成反击伤害"], "residual": "具名仍在场且可反击场景已答", "keywords": ["友军误伤", "反击伤害"]},
+    {"id": "Q59", "title": "原指令与嵌套触发链的终局检查时点", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-073：整条链后判断胜负"],
+      "residual": "原指令及所引发的整条嵌套链结束后统一判定，不重问子效果归零时点", "keywords": ["整条链后", "判定胜负"]},
+    {"id": "Q60", "title": "战斗机拦截轰炸机的目标限制与状态", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-074：轰炸机无法指向同阵线战斗机以外的单位，已行动或压制不改变限制"],
+      "residual": "不作伤害改派，也不需多架战斗机选一架；其他阵线不受此限制", "keywords": ["无法指向", "战斗机"]},
+    {"id": "Q61", "title": "禁烟幕对象的授予子效果", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-075：仅烟幕授予不生效，其余效果继续结算"],
+      "residual": "守护单位、前线单位和战斗机的授予边界已答；后续获得守护不据此推断", "keywords": ["仅烟幕授予不生效", "守护单位"]},
+    {"id": "Q62", "title": "失去烟幕加攻与本次攻击伤害", "coverage": "owner_answered", "ask": false,
+      "answered_by": ["player-reports PLAYER-076：失烟观察者的加攻计入本次攻击伤害"],
+      "residual": "限弘前旅团、P1Y1、震慑冲击；不推广其他攻击后效果", "keywords": ["计入本次攻击", "失去烟幕"]}
+  ]
+}

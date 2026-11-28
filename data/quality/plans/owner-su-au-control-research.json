@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "su-au-control-research",
+  "name": "苏澳控",
+  "win_condition": "借助澳新的跳费与击退进攻与第 44 特混舰队等高质量解牌与天气，配合苏联本事的解牌与守护，对快攻进行控制，依靠大解场胜利旗帜战略重心，修道院行动来清除对面铺场，以此来到后期凭借高质量单位与苏联研发（斯大林管风琴）取胜",
+  "base": "control",
+  "weights": {
+    "roles": {
+      "ramp": 3.0,
+      "removal": 3.0,
+      "area_removal": 3.0,
+      "weather": 3.0,
+      "research": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "ramp",
+    "removal",
+    "area_removal",
+    "weather",
+    "research",
+    "finisher"
+  ],
+  "resource_plan": "多类防守/清场跨过前期，跳费研发与后期质量",
+  "avoid": "解场要区分目标、范围、代价和己方场面损失",
+  "synergies": [
+    {
+      "enabler": "nzans",
+      "beneficiaries": [
+        "soviet_military_research",
+        "kv1_1941",
+        "ilyushin_il10"
+      ],
+      "role": "ramp_defensive_finish",
+      "weight": 3,
+      "reason": "防守跳费支持研发及高质量单位，需保障前期存活与资源"
+    },
+    {
+      "enabler": "329th_engineer_battalion",
+      "beneficiaries": [
+        "monastyr",
+        "strategic_focus"
+      ],
+      "role": "friendly_loss_survival",
+      "weight": 2,
+      "reason": "己方单位损失与回血有条件关联；群解可能同时破坏己方场面，不按纯收益计"
+    }
+  ],
+  "reference_id": "f1feac2699359b02910588cb04118fc84f5b09a6e9308d1e5cf19f869955a01f",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

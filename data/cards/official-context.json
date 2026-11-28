@@ -1,0 +1,955 @@
+{
+  "currentGameVersion": {
+    "__typename": "GameVersion",
+    "id": 219
+  },
+  "nations": {
+    "__typename": "NationConnection",
+    "edges": [
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 1,
+          "key": 4,
+          "shortName": "Soviet",
+          "name": "Soviet Union",
+          "allyOnly": false,
+          "hq": "Stalingrad",
+          "hqImage": "/images/card/initial/en/hq/stalingrad.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 2,
+          "key": 5,
+          "shortName": "USA",
+          "name": "United States",
+          "allyOnly": false,
+          "hq": "Cherbourg",
+          "hqImage": "/images/card/initial/en/hq/cherbourg.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 3,
+          "key": 3,
+          "shortName": "Japan",
+          "name": "Japan",
+          "allyOnly": false,
+          "hq": "Hsinking",
+          "hqImage": "/images/card/initial/en/hq/hsinking.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 4,
+          "key": 1,
+          "shortName": "Germany",
+          "name": "Germany",
+          "allyOnly": false,
+          "hq": "Danzig",
+          "hqImage": "/images/card/initial/en/hq/danzig.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 5,
+          "key": 2,
+          "shortName": "Britain",
+          "name": "Britain",
+          "allyOnly": false,
+          "hq": "Alexandria",
+          "hqImage": "/images/card/initial/en/hq/alexandria.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 6,
+          "key": 6,
+          "shortName": "France",
+          "name": "France",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 7,
+          "key": 7,
+          "shortName": "Italy",
+          "name": "Italy",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 8,
+          "key": 8,
+          "shortName": "Poland",
+          "name": "Poland",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 9,
+          "key": 9,
+          "shortName": "Finland",
+          "name": "Finland",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 10,
+          "key": 10,
+          "shortName": "Anzac",
+          "name": "Anzac",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      },
+      {
+        "__typename": "NationNode",
+        "node": {
+          "__typename": "Nation",
+          "id": 11,
+          "key": 11,
+          "shortName": "Neutral",
+          "name": "Neutral",
+          "allyOnly": true,
+          "hq": null,
+          "hqImage": "/images/card/initial/en/hq/undefined.png"
+        }
+      }
+    ]
+  },
+  "languages": [
+    {
+      "__typename": "Language",
+      "id": "de",
+      "code": "de-DE",
+      "name": "Deutsch"
+    },
+    {
+      "__typename": "Language",
+      "id": "ko",
+      "code": "ko-KR",
+      "name": "한국어"
+    },
+    {
+      "__typename": "Language",
+      "id": "pl",
+      "code": "pl-PL",
+      "name": "Polski"
+    },
+    {
+      "__typename": "Language",
+      "id": "zh-Hant",
+      "code": "zh-Hant",
+      "name": "繁體中文"
+    },
+    {
+      "__typename": "Language",
+      "id": "ru",
+      "code": "ru-RU",
+      "name": "Pусский"
+    },
+    {
+      "__typename": "Language",
+      "id": "es",
+      "code": "es-ES",
+      "name": "Español"
+    },
+    {
+      "__typename": "Language",
+      "id": "en",
+      "code": "en-EN",
+      "name": "English"
+    },
+    {
+      "__typename": "Language",
+      "id": "fr",
+      "code": "fr-FR",
+      "name": "Français"
+    },
+    {
+      "__typename": "Language",
+      "id": "ja",
+      "code": "ja-JP",
+      "name": "日本語"
+    },
+    {
+      "__typename": "Language",
+      "id": "it",
+      "code": "it-IT",
+      "name": "Italiano"
+    },
+    {
+      "__typename": "Language",
+      "id": "pt",
+      "code": "pt-BR",
+      "name": "Português"
+    },
+    {
+      "__typename": "Language",
+      "id": "zh",
+      "code": "zh-Hans",
+      "name": "中文"
+    }
+  ],
+  "gameVersions": {
+    "__typename": "GameVersionConnection",
+    "edges": [
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 219,
+          "name": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 218,
+          "name": "v53 - Ring of fire"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 217,
+          "name": "v52 - july 2026 balance"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 216,
+          "name": "July Patch"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 215,
+          "name": "v52 - july 2026 balance"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 214,
+          "name": "v52 - july 2026 balance"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 213,
+          "name": "Oceania Storm  "
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 212,
+          "name": "Oceania Storm "
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 207,
+          "name": "March26"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 210,
+          "name": "Oceania Storm"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 211,
+          "name": "Oceania Storm"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 209,
+          "name": "Oceania Storm"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 208,
+          "name": "Oceania Storm"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 206,
+          "name": "march 4"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 205,
+          "name": "march 3"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 204,
+          "name": "march 2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 203,
+          "name": "march 2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 202,
+          "name": "v48 (Mars patch)"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 201,
+          "name": "v47 (jan 2026 balance)"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 200,
+          "name": "Homefront - v46"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 199,
+          "name": "revert"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 197,
+          "name": "v45-3"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 196,
+          "name": "v45-2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 195,
+          "name": "v45"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 194,
+          "name": "avifv2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 193,
+          "name": "revert"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 192,
+          "name": "aviffiles"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 191,
+          "name": "avif files"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 157,
+          "name": "revert"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 158,
+          "name": "v42"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 156,
+          "name": "v42"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 155,
+          "name": "v41"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 154,
+          "name": "NW v2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 153,
+          "name": "NW nn"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 152,
+          "name": "NW png"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 151,
+          "name": "NW avif"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 150,
+          "name": "Naval Warfare N"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 149,
+          "name": "Naval Warfare"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 147,
+          "name": "NAVAL"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 141,
+          "name": "v39"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 140,
+          "name": "v381"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 139,
+          "name": "Blood And Iron"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 138,
+          "name": "v36"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 137,
+          "name": "Covert Operation - 2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 136,
+          "name": "Covert Operation"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 135,
+          "name": "mars_release"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 134,
+          "name": "v33"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 133,
+          "name": "v32"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 132,
+          "name": "v31 - winter war"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 131,
+          "name": "v31 - winter war"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 129,
+          "name": "v31 - winter war"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 130,
+          "name": "v31 - winter war"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 128,
+          "name": "v30"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 95,
+          "name": "v29"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 94,
+          "name": "v28"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 62,
+          "name": "v27"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 60,
+          "name": "v26"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 59,
+          "name": "v25"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 58,
+          "name": "v24"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 57,
+          "name": "v23"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 56,
+          "name": "wow5 + balance patch"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 55,
+          "name": "balance patch april"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 54,
+          "name": "WaW 4"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 53,
+          "name": "WaW-4"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 52,
+          "name": "WaW-3"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 51,
+          "name": "2022 Feb balance patch"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 50,
+          "name": "World At War 2 - v17"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 49,
+          "name": "World At War"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 48,
+          "name": "Uprising - Update #1"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 47,
+          "name": "Uprising"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 46,
+          "name": "v13 - june balance patch"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 45,
+          "name": "Legions"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 44,
+          "name": "Balance changes"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 43,
+          "name": "Catalyst"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 42,
+          "name": "Balance (json) update"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 41,
+          "name": "Balance changes"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 40,
+          "name": "Breakthrough"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 39,
+          "name": "Theaters of war - Updated #3"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 6,
+          "name": "Theaters of war - Updated #2 "
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 5,
+          "name": "Theaters of war - Updated #2"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 4,
+          "name": "Theaters of war - Updated #1"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 3,
+          "name": "Theaters of war"
+        }
+      },
+      {
+        "__typename": "GameVersionNode",
+        "node": {
+          "__typename": "GameVersion",
+          "id": 2,
+          "name": "Expansion: Allegiance"
+        }
+      }
+    ]
+  },
+  "sets": [
+    {
+      "__typename": "Set",
+      "name": "Base"
+    },
+    {
+      "__typename": "Set",
+      "name": "Allegiance"
+    },
+    {
+      "__typename": "Set",
+      "name": "BloodAndIron"
+    },
+    {
+      "__typename": "Set",
+      "name": "Breakthrough"
+    },
+    {
+      "__typename": "Set",
+      "name": "BrothersInArms"
+    },
+    {
+      "__typename": "Set",
+      "name": "CovertOps"
+    },
+    {
+      "__typename": "Set",
+      "name": "Homefront"
+    },
+    {
+      "__typename": "Set",
+      "name": "Legions"
+    },
+    {
+      "__typename": "Set",
+      "name": "NavalWarfare"
+    },
+    {
+      "__typename": "Set",
+      "name": "OceaniaStorm"
+    },
+    {
+      "__typename": "Set",
+      "name": "Special"
+    },
+    {
+      "__typename": "Set",
+      "name": "TheatersOfWar"
+    },
+    {
+      "__typename": "Set",
+      "name": "WinterWar"
+    },
+    {
+      "__typename": "Set",
+      "name": "WorldAtWar"
+    }
+  ]
+}

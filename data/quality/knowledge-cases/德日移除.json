@@ -1,0 +1,100 @@
+{
+  "name": "德日移除",
+  "mode": "standard",
+  "goal": "德日移除：非消灭离场取得资源和磨血，110放大4攻以上陆军所有伤害含特效，回收部署持续交换。",
+  "strategy": {
+    "summary": "主线：单位非消灭离场触发Do17回费过牌和金泽伤害/回复；回手、移除、蝾螈攻击离场与夜间攻击把场面操作变成资源和磨血。Do17每回合一次，金泽不是同样的一次限制；京都是暂时移除，离场时敌人会返回。",
+    "resource_plan": "费用分布：≤2 费 14 副本、3–4 费 18 副本、≥5 费 7 副本。跳费来源 1 副本、补牌与生成 11 副本、资源压制 7 副本。资源要点：以中低费持续铺场维持节奏。",
+    "win_condition": "主线：单位非消灭离场触发Do17回费过牌和金泽伤害/回复；回手、移除、蝾螈攻击离场与夜间攻击把场面操作变成资源和磨血。Do17每回合一次，金泽不是同样的一次限制；京都是暂时移除，离场时敌人会返回。 收尾：金泽配多次非消灭离场磨血，110放大攻击力至少4的友方陆军造成的任何伤害，包括特效伤害，蓝色军团强化行动，77/雷电/Hs129维持交换。夜间攻击可让合适单位取得闪击冲击并在回合末回手，转变攻击/40/74重用部署；利奥波德与鼠式是高费兑现选项。 110适用于攻击力不小于4的友方陆军造成的任何伤害，包括特效伤害。",
+    "opening": "留牌：优先Ar196、957和对快合适的1097/抑制/京都；Do17有回手或移除配合时考虑一起留，74应有可回收友军，不把金泽、高费重置牌自动必留。 牌表数量核对（副本数本身不代表必需）：Ar 196×1、抑制×2。",
+    "pitfalls": "风险：京都回收时会释放被移除敌军，要先评估其回场；消灭不触发Do17/金泽，不能把猛袭或战斗击杀算入同类收益。Do17本轮已触发就不再返费；夜间攻击/回手要管理阵线与手牌容量，避免收回防线后暴露总部。 牌表数量核对（副本数本身不代表必需）：猛袭×2、夜间攻击×2。",
+    "corrections": "所有者2026-10-11，第19/20套局部修正，未默认为其余草案确认：19，需要注意的是，110可以同步放大4攻陆军的任何伤害（包括特效）20，虎王一定和第二战线一起使用，除非有大概率获胜，\n所有者2026-10-11，最后六套其余适用确认；含第19/20套先前修正：其余适用，完成最终核验\nCodex2026-10-11，绑定当前官方v218牌表的数量注记；战术采用所有者已确认结论：此条为牌表事实注记，不是所有者新增战术回答。",
+    "axes": [
+      {
+        "name": "4攻轴",
+        "role": "auxiliary",
+        "conditions": "意图：其他；配对 3 条；收益端 1 张/1 副本，来源端 3 张/4 副本",
+        "notes": "来源：金泽联队、利奥波德、鼠式坦克；收益：第 110 装甲掷弹兵团",
+        "sources": [
+          "kanazawa_regiment",
+          "leopold",
+          "maus"
+        ],
+        "payoffs": [
+          "110_panzergrenadier"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "回手／重用部署轴",
+        "role": "main",
+        "conditions": "意图：威胁处理；配对 28 条；收益端 10 张/15 副本，来源端 3 张/4 副本",
+        "notes": "来源：第 40 装甲掷弹兵团、第 74 装甲掷弹兵团、转变攻击；收益：第 1097 国民掷弹兵团、第 74 装甲掷弹兵团、第 957 国民掷弹兵团、Ar 196",
+        "sources": [
+          "40_panzergrenadier",
+          "74_panzergrenadier",
+          "shifting_attack"
+        ],
+        "payoffs": [
+          "1097_volksgrenadier",
+          "74_panzergrenadier",
+          "957_volksgrenadier",
+          "arado_ar_196",
+          "henschel_hs_129",
+          "kyoto_regiment",
+          "leopold",
+          "maus",
+          "panzer_iiih",
+          "40_panzergrenadier"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "走路／行动收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：场面收益；配对 18 条；收益端 1 张/2 副本，来源端 17 张/26 副本",
+        "notes": "来源：第 1097 国民掷弹兵团、第 110 装甲掷弹兵团、第 158 补给营、第 40 装甲掷弹兵团；收益：蓝色军团",
+        "sources": [
+          "1097_volksgrenadier",
+          "110_panzergrenadier",
+          "158_nachschub",
+          "40_panzergrenadier",
+          "74_panzergrenadier",
+          "77th_regiment",
+          "957_volksgrenadier",
+          "arado_ar_196",
+          "dornier_do_17z",
+          "henschel_hs_129",
+          "j2m_raiden",
+          "kanazawa_regiment",
+          "kyoto_regiment",
+          "leopold",
+          "maus",
+          "panzer_iiih",
+          "salamander"
+        ],
+        "payoffs": [
+          "blue_legion"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "高油／行动费用轴",
+        "role": "auxiliary",
+        "conditions": "意图：其他；配对 3 条；收益端 1 张/2 副本，来源端 3 张/3 副本",
+        "notes": "来源：第 158 补给营、利奥波德、鼠式坦克；收益：蓝色军团",
+        "sources": [
+          "158_nachschub",
+          "leopold",
+          "maus"
+        ],
+        "payoffs": [
+          "blue_legion"
+        ],
+        "card_ids": []
+      }
+    ]
+  },
+  "code": "%%13|3N3X4s4zeYmaoKqfqlvgwHwXxr;3fE7Eai8qDtGtsvhwAwJwNx8zd;;",
+  "note": "已答复字段按具体牌表绑定所有者原话；程序结构推导与实测分开，历史保留。"
+}

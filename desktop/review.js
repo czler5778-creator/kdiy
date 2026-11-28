@@ -1,0 +1,306 @@
+/* 右栏单卡评析：内容、强度、使用方向、机制/实测、研发链。 */
+(function () {
+  "use strict";
+
+  var KDIY = window.KDIY;
+  if (!KDIY) return;
+
+  function esc(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function num(value, digits) {
+    if (value === null || value === undefined) return "?";
+    var n = Number(value);
+    return isNaN(n) ? "?" : n.toFixed(digits === undefined ? 1 : digits);
+  }
+
+  function i18nLabel(group, value) {
+    var i18n = typeof KDIY.getI18n === "function" ? KDIY.getI18n() : null;
+    if (i18n && i18n[group] && i18n[group][value]) return i18n[group][value];
+    return value ? String(value) : "未知";
+  }
+
+  var ROLE_LABEL = {
+    removal: "解场/去除", draw: "补牌/资源", buff: "增益/站场", ramp: "跳费",
+    pressure: "压制/进攻", defense: "防守", summon: "铺场", disruption: "干扰",
+  };
+
+  function rolesOf(record) {
+    var roles = (record.roles || []).map(function (role) {
+      return ROLE_LABEL[role] || role;
+    });
+    if (roles.length) return roles;
+    var kw = (record.keywords || []).join(" ");
+    if (kw.indexOf("guard") >= 0) roles.push("防守");
+    if (kw.indexOf("blitz") >= 0 || kw.indexOf("ambush") >= 0) roles.push("节奏/进攻");
+    if ((record.templates || []).indexOf("draw") >= 0) roles.push("补牌");
+    if ((record.templates || []).some(function (t) { return String(t).indexOf("destroy") >= 0; })) {
+      roles.push("解场");
+    }
+    if (record.chain_role === "research_base") roles.unshift("研发入口/选牌");
+    if (record.chain_role === "research_stage") roles.unshift("研发阶段");
+    if (record.chain_role === "product") roles.unshift("研发产物");
+    return roles.length ? roles : ["功能牌"];
+  }
+
+  function directionText(roles) {
+    var text = roles.join(" ");
+    var out = [];
+    if (text.indexOf("解场") >= 0) out.push("控制/中速");
+    if (text.indexOf("补牌") >= 0) out.push("资源/组合技");
+    if (text.indexOf("增益") >= 0) out.push("站场/中速");
+    if (text.indexOf("跳费") >= 0) out.push("跳费/后期");
+    if (text.indexOf("压制") >= 0 || text.indexOf("节奏") >= 0) out.push("快攻/节奏");
+    if (text.indexOf("防守") >= 0) out.push("控制/防守");
+    if (text.indexOf("研发") >= 0) out.push("研发/组合技");
+    return out.length ? out.join("、") : "泛用/待定";
+  }
+
+  function usageText(record, roles) {
+    var type = i18nLabel("types", record.type);
+    var nation = i18nLabel("nations", record.nation);
+    var cost = record.effective_cost === null || record.effective_cost === undefined
+      ? record.cost : record.effective_cost;
+    var kind = record.type === "order" || record.type === "countermeasure" ? "指令/反制" : "单位";
+    var roleText = roles.join("、");
+    return "这是一张 " + num(cost, 0) + "K 的" + nation + type + "（" + kind + "），"
+      + "主要承担「" + roleText + "」。"
+      + (record.choice_value ? "它带抉择，适合按对局需要选分支。" : "")
+      + (record.chain_role === "research_base" ? "它是研发链的根卡，适合作为后续产物的入口。" : "")
+      + (record.chain_role === "product" ? "它是研发产物，强度要连同研发税一起看。" : "");
+  }
+
+  function chainTable(cards) {
+    if (!cards || cards.length <= 1) return "";
+    var rows = cards.map(function (card) {
+      return "<tr><td>" + esc(card.name) + "</td><td>" + esc(roleLabel(card.chain_role)) + "</td>"
+        + "<td>" + num(card.effective_cost, 0) + "K</td>"
+        + "<td>" + (card.access_tax ? "+" + num(card.access_tax, 0) + "K" : "—") + "</td>"
+        + "<td>" + (card.choice_value ? num(card.choice_value) : "—") + "</td>"
+        + "<td>" + esc(card.band || "—") + "</td></tr>";
+    }).join("");
+    return '<section class="rv-block"><h3>研发链</h3>'
+      + '<table class="review-table"><thead><tr><th>卡</th><th>角色</th><th>实际费用</th>'
+      + '<th>额外</th><th>抉择</th><th>档位</th></tr></thead><tbody>' + rows + "</tbody></table>"
+      + '<p class="muted">阶段卡不单独判档位；产物按累计费用；额外=实际−卡面。</p></section>';
+  }
+
+  var META_LABEL = {
+    draw: "抽牌", damage: "伤害", grant_cp: "获得指挥点", heal: "治疗",
+    buff: "增益", destroy: "消灭", summon: "召唤/加牌",
+    grant_keyword: "授予关键词", discard: "弃牌", choice: "抉择",
+    weather: "天气变化", mitigate: "持续减伤", forecast: "预报",
+    weather_cost_discount: "天气牌减费", conditional_cost_discount: "天气条件减费",
+  };
+
+  function metaText(record) {
+    var metas = record.meta_effects || [];
+    if (!metas.length) return "未拆出元效果";
+    return metas.map(function (meta) {
+      return (META_LABEL[meta.verb] || meta.verb)
+        + (meta.quantity === 0 && meta.uncalibrated ? "（数量待定）" : "×" + num(meta.quantity, 0))
+        + (meta.uncalibrated ? "（未校准）" : "");
+    }).join("、");
+  }
+
+  function weatherHtml(weather) {
+    if (!weather) return "";
+    var roles = weather.roles || [];
+    var lines = [];
+    if (roles.indexOf("direction_entry") >= 0) {
+      var label = ({ blue_sky: "蓝天", mist: "薄雾", gale: "狂风" })[weather.direction] || weather.direction;
+      lines.push("<p>" + esc(label) + "：预报方向入口；不能打出，也不占卡组卡位。</p>");
+    }
+    if (roles.indexOf("forecast_source") >= 0) {
+      var trigger = ({ on_deploy: "部署时", on_attack_hq: "攻击敌方总部后",
+        on_move_frontline: "移至前线时", optional_choice: "抉择选预报时",
+        on_play: "使用时", conditional: "条件触发时" })[weather.forecast_trigger] || "条件触发时";
+      lines.push("<p>预报触发：" + esc(trigger) + "；先选蓝天／薄雾／狂风方向，2／4／6K 各随机展示 1 张，再三选一。</p>");
+      lines.push("<p>所选天气在下个友方回合抽牌后入手；一方一回合最多使用 1 张天气。生成牌不占构筑卡位。</p>");
+    }
+    if (roles.indexOf("forecast_observer") >= 0) lines.push("<p>友方预报时触发附加效果；频率取决于实际预报次数。</p>");
+    if (roles.indexOf("weather_cost_modifier") >= 0) lines.push("<p>天气牌费用修正仅作用于生成的天气牌。</p>");
+    if (roles.indexOf("weather_payoff") >= 0) {
+      var names = { sunny: "晴天", rain: "降雨", storm: "风暴" };
+      lines.push("<p>天气条件：" + esc((weather.payoff_directions || []).map(function (d) { return names[d] || d; }).join("／"))
+        + (weather.payoff_this_turn ? "（限本回合）" : "") + "。</p>");
+    }
+    lines.push('<p class="muted">天气包价值未校准：需局面效用、触发频率、下一回合手牌空间与天气使用机会；此处不把入口或变体折成固定单卡点数。</p>');
+    return '<section class="rv-block"><h3>天气机制评估</h3>' + lines.join("") + "</section>";
+  }
+
+  function roleLabel(role) {
+    return ({ research_base: "可独立研发卡", research_stage: "阶段卡", product: "产物" })[role] || "普通卡";
+  }
+
+  function readinessHtml(readiness) {
+    var state = readiness || {};
+    var verified = state.mechanism_status === "verified";
+    var title = verified ? "模板机制已核实" : "模板机制待复核";
+    if (state.mechanism_status === "unavailable") title = "评审索引需更新";
+    var reasons = (state.reasons || []).map(function (reason) {
+      return "<li>" + esc(reason) + "</li>";
+    }).join("");
+    var templates = (state.templates || []).map(function (item) {
+      var status = item.review_status === "verified" ? "已核实" : "待复核";
+      var source = item.classification === "fallback" ? "名称回退" :
+        item.classification === "explicit" ? "显式分类" : "分类未知";
+      return "<li>" + esc(item.template) + " · " + status + " · " + source
+        + (item.field_gaps && item.field_gaps.length ? " · 缺 " + esc(item.field_gaps.join("/")) : "")
+        + "</li>";
+    }).join("");
+    return '<section class="rv-block"><h3>评审状态</h3><p><b>' + title + '</b>；数值仅供筛查，尚未校准。</p>'
+      + (reasons ? "<ul>" + reasons + "</ul>" : "")
+      + (templates ? '<details><summary>查看逐模板依据（' + (state.templates || []).length
+        + '）</summary><ul>' + templates + '</ul></details>' : "")
+      + '</section>';
+  }
+
+  function substitutesHtml(subs) {
+    var combos = (subs && subs.substitutes) || [];
+    if (!combos.length) return "";
+    var rows = combos.map(function (combo) {
+      var names = combo.cards.map(function (card) {
+        return esc(card.name) + "(" + num(card.cost, 0) + "K)";
+      }).join(" + ");
+      var covered = combo.meta_coverage === undefined
+        ? combo.effect_coverage : combo.meta_coverage;
+      var effect = covered === undefined ? "-" : Math.round((covered || 0) * 100) + "%";
+      return "<tr><td>" + names + "</td><td>" + num(combo.cost, 0) + "K</td>"
+        + "<td>" + Math.round((combo.coverage || 0) * 100) + "%</td><td>" + effect + "</td></tr>";
+    }).join("");
+    return '<section class="rv-block"><h3>功能拼凑（近似）</h3>'
+      + '<table class="review-table"><thead><tr><th>可用组合</th><th>合计费用</th>'
+      + '<th>类别覆盖</th><th>数量覆盖</th></tr></thead><tbody>' + rows + "</tbody></table>"
+      + '<p class="muted">只按模板类别/角色近似，不考虑牌位、时机与条件；不是严格等价。</p></section>';
+  }
+
+  function render(record, chain, subs) {
+    var host = document.getElementById("right-session");
+    if (!host) return;
+    var roles = rolesOf(record);
+    var chainRoles = [];
+    ((chain && chain.cards) || []).forEach(function (card) {
+      if (card.id === record.id) return;
+      rolesOf(card).forEach(function (role) {
+        if (chainRoles.indexOf(role) < 0) chainRoles.push(role);
+      });
+    });
+    var mergedRoles = roles.slice();
+    chainRoles.forEach(function (role) {
+      if (mergedRoles.indexOf(role) < 0) mergedRoles.push(role);
+    });
+    var keywords = (record.keywords || []).map(function (k) {
+      var name = String(k).split(":")[0];
+      return i18nLabel("keywords", name);
+    });
+    var templates = (record.templates || []).slice(0, 8);
+    var probe = (record.dossier || {}).probe;
+    var deck = record.deck || {};
+    var weather = record.weather || null;
+    var readiness = record.review_readiness || null;
+    var weatherEntry = weather && (weather.roles || []).indexOf("direction_entry") >= 0;
+    var confidence = record.confidence || "low";
+    var band = record.band || "数据不足";
+    var isUnit = record.type !== "order" && record.type !== "countermeasure";
+    var chainHtml = chainTable(chain && chain.cards);
+    var statLine = isUnit
+      ? "攻击 " + (record.attack === null ? "?" : record.attack)
+        + " / 防御 " + (record.defense === null ? "?" : record.defense)
+        + (record.operation_cost ? " · 行动 " + record.operation_cost + "K" : "")
+      : "非单位卡";
+    var html = '<div id="review-panel" class="review-panel">'
+      + '<header class="rv-head"><div class="rv-title">' + esc(record.name) + "</div>"
+      + '<div class="rv-meta">' + num(record.effective_cost, 0) + "K · "
+      + esc(i18nLabel("nations", record.nation)) + " · " + esc(i18nLabel("types", record.type))
+      + " · " + esc(i18nLabel("rarities", record.rarity))
+      + (record.chain_role && record.chain_role !== "normal"
+        ? ' · <span class="rv-role-tag">' + esc(roleLabel(record.chain_role)) + "</span>" : "")
+      + "</div>"
+      + '<div class="rv-stats">' + esc(statLine) + "</div>"
+      + (record.effect ? '<p class="rv-text">' + esc(record.effect) + "</p>" : "")
+      + "</header>"
+      + readinessHtml(readiness)
+      + (weatherEntry ? '<section class="rv-block"><h3>强度解析</h3><p>天气方向入口不可打出；单卡占模、预算和残差不适用。</p></section>'
+        : '<section class="rv-block"><h3>强度解析（未校准筛查）</h3>'
+      + '<div class="rv-band rv-band-' + esc(String(band).replace(/\s+/g, "-")) + '">'
+      + esc(band) + "</div>"
+      + '<div class="rv-grid">'
+      + "<div>身材 <b>" + num(record.stat_points) + "</b></div>"
+      + "<div>关键词 <b>" + num(record.keyword_points) + "</b></div>"
+      + "<div>特效 <b>" + num(record.effect_points) + "</b>"
+      + (record.choice_value ? "（抉择 " + num(record.choice_value) + "）" : "") + "</div>"
+      + "<div>总占模 <b>" + num(record.total_points) + "</b></div>"
+      + "<div>同组预算 <b>" + num(record.budget) + "</b></div>"
+      + "<div>残差 <b>" + (record.residual >= 0 ? "+" : "") + num(record.residual) + "</b></div>"
+      + "</div>"
+      + (record.access_tax
+        ? '<p class="muted">实际费用 ' + num(record.effective_cost, 0) + "K（额外获取 "
+          + num(record.access_tax, 0) + "K）</p>" : "")
+      + '<p class="muted">v0 内部置信度 ' + esc(confidence) + "；先验占模参数未校准；这是同组效率筛查，不是实战强度结论。</p></section>")
+      + (weatherEntry ? '<section class="rv-block"><h3>卡组维度</h3><p>方向入口不进卡组；副本、抽到率和卡组价值不适用。</p></section>'
+        : '<section class="rv-block"><h3>卡组维度</h3>'
+      + '<div class="rv-grid">'
+      + '<div>副本上限 <b>' + num(deck.copy_limit, 0) + '</b></div>'
+      + '<div>抽到率（前 8 回合） <b>' + Math.round((deck.draw_probability || 0) * 100) + '%</b></div>'
+      + '<div>稳定性 <b>' + Math.round((deck.consistency || 0) * 100) + '%</b></div>'
+      + '<div>卡位压缩（未校准） <b>' + num(deck.slots_saved) + '</b></div>'
+      + '<div>卡位价值（未校准） <b>' + num(deck.slot_value) + '</b></div>'
+      + '<div>卡组价值（未校准） <b>' + num(deck.deck_value) + '</b></div>'
+      + '</div>'
+      + '<p class="muted">副本上限来自稀有度；抽到率按 39 张卡组、起手 4 张、每回合抽 1 张估算；卡位压缩、卡位价值、时机惩罚与卡组价值均未校准。</p>'
+      + '</section>')
+      + (weatherEntry ? '<section class="rv-block"><h3>使用方向</h3><p>仅供预报选择方向；不作为可构筑或可使用的单卡评价。</p></section>'
+        : '<section class="rv-block"><h3>使用方向</h3>'
+      + '<div class="rv-chips">' + roles.map(function (r) {
+        return '<span class="rv-chip">' + esc(r) + "</span>";
+      }).join("") + "</div>"
+      + "<p>" + esc(usageText(record, roles)) + "</p>"
+      + (chainRoles.length
+        ? '<p>整条链还能提供：' + esc(chainRoles.join("、")) + "</p>" : "")
+      + '<p class="muted">适合方向：' + esc(directionText(mergedRoles)) + "</p></section>")
+      + weatherHtml(weather)
+      + '<section class="rv-block"><h3>机制与实测</h3>'
+      + '<p>关键词：' + (keywords.length ? esc(keywords.join("、")) : "无") + "</p>"
+      + '<p>模板：' + (templates.length ? esc(templates.join("、")) : "未匹配") + "</p>"
+      + '<p>元效果（价值未校准）：' + esc(metaText(record)) + "</p>"
+      + '<p>实测：' + (probe
+        ? (probe.ok ? "通过" : "未观察到") + " · " + esc(probe.summary || "")
+        : '<span class="muted">未跑 L2 探针</span>') + "</p></section>"
+      + chainHtml
+      + '<section class="rv-block"><h3>数据缺口</h3><ul>'
+      + (record.unknown_templates && record.unknown_templates.length
+        ? "<li>未量化模板：" + esc(record.unknown_templates.join("、")) + "</li>" : "")
+      + (confidence === "low" ? "<li>置信度低：只用于筛查</li>" : "")
+      + (!probe ? "<li>没有 L2 实测，行为判断可能不足</li>" : "")
+      + "</ul></section></div>";
+    host.innerHTML = html;
+    var title = document.querySelector("#right .col-title");
+    if (title) title.textContent = "右栏：单卡评析";
+  }
+
+  function show(cardId) {
+    var base = "/api/card/";
+    Promise.all([
+      fetch(base + "review?id=" + encodeURIComponent(cardId), { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      }),
+      fetch(base + "chain?id=" + encodeURIComponent(cardId), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { cards: [] }; })
+        .catch(function () { return { cards: [] }; }),
+      fetch(base + "substitutes?id=" + encodeURIComponent(cardId), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : { substitutes: [] }; })
+        .catch(function () { return { substitutes: [] }; }),
+    ]).then(function (results) {
+      render(results[0], results[1], results[2]);
+    }).catch(function () {
+      /* 接口失败时保留原有右栏，不写占位 */
+    });
+  }
+
+  KDIY.Review = { show: show };
+})();

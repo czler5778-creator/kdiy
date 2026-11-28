@@ -1,0 +1,49 @@
+# Windows 首次打开提示
+
+你看到的是 Windows 的 **“打开文件 - 安全警告”/附件管理器**：
+
+```text
+打开这些文件可能会对你的计算机有害
+你的 Internet 安全设置阻止打开一个或多个文件
+```
+
+原因是 zip 从网络下载后，Windows 给里面的 `.bat` 等文件打上了 **“来自 Internet”** 标记（Mark-of-the-Web），不是 KDIY 检测到病毒。
+
+## 最推荐：解压前解除 zip 锁定
+
+1. 不要先解压；
+2. 右键 zip → **属性**；
+3. 勾选 **“解除锁定 / Unblock”**；
+4. 点确定；
+5. 再解压。
+
+这样解压出来的 `launch.bat` 不会再弹这个提示。
+
+## 已经解压了：用 PowerShell 解除
+
+在包目录打开 PowerShell：
+
+```powershell
+Get-ChildItem -Path . -Recurse -File | Unblock-File
+```
+
+或只处理 launcher：
+
+```powershell
+Unblock-File .\launch.bat
+```
+
+## 不想点 bat：直接用 Python 启动
+
+```powershell
+cd <解压后的包目录>
+python tools\portable\first_run.py
+```
+
+Python 直接执行脚本通常不会触发“打开文件”安全警告。
+
+## 说明
+
+- `launch.bat` 首次运行时会尝试自动清除包内文件的 Internet 标记；
+- 但**第一次双击 bat 时仍可能弹一次**，因为提示发生在脚本运行之前；
+- 要完全消除所有用户的首次提示，需要签名的安装器/启动器，当前 Demo 没做代码签名。

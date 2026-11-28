@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "ruling_id": "NAMED-1",
+ "item": "ITEM-0091",
+ "task": "DRAW-NAMED",
+ "spec_doc": "docs/rules/ITEM-0091-牌文取牌口径.md",
+ "implementation": "tools/sim/named_target.py",
+ "rules": [
+  {
+   "step": 1,
+   "name": "unique",
+   "desc": "唯一同名 ⇒ 取该卡"
+  },
+  {
+   "step": 2,
+   "name": "base_preferred",
+   "desc": "多个同名 ⇒ 先取非老兵变体（属性层无 VeteranOf: 且 id 不以 _vet/_veteran 结尾）"
+  },
+  {
+   "step": 3,
+   "name": "lexicographic_min",
+   "desc": "仍多个 ⇒ 取卡 id 字典序最小者（稳定、可复现）"
+  },
+  {
+   "step": 4,
+   "name": "missing_refused",
+   "desc": "无同名 ⇒ 如实拒绝、零状态改动（不猜）"
+  }
+ ],
+ "variant_channels": {
+  "attribute_prefix": "VeteranOf:",
+  "id_suffixes": [
+   "_vet",
+   "_veteran"
+  ]
+ },
+ "note": "具名指向按 NAMED-1 解析：同名多卡先取基础版（非老兵变体）、再取卡 id 字典序最小；无同名则如实拒绝（本项目明文规范，非官方原文，与官方条文的一致性未核实）",
+ "unverified": "官方是否另有消歧规则本地无从判定；本口径为本项目明文规范，与官方条文的一致性未证",
+ "existing_precedent": {
+  "owner_ruling": "tools/sim/owner_rulings_round339.py（轮 339 所有者裁定：取 panzer_ib）",
+  "machine_ruling": "SP-20261022-panzer-vet-base"
+ },
+ "round": 419,
+ "release": "1af6add9e872f0e78a2eda73e66da16df980d69fbceb13801f65c9c51aca1583",
+ "cards_total": 1646,
+ "max_copies_per_card": 4,
+ "reachability_artifact": "artifacts/sim/full-pool-20261016/draw-named-reachability-419.json",
+ "reachability_script": "tools/sim/draw_named_reachability_419.py",
+ "shape_counts": {
+  "draw_named": 4,
+  "shuffle_named_into_deck": 11,
+  "add_named": 52
+ },
+ "specs": [
+  {
+   "id": "NAMED-1",
+   "question": "同名多卡取哪一张",
+   "reachable": true
+  },
+  {
+   "id": "DRAW-1",
+   "question": "抽“X”时同名多张取哪一张、抽后是否洗切",
+   "reachable": true
+  },
+  {
+   "id": "SHUFFLE-1",
+   "question": "洗入的方式",
+   "reachable": true
+  }
+ ],
+ "same_name_groups_total": 48,
+ "veteran_variant_cards_total": 44,
+ "named_references_total": 115,
+ "named_reference_drift": 0
+}

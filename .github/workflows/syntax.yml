@@ -1,0 +1,26 @@
+name: syntax
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python syntax
+        shell: pwsh
+        run: |
+          python -m compileall -q desktop tools/card_analysis
+      - name: JavaScript syntax
+        shell: pwsh
+        run: |
+          foreach ($file in @("desktop/shell.js","desktop/mode_cards.js","desktop/mode_deck.js","desktop/mode_session.js","desktop/gallery.js","desktop/review.js","desktop/deck_pages.js","desktop/chat.js")) {
+            node --check $file
+          }

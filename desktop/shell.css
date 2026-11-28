@@ -1,0 +1,983 @@
+/* ---------- 主题变量（明暗）----------
+   html[data-theme="light"] / html[data-theme="dark"] 两套变量都必须提供，由 shell.js 切换并写入 localStorage 键 kdy-theme。
+   （无 JS 时保持 :root + prefers-color-scheme 跟随系统作为兜底。）
+   四组变量：背景 --bg / 文字 --text(-muted) / 边框 --line / 面板 --panel(-2) */
+:root {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --panel-2: #eceff4;
+  --line: #d3d9e2;
+  --text: #1c222b;
+  --muted: #5b6674;
+  --accent: #b8791a;
+  --accent-2: #2f5faa;
+  --accent-ink: #ffffff;
+  --col-left: 440px;
+  --col-right: 380px;
+  --col-collapsed: 44px;
+}
+
+/* 默认跟随系统深色 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #14161a;
+    --panel: #1b1e24;
+    --panel-2: #21252d;
+    --line: #2c323c;
+    --text: #e6e9ef;
+    --muted: #8d96a5;
+    --accent: #d8a03a;
+    --accent-2: #3f6fb5;
+    --accent-ink: #1a1408;
+  }
+}
+
+/* 显式亮色 */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --panel-2: #eceff4;
+  --line: #d3d9e2;
+  --text: #1c222b;
+  --muted: #5b6674;
+  --accent: #b8791a;
+  --accent-2: #2f5faa;
+  --accent-ink: #ffffff;
+}
+
+/* 显式暗色 */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161a;
+  --panel: #1b1e24;
+  --panel-2: #21252d;
+  --line: #2c323c;
+  --text: #e6e9ef;
+  --muted: #8d96a5;
+  --accent: #d8a03a;
+  --accent-2: #3f6fb5;
+  --accent-ink: #1a1408;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- 顶栏 ---------- */
+#topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+#mode-switch {
+  display: flex;
+  gap: 6px;
+}
+
+.mode-btn {
+  padding: 5px 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.mode-btn:hover { border-color: var(--accent-2); }
+
+.mode-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+/* 主题切换按钮（id=theme-toggle，位于顶栏）：中文文字按钮，文案「浅色」/「深色」切换。
+   固定最小宽度，两种文案宽度一致，避免点击时抖动，也便于截图/OCR 稳定取字。 */
+#theme-toggle {
+  min-width: 76px;
+  padding: 5px 12px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#theme-toggle:hover { border-color: var(--accent-2); }
+#theme-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+#theme-toggle[data-theme-state="dark"] { border-color: var(--accent); }
+
+#status {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ---------- 三栏 ---------- */
+#shell {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  transition: flex-basis .12s ease, width .12s ease;
+}
+
+#left { flex: 0 0 var(--col-left); width: var(--col-left); }
+#right { flex: 0 0 var(--col-right); width: var(--col-right); border-right: 0; border-left: 1px solid var(--line); }
+#center { flex: 1 1 auto; min-width: 0; background: var(--bg); }
+
+.col-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.col-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.col-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px;
+}
+
+#center > .col-body { padding: 0; }
+
+.col-toggle {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  line-height: 1;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.col-toggle:hover { color: var(--text); border-color: var(--accent-2); }
+
+/* 折叠态：保留 44px 竖条，隐藏内容，箭头翻转 */
+.col.collapsed { flex: 0 0 var(--col-collapsed); width: var(--col-collapsed); }
+.col.collapsed .col-body { display: none; }
+.col.collapsed .col-title { display: none; }
+.col.collapsed .col-head { justify-content: center; padding: 6px 4px; }
+.col.collapsed .col-toggle { margin: 0; }
+.col.collapsed .col-toggle::before { content: "»"; }
+.col.collapsed .col-toggle { font-size: 0; }
+.col.collapsed .col-toggle::before { font-size: 14px; }
+
+/* ---------- 块 ---------- */
+.block { margin-bottom: 16px; }
+.block h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.block p { margin: 0; }
+.plain { margin: 0; padding-left: 16px; }
+.plain li { margin: 2px 0; color: var(--text); }
+.muted { color: var(--muted); }
+.mono { font-family: Consolas, "Courier New", monospace; font-size: 12px; }
+
+/* ---------- 卡牌库模式（由 mode_cards.js 渲染进 #center-content） ---------- */
+.cards-mode {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.cards-toolbar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.cards-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 110px;
+}
+
+.cards-field label {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .5px;
+}
+
+.cards-field select,
+.cards-field input {
+  height: 30px;
+  padding: 4px 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.cards-field select:focus,
+.cards-field input:focus { outline: none; border-color: var(--accent-2); }
+
+.cards-reset {
+  height: 30px;
+  padding: 0 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.cards-reset:hover { color: var(--text); border-color: var(--accent-2); }
+
+.cards-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cards-count strong { color: var(--accent); font-size: 15px; }
+
+.cards-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 10px 16px;
+}
+
+.cards-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 46px 110px 100px 56px;
+  gap: 8px;
+  align-items: center;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cards-row:hover { background: var(--panel); }
+
+.cards-row.is-head {
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.cards-row .c-name { font-weight: 600; }
+.cards-row .c-meta { color: var(--muted); font-size: 12px; }
+.cards-row .c-cost { text-align: right; color: var(--accent); }
+
+.cards-empty,
+.cards-error {
+  padding: 24px 10px;
+  color: var(--muted);
+}
+
+.cards-error { color: #e07a5f; }
+
+.mode-placeholder {
+  padding: 28px;
+  color: var(--muted);
+}
+
+.mode-placeholder h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* K2：筛选在左栏（纵向排布）；中栏只留命中数与列表 */
+.filter-slot .cards-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.filter-slot .cards-field { min-width: 0; }
+.filter-slot .cards-field select,
+.filter-slot .cards-field input { width: 100%; }
+.filter-slot .cards-reset { width: 100%; }
+
+.cards-mode > .cards-count {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+/* K1c：折叠规则必须压过 #left/#center/#right 的 id 宽度（原 .col.collapsed 特异性不足） */
+#left.collapsed,
+#center.collapsed,
+#right.collapsed {
+  flex: 0 0 var(--col-collapsed);
+  width: var(--col-collapsed);
+}
+
+/* K5：主区选中某张卡（右栏显示它的单卡解析） */
+.cards-row.is-selected {
+  background: var(--panel-2);
+  box-shadow: inset 2px 0 0 var(--accent-2);
+}
+.cards-row[data-id]:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: -2px;
+}
+
+/* 主区：分页（会话 / 卡牌库），同一时间只显示一页；右栏是具体信息 */
+.center-pane { display: none; flex: 1 1 auto; min-height: 0; }
+.center-pane.is-active { display: flex; flex-direction: column; }
+
+.chat-pane { min-height: 0; }
+.chat-log {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.chat-msg {
+  max-width: 92%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.chat-bot { align-self: flex-start; background: var(--panel-2); border: 1px solid var(--line); }
+.chat-user { align-self: flex-end; background: var(--accent-2); color: var(--accent-ink); }
+.chat-meta { font-size: 11px; opacity: .75; margin-bottom: 2px; }
+.chat-text { white-space: pre-wrap; word-break: break-word; }
+.chat-form { flex: 0 0 auto; display: flex; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--line); }
+.chat-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 8px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+}
+.chat-input:focus { outline: none; border-color: var(--accent-2); }
+.chat-send {
+  height: 30px;
+  padding: 0 12px;
+  background: var(--accent-2);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-2);
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.library-pane { min-height: 0; }
+#center-content { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+/* 布局：左栏（筛选＋卡牌库）/ 中（会话）/ 右（具体信息） */
+.left-split { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+.left-split .block { margin-bottom: 0; }
+.left-split .block h2 {
+  font-size: 12px;
+  margin: 0 0 6px;
+  letter-spacing: .5px;
+  color: var(--muted);
+}
+.block-compact .muted { margin: 0; font-size: 12px; }
+
+/* 左侧筛选：两列网格，省纵向空间 */
+.filter-slot .cards-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-items: end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.filter-slot .cards-field { min-width: 0; }
+.filter-slot .cards-field select,
+.filter-slot .cards-field input { width: 100%; }
+.filter-slot .cards-reset { grid-column: 1 / -1; width: 100%; }
+
+/* 左侧卡牌库：占满剩余高度、自己滚动 */
+.left-split .library-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.left-split .library-pane #center-content { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.left-split .cards-row { font-size: 12px; }
+.left-split .cards-row .c-meta { font-size: 11px; }
+
+/* 卡牌库搬进左栏后，表格按 5 列收紧（名称占剩余宽度，其余定宽） */
+.left-split .cards-row {
+  grid-template-columns: minmax(0, 1fr) 62px 40px 42px 34px;
+  gap: 6px;
+  padding: 6px 8px;
+}
+.left-split .cards-row .c-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.left-split .cards-row.is-head { padding-top: 4px; padding-bottom: 4px; }
+
+/* 卡组解析面板（框架版） */
+.deck-panel { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; min-height: 0; height: 100%; }
+.deck-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.deck-head h2 { margin: 0; font-size: 15px; }
+.deck-head .muted { font-size: 12px; }
+.deck-input {
+  flex: 1 1 auto;
+  min-height: 160px;
+  resize: vertical;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: 13px/1.6 Consolas, "Microsoft YaHei", monospace;
+}
+.deck-input:focus { outline: none; border-color: var(--accent-2); }
+.deck-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.deck-actions button {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.deck-actions .btn-primary { background: var(--accent-2); color: var(--accent-ink); border: 1px solid var(--accent-2); }
+.deck-actions .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.deck-status { font-size: 12px; }
+.deck-summary { display: flex; gap: 8px; flex-wrap: wrap; min-height: 24px; }
+.deck-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  font-size: 12px;
+}
+.deck-chip b { color: var(--accent); }
+.deck-chip-warn { border-color: var(--accent); color: var(--accent); }
+.deck-note { margin: 0; font-size: 12px; }
+
+/* 中栏工作区（卡组解析面板等）：显示时让位会话 */
+.center-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.center-workspace[hidden] { display: none; }
+
+/* 中栏分页：会话 / 卡图 */
+.center-body { display: flex; flex-direction: column; min-height: 0; }
+.center-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.center-tab {
+  height: 28px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.center-tab:hover { color: var(--text); background: var(--panel-2); }
+.center-tab[aria-selected="true"] {
+  color: var(--text);
+  background: var(--bg);
+  border-color: var(--line);
+  border-bottom-color: var(--accent-2);
+}
+
+/* 卡图墙 */
+.deck-gallery { min-height: 80px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  padding: 4px 0 12px;
+}
+.gallery-item { margin: 0; cursor: pointer; }
+.gallery-item .card-img-thumb {
+  width: 100%;
+  aspect-ratio: 250 / 350;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  display: block;
+}
+.gallery-item figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.gallery-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-count { color: var(--accent); flex: 0 0 auto; }
+.gallery-single-wrap { padding: 12px; }
+.gallery-single { margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.gallery-single .card-img-large {
+  width: min(320px, 100%);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.card-img-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 250 / 350;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 卡组卡图：4×10 密集矩阵（39 张逐副本 + 总部） */
+.gallery-grid.deck-matrix {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px 0 10px;
+}
+.gallery-grid.deck-matrix .gallery-item { margin: 0; }
+.gallery-grid.deck-matrix .card-img-thumb {
+  aspect-ratio: 250 / 350;
+  width: 100%;
+  border-radius: 3px;
+  border-width: 1px;
+}
+.gallery-grid.deck-matrix .gallery-hq .card-img-empty {
+  aspect-ratio: 250 / 350;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1.3;
+  text-align: center;
+  padding: 2px;
+}
+
+/* 卡组页：输入框收小，4×10 卡图矩阵优先展示 */
+.deck-panel .deck-input {
+  flex: 0 0 auto;
+  min-height: 90px;
+  height: 90px;
+}
+
+/* 左栏按模式切换：卡牌库（筛选+列表） / 卡组（清单+卡图） */
+.left-block { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; gap: 10px; }
+.left-block[hidden], .deck-left[hidden] { display: none !important; }
+
+.deck-left { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; gap: 8px; }
+.deck-left-head {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.deck-left-list { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.deck-left-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px 34px;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 6px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 12px;
+}
+.deck-left-row:hover { background: var(--panel); }
+.deck-left-row img { width: 34px; border-radius: 3px; display: block; }
+.deck-left-row .dl-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deck-left-row .dl-cost { text-align: right; color: var(--accent); }
+.deck-left-row .dl-count { text-align: right; color: var(--muted); }
+
+/* 卡组模式：左栏＝卡组分析面板，中栏只留会话 */
+#center-tabs[hidden] { display: none !important; }
+#deck-left { padding: 0; }
+#deck-left .deck-panel { height: 100%; }
+
+/* 老兵单位：一个列表行、两张卡图、两套数值、一份分析 */
+.vet-badge {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 10px;
+  line-height: 15px;
+  vertical-align: 1px;
+}
+.gallery-pair { display: flex; gap: 12px; align-items: flex-start; padding: 6px 4px; flex-wrap: nowrap; }
+.gallery-pair-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 0;
+  min-width: 0;
+  cursor: pointer;
+}
+.gallery-pair-item .card-img-large {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.pair-label { font-size: 12px; color: var(--muted); }
+.pair-stats { font-size: 12px; color: var(--text); }
+
+/* DIY：复用旧版制作/评审整页，隐藏左右栏，主区全宽 */
+body[data-active-mode="diy"] #left,
+body[data-active-mode="diy"] #right { display: none !important; }
+body[data-active-mode="diy"] #center { flex: 1 1 100%; }
+body[data-active-mode="diy"] #center-tabs { display: none !important; }
+body[data-active-mode="diy"] .chat-pane { display: none !important; }
+body[data-active-mode="diy"] #center-workspace {
+  display: block !important;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.diy-frame { width: 100%; height: 100%; border: 0; display: block; background: #f7f8fa; }
+
+/* 单卡可衍生：只在单卡页显示，卡组矩阵不显示 */
+.derived-wrap { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.derived-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.derived-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+.derived-item { width: 74px; margin: 0; cursor: pointer; }
+.derived-item .card-img-thumb {
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  aspect-ratio: 250 / 350;
+}
+.derived-item figcaption {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--muted);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 单卡/衍生卡点击放大（不切换页面） */
+.card-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 14, 20, .72);
+}
+.card-lightbox[hidden] { display: none !important; }
+.card-lightbox-box { position: relative; max-width: min(92vw, 760px); max-height: 92vh; }
+.card-lightbox-body img { max-width: 100%; max-height: 82vh; border-radius: 10px; display: block; }
+.card-lightbox-caption { color: #fff; text-align: center; font-size: 13px; margin-top: 8px; }
+.card-lightbox-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.4);
+  background: rgba(20,25,32,.9);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* 单卡占模评析（右栏追加段） */
+.review-card {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+.review-card h2 { font-size: 14px; margin: 0 0 6px; }
+.review-tag {
+  font-size: 10px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 4px;
+  margin-left: 4px;
+  font-weight: normal;
+}
+.review-band {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 6px;
+}
+.review-card ul { margin: 6px 0; padding-left: 18px; font-size: 12px; line-height: 1.7; }
+.review-role { font-size: 12px; color: var(--muted); margin: 2px 0; }
+
+/* 卡图平铺：主卡/老兵/可衍生同尺寸，点图放大 */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-items: start; }
+.card-grid .card-tile {
+  margin: 0;
+  width: auto;
+  cursor: zoom-in;
+}
+.card-grid .card-tile img {
+  width: 100%;
+  aspect-ratio: 250 / 350;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  display: block;
+}
+.card-grid .card-tile figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.card-grid .tile-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-grid .tile-badge { color: var(--accent); flex: 0 0 auto; }
+.gallery-hint { font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+
+/* 单卡：上大图 + 下列表（根卡与可衍生链） */
+.gallery-main { margin: 0 auto 10px; max-width: 420px; text-align: center; cursor: zoom-in; }
+.gallery-main img { width: 100%; border-radius: 8px; border: 1px solid var(--line); display: block; background: var(--panel-2); }
+.gallery-main figcaption { font-size: 12px; margin-top: 4px; color: var(--text); }
+.related-wrap { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+.related-title { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.related-list { display: flex; flex-direction: column; gap: 4px; }
+.related-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: zoom-in;
+}
+.related-row:hover { background: var(--panel-2); }
+.related-row img { width: 38px; border-radius: 3px; display: block; }
+.related-name { flex: 1 1 auto; min-width: 0; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.related-badge { flex: 0 0 auto; font-size: 10px; color: var(--accent); }
+
+.review-table { width: 100%; border-collapse: collapse; font-size: 11px; margin: 6px 0; }
+.review-table th, .review-table td { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.review-table th { color: var(--muted); font-weight: normal; }
+.related-row.is-active { border-color: var(--accent); background: var(--panel-2); }
+.related-row.is-active .related-badge { color: var(--accent); }
+
+/* 右栏卡评析 */
+.review-panel { font-size: 12px; }
+.rv-head { border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
+.rv-title { font-size: 18px; font-weight: 600; color: var(--text); }
+.rv-meta { margin-top: 3px; color: var(--muted); }
+.rv-stats { margin-top: 2px; color: var(--text); }
+.rv-role-tag { color: var(--accent); }
+.rv-text { margin: 6px 0 0; color: var(--text); line-height: 1.6; }
+.rv-block { border-top: 1px solid var(--line); padding: 8px 0; }
+.rv-block h3 { margin: 0 0 6px; font-size: 13px; color: var(--text); }
+.rv-block p { margin: 4px 0; line-height: 1.6; }
+.rv-band {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.rv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
+.rv-grid b { color: var(--text); }
+.rv-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.rv-chip {
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+/* 卡组两页：左控制台 / 中会话 / 右评析 */
+.deck-page-left { display: flex; flex-direction: column; gap: 6px; padding: 4px 2px; }
+.deck-page-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+.deck-field { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
+.deck-field .deck-input, .deck-field select { width: 100%; min-height: 32px; height: 32px; flex: 0 0 auto; }
+.deck-field textarea.deck-input { min-height: 88px; height: 88px; }
+.deck-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.deck-suggestions { display: flex; flex-direction: column; gap: 5px; margin-top: 4px; }
+.deck-suggestion-title { font-size: 11px; color: var(--muted); }
+.deck-suggestion { border: 1px solid var(--line); border-radius: 6px; padding: 5px; background: var(--panel); }
+.deck-suggestion-head { font-size: 11px; color: var(--accent); }
+.deck-suggestion-body { font-size: 11px; margin: 2px 0; }
+.deck-suggestion-reason { font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+.deck-page-summary { font-size: 11px; color: var(--muted); padding: 4px 2px; }
+.deck-page-center #deck-matrix { margin-top: 4px; }
+
+/* 轴推荐：会话中的可选择轴 */
+.chat-choices { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.chat-choice {
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+}
+.chat-choice:hover { border-color: var(--accent-2); }
+
+/* 左栏卡组预览 */
+.deck-left-preview { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; min-height: 0; }
+.deck-preview-head { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+.deck-preview-list { max-height: 190px; overflow: auto; display: flex; flex-direction: column; gap: 1px; }
+.deck-preview-row { display: flex; align-items: center; gap: 5px; font-size: 11px; padding: 1px 2px; }
+.deck-preview-row:hover { background: var(--panel-2); }
+.deck-preview-count { flex: 0 0 24px; color: var(--muted); }
+.deck-preview-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deck-preview-cost { flex: 0 0 28px; text-align: right; color: var(--muted); }
+
+/* 左栏 4×10 卡组卡图 */
+.deck-left-preview { max-height: 340px; overflow: auto; }
+.deck-left-preview .gallery-grid.deck-matrix {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  padding: 2px 0 6px;
+}
+.deck-left-preview .gallery-grid.deck-matrix .gallery-item { margin: 0; }
+.deck-left-preview .gallery-grid.deck-matrix .card-img-thumb { border-radius: 2px; }
+
+/* 卡组对照：原卡组 / 优化后 */
+.deck-code-row { display: flex; gap: 5px; align-items: flex-start; }
+.deck-code-row .deck-input { flex: 1 1 auto; min-height: 70px; height: 70px; }
+.deck-copy { flex: 0 0 auto; height: 30px; padding: 0 8px; }
+.deck-compare { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+.deck-compare .deck-preview-head { font-weight: 600; }
+.deck-compare .deck-preview-head b { color: var(--accent); }
+
+/* 卡组页左栏压缩：目标是不出现整页上下滚动 */
+body[data-active-mode="deck_review"] #left .left-split > .block-compact,
+body[data-active-mode="deck_build"] #left .left-split > .block-compact { display: none; }
+body[data-active-mode="deck_review"] #deck-left,
+body[data-active-mode="deck_build"] #deck-left { padding: 4px 6px 6px; }
+.deck-page-left { gap: 4px; padding: 0; }
+.deck-page-left > p.muted { display: none; }
+.deck-page-left .deck-field { gap: 1px; }
+.deck-page-left .deck-field > span { font-size: 10px; }
+.deck-page-left .deck-code-row .deck-input { min-height: 46px; height: 46px; font-size: 10px; }
+.deck-page-left .deck-code-row .deck-copy { height: 24px; font-size: 10px; padding: 0 6px; }
+.deck-page-left .deck-actions button { height: 26px; padding: 0 10px; font-size: 11px; }
+.deck-page-left .deck-status { font-size: 10px; }
+.deck-page-left .deck-suggestions { max-height: 96px; overflow: auto; }
+.deck-compare { gap: 2px; margin-top: 0; }
+.deck-compare .deck-preview-head { font-size: 10px; margin: 0; }
+.deck-compare .gallery-grid.deck-matrix { gap: 1px; padding: 0 0 2px; }
+.deck-compare .gallery-grid.deck-matrix .card-img-thumb {
+  height: 40px; aspect-ratio: auto; object-fit: cover; border-radius: 2px;
+}
+.deck-compare .gallery-grid.deck-matrix .gallery-hq .card-img-empty {
+  height: 40px; aspect-ratio: auto; font-size: 8px; line-height: 1.1;
+}

@@ -1,0 +1,47 @@
+{
+ "schema": 1,
+ "purpose": "提问回归：任何拟向所有者提出的问题，先在 ask_guard 中必须命中已答裁定；未命中才允许登记为 pending。",
+ "incident": "2026-10-24 重复询问 AIR-GROUND-BASELINE（DOC-R67 已于 2026-10-22 回答）",
+ "questions": [
+  {
+   "id": "q-air-ground",
+   "question": "陆军能否攻击空军？支援阵线豁免范围？c6n 反制无法触发的时点？",
+   "expected_answered": [
+    "DOC-R67-空地基线与-c6n"
+   ],
+   "status": "answered"
+  },
+  {
+   "id": "q-draw-named",
+   "question": "同名多张随机取一张吗？取牌后洗切吗？",
+   "expected_answered": [
+    "R14-deck-shuffle"
+   ],
+   "status": "answered"
+  },
+  {
+   "id": "q-draw-subject",
+   "question": "未写敌方时抽谁的牌？",
+   "expected_answered": [
+    "R13-draw-subject"
+   ],
+   "status": "answered"
+  },
+  {
+   "id": "q-navy",
+   "question": "海军牌怎么判定？",
+   "expected_answered": [
+    "R22-navy-name-prefix"
+   ],
+   "status": "answered"
+  },
+  {
+   "id": "q-main-country",
+   "question": "主国是卡牌字段还是构筑属性？",
+   "expected_answered": [
+    "R24-main-country"
+   ],
+   "status": "answered"
+  }
+ ]
+}

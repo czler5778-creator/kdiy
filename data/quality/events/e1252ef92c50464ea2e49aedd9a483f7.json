@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "e1252ef92c50464ea2e49aedd9a483f7",
+  "case_id": "item0009-owner_confirmed",
+  "case_sha256": "745f96a5fd2e8b9065265330f84d669bd8e2cd27ee1b600d037fa8100e26aac6",
+  "recorded_at": "2026-10-02T07:52:40.564543+00:00",
+  "kind": "human_evaluation",
+  "reviewer": "项目所有者",
+  "reviewer_type": "human",
+  "context": {
+    "source": "data/quality/owner-feedback-2026-10-02.md",
+    "source_sha256": "1b5063fdc03c0838d3644fac21f175fe929058e0a89380b02938080a4b9392bd",
+    "origin": "Owner message in current project chat, 2026-10-02",
+    "scope": "Human strategy opinion, not official rules or battle evidence",
+    "archetype_guidance": {
+      "aggro": [
+        "22_infantry_regiment",
+        "36_kradschtzen"
+      ],
+      "tempo_or_control": [
+        "27_fsiliers"
+      ]
+    },
+    "one_cost_alternatives": [
+      "102_grenadier",
+      "18_infantry_regiment",
+      "30_infantry_regiment"
+    ],
+    "one_cost_scope": "Owner preference when retaining 1-cost curve; these three already have four copies in this sample",
+    "limitation": "Accept substitution direction; exact copy weights require whole-deck strategy"
+  },
+  "ratings": {
+    "legality": {
+      "result": "not_evaluated",
+      "reason": "所有者未评价构筑规则合法性；程序结果独立保存"
+    },
+    "goal_satisfaction": {
+      "result": "pass",
+      "reason": "所有者认为第1步兵团弱，接受这些2费牌替换；具体三张的权重仍需结合整个卡组思路"
+    },
+    "explanation_accuracy": {
+      "result": "uncertain",
+      "reason": "所有者指出前线抽牌/增益适配快攻，德国单位减费适配变速/控制；未全面审核模型理由，不能据此认定全组解释通过"
+    },
+    "usability": {
+      "result": "not_evaluated",
+      "reason": "所有者未评价界面、导入或操作可用性"
+    }
+  }
+}

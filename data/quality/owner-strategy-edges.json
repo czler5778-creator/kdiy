@@ -1,0 +1,35 @@
+{
+  "jp-pl-self-destruction": [
+    {"enabler":"murase_battalion","beneficiaries":["air_land_sea","40th_cavalry_regiment","desperate_measures","shinyo_motorboats","special_attack"],"role":"slot_loss_credit","weight":4,"reason":"指挥点槽损失组件配合村濑当回合回费；一回合一次，不能无限叠加"},
+    {"enabler":"114th_infantry_regiment","beneficiaries":["144th_infantry_regiment","special_attack","40th_cavalry_regiment"],"role":"death_effect_chain","weight":3,"reason":"亡计重复与亡计收益形成后期直伤/资源路径；具体触发顺序未模拟"}],
+  "uk-us-buff-target": [
+    {"enabler":"buffs","beneficiaries":["for_freedom","uss_the_sullivans","quinine"],"role":"targeted_buff_payoff","weight":4,"reason":"被指令/部署指向的米色团与可指向增益配合；全体增益不能自动当作指向"},
+    {"enabler":"valentine_mk_ii","beneficiaries":["buffs","frontier_force","kings_african_rifles"],"role":"prior_turn_british_infantry","weight":2,"reason":"瓦伦丁的闪击依赖上回合英国步兵部署，存在伙伴不证明时机满足"}],
+  "jp-au-weather-swarm": [
+    {"enabler":"22nd_pioneers","beneficiaries":["task_force_44","raaf_walrus","kawanishi_h8k","yokosuka_e14y"],"role":"forecast_buff","weight":4,"reason":"预报来源配合先锋营全体增益；牌库中天气组件不代表已在场触发"},
+    {"enabler":"dingo","beneficiaries":["type_93","22nd_pioneers"],"role":"hq_attack_draw","weight":2,"reason":"总部攻击补牌与单位增益；要能实际攻击总部，不能按每次普通攻击算抽牌"}],
+  "uk-au-generation-control": [
+    {"enabler":"nzans","beneficiaries":["meteor","royal_research","the_rock_of_gibraltar"],"role":"ramp_long_game","weight":3,"reason":"跳费使持续控场/资源与流星终结可更早进入部署阶段"},
+    {"enabler":"meteor","beneficiaries":["the_land_girls","monty","m3a3_honey"],"role":"recycle_finisher","weight":2,"reason":"流星攻击后回库成长依赖续资源与存活，不能把原始模板当最终斩杀值"}],
+  "us-au-empty-hand": [
+    {"enabler":"7th_brigade","beneficiaries":["175th_infantry_regiment","for_freedom","uss_the_sullivans","4th_brigade_nz"],"role":"empty_hand_resource_flow","weight":3,"reason":"回顶/少量补牌与低费卸牌维持循环；抽牌和空手兼容性依归零顺序而非抽牌总量"},
+    {"enabler":"27th_mg_battalion","beneficiaries":["175th_infantry_regiment","4th_brigade_nz","1st_defense_battalion"],"role":"hand_edge_keywords","weight":3,"reason":"最左部署赋闪击、最右赋冲击；这是手牌位置条件，不是该营自身空手词条"}],
+  "us-uk-board-ramp": [
+    {"enabler":"2nd_west_africa","beneficiaries":["the_war_machine"],"role":"lowest_order_tutor_ramp","weight":4,"reason":"检索最低费指令配合战争机器；需检查其他指令费用及手牌/牌库状态"},
+    {"enabler":"15th_engineers","beneficiaries":["parachute_assault","seaborne_invasion","uss_yorktown"],"role":"board_and_ramp","weight":3,"reason":"前线数量决定增益/跳费，展开与跳费相互支持但有槽位和部署顺序限制"}],
+  "de-fi-zero-cost-movement": [
+    {"enabler":"front_and_homeland","beneficiaries":["30_infantry_regiment","panzer_ia","sd_kfz_222"],"role":"odd_german_cost_reduction","weight":4,"reason":"仅牌库奇数费德国牌减1可把1费变0；最低减到1的其他减费不等价"},
+    {"enabler":"lotta_svrd","beneficiaries":["3_panzergrenadier","30_infantry_regiment","panther_a_zimmerit"],"role":"operation_chain","weight":4,"reason":"降低行动费支持多次行动；行动次数与永久/当回合收益需区别"}],
+  "de-su-veteran-midrange": [
+    {"enabler":"panzer_iic","beneficiaries":["102_grenadier","182_landwehr","216th_guards","511th_regiment","7_schtzen","fw_ta_152"],"role":"veteran_growth","weight":4,"reason":"晋升老兵触发额外攻防，各牌晋升条件和时机不同，不能按免费立即晋升计算"}],
+  "su-au-control-research": [
+    {"enabler":"nzans","beneficiaries":["soviet_military_research","kv1_1941","ilyushin_il10"],"role":"ramp_defensive_finish","weight":3,"reason":"防守跳费支持研发及高质量单位，需保障前期存活与资源"},
+    {"enabler":"329th_engineer_battalion","beneficiaries":["monastyr","strategic_focus"],"role":"friendly_loss_survival","weight":2,"reason":"己方单位损失与回血有条件关联；群解可能同时破坏己方场面，不按纯收益计"}],
+  "us-uk-defensive-ramp": [
+    {"enabler":"2nd_west_africa","beneficiaries":["the_war_machine"],"role":"redundant_ramp_tutor","weight":3,"reason":"战争机器两副本可提高上手后的剩余目标冗余，但美国陆军航空队也是2费指令并列候选；不保证命中战争机器"},
+    {"enabler":"war_bonds","beneficiaries":["b29_superfortress","naval_battle","seaborne_invasion","the_professionals"],"role":"defensive_high_cost_ramp","weight":4,"reason":"大跳费使高费单位/大指令可更早部署；仍依赖回血小解撑住前期"},
+    {"enabler":"fortification","beneficiaries":["forward_observers","seahawk","593rd_jasco"],"role":"survival_bridge","weight":2,"reason":"回血、减伤和小群解构成跳费的存活桥梁；不同敌方伤害类型不能视作等价防护"}],
+  "su-uk-ammo-buff": [
+    {"enabler":"2nd_west_africa","beneficiaries":["soviet_military_research"],"role":"lowest_order_research","weight":4,"reason":"最低费检索研发依当前牌库费用分布，研发阶段未实际执行"},
+    {"enabler":"royal_west_kents","beneficiaries":["178th_guard_rifles","61st_kirkenes","44th_silesia","132nd_omsk","victory_banners"],"role":"guard_blitz_keyword_chain","weight":4,"reason":"守护单位获得闪击/攻击，双词条支持过牌/增益，转换形成终结；并非全部相关牌本身具有守护"}]
+}

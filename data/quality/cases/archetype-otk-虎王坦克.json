@@ -1,0 +1,18 @@
+{
+  "scope": "OTK 引擎样本：虎王坦克＋第二战线（回指挥点型斩杀）。所有者 2026-10-06 提供并说明\"不是回指挥点槽，而是指挥点\"。",
+  "source": "所有者提供卡组代码与说明",
+  "name": "虎王 OTK",
+  "code": "%%1a|2Z3NE1eYjKxr;3fDJwBzdzx;4puxwKxpza;xXy9",
+  "mode": "standard",
+  "expected": {
+    "label": "组合技轴（OTK）",
+    "main_mechanic_axis": "走路／行动收益轴",
+    "otk_engine": true,
+    "otk_payoff": "虎王坦克",
+    "otk_copier": "第二战线",
+    "dedicated": true,
+    "needs_copier": true,
+    "two_phase": false,
+    "owner_note": "虎王坦克部署或行动后每有 1 个友方德国单位获得 2 个指挥点；第二战线移除 1 个德国陆军，下个敌方回合结束时将其返回并复制 → 复制体再次触发回槽"
+  }
+}

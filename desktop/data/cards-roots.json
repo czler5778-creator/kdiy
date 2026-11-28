@@ -1,0 +1,6498 @@
+{
+ "schema": "kdiy.roots/1",
+ "generated_at": "2026-11-28T00:11:01+08:00",
+ "total": 1588,
+ "items": {
+  "1005th_rifles": {
+   "root": "1005th_rifles",
+   "chain": []
+  },
+  "101_infantry_regiment": {
+   "root": "101_infantry_regiment",
+   "chain": []
+  },
+  "101st_airborne": {
+   "root": "101st_airborne",
+   "chain": []
+  },
+  "101st_bezhitsa": {
+   "root": "101st_bezhitsa",
+   "chain": []
+  },
+  "102_grenadier_vet": {
+   "root": "102_grenadier_vet",
+   "chain": []
+  },
+  "102nd_rifles_vet": {
+   "root": "102nd_rifles_vet",
+   "chain": []
+  },
+  "103rd_cavalry_recon": {
+   "root": "103rd_cavalry_recon",
+   "chain": []
+  },
+  "104_panzergrenadier": {
+   "root": "104_panzergrenadier",
+   "chain": []
+  },
+  "104th_infantry_regiment": {
+   "root": "104th_infantry_regiment",
+   "chain": []
+  },
+  "106th_infantry_regiment": {
+   "root": "106th_infantry_regiment",
+   "chain": []
+  },
+  "106th_quartermasters": {
+   "root": "106th_quartermasters",
+   "chain": []
+  },
+  "1081st_smolensk": {
+   "root": "1081st_smolensk",
+   "chain": []
+  },
+  "108_panzergrenadier": {
+   "root": "108_panzergrenadier",
+   "chain": []
+  },
+  "1097_volksgrenadier": {
+   "root": "1097_volksgrenadier",
+   "chain": []
+  },
+  "109th_combat_engineers": {
+   "root": "109th_combat_engineers",
+   "chain": []
+  },
+  "10_5_cm_lefh": {
+   "root": "10_5_cm_lefh",
+   "chain": []
+  },
+  "10th_engineers_battalion": {
+   "root": "10th_engineers_battalion",
+   "chain": []
+  },
+  "10th_guards_regiment": {
+   "root": "10th_guards_regiment",
+   "chain": []
+  },
+  "10th_para_battalion": {
+   "root": "10th_para_battalion",
+   "chain": []
+  },
+  "10th_recon": {
+   "root": "10th_recon",
+   "chain": []
+  },
+  "110_panzergrenadier": {
+   "root": "110_panzergrenadier",
+   "chain": []
+  },
+  "110e_rgiment_motoris": {
+   "root": "110e_rgiment_motoris",
+   "chain": []
+  },
+  "111th_indian_brigade": {
+   "root": "111th_indian_brigade",
+   "chain": []
+  },
+  "112th_infantry_regiment": {
+   "root": "112th_infantry_regiment",
+   "chain": []
+  },
+  "113_schtzen": {
+   "root": "113_schtzen",
+   "chain": []
+  },
+  "114th_infantry_regiment": {
+   "root": "114th_infantry_regiment",
+   "chain": []
+  },
+  "115th_separate_btn": {
+   "root": "115th_separate_btn",
+   "chain": []
+  },
+  "116th_infantry_regiment": {
+   "root": "116th_infantry_regiment",
+   "chain": []
+  },
+  "118th_mixed_regiment": {
+   "root": "118th_mixed_regiment",
+   "chain": []
+  },
+  "119_grenadier_vet": {
+   "root": "119_grenadier_vet",
+   "chain": []
+  },
+  "11th_infantry_regiment": {
+   "root": "11th_infantry_regiment",
+   "chain": []
+  },
+  "120mm_m1_gun": {
+   "root": "120mm_m1_gun",
+   "chain": []
+  },
+  "121st_infantry_regiment": {
+   "root": "121st_infantry_regiment",
+   "chain": []
+  },
+  "122nd_korsun": {
+   "root": "122nd_korsun",
+   "chain": []
+  },
+  "123s": {
+   "root": "123s",
+   "chain": []
+  },
+  "125th_la_spezia": {
+   "root": "125th_la_spezia",
+   "chain": []
+  },
+  "125th_rifle_regiment": {
+   "root": "125th_rifle_regiment",
+   "chain": []
+  },
+  "1271st_rifles": {
+   "root": "1271st_rifles",
+   "chain": []
+  },
+  "128th_rifles": {
+   "root": "128th_rifles",
+   "chain": []
+  },
+  "12th_guards_mechanised_vet": {
+   "root": "12th_guards_mechanised_vet",
+   "chain": []
+  },
+  "12th_infantry_regiment": {
+   "root": "12th_infantry_regiment",
+   "chain": []
+  },
+  "12th_uan": {
+   "root": "12th_uan",
+   "chain": []
+  },
+  "132nd_omsk": {
+   "root": "132nd_omsk",
+   "chain": []
+  },
+  "133rd_ironman": {
+   "root": "133rd_ironman",
+   "chain": []
+  },
+  "1357th_rifles": {
+   "root": "1357th_rifles",
+   "chain": []
+  },
+  "136_gebirgsjger": {
+   "root": "136_gebirgsjger",
+   "chain": []
+  },
+  "139_gebirgsjger": {
+   "root": "139_gebirgsjger",
+   "chain": []
+  },
+  "13_gebirgsjger": {
+   "root": "13_gebirgsjger",
+   "chain": []
+  },
+  "13e_dragons": {
+   "root": "13e_dragons",
+   "chain": []
+  },
+  "13th_engineers_battalion": {
+   "root": "13th_engineers_battalion",
+   "chain": []
+  },
+  "13th_rifle_regiment": {
+   "root": "13th_rifle_regiment",
+   "chain": []
+  },
+  "141_gebirgsjger": {
+   "root": "141_gebirgsjger",
+   "chain": []
+  },
+  "142nd_infantry_regiment": {
+   "root": "142nd_infantry_regiment",
+   "chain": []
+  },
+  "144th_infantry_regiment": {
+   "root": "144th_infantry_regiment",
+   "chain": []
+  },
+  "146th_infantry_regiment": {
+   "root": "146th_infantry_regiment",
+   "chain": []
+  },
+  "14_panzergrenadier_vet": {
+   "root": "14_panzergrenadier_vet",
+   "chain": []
+  },
+  "14th_brigade_nz": {
+   "root": "14th_brigade_nz",
+   "chain": []
+  },
+  "14th_guard_rifles_vet": {
+   "root": "14th_guard_rifles_vet",
+   "chain": []
+  },
+  "151st_infantry_regiment": {
+   "root": "151st_infantry_regiment",
+   "chain": []
+  },
+  "152e_rgiment": {
+   "root": "152e_rgiment",
+   "chain": []
+  },
+  "152mm_howitzer_gun": {
+   "root": "152mm_howitzer_gun",
+   "chain": []
+  },
+  "155_c_modle_1917": {
+   "root": "155_c_modle_1917",
+   "chain": []
+  },
+  "155mm_1918_model": {
+   "root": "155mm_1918_model",
+   "chain": []
+  },
+  "158_nachschub": {
+   "root": "158_nachschub",
+   "chain": []
+  },
+  "158th_bushmasters": {
+   "root": "158th_bushmasters",
+   "chain": []
+  },
+  "15_aufklrung": {
+   "root": "15_aufklrung",
+   "chain": []
+  },
+  "15_cm_autokanone": {
+   "root": "15_cm_autokanone",
+   "chain": []
+  },
+  "15th_cavalry_regiment": {
+   "root": "15th_cavalry_regiment",
+   "chain": []
+  },
+  "15th_engineers": {
+   "root": "15th_engineers",
+   "chain": []
+  },
+  "15th_motor_rifles": {
+   "root": "15th_motor_rifles",
+   "chain": []
+  },
+  "15th_recce": {
+   "root": "15th_recce",
+   "chain": []
+  },
+  "15th_wolves_regiment": {
+   "root": "15th_wolves_regiment",
+   "chain": []
+  },
+  "162nd_regiment": {
+   "root": "162nd_regiment",
+   "chain": []
+  },
+  "164th_infantry_regiment": {
+   "root": "164th_infantry_regiment",
+   "chain": []
+  },
+  "169_grenadiers": {
+   "root": "169_grenadiers",
+   "chain": []
+  },
+  "16th_infantry_brigade_vet": {
+   "root": "16th_infantry_brigade_vet",
+   "chain": []
+  },
+  "16th_rifles": {
+   "root": "16th_rifles",
+   "chain": []
+  },
+  "16th_tarnow_regiment": {
+   "root": "16th_tarnow_regiment",
+   "chain": []
+  },
+  "171_infantry_regiment": {
+   "root": "171_infantry_regiment",
+   "chain": []
+  },
+  "173rd_guard_rifles": {
+   "root": "173rd_guard_rifles",
+   "chain": []
+  },
+  "174th_independent": {
+   "root": "174th_independent",
+   "chain": []
+  },
+  "175th_infantry_regiment": {
+   "root": "175th_infantry_regiment",
+   "chain": []
+  },
+  "175th_motorized": {
+   "root": "175th_motorized",
+   "chain": []
+  },
+  "178th_guard_rifles": {
+   "root": "178th_guard_rifles",
+   "chain": []
+  },
+  "179th_tomahawks_vet": {
+   "root": "179th_tomahawks_vet",
+   "chain": []
+  },
+  "17_pounder": {
+   "root": "17_pounder",
+   "chain": []
+  },
+  "17th_infantry_brigade": {
+   "root": "17th_infantry_brigade",
+   "chain": []
+  },
+  "17th_infantry_regiment": {
+   "root": "17th_infantry_regiment",
+   "chain": []
+  },
+  "17th_rifle_regiment": {
+   "root": "17th_rifle_regiment",
+   "chain": []
+  },
+  "182_landwehr_vet": {
+   "root": "182_landwehr_vet",
+   "chain": []
+  },
+  "185th_brigade": {
+   "root": "185th_brigade",
+   "chain": []
+  },
+  "185th_folgore": {
+   "root": "185th_folgore",
+   "chain": []
+  },
+  "186th_folgore": {
+   "root": "186th_folgore",
+   "chain": []
+  },
+  "186th_recon_company": {
+   "root": "186th_recon_company",
+   "chain": []
+  },
+  "18_infantry_regiment": {
+   "root": "18_infantry_regiment",
+   "chain": []
+  },
+  "18e_rgiment": {
+   "root": "18e_rgiment",
+   "chain": []
+  },
+  "18th_bersaglieri": {
+   "root": "18th_bersaglieri",
+   "chain": []
+  },
+  "190th_guard_rifles_vet": {
+   "root": "190th_guard_rifles_vet",
+   "chain": []
+  },
+  "199th_rifle_regiment": {
+   "root": "199th_rifle_regiment",
+   "chain": []
+  },
+  "1_infantry_regiment": {
+   "root": "1_infantry_regiment",
+   "chain": []
+  },
+  "1er_bcp": {
+   "root": "1er_bcp",
+   "chain": []
+  },
+  "1er_hussards": {
+   "root": "1er_hussards",
+   "chain": []
+  },
+  "1er_rgiment_tranger": {
+   "root": "1er_rgiment_tranger",
+   "chain": []
+  },
+  "1re_bfl": {
+   "root": "1re_bfl",
+   "chain": []
+  },
+  "1st_airborne": {
+   "root": "1st_airborne",
+   "chain": []
+  },
+  "1st_airlanding_brigade": {
+   "root": "1st_airlanding_brigade",
+   "chain": []
+  },
+  "1st_cavalry_troop": {
+   "root": "1st_cavalry_troop",
+   "chain": []
+  },
+  "1st_defense_battalion": {
+   "root": "1st_defense_battalion",
+   "chain": []
+  },
+  "1st_florida": {
+   "root": "1st_florida",
+   "chain": []
+  },
+  "1st_grenadier_regiment": {
+   "root": "1st_grenadier_regiment",
+   "chain": []
+  },
+  "1st_gurkha_rifles": {
+   "root": "1st_gurkha_rifles",
+   "chain": []
+  },
+  "1st_infantry_regiment": {
+   "root": "1st_infantry_regiment",
+   "chain": []
+  },
+  "1st_london_brigade": {
+   "root": "1st_london_brigade",
+   "chain": []
+  },
+  "1st_marines": {
+   "root": "1st_marines",
+   "chain": []
+  },
+  "1st_rifles": {
+   "root": "1st_rifles",
+   "chain": []
+  },
+  "1st_san_marco": {
+   "root": "1st_san_marco",
+   "chain": []
+  },
+  "1st_signal_regiment": {
+   "root": "1st_signal_regiment",
+   "chain": []
+  },
+  "1st_taipei_regiment": {
+   "root": "1st_taipei_regiment",
+   "chain": []
+  },
+  "1st_texas_infantry": {
+   "root": "1st_texas_infantry",
+   "chain": []
+  },
+  "1st_yokosuka": {
+   "root": "1st_yokosuka",
+   "chain": []
+  },
+  "204th_guards": {
+   "root": "204th_guards",
+   "chain": []
+  },
+  "20_panzergrenadier": {
+   "root": "20_panzergrenadier",
+   "chain": []
+  },
+  "20th_infantry_regiment": {
+   "root": "20th_infantry_regiment",
+   "chain": []
+  },
+  "211th_tokyo": {
+   "root": "211th_tokyo",
+   "chain": []
+  },
+  "214th_amur": {
+   "root": "214th_amur",
+   "chain": []
+  },
+  "216th_guards_vet": {
+   "root": "216th_guards_vet",
+   "chain": []
+  },
+  "220th_rifles": {
+   "root": "220th_rifles",
+   "chain": []
+  },
+  "222nd_guard_rifles": {
+   "root": "222nd_guard_rifles",
+   "chain": []
+  },
+  "22_infantry_regiment": {
+   "root": "22_infantry_regiment",
+   "chain": []
+  },
+  "22nd_guards_brigade_vet": {
+   "root": "22nd_guards_brigade_vet",
+   "chain": []
+  },
+  "22nd_marines_vet": {
+   "root": "22nd_marines_vet",
+   "chain": []
+  },
+  "22nd_pioneers": {
+   "root": "22nd_pioneers",
+   "chain": []
+  },
+  "238th_regiment": {
+   "root": "238th_regiment",
+   "chain": []
+  },
+  "24th_cavalry_regiment": {
+   "root": "24th_cavalry_regiment",
+   "chain": []
+  },
+  "24th_uan": {
+   "root": "24th_uan",
+   "chain": []
+  },
+  "252nd_rifles_vet": {
+   "root": "252nd_rifles_vet",
+   "chain": []
+  },
+  "25_marines": {
+   "root": "25_marines",
+   "chain": []
+  },
+  "25_panzergrenadier": {
+   "root": "25_panzergrenadier",
+   "chain": []
+  },
+  "25_pounder": {
+   "root": "25_pounder",
+   "chain": []
+  },
+  "25_pounder_mk_i": {
+   "root": "25_pounder_mk_i",
+   "chain": []
+  },
+  "25th_infantry_regiment": {
+   "root": "25th_infantry_regiment",
+   "chain": []
+  },
+  "266th_guard_rifles_vet": {
+   "root": "266th_guard_rifles_vet",
+   "chain": []
+  },
+  "269th_rifles_vet": {
+   "root": "269th_rifles_vet",
+   "chain": []
+  },
+  "26_engineer_regiment": {
+   "root": "26_engineer_regiment",
+   "chain": []
+  },
+  "26th_infantry_regiment": {
+   "root": "26th_infantry_regiment",
+   "chain": []
+  },
+  "272nd_guards": {
+   "root": "272nd_guards",
+   "chain": []
+  },
+  "27_fsiliers": {
+   "root": "27_fsiliers",
+   "chain": []
+  },
+  "27e_dia": {
+   "root": "27e_dia",
+   "chain": []
+  },
+  "27th_mg_battalion": {
+   "root": "27th_mg_battalion",
+   "chain": []
+  },
+  "289th_gatchina": {
+   "root": "289th_gatchina",
+   "chain": []
+  },
+  "28_jger_regiment": {
+   "root": "28_jger_regiment",
+   "chain": []
+  },
+  "28cm_coastal_howitzer": {
+   "root": "28cm_coastal_howitzer",
+   "chain": []
+  },
+  "28th_infantry_regiment": {
+   "root": "28th_infantry_regiment",
+   "chain": []
+  },
+  "2_marine_division": {
+   "root": "2_marine_division",
+   "chain": []
+  },
+  "2_pounder": {
+   "root": "2_pounder",
+   "chain": []
+  },
+  "2e_brigade": {
+   "root": "2e_brigade",
+   "chain": []
+  },
+  "2e_rima": {
+   "root": "2e_rima",
+   "chain": []
+  },
+  "2e_rmt": {
+   "root": "2e_rmt",
+   "chain": []
+  },
+  "2e_zouaves": {
+   "root": "2e_zouaves",
+   "chain": []
+  },
+  "2nd_alpini_regiment": {
+   "root": "2nd_alpini_regiment",
+   "chain": []
+  },
+  "2nd_california": {
+   "root": "2nd_california",
+   "chain": []
+  },
+  "2nd_infantry_regiment": {
+   "root": "2nd_infantry_regiment",
+   "chain": []
+  },
+  "2nd_marines_battalion": {
+   "root": "2nd_marines_battalion",
+   "chain": []
+  },
+  "2nd_michigan": {
+   "root": "2nd_michigan",
+   "chain": []
+  },
+  "2nd_para_c": {
+   "root": "2nd_para_c",
+   "chain": []
+  },
+  "2nd_parachute": {
+   "root": "2nd_parachute",
+   "chain": []
+  },
+  "2nd_raiding_brigade": {
+   "root": "2nd_raiding_brigade",
+   "chain": []
+  },
+  "2nd_rifles": {
+   "root": "2nd_rifles",
+   "chain": []
+  },
+  "2nd_west_africa": {
+   "root": "2nd_west_africa",
+   "chain": []
+  },
+  "304_panzergrenadier": {
+   "root": "304_panzergrenadier",
+   "chain": []
+  },
+  "306th_regiment": {
+   "root": "306th_regiment",
+   "chain": []
+  },
+  "30_infantry_regiment": {
+   "root": "30_infantry_regiment",
+   "chain": []
+  },
+  "30th_regiment": {
+   "root": "30th_regiment",
+   "chain": []
+  },
+  "312th_novgorod": {
+   "root": "312th_novgorod",
+   "chain": []
+  },
+  "31e_algriens": {
+   "root": "31e_algriens",
+   "chain": []
+  },
+  "321st_rifle_regiment": {
+   "root": "321st_rifle_regiment",
+   "chain": []
+  },
+  "327th_pathfinders_vet": {
+   "root": "327th_pathfinders_vet",
+   "chain": []
+  },
+  "329th_engineer_battalion": {
+   "root": "329th_engineer_battalion",
+   "chain": []
+  },
+  "32nd_infantry_regiment": {
+   "root": "32nd_infantry_regiment",
+   "chain": []
+  },
+  "332nd_engineer_regiment": {
+   "root": "332nd_engineer_regiment",
+   "chain": []
+  },
+  "334th_mountain_rifles": {
+   "root": "334th_mountain_rifles",
+   "chain": []
+  },
+  "336th_guards_naval": {
+   "root": "336th_guards_naval",
+   "chain": []
+  },
+  "33_panzergrenadier": {
+   "root": "33_panzergrenadier",
+   "chain": []
+  },
+  "33rd_livorno_regiment": {
+   "root": "33rd_livorno_regiment",
+   "chain": []
+  },
+  "33rd_recon": {
+   "root": "33rd_recon",
+   "chain": []
+  },
+  "342_fsiliers": {
+   "root": "342_fsiliers",
+   "chain": []
+  },
+  "34th_guards": {
+   "root": "34th_guards",
+   "chain": []
+  },
+  "34th_infantry_regiment": {
+   "root": "34th_infantry_regiment",
+   "chain": []
+  },
+  "35_grenadier_vet": {
+   "root": "35_grenadier_vet",
+   "chain": []
+  },
+  "35th_infantry_regiment": {
+   "root": "35th_infantry_regiment",
+   "chain": []
+  },
+  "35th_mountain_rifles": {
+   "root": "35th_mountain_rifles",
+   "chain": []
+  },
+  "35th_rifle_regiment": {
+   "root": "35th_rifle_regiment",
+   "chain": []
+  },
+  "361_afrika_regiment": {
+   "root": "361_afrika_regiment",
+   "chain": []
+  },
+  "36_kradschtzen": {
+   "root": "36_kradschtzen",
+   "chain": []
+  },
+  "36th_cavalry": {
+   "root": "36th_cavalry",
+   "chain": []
+  },
+  "37_mm_antiaircraft_gun": {
+   "root": "37_mm_antiaircraft_gun",
+   "chain": []
+  },
+  "37mm_bofors_gun": {
+   "root": "37mm_bofors_gun",
+   "chain": []
+  },
+  "37mm_m1_aa_gun": {
+   "root": "37mm_m1_aa_gun",
+   "chain": []
+  },
+  "388th_independent": {
+   "root": "388th_independent",
+   "chain": []
+  },
+  "38th_guard_rifles": {
+   "root": "38th_guard_rifles",
+   "chain": []
+  },
+  "38th_independent": {
+   "root": "38th_independent",
+   "chain": []
+  },
+  "392nd_rifles_vet": {
+   "root": "392nd_rifles_vet",
+   "chain": []
+  },
+  "394th_infantry_regiment": {
+   "root": "394th_infantry_regiment",
+   "chain": []
+  },
+  "39_panzergrenadier": {
+   "root": "39_panzergrenadier",
+   "chain": []
+  },
+  "39th_bologna_regiment": {
+   "root": "39th_bologna_regiment",
+   "chain": []
+  },
+  "39th_rifle_regiment": {
+   "root": "39th_rifle_regiment",
+   "chain": []
+  },
+  "3_7_antiair_gun": {
+   "root": "3_7_antiair_gun",
+   "chain": []
+  },
+  "3_7_inch_mountain_howitzer": {
+   "root": "3_7_inch_mountain_howitzer",
+   "chain": []
+  },
+  "3_7cm_flak_37": {
+   "root": "3_7cm_flak_37",
+   "chain": []
+  },
+  "3_fallschirmjger": {
+   "root": "3_fallschirmjger",
+   "chain": []
+  },
+  "3_panzergrenadier": {
+   "root": "3_panzergrenadier",
+   "chain": []
+  },
+  "3inch_m5": {
+   "root": "3inch_m5",
+   "chain": []
+  },
+  "3rd_alpini_regiment": {
+   "root": "3rd_alpini_regiment",
+   "chain": []
+  },
+  "3rd_canadian_division": {
+   "root": "3rd_canadian_division",
+   "chain": []
+  },
+  "3rd_carpathian": {
+   "root": "3rd_carpathian",
+   "chain": []
+  },
+  "3rd_guards_regiment": {
+   "root": "3rd_guards_regiment",
+   "chain": []
+  },
+  "3rd_kure_snlf": {
+   "root": "3rd_kure_snlf",
+   "chain": []
+  },
+  "3rd_maizuru_snlf": {
+   "root": "3rd_maizuru_snlf",
+   "chain": []
+  },
+  "3rd_marine_regiment": {
+   "root": "3rd_marine_regiment",
+   "chain": []
+  },
+  "3rd_mixed_regiment": {
+   "root": "3rd_mixed_regiment",
+   "chain": []
+  },
+  "3rd_morskoi_pekhoty": {
+   "root": "3rd_morskoi_pekhoty",
+   "chain": []
+  },
+  "3rd_yokosuka": {
+   "root": "3rd_yokosuka",
+   "chain": []
+  },
+  "40_panzergrenadier": {
+   "root": "40_panzergrenadier",
+   "chain": []
+  },
+  "40_royal_marine": {
+   "root": "40_royal_marine",
+   "chain": []
+  },
+  "40th_cavalry_regiment": {
+   "root": "40th_cavalry_regiment",
+   "chain": []
+  },
+  "414th_rifles": {
+   "root": "414th_rifles",
+   "chain": []
+  },
+  "41st_bicycle_regiment": {
+   "root": "41st_bicycle_regiment",
+   "chain": []
+  },
+  "41st_infantry_regiment": {
+   "root": "41st_infantry_regiment",
+   "chain": []
+  },
+  "42nd_rifles": {
+   "root": "42nd_rifles",
+   "chain": []
+  },
+  "432_infantry_regiment": {
+   "root": "432_infantry_regiment",
+   "chain": []
+  },
+  "43_infantry_regiment": {
+   "root": "43_infantry_regiment",
+   "chain": []
+  },
+  "43e_rgiment_motoris": {
+   "root": "43e_rgiment_motoris",
+   "chain": []
+  },
+  "442nd_infantry_regiment": {
+   "root": "442nd_infantry_regiment",
+   "chain": []
+  },
+  "44th_silesia": {
+   "root": "44th_silesia",
+   "chain": []
+  },
+  "456th_rifle_regiment": {
+   "root": "456th_rifle_regiment",
+   "chain": []
+  },
+  "45_mm_antitank_gun": {
+   "root": "45_mm_antitank_gun",
+   "chain": []
+  },
+  "461st_rifles": {
+   "root": "461st_rifles",
+   "chain": []
+  },
+  "463rd_battalion": {
+   "root": "463rd_battalion",
+   "chain": []
+  },
+  "46th_indian_brigade": {
+   "root": "46th_indian_brigade",
+   "chain": []
+  },
+  "47th_infantry_regiment_vet": {
+   "root": "47th_infantry_regiment_vet",
+   "chain": []
+  },
+  "48e_rgiment_dinfanterie": {
+   "root": "48e_rgiment_dinfanterie",
+   "chain": []
+  },
+  "48th_armored_infantry": {
+   "root": "48th_armored_infantry",
+   "chain": []
+  },
+  "49th_infantry_regiment": {
+   "root": "49th_infantry_regiment",
+   "chain": []
+  },
+  "49th_karachev": {
+   "root": "49th_karachev",
+   "chain": []
+  },
+  "4_fallschirmjger": {
+   "root": "4_fallschirmjger",
+   "chain": []
+  },
+  "4_pioneer_battalion": {
+   "root": "4_pioneer_battalion",
+   "chain": []
+  },
+  "4e_brigade": {
+   "root": "4e_brigade",
+   "chain": []
+  },
+  "4th_alabama": {
+   "root": "4th_alabama",
+   "chain": []
+  },
+  "4th_alpini_regiment": {
+   "root": "4th_alpini_regiment",
+   "chain": []
+  },
+  "4th_brigade_nz": {
+   "root": "4th_brigade_nz",
+   "chain": []
+  },
+  "4th_guards_rifles": {
+   "root": "4th_guards_rifles",
+   "chain": []
+  },
+  "4th_kuban_cossacks": {
+   "root": "4th_kuban_cossacks",
+   "chain": []
+  },
+  "4th_marines": {
+   "root": "4th_marines",
+   "chain": []
+  },
+  "4tp": {
+   "root": "4tp",
+   "chain": []
+  },
+  "503rd_motors": {
+   "root": "503rd_motors",
+   "chain": []
+  },
+  "506th_airborne": {
+   "root": "506th_airborne",
+   "chain": []
+  },
+  "507th_pir": {
+   "root": "507th_pir",
+   "chain": []
+  },
+  "50_infantry_regiment_vet": {
+   "root": "50_infantry_regiment_vet",
+   "chain": []
+  },
+  "511th_airborne": {
+   "root": "511th_airborne",
+   "chain": []
+  },
+  "511th_regiment_vet": {
+   "root": "511th_regiment_vet",
+   "chain": []
+  },
+  "51e_rgiment": {
+   "root": "51e_rgiment",
+   "chain": []
+  },
+  "51st_recon": {
+   "root": "51st_recon",
+   "chain": []
+  },
+  "51st_rifle_brigade": {
+   "root": "51st_rifle_brigade",
+   "chain": []
+  },
+  "52k": {
+   "root": "52k",
+   "chain": []
+  },
+  "54th_infantry_regiment": {
+   "root": "54th_infantry_regiment",
+   "chain": []
+  },
+  "554th_rifle_regiment": {
+   "root": "554th_rifle_regiment",
+   "chain": []
+  },
+  "55th_rifles": {
+   "root": "55th_rifles",
+   "chain": []
+  },
+  "56_jger_regiment": {
+   "root": "56_jger_regiment",
+   "chain": []
+  },
+  "56th_recon": {
+   "root": "56th_recon",
+   "chain": []
+  },
+  "573rd_rifles": {
+   "root": "573rd_rifles",
+   "chain": []
+  },
+  "57th_rifles": {
+   "root": "57th_rifles",
+   "chain": []
+  },
+  "58th_infantry_regiment": {
+   "root": "58th_infantry_regiment",
+   "chain": []
+  },
+  "593rd_jasco": {
+   "root": "593rd_jasco",
+   "chain": []
+  },
+  "59_panzergrenadier": {
+   "root": "59_panzergrenadier",
+   "chain": []
+  },
+  "5_panzergrenadier": {
+   "root": "5_panzergrenadier",
+   "chain": []
+  },
+  "5e_chasseurs": {
+   "root": "5e_chasseurs",
+   "chain": []
+  },
+  "5e_cuirassiers": {
+   "root": "5e_cuirassiers",
+   "chain": []
+  },
+  "5th_bersaglieri": {
+   "root": "5th_bersaglieri",
+   "chain": []
+  },
+  "5th_brigade": {
+   "root": "5th_brigade",
+   "chain": []
+  },
+  "5th_infantry_regiment": {
+   "root": "5th_infantry_regiment",
+   "chain": []
+  },
+  "5th_legions_regiment": {
+   "root": "5th_legions_regiment",
+   "chain": []
+  },
+  "5th_medical_battalion": {
+   "root": "5th_medical_battalion",
+   "chain": []
+  },
+  "5th_parachute_brigade": {
+   "root": "5th_parachute_brigade",
+   "chain": []
+  },
+  "5th_rangers": {
+   "root": "5th_rangers",
+   "chain": []
+  },
+  "5th_regiment": {
+   "root": "5th_regiment",
+   "chain": []
+  },
+  "5th_sasebo_snlf": {
+   "root": "5th_sasebo_snlf",
+   "chain": []
+  },
+  "5th_wilno_brigade": {
+   "root": "5th_wilno_brigade",
+   "chain": []
+  },
+  "60th_cavalry_regiment": {
+   "root": "60th_cavalry_regiment",
+   "chain": []
+  },
+  "60th_infantry_regiment": {
+   "root": "60th_infantry_regiment",
+   "chain": []
+  },
+  "61st_infantry_regiment": {
+   "root": "61st_infantry_regiment",
+   "chain": []
+  },
+  "61st_kirkenes": {
+   "root": "61st_kirkenes",
+   "chain": []
+  },
+  "62_infantry_regiment": {
+   "root": "62_infantry_regiment",
+   "chain": []
+  },
+  "62nd_armored_infantry": {
+   "root": "62nd_armored_infantry",
+   "chain": []
+  },
+  "641st_rifles_vet": {
+   "root": "641st_rifles_vet",
+   "chain": []
+  },
+  "64_panzergrenadier_vet": {
+   "root": "64_panzergrenadier_vet",
+   "chain": []
+  },
+  "654th_rifles": {
+   "root": "654th_rifles",
+   "chain": []
+  },
+  "66th_independent": {
+   "root": "66th_independent",
+   "chain": []
+  },
+  "676th_regiment": {
+   "root": "676th_regiment",
+   "chain": []
+  },
+  "67th_baranovichi": {
+   "root": "67th_baranovichi",
+   "chain": []
+  },
+  "6_pounder": {
+   "root": "6_pounder",
+   "chain": []
+  },
+  "6th_airborne": {
+   "root": "6th_airborne",
+   "chain": []
+  },
+  "6th_airlanding_brigade": {
+   "root": "6th_airlanding_brigade",
+   "chain": []
+  },
+  "6th_alpini_regiment": {
+   "root": "6th_alpini_regiment",
+   "chain": []
+  },
+  "6th_brigade_nz_vet": {
+   "root": "6th_brigade_nz_vet",
+   "chain": []
+  },
+  "6th_infantry_brigade": {
+   "root": "6th_infantry_brigade",
+   "chain": []
+  },
+  "6th_infantry_regiment": {
+   "root": "6th_infantry_regiment",
+   "chain": []
+  },
+  "6th_marine_regiment": {
+   "root": "6th_marine_regiment",
+   "chain": []
+  },
+  "6th_motor_rifles": {
+   "root": "6th_motor_rifles",
+   "chain": []
+  },
+  "6th_naval_brigade": {
+   "root": "6th_naval_brigade",
+   "chain": []
+  },
+  "7075_aluminium": {
+   "root": "imperial_research",
+   "chain": [
+    "advanced_imperial_rd",
+    "expanded_imperial_rd",
+    "imperial_research"
+   ]
+  },
+  "70th_brigade": {
+   "root": "70th_brigade",
+   "chain": []
+  },
+  "71st_zhytomyr": {
+   "root": "71st_zhytomyr",
+   "chain": []
+  },
+  "738_jger_regiment": {
+   "root": "738_jger_regiment",
+   "chain": []
+  },
+  "73e_rgiment_dinfanterie": {
+   "root": "73e_rgiment_dinfanterie",
+   "chain": []
+  },
+  "73rd_infantry_regiment": {
+   "root": "73rd_infantry_regiment",
+   "chain": []
+  },
+  "740th_rifle_regiment": {
+   "root": "740th_rifle_regiment",
+   "chain": []
+  },
+  "74_panzergrenadier": {
+   "root": "74_panzergrenadier",
+   "chain": []
+  },
+  "74th_silesian_regiment": {
+   "root": "74th_silesian_regiment",
+   "chain": []
+  },
+  "756th_regiment": {
+   "root": "756th_regiment",
+   "chain": []
+  },
+  "75mm_field_artillery": {
+   "root": "75mm_field_artillery",
+   "chain": []
+  },
+  "75mm_mountain_gun": {
+   "root": "75mm_mountain_gun",
+   "chain": []
+  },
+  "75mm_pack_howitzer": {
+   "root": "75mm_pack_howitzer",
+   "chain": []
+  },
+  "75th_rangers": {
+   "root": "75th_rangers",
+   "chain": []
+  },
+  "75th_rifle_regiment": {
+   "root": "75th_rifle_regiment",
+   "chain": []
+  },
+  "76_mm_howitzer_1939": {
+   "root": "76_mm_howitzer_1939",
+   "chain": []
+  },
+  "76th_napoli": {
+   "root": "76th_napoli",
+   "chain": []
+  },
+  "77th_guards": {
+   "root": "77th_guards",
+   "chain": []
+  },
+  "77th_regiment": {
+   "root": "77th_regiment",
+   "chain": []
+  },
+  "78th_steel_regiment": {
+   "root": "78th_steel_regiment",
+   "chain": []
+  },
+  "78th_yongsan": {
+   "root": "78th_yongsan",
+   "chain": []
+  },
+  "79th_infantry_regiment": {
+   "root": "79th_infantry_regiment",
+   "chain": []
+  },
+  "7_schtzen_vet": {
+   "root": "7_schtzen_vet",
+   "chain": []
+  },
+  "7th_alpini_regiment": {
+   "root": "7th_alpini_regiment",
+   "chain": []
+  },
+  "7th_brigade_vet": {
+   "root": "7th_brigade_vet",
+   "chain": []
+  },
+  "7th_recon": {
+   "root": "7th_recon",
+   "chain": []
+  },
+  "7th_regiment": {
+   "root": "7th_regiment",
+   "chain": []
+  },
+  "7th_scottish_borderers": {
+   "root": "7th_scottish_borderers",
+   "chain": []
+  },
+  "7tp": {
+   "root": "7tp",
+   "chain": []
+  },
+  "80th_pasubio": {
+   "root": "80th_pasubio",
+   "chain": []
+  },
+  "81_infantry_regiment": {
+   "root": "81_infantry_regiment",
+   "chain": []
+  },
+  "83rd_naval_brigade": {
+   "root": "83rd_naval_brigade",
+   "chain": []
+  },
+  "845th_rifles": {
+   "root": "845th_rifles",
+   "chain": []
+  },
+  "84th_infantry_regiment": {
+   "root": "84th_infantry_regiment",
+   "chain": []
+  },
+  "85_pioneer_company": {
+   "root": "85_pioneer_company",
+   "chain": []
+  },
+  "85mm_d44_field_gun": {
+   "root": "85mm_d44_field_gun",
+   "chain": []
+  },
+  "866th_rifles": {
+   "root": "866th_rifles",
+   "chain": []
+  },
+  "87_grenadier": {
+   "root": "87_grenadier",
+   "chain": []
+  },
+  "88_mm_flak": {
+   "root": "88_mm_flak",
+   "chain": []
+  },
+  "89th_infantry_regiment": {
+   "root": "89th_infantry_regiment",
+   "chain": []
+  },
+  "8_fallschirmjger": {
+   "root": "8_fallschirmjger",
+   "chain": []
+  },
+  "8e_marocains": {
+   "root": "8e_marocains",
+   "chain": []
+  },
+  "8th_cavalry_regiment": {
+   "root": "8th_cavalry_regiment",
+   "chain": []
+  },
+  "8th_marines": {
+   "root": "8th_marines",
+   "chain": []
+  },
+  "909th_roslavl": {
+   "root": "909th_roslavl",
+   "chain": []
+  },
+  "91st_astrakhan": {
+   "root": "91st_astrakhan",
+   "chain": []
+  },
+  "92_infantry_regiment": {
+   "root": "92_infantry_regiment",
+   "chain": []
+  },
+  "92nd_naval_brigade": {
+   "root": "92nd_naval_brigade",
+   "chain": []
+  },
+  "93rd_messina": {
+   "root": "93rd_messina",
+   "chain": []
+  },
+  "957_volksgrenadier": {
+   "root": "957_volksgrenadier",
+   "chain": []
+  },
+  "95th_rifle_regiment": {
+   "root": "95th_rifle_regiment",
+   "chain": []
+  },
+  "96_infantry_regiment": {
+   "root": "96_infantry_regiment",
+   "chain": []
+  },
+  "97th_rifles": {
+   "root": "97th_rifles",
+   "chain": []
+  },
+  "980_volksgrenadier": {
+   "root": "980_volksgrenadier",
+   "chain": []
+  },
+  "989_infantry_regiment": {
+   "root": "989_infantry_regiment",
+   "chain": []
+  },
+  "99th_infantry_battalion": {
+   "root": "99th_infantry_battalion",
+   "chain": []
+  },
+  "99th_kholm": {
+   "root": "99th_kholm",
+   "chain": []
+  },
+  "9_2_coastal_gun": {
+   "root": "9_2_coastal_gun",
+   "chain": []
+  },
+  "9th_bersaglieri": {
+   "root": "9th_bersaglieri",
+   "chain": []
+  },
+  "9th_guards_regiment": {
+   "root": "9th_guards_regiment",
+   "chain": []
+  },
+  "a20_havoc": {
+   "root": "a20_havoc",
+   "chain": []
+  },
+  "a20b": {
+   "root": "a20b",
+   "chain": []
+  },
+  "a24_banshee": {
+   "root": "a24_banshee",
+   "chain": []
+  },
+  "a26_invader": {
+   "root": "a26_invader",
+   "chain": []
+  },
+  "a34_comet": {
+   "root": "a34_comet",
+   "chain": []
+  },
+  "a36_apache": {
+   "root": "a36_apache",
+   "chain": []
+  },
+  "a5m4_claude": {
+   "root": "a5m4_claude",
+   "chain": []
+  },
+  "a6m221_zero": {
+   "root": "a6m221_zero",
+   "chain": []
+  },
+  "a6m2_zero": {
+   "root": "a6m2_zero",
+   "chain": []
+  },
+  "a6m3_zeke": {
+   "root": "a6m3_zeke",
+   "chain": []
+  },
+  "a_bridge_too_far": {
+   "root": "a_bridge_too_far",
+   "chain": []
+  },
+  "a_few_good_men": {
+   "root": "a_few_good_men",
+   "chain": []
+  },
+  "aa_barrage": {
+   "root": "aa_barrage",
+   "chain": []
+  },
+  "ace_of_spades_vet": {
+   "root": "ace_of_spades_vet",
+   "chain": []
+  },
+  "act_on_the_intel": {
+   "root": "act_on_the_intel",
+   "chain": []
+  },
+  "active_sonar": {
+   "root": "active_sonar",
+   "chain": []
+  },
+  "admiral_yamamoto": {
+   "root": "admiral_yamamoto",
+   "chain": []
+  },
+  "advanced_imperial_rd": {
+   "root": "imperial_research",
+   "chain": [
+    "expanded_imperial_rd",
+    "imperial_research"
+   ]
+  },
+  "advanced_reich_rd": {
+   "root": "reich_research",
+   "chain": [
+    "expanded_reich_rd",
+    "reich_research"
+   ]
+  },
+  "advanced_royal_research": {
+   "root": "royal_research",
+   "chain": [
+    "expanded_royal_research",
+    "royal_research"
+   ]
+  },
+  "advanced_soviet_research": {
+   "root": "soviet_military_research",
+   "chain": [
+    "expanded_soviet_research",
+    "soviet_military_research"
+   ]
+  },
+  "advanced_us_research": {
+   "root": "us_military_research",
+   "chain": [
+    "expanded_us_research",
+    "us_military_research"
+   ]
+  },
+  "aerial_reconnaissance": {
+   "root": "aerial_reconnaissance",
+   "chain": []
+  },
+  "aerosani": {
+   "root": "soviet_military_research",
+   "chain": [
+    "soviet_military_research"
+   ]
+  },
+  "afrika_korps": {
+   "root": "afrika_korps",
+   "chain": []
+  },
+  "against_the_odds": {
+   "root": "against_the_odds",
+   "chain": []
+  },
+  "agency_africa": {
+   "root": "agency_africa",
+   "chain": []
+  },
+  "aichi_d3a1": {
+   "root": "aichi_d3a1",
+   "chain": []
+  },
+  "aichi_d3a2": {
+   "root": "aichi_d3a2",
+   "chain": []
+  },
+  "aid_to_the_front": {
+   "root": "aid_to_the_front",
+   "chain": []
+  },
+  "air_blitz": {
+   "root": "air_blitz",
+   "chain": []
+  },
+  "air_corps_ferrying": {
+   "root": "air_corps_ferrying",
+   "chain": []
+  },
+  "air_cover": {
+   "root": "air_cover",
+   "chain": []
+  },
+  "air_defense": {
+   "root": "air_defense",
+   "chain": []
+  },
+  "air_escort": {
+   "root": "air_escort",
+   "chain": []
+  },
+  "air_land_sea": {
+   "root": "air_land_sea",
+   "chain": []
+  },
+  "air_power": {
+   "root": "air_power",
+   "chain": []
+  },
+  "air_strips": {
+   "root": "air_strips",
+   "chain": []
+  },
+  "air_superiority": {
+   "root": "air_superiority",
+   "chain": []
+  },
+  "air_support": {
+   "root": "aunt_frieda",
+   "chain": [
+    "tank_maneuver",
+    "aunt_frieda"
+   ]
+  },
+  "airdrop": {
+   "root": "airdrop",
+   "chain": []
+  },
+  "airstrike": {
+   "root": "airstrike",
+   "chain": []
+  },
+  "akita_regiment": {
+   "root": "akita_regiment",
+   "chain": []
+  },
+  "albacore_mk_i": {
+   "root": "albacore_mk_i",
+   "chain": []
+  },
+  "allied_research_effort": {
+   "root": "allied_research_effort",
+   "chain": []
+  },
+  "alpenfestung": {
+   "root": "alpenfestung",
+   "chain": []
+  },
+  "america_at_war": {
+   "root": "america_at_war",
+   "chain": []
+  },
+  "amphibious_assault": {
+   "root": "amphibious_assault",
+   "chain": []
+  },
+  "ancestral_call": {
+   "root": "ancestral_call",
+   "chain": []
+  },
+  "ancient_empire": {
+   "root": "ancient_empire",
+   "chain": []
+  },
+  "anders_army": {
+   "root": "anders_army",
+   "chain": []
+  },
+  "annihilation": {
+   "root": "annihilation",
+   "chain": []
+  },
+  "arado_ar_196": {
+   "root": "arado_ar_196",
+   "chain": []
+  },
+  "arctic_convoy": {
+   "root": "arctic_convoy",
+   "chain": []
+  },
+  "area_bombardment": {
+   "root": "area_bombardment",
+   "chain": []
+  },
+  "argyllshire_highlanders": {
+   "root": "argyllshire_highlanders",
+   "chain": []
+  },
+  "armaments": {
+   "root": "escort_group",
+   "chain": [
+    "escort_group"
+   ]
+  },
+  "arming_the_resistance": {
+   "root": "arming_the_resistance",
+   "chain": []
+  },
+  "asw_patrol": {
+   "root": "asw_patrol",
+   "chain": []
+  },
+  "at_all_cost": {
+   "root": "at_all_cost",
+   "chain": []
+  },
+  "atlantic_command": {
+   "root": "atlantic_command",
+   "chain": []
+  },
+  "atlantic_convoy": {
+   "root": "atlantic_convoy",
+   "chain": []
+  },
+  "ats": {
+   "root": "ats",
+   "chain": []
+  },
+  "attack_in_the_colonies": {
+   "root": "attack_in_the_colonies",
+   "chain": []
+  },
+  "attrition": {
+   "root": "attrition",
+   "chain": []
+  },
+  "audacity": {
+   "root": "audacity",
+   "chain": []
+  },
+  "aunt_frieda": {
+   "root": "aunt_frieda",
+   "chain": []
+  },
+  "avro_anson": {
+   "root": "avro_anson",
+   "chain": []
+  },
+  "awoken_giant": {
+   "root": "awoken_giant",
+   "chain": []
+  },
+  "b17_flying_fortress": {
+   "root": "b17_flying_fortress",
+   "chain": []
+  },
+  "b17f": {
+   "root": "b17f",
+   "chain": []
+  },
+  "b24_liberator": {
+   "root": "b24_liberator",
+   "chain": []
+  },
+  "b24d": {
+   "root": "production_order",
+   "chain": [
+    "production_order"
+   ]
+  },
+  "b24j": {
+   "root": "production_order",
+   "chain": [
+    "production_order"
+   ]
+  },
+  "b25_h": {
+   "root": "b25_h",
+   "chain": []
+  },
+  "b25_mitchell": {
+   "root": "b25_mitchell",
+   "chain": []
+  },
+  "b26_groupe_bretagne": {
+   "root": "b26_groupe_bretagne",
+   "chain": []
+  },
+  "b26_marauder": {
+   "root": "b26_marauder",
+   "chain": []
+  },
+  "b29_superfortress": {
+   "root": "b29_superfortress",
+   "chain": []
+  },
+  "b4_203mm_howitzer": {
+   "root": "b4_203mm_howitzer",
+   "chain": []
+  },
+  "b5n_kate": {
+   "root": "b5n_kate",
+   "chain": []
+  },
+  "b6n_tenzan": {
+   "root": "b6n_tenzan",
+   "chain": []
+  },
+  "b7a2_ryusei": {
+   "root": "b7a2_ryusei",
+   "chain": []
+  },
+  "baker_street_irregulars": {
+   "root": "baker_street_irregulars",
+   "chain": []
+  },
+  "balloon_bombs": {
+   "root": "imperial_research",
+   "chain": [
+    "imperial_research"
+   ]
+  },
+  "baltimore_mk_iii": {
+   "root": "baltimore_mk_iii",
+   "chain": []
+  },
+  "baluch_regiment": {
+   "root": "baluch_regiment",
+   "chain": []
+  },
+  "banzai": {
+   "root": "banzai",
+   "chain": []
+  },
+  "barracuda": {
+   "root": "barracuda",
+   "chain": []
+  },
+  "barrage": {
+   "root": "barrage",
+   "chain": []
+  },
+  "battery": {
+   "root": "battery",
+   "chain": []
+  },
+  "battle_mk_i_pl": {
+   "root": "battle_mk_i_pl",
+   "chain": []
+  },
+  "battle_valor": {
+   "root": "battle_valor",
+   "chain": []
+  },
+  "beaufighter_tf_mk_x": {
+   "root": "beaufighter_tf_mk_x",
+   "chain": []
+  },
+  "beaufighter_vi_f": {
+   "root": "beaufighter_vi_f",
+   "chain": []
+  },
+  "bergmann_battalion": {
+   "root": "bergmann_battalion",
+   "chain": []
+  },
+  "beriev_be4": {
+   "root": "beriev_be4",
+   "chain": []
+  },
+  "betasom": {
+   "root": "betasom",
+   "chain": []
+  },
+  "bf_109e7_trop": {
+   "root": "bf_109e7_trop",
+   "chain": []
+  },
+  "bf_110_c_zerstrer": {
+   "root": "bf_110_c_zerstrer",
+   "chain": []
+  },
+  "big_red_one": {
+   "root": "big_red_one",
+   "chain": []
+  },
+  "bl_4_5_medium_gun": {
+   "root": "bl_4_5_medium_gun",
+   "chain": []
+  },
+  "black_prince": {
+   "root": "black_prince",
+   "chain": []
+  },
+  "black_watch": {
+   "root": "black_watch",
+   "chain": []
+  },
+  "blackburn_skua_mk_ii": {
+   "root": "blackburn_skua_mk_ii",
+   "chain": []
+  },
+  "blackout": {
+   "root": "blackout",
+   "chain": []
+  },
+  "blade_of_the_samurai": {
+   "root": "blade_of_the_samurai",
+   "chain": []
+  },
+  "blast": {
+   "root": "3rd_morskoi_pekhoty",
+   "chain": [
+    "3rd_morskoi_pekhoty"
+   ]
+  },
+  "blenheim_mk_i": {
+   "root": "blenheim_mk_i",
+   "chain": []
+  },
+  "blenheim_mk_iv": {
+   "root": "blenheim_mk_iv",
+   "chain": []
+  },
+  "bletchley_park": {
+   "root": "royal_research",
+   "chain": [
+    "advanced_royal_research",
+    "expanded_royal_research",
+    "royal_research"
+   ]
+  },
+  "blitz_doctrine": {
+   "root": "blitz_doctrine",
+   "chain": []
+  },
+  "blitzkrieg": {
+   "root": "blitzkrieg",
+   "chain": []
+  },
+  "bloch_mb_152": {
+   "root": "bloch_mb_152",
+   "chain": []
+  },
+  "blockade": {
+   "root": "blockade",
+   "chain": []
+  },
+  "blohm_voss_bv_138": {
+   "root": "blohm_voss_bv_138",
+   "chain": []
+  },
+  "blood_red_sky": {
+   "root": "blood_red_sky",
+   "chain": []
+  },
+  "bloody_eleventh": {
+   "root": "bloody_eleventh",
+   "chain": []
+  },
+  "bloody_sickle": {
+   "root": "bloody_sickle",
+   "chain": []
+  },
+  "blue_and_gray": {
+   "root": "blue_and_gray",
+   "chain": []
+  },
+  "blue_legion": {
+   "root": "blue_legion",
+   "chain": []
+  },
+  "blue_sky": {
+   "root": "blue_sky",
+   "chain": []
+  },
+  "bm13n_us6": {
+   "root": "bm13n_us6",
+   "chain": []
+  },
+  "bocage_warfare": {
+   "root": "bocage_warfare",
+   "chain": []
+  },
+  "bolster_the_ranks": {
+   "root": "bolster_the_ranks",
+   "chain": []
+  },
+  "bomber_mafia": {
+   "root": "bomber_mafia",
+   "chain": []
+  },
+  "bomber_run": {
+   "root": "bomber_run",
+   "chain": []
+  },
+  "bombing_raid": {
+   "root": "bombing_raid",
+   "chain": []
+  },
+  "bp43_armored_train": {
+   "root": "bp43_armored_train",
+   "chain": []
+  },
+  "bpf": {
+   "root": "bpf",
+   "chain": []
+  },
+  "breaking_point": {
+   "root": "breaking_point",
+   "chain": []
+  },
+  "breakout": {
+   "root": "breakout",
+   "chain": []
+  },
+  "breakthrough": {
+   "root": "breakthrough",
+   "chain": []
+  },
+  "breda_ba_65": {
+   "root": "breda_ba_65",
+   "chain": []
+  },
+  "brewster_f2a": {
+   "root": "pb2y_coronado",
+   "chain": [
+    "pb2y_coronado"
+   ]
+  },
+  "brute_force": {
+   "root": "brute_force",
+   "chain": []
+  },
+  "bryansk_irregulars": {
+   "root": "bryansk_irregulars",
+   "chain": []
+  },
+  "bt7": {
+   "root": "bt7",
+   "chain": []
+  },
+  "bt7_1937_vet": {
+   "root": "bt7_1937_vet",
+   "chain": []
+  },
+  "buffs": {
+   "root": "buffs",
+   "chain": []
+  },
+  "burning_sky": {
+   "root": "burning_sky",
+   "chain": []
+  },
+  "burning_sun": {
+   "root": "burning_sun",
+   "chain": []
+  },
+  "burst_of_fire": {
+   "root": "burst_of_fire",
+   "chain": []
+  },
+  "buzz_bomb": {
+   "root": "buzz_bomb",
+   "chain": []
+  },
+  "by_the_sword": {
+   "root": "by_the_sword",
+   "chain": []
+  },
+  "bypass": {
+   "root": "bypass",
+   "chain": []
+  },
+  "c47_skytrain": {
+   "root": "c47_skytrain",
+   "chain": []
+  },
+  "c6n_saiun": {
+   "root": "c6n_saiun",
+   "chain": []
+  },
+  "cadet_nurse_corps": {
+   "root": "cadet_nurse_corps",
+   "chain": []
+  },
+  "call_to_the_colonies": {
+   "root": "call_to_the_colonies",
+   "chain": []
+  },
+  "calliope": {
+   "root": "calliope",
+   "chain": []
+  },
+  "calm_before_the_storm": {
+   "root": "calm_before_the_storm",
+   "chain": []
+  },
+  "cameronians": {
+   "root": "cameronians",
+   "chain": []
+  },
+  "campaign_trail": {
+   "root": "campaign_trail",
+   "chain": []
+  },
+  "cannone_da_47": {
+   "root": "cannone_da_47",
+   "chain": []
+  },
+  "capitulation": {
+   "root": "capitulation",
+   "chain": []
+  },
+  "caproni_ca_133": {
+   "root": "caproni_ca_133",
+   "chain": []
+  },
+  "careless_talk": {
+   "root": "careless_talk",
+   "chain": []
+  },
+  "carpet_bombing": {
+   "root": "carpet_bombing",
+   "chain": []
+  },
+  "carrier_battle": {
+   "root": "carrier_battle",
+   "chain": []
+  },
+  "carrier_cover": {
+   "root": "carrier_cover",
+   "chain": []
+  },
+  "case_blue": {
+   "root": "case_blue",
+   "chain": []
+  },
+  "case_yellow": {
+   "root": "case_yellow",
+   "chain": []
+  },
+  "cedar_division_vet": {
+   "root": "cedar_division_vet",
+   "chain": []
+  },
+  "chain_home": {
+   "root": "chain_home",
+   "chain": []
+  },
+  "char_b1_bis": {
+   "root": "char_b1_bis",
+   "chain": []
+  },
+  "chasing_shadows": {
+   "root": "chasing_shadows",
+   "chain": []
+  },
+  "cheshire_regiment": {
+   "root": "cheshire_regiment",
+   "chain": []
+  },
+  "churchill_mk_iii_avre": {
+   "root": "churchill_mk_iii_avre",
+   "chain": []
+  },
+  "churchill_mk_iv": {
+   "root": "churchill_mk_iv",
+   "chain": []
+  },
+  "claim_objective": {
+   "root": "claim_objective",
+   "chain": []
+  },
+  "claim_the_skies": {
+   "root": "claim_the_skies",
+   "chain": []
+  },
+  "close_air_support": {
+   "root": "close_air_support",
+   "chain": []
+  },
+  "close_call": {
+   "root": "close_call",
+   "chain": []
+  },
+  "close_combat": {
+   "root": "close_combat",
+   "chain": []
+  },
+  "coastal_battalion_7": {
+   "root": "coastal_battalion_7",
+   "chain": []
+  },
+  "coastwatchers": {
+   "root": "coastwatchers",
+   "chain": []
+  },
+  "cobelligerents": {
+   "root": "cobelligerents",
+   "chain": []
+  },
+  "code_of_bushido": {
+   "root": "code_of_bushido",
+   "chain": []
+  },
+  "cold_trap": {
+   "root": "cold_trap",
+   "chain": []
+  },
+  "coldstream_guards": {
+   "root": "coldstream_guards",
+   "chain": []
+  },
+  "colonial_dreams": {
+   "root": "colonial_dreams",
+   "chain": []
+  },
+  "colossus": {
+   "root": "colossus",
+   "chain": []
+  },
+  "combined_arms": {
+   "root": "combined_arms",
+   "chain": []
+  },
+  "combined_chiefs_of_staff": {
+   "root": "combined_chiefs_of_staff",
+   "chain": []
+  },
+  "command_failure": {
+   "root": "command_failure",
+   "chain": []
+  },
+  "commando_raid": {
+   "root": "commando_raid",
+   "chain": []
+  },
+  "commandos_kieffer": {
+   "root": "commandos_kieffer",
+   "chain": []
+  },
+  "commit_the_reserves": {
+   "root": "commit_the_reserves",
+   "chain": []
+  },
+  "committed_crew": {
+   "root": "committed_crew",
+   "chain": []
+  },
+  "compromise": {
+   "root": "compromise",
+   "chain": []
+  },
+  "confusion": {
+   "root": "confusion",
+   "chain": []
+  },
+  "conquest": {
+   "root": "conquest",
+   "chain": []
+  },
+  "conscripts": {
+   "root": "conscripts",
+   "chain": []
+  },
+  "contest_doctrine": {
+   "root": "blitz_doctrine",
+   "chain": [
+    "blitz_doctrine"
+   ]
+  },
+  "convoy_attack": {
+   "root": "convoy_attack",
+   "chain": []
+  },
+  "convoy_hx_175": {
+   "root": "convoy_hx_175",
+   "chain": []
+  },
+  "corps_command": {
+   "root": "corps_command",
+   "chain": []
+  },
+  "corsair_f4u1c": {
+   "root": "corsair_f4u1c",
+   "chain": []
+  },
+  "corsair_f4u1d": {
+   "root": "corsair_f4u1d",
+   "chain": []
+  },
+  "costly_victory": {
+   "root": "costly_victory",
+   "chain": []
+  },
+  "counter_offensive": {
+   "root": "counter_offensive",
+   "chain": []
+  },
+  "counter_strike": {
+   "root": "counter_strike",
+   "chain": []
+  },
+  "counterattack": {
+   "root": "counterattack",
+   "chain": []
+  },
+  "covert_operation": {
+   "root": "covert_operation",
+   "chain": []
+  },
+  "creeping_barrage": {
+   "root": "creeping_barrage",
+   "chain": []
+  },
+  "critical_damage": {
+   "root": "critical_damage",
+   "chain": []
+  },
+  "critical_hit": {
+   "root": "critical_hit",
+   "chain": []
+  },
+  "cromwell_mk_iv": {
+   "root": "cromwell_mk_iv",
+   "chain": []
+  },
+  "cross_of_lorraine": {
+   "root": "cross_of_lorraine",
+   "chain": []
+  },
+  "crossfire": {
+   "root": "crossfire",
+   "chain": []
+  },
+  "cruiser_mk_iii": {
+   "root": "cruiser_mk_iii",
+   "chain": []
+  },
+  "cruiser_scouts": {
+   "root": "cruiser_scouts",
+   "chain": []
+  },
+  "crusader_mk_ii": {
+   "root": "crusader_mk_ii",
+   "chain": []
+  },
+  "cup_of_tea": {
+   "root": "cup_of_tea",
+   "chain": []
+  },
+  "cyclone_division_vet": {
+   "root": "cyclone_division_vet",
+   "chain": []
+  },
+  "d4y_suisei": {
+   "root": "d4y_suisei",
+   "chain": []
+  },
+  "danuta": {
+   "root": "danuta",
+   "chain": []
+  },
+  "daring_strike": {
+   "root": "daring_strike",
+   "chain": []
+  },
+  "dark_deeds": {
+   "root": "dark_deeds",
+   "chain": []
+  },
+  "dawn_operations": {
+   "root": "dawn_operations",
+   "chain": []
+  },
+  "daylight_bombing": {
+   "root": "daylight_bombing",
+   "chain": []
+  },
+  "deadly_duty": {
+   "root": "deadly_duty",
+   "chain": []
+  },
+  "death_from_above": {
+   "root": "death_from_above",
+   "chain": []
+  },
+  "decisive_defense": {
+   "root": "decisive_defense",
+   "chain": []
+  },
+  "decoy_tactics": {
+   "root": "decoy_tactics",
+   "chain": []
+  },
+  "deep_operation": {
+   "root": "deep_operation",
+   "chain": []
+  },
+  "defeat_in_detail": {
+   "root": "defeat_in_detail",
+   "chain": []
+  },
+  "defend_in_depth": {
+   "root": "defend_in_depth",
+   "chain": []
+  },
+  "defend_the_nation": {
+   "root": "defend_the_nation",
+   "chain": []
+  },
+  "defiant_mk_i": {
+   "root": "defiant_mk_i",
+   "chain": []
+  },
+  "delaying_tactics": {
+   "root": "delaying_tactics",
+   "chain": []
+  },
+  "deluge": {
+   "root": "deluge",
+   "chain": []
+  },
+  "depot_raid": {
+   "root": "depot_raid",
+   "chain": []
+  },
+  "depth_charges": {
+   "root": "us_military_research",
+   "chain": [
+    "us_military_research"
+   ]
+  },
+  "depths_of_winter": {
+   "root": "depths_of_winter",
+   "chain": []
+  },
+  "desert_dust": {
+   "root": "desert_dust",
+   "chain": []
+  },
+  "desert_push": {
+   "root": "desert_push",
+   "chain": []
+  },
+  "desert_raid": {
+   "root": "desert_raid",
+   "chain": []
+  },
+  "desperate_measures": {
+   "root": "desperate_measures",
+   "chain": []
+  },
+  "detached_battalion_4": {
+   "root": "detached_battalion_4",
+   "chain": []
+  },
+  "detailed_recon": {
+   "root": "detailed_recon",
+   "chain": []
+  },
+  "devils_brigade": {
+   "root": "devils_brigade",
+   "chain": []
+  },
+  "dewoitine_d_520": {
+   "root": "dewoitine_d_520",
+   "chain": []
+  },
+  "dilemma": {
+   "root": "dilemma",
+   "chain": []
+  },
+  "dingo": {
+   "root": "dingo",
+   "chain": []
+  },
+  "diplomatic_attach": {
+   "root": "diplomatic_attach",
+   "chain": []
+  },
+  "direct_hit": {
+   "root": "direct_hit",
+   "chain": []
+  },
+  "distant_front": {
+   "root": "distant_front",
+   "chain": []
+  },
+  "dive_bombing": {
+   "root": "dive_bombing",
+   "chain": []
+  },
+  "diversion": {
+   "root": "diversion",
+   "chain": []
+  },
+  "divine_wind": {
+   "root": "divine_wind",
+   "chain": []
+  },
+  "do_or_die": {
+   "root": "do_or_die",
+   "chain": []
+  },
+  "dornier_do_17z": {
+   "root": "dornier_do_17z",
+   "chain": []
+  },
+  "dornier_do_18g": {
+   "root": "dornier_do_18g",
+   "chain": []
+  },
+  "dornier_do_217": {
+   "root": "dornier_do_217",
+   "chain": []
+  },
+  "double_strength": {
+   "root": "double_strength",
+   "chain": []
+  },
+  "dowding_system": {
+   "root": "dowding_system",
+   "chain": []
+  },
+  "drive_into_the_sea": {
+   "root": "drive_into_the_sea",
+   "chain": []
+  },
+  "duck": {
+   "root": "duck",
+   "chain": []
+  },
+  "dug_in": {
+   "root": "dug_in",
+   "chain": []
+  },
+  "duress": {
+   "root": "duress",
+   "chain": []
+  },
+  "duty_bound": {
+   "root": "duty_bound",
+   "chain": []
+  },
+  "duty_is_a_mountain": {
+   "root": "duty_is_a_mountain",
+   "chain": []
+  },
+  "e13a_jake": {
+   "root": "e13a_jake",
+   "chain": []
+  },
+  "eagle_claws": {
+   "root": "eagle_claws",
+   "chain": []
+  },
+  "eagle_day": {
+   "root": "eagle_day",
+   "chain": []
+  },
+  "east_surrey_regiment": {
+   "root": "east_surrey_regiment",
+   "chain": []
+  },
+  "eastern_front_bound": {
+   "root": "eastern_front_bound",
+   "chain": []
+  },
+  "echelon": {
+   "root": "echelon",
+   "chain": []
+  },
+  "edge_of_the_empire": {
+   "root": "edge_of_the_empire",
+   "chain": []
+  },
+  "elusive_force": {
+   "root": "elusive_force",
+   "chain": []
+  },
+  "embargo": {
+   "root": "embargo",
+   "chain": []
+  },
+  "emergency_measures": {
+   "root": "emergency_measures",
+   "chain": []
+  },
+  "empire_of_the_sun": {
+   "root": "empire_of_the_sun",
+   "chain": []
+  },
+  "encirclement": {
+   "root": "encirclement",
+   "chain": []
+  },
+  "enemy_at_the_gates": {
+   "root": "enemy_at_the_gates",
+   "chain": []
+  },
+  "enemy_contact": {
+   "root": "enemy_contact",
+   "chain": []
+  },
+  "enemy_sighted": {
+   "root": "enemy_sighted",
+   "chain": []
+  },
+  "enemy_spotted": {
+   "root": "enemy_spotted",
+   "chain": []
+  },
+  "engage_at_range": {
+   "root": "engage_at_range",
+   "chain": []
+  },
+  "engage_up_close": {
+   "root": "engage_up_close",
+   "chain": []
+  },
+  "enigma": {
+   "root": "enigma",
+   "chain": []
+  },
+  "entanglement": {
+   "root": "entanglement",
+   "chain": []
+  },
+  "entrapment": {
+   "root": "entrapment",
+   "chain": []
+  },
+  "entrenched": {
+   "root": "entrenched",
+   "chain": []
+  },
+  "envelop": {
+   "root": "envelop",
+   "chain": []
+  },
+  "escaut_plan": {
+   "root": "escaut_plan",
+   "chain": []
+  },
+  "escort_group": {
+   "root": "escort_group",
+   "chain": []
+  },
+  "evasive_action": {
+   "root": "evasive_action",
+   "chain": []
+  },
+  "exhaust_all_options": {
+   "root": "exhaust_all_options",
+   "chain": []
+  },
+  "exiled_forces": {
+   "root": "exiled_forces",
+   "chain": []
+  },
+  "expanded_imperial_rd": {
+   "root": "imperial_research",
+   "chain": [
+    "imperial_research"
+   ]
+  },
+  "expanded_reich_rd": {
+   "root": "reich_research",
+   "chain": [
+    "reich_research"
+   ]
+  },
+  "expanded_royal_research": {
+   "root": "royal_research",
+   "chain": [
+    "royal_research"
+   ]
+  },
+  "expanded_soviet_research": {
+   "root": "soviet_military_research",
+   "chain": [
+    "soviet_military_research"
+   ]
+  },
+  "expanded_us_research": {
+   "root": "us_military_research",
+   "chain": [
+    "us_military_research"
+   ]
+  },
+  "expansion": {
+   "root": "expansion",
+   "chain": []
+  },
+  "expeditionary_corps": {
+   "root": "expeditionary_corps",
+   "chain": []
+  },
+  "experimental_flight": {
+   "root": "experimental_flight",
+   "chain": []
+  },
+  "exploit_the_gap": {
+   "root": "exploit_the_gap",
+   "chain": []
+  },
+  "exposed": {
+   "root": "exposed",
+   "chain": []
+  },
+  "extended_barrage": {
+   "root": "extended_barrage",
+   "chain": []
+  },
+  "f1m2_pete": {
+   "root": "f1m2_pete",
+   "chain": []
+  },
+  "f4f3_wildcat": {
+   "root": "f4f3_wildcat",
+   "chain": []
+  },
+  "f4f4_wildcat": {
+   "root": "f4f4_wildcat",
+   "chain": []
+  },
+  "f6f3_hellcat": {
+   "root": "f6f3_hellcat",
+   "chain": []
+  },
+  "f6f5_hellcat": {
+   "root": "f6f5_hellcat",
+   "chain": []
+  },
+  "farman_f_222": {
+   "root": "farman_f_222",
+   "chain": []
+  },
+  "fast_heinz": {
+   "root": "fast_heinz",
+   "chain": []
+  },
+  "feigned_retreat": {
+   "root": "feigned_retreat",
+   "chain": []
+  },
+  "feldherrnhalle_rifles": {
+   "root": "feldherrnhalle_rifles",
+   "chain": []
+  },
+  "ferocious_assault": {
+   "root": "ferocious_assault",
+   "chain": []
+  },
+  "fiat_br_20": {
+   "root": "fiat_br_20",
+   "chain": []
+  },
+  "fiat_c_r_32": {
+   "root": "fiat_c_r_32",
+   "chain": []
+  },
+  "fiat_c_r_42": {
+   "root": "fiat_c_r_42",
+   "chain": []
+  },
+  "fiat_g_50": {
+   "root": "fiat_g_50",
+   "chain": []
+  },
+  "fiat_g_50_fi": {
+   "root": "fiat_g_50_fi",
+   "chain": []
+  },
+  "fiat_g_55": {
+   "root": "fiat_g_55",
+   "chain": []
+  },
+  "field_hospital": {
+   "root": "field_hospital",
+   "chain": []
+  },
+  "field_recon": {
+   "root": "field_recon",
+   "chain": []
+  },
+  "fiery_ambush": {
+   "root": "fiery_ambush",
+   "chain": []
+  },
+  "fieseler_fi_156": {
+   "root": "fieseler_fi_156",
+   "chain": []
+  },
+  "fifth_ohio": {
+   "root": "fifth_ohio",
+   "chain": []
+  },
+  "final_push": {
+   "root": "final_push",
+   "chain": []
+  },
+  "finest_hour": {
+   "root": "finest_hour",
+   "chain": []
+  },
+  "finnish_boys": {
+   "root": "finnish_boys",
+   "chain": []
+  },
+  "firebomb": {
+   "root": "firebomb",
+   "chain": []
+  },
+  "firewall": {
+   "root": "firewall",
+   "chain": []
+  },
+  "first_responders": {
+   "root": "first_responders",
+   "chain": []
+  },
+  "first_to_fight": {
+   "root": "first_to_fight",
+   "chain": []
+  },
+  "five_year_plan": {
+   "root": "five_year_plan",
+   "chain": []
+  },
+  "flammpanzer": {
+   "root": "flammpanzer",
+   "chain": []
+  },
+  "flight_to_oblivion": {
+   "root": "flight_to_oblivion",
+   "chain": []
+  },
+  "focused_attack": {
+   "root": "focused_attack",
+   "chain": []
+  },
+  "fog_of_war": {
+   "root": "fog_of_war",
+   "chain": []
+  },
+  "foiled_plans": {
+   "root": "foiled_plans",
+   "chain": []
+  },
+  "fokker_d_xxi": {
+   "root": "fokker_d_xxi",
+   "chain": []
+  },
+  "for_freedom": {
+   "root": "for_freedom",
+   "chain": []
+  },
+  "for_glory": {
+   "root": "for_glory",
+   "chain": []
+  },
+  "for_prosperity": {
+   "root": "for_prosperity",
+   "chain": []
+  },
+  "for_the_emperor": {
+   "root": "for_the_emperor",
+   "chain": []
+  },
+  "for_the_king": {
+   "root": "for_the_king",
+   "chain": []
+  },
+  "forced_surrender": {
+   "root": "forced_surrender",
+   "chain": []
+  },
+  "forged_in_fire": {
+   "root": "forged_in_fire",
+   "chain": []
+  },
+  "form_battle_line": {
+   "root": "form_battle_line",
+   "chain": []
+  },
+  "fortification": {
+   "root": "fortification",
+   "chain": []
+  },
+  "fortified_position": {
+   "root": "fortified_position",
+   "chain": []
+  },
+  "fortunes_of_war": {
+   "root": "fortunes_of_war",
+   "chain": []
+  },
+  "forward_base": {
+   "root": "forward_base",
+   "chain": []
+  },
+  "forward_observers": {
+   "root": "forward_observers",
+   "chain": []
+  },
+  "frappe": {
+   "root": "sortie",
+   "chain": [
+    "sortie"
+   ]
+  },
+  "free_french_navy": {
+   "root": "free_french_navy",
+   "chain": []
+  },
+  "french_75": {
+   "root": "french_75",
+   "chain": []
+  },
+  "fresh_recruits": {
+   "root": "fresh_recruits",
+   "chain": []
+  },
+  "friendly_fire": {
+   "root": "friendly_fire",
+   "chain": []
+  },
+  "from_the_deep": {
+   "root": "from_the_deep",
+   "chain": []
+  },
+  "from_the_people": {
+   "root": "from_the_people",
+   "chain": []
+  },
+  "front_and_homeland": {
+   "root": "front_and_homeland",
+   "chain": []
+  },
+  "front_formation": {
+   "root": "front_formation",
+   "chain": []
+  },
+  "frontal_assault": {
+   "root": "frontal_assault",
+   "chain": []
+  },
+  "frontal_defense": {
+   "root": "frontal_defense",
+   "chain": []
+  },
+  "frontier_force": {
+   "root": "frontier_force",
+   "chain": []
+  },
+  "frozen_assets": {
+   "root": "frozen_assets",
+   "chain": []
+  },
+  "fukuoka_regiment": {
+   "root": "fukuoka_regiment",
+   "chain": []
+  },
+  "furor": {
+   "root": "furor",
+   "chain": []
+  },
+  "fw_189": {
+   "root": "fw_189",
+   "chain": []
+  },
+  "fw_190_a": {
+   "root": "fw_190_a",
+   "chain": []
+  },
+  "fw_190_f9": {
+   "root": "fw_190_f9",
+   "chain": []
+  },
+  "fw_190_jagdbomber": {
+   "root": "fw_190_jagdbomber",
+   "chain": []
+  },
+  "fw_200_condor": {
+   "root": "fw_200_condor",
+   "chain": []
+  },
+  "fw_ta_152_vet": {
+   "root": "fw_ta_152_vet",
+   "chain": []
+  },
+  "g4m1_betty": {
+   "root": "g4m1_betty",
+   "chain": []
+  },
+  "gale": {
+   "root": "gale",
+   "chain": []
+  },
+  "gambit": {
+   "root": "gambit",
+   "chain": []
+  },
+  "garrison": {
+   "root": "desert_dust",
+   "chain": [
+    "desert_dust"
+   ]
+  },
+  "gathering_storm": {
+   "root": "gathering_storm",
+   "chain": []
+  },
+  "gebirgspionier_95": {
+   "root": "gebirgspionier_95",
+   "chain": []
+  },
+  "gifu_regiment": {
+   "root": "gifu_regiment",
+   "chain": []
+  },
+  "gladiator_escort": {
+   "root": "stirling_mk_i_s3",
+   "chain": [
+    "stirling_mk_i_s3"
+   ]
+  },
+  "gladiator_mk_i": {
+   "root": "gladiator_mk_i",
+   "chain": []
+  },
+  "glide_bombing": {
+   "root": "glide_bombing",
+   "chain": []
+  },
+  "gordon_highlanders": {
+   "root": "gordon_highlanders",
+   "chain": []
+  },
+  "grand_plans": {
+   "root": "grand_plans",
+   "chain": []
+  },
+  "great_patriotic_war": {
+   "root": "great_patriotic_war",
+   "chain": []
+  },
+  "greater_purpose": {
+   "root": "greater_purpose",
+   "chain": []
+  },
+  "green_howards": {
+   "root": "green_howards",
+   "chain": []
+  },
+  "greif": {
+   "root": "greif",
+   "chain": []
+  },
+  "grenadier_guards": {
+   "root": "grenadier_guards",
+   "chain": []
+  },
+  "grim_day": {
+   "root": "grim_day",
+   "chain": []
+  },
+  "grounded": {
+   "root": "grounded",
+   "chain": []
+  },
+  "grumman_goose": {
+   "root": "grumman_goose",
+   "chain": []
+  },
+  "guerilla_warfare_school": {
+   "root": "guerilla_warfare_school",
+   "chain": []
+  },
+  "gunboat_hit": {
+   "root": "gunboat_raid",
+   "chain": [
+    "gunboat_raid"
+   ]
+  },
+  "gunboat_raid": {
+   "root": "gunboat_raid",
+   "chain": []
+  },
+  "gunboat_run": {
+   "root": "gunboat_raid",
+   "chain": [
+    "gunboat_hit",
+    "gunboat_raid"
+   ]
+  },
+  "gunship_mission": {
+   "root": "gunship_mission",
+   "chain": []
+  },
+  "h39_swg": {
+   "root": "h39_swg",
+   "chain": []
+  },
+  "h75c1": {
+   "root": "h75c1",
+   "chain": []
+  },
+  "halifax_b_mk_i": {
+   "root": "halifax_b_mk_i",
+   "chain": []
+  },
+  "hammer_home": {
+   "root": "hammer_home",
+   "chain": []
+  },
+  "hampden_mk_i": {
+   "root": "hampden_mk_i",
+   "chain": []
+  },
+  "hampshire_regiment": {
+   "root": "hampshire_regiment",
+   "chain": []
+  },
+  "happy_time": {
+   "root": "happy_time",
+   "chain": []
+  },
+  "harass": {
+   "root": "harass",
+   "chain": []
+  },
+  "hasty_reinforcements": {
+   "root": "hasty_reinforcements",
+   "chain": []
+  },
+  "heartland_defense": {
+   "root": "heartland_defense",
+   "chain": []
+  },
+  "heatwave": {
+   "root": "heatwave",
+   "chain": []
+  },
+  "heinkel_he_111": {
+   "root": "heinkel_he_111",
+   "chain": []
+  },
+  "heinkel_he_115": {
+   "root": "heinkel_he_115",
+   "chain": []
+  },
+  "heinkel_he_219": {
+   "root": "heinkel_he_219",
+   "chain": []
+  },
+  "heinkel_he_59": {
+   "root": "heinkel_he_59",
+   "chain": []
+  },
+  "hel": {
+   "root": "hel",
+   "chain": []
+  },
+  "hell_on_wheels": {
+   "root": "hell_on_wheels",
+   "chain": []
+  },
+  "henschel_hs_123": {
+   "root": "henschel_hs_123",
+   "chain": []
+  },
+  "henschel_hs_126": {
+   "root": "henschel_hs_126",
+   "chain": []
+  },
+  "henschel_hs_129": {
+   "root": "henschel_hs_129",
+   "chain": []
+  },
+  "heroes_of_the_soviet_union": {
+   "root": "heroes_of_the_soviet_union",
+   "chain": []
+  },
+  "hidden_plans": {
+   "root": "hidden_plans",
+   "chain": []
+  },
+  "high_altitude_bombing": {
+   "root": "high_altitude_bombing",
+   "chain": []
+  },
+  "himeji_regiment": {
+   "root": "himeji_regiment",
+   "chain": []
+  },
+  "hirosaki_brigade": {
+   "root": "hirosaki_brigade",
+   "chain": []
+  },
+  "his_majestys_chosen": {
+   "root": "his_majestys_chosen",
+   "chain": []
+  },
+  "hit_the_drop_point": {
+   "root": "hit_the_drop_point",
+   "chain": []
+  },
+  "hmas_warramunga": {
+   "root": "hmas_warramunga",
+   "chain": []
+  },
+  "hms_belfast": {
+   "root": "hms_belfast",
+   "chain": []
+  },
+  "hms_formidable": {
+   "root": "hms_formidable",
+   "chain": []
+  },
+  "hms_hermes": {
+   "root": "hms_hermes",
+   "chain": []
+  },
+  "hms_illustrious": {
+   "root": "hms_illustrious",
+   "chain": []
+  },
+  "hms_sceptre": {
+   "root": "hms_sceptre",
+   "chain": []
+  },
+  "hms_talbot": {
+   "root": "hms_talbot",
+   "chain": []
+  },
+  "hold_the_line": {
+   "root": "hold_the_line",
+   "chain": []
+  },
+  "home_defense": {
+   "root": "home_defense",
+   "chain": []
+  },
+  "home_guard": {
+   "root": "home_guard",
+   "chain": []
+  },
+  "honor": {
+   "root": "honor",
+   "chain": []
+  },
+  "honor_and_loyalty": {
+   "root": "honor_and_loyalty",
+   "chain": []
+  },
+  "honorable_death": {
+   "root": "honorable_death",
+   "chain": []
+  },
+  "honorifics": {
+   "root": "honorifics",
+   "chain": []
+  },
+  "hotchkiss_h35": {
+   "root": "hotchkiss_h35",
+   "chain": []
+  },
+  "hudson_mk_iii": {
+   "root": "hudson_mk_iii",
+   "chain": []
+  },
+  "hull_down": {
+   "root": "hull_down",
+   "chain": []
+  },
+  "human_torpedo": {
+   "root": "human_torpedo",
+   "chain": []
+  },
+  "humber_mk_ii": {
+   "root": "humber_mk_ii",
+   "chain": []
+  },
+  "humber_mk_iv": {
+   "root": "humber_mk_iv",
+   "chain": []
+  },
+  "hummel": {
+   "root": "hummel",
+   "chain": []
+  },
+  "hurricane_mk_i": {
+   "root": "hurricane_mk_i",
+   "chain": []
+  },
+  "hurricane_mk_iia": {
+   "root": "hurricane_mk_iia",
+   "chain": []
+  },
+  "hurricane_mk_iic_trop_vet": {
+   "root": "hurricane_mk_iic_trop_vet",
+   "chain": []
+  },
+  "hurricane_pl": {
+   "root": "hurricane_pl",
+   "chain": []
+  },
+  "i15_chaika": {
+   "root": "i15_chaika",
+   "chain": []
+  },
+  "i16_ishak": {
+   "root": "i16_ishak",
+   "chain": []
+  },
+  "i_stridsgruppen": {
+   "root": "i_stridsgruppen",
+   "chain": []
+  },
+  "ijn_akagi": {
+   "root": "ijn_akagi",
+   "chain": []
+  },
+  "ijn_mikura": {
+   "root": "ijn_mikura",
+   "chain": []
+  },
+  "ijn_shinano": {
+   "root": "ijn_shinano",
+   "chain": []
+  },
+  "ijn_shirakumo": {
+   "root": "ijn_shirakumo",
+   "chain": []
+  },
+  "ijn_yamato": {
+   "root": "ijn_yamato",
+   "chain": []
+  },
+  "il2m_pl": {
+   "root": "il2m_pl",
+   "chain": []
+  },
+  "ilyushin_il10": {
+   "root": "ilyushin_il10",
+   "chain": []
+  },
+  "ilyushin_il2": {
+   "root": "ilyushin_il2",
+   "chain": []
+  },
+  "imperial_decree": {
+   "root": "imperial_decree",
+   "chain": []
+  },
+  "imperial_order": {
+   "root": "imperial_order",
+   "chain": []
+  },
+  "imperial_research": {
+   "root": "imperial_research",
+   "chain": []
+  },
+  "imperial_strength": {
+   "root": "imperial_strength",
+   "chain": []
+  },
+  "imperial_weapon_no_2": {
+   "root": "imperial_research",
+   "chain": [
+    "advanced_imperial_rd",
+    "expanded_imperial_rd",
+    "imperial_research"
+   ]
+  },
+  "in_hour_of_need": {
+   "root": "in_hour_of_need",
+   "chain": []
+  },
+  "in_the_navy": {
+   "root": "in_the_navy",
+   "chain": []
+  },
+  "industrial_might": {
+   "root": "industrial_might",
+   "chain": []
+  },
+  "infantry_regiment_11": {
+   "root": "infantry_regiment_11",
+   "chain": []
+  },
+  "infantry_regiment_13": {
+   "root": "infantry_regiment_13",
+   "chain": []
+  },
+  "infantry_regiment_2": {
+   "root": "infantry_regiment_2",
+   "chain": []
+  },
+  "infantry_regiment_25": {
+   "root": "infantry_regiment_25",
+   "chain": []
+  },
+  "infantry_regiment_36": {
+   "root": "infantry_regiment_36",
+   "chain": []
+  },
+  "infantry_regiment_56": {
+   "root": "infantry_regiment_56",
+   "chain": []
+  },
+  "infantry_regiment_61": {
+   "root": "infantry_regiment_61",
+   "chain": []
+  },
+  "infiltrate": {
+   "root": "infiltrate",
+   "chain": []
+  },
+  "ingenuity": {
+   "root": "ingenuity",
+   "chain": []
+  },
+  "inniskilling_fusiliers": {
+   "root": "inniskilling_fusiliers",
+   "chain": []
+  },
+  "interception": {
+   "root": "interception",
+   "chain": []
+  },
+  "iosef_stalin_ii": {
+   "root": "iosef_stalin_ii",
+   "chain": []
+  },
+  "irish_guards": {
+   "root": "irish_guards",
+   "chain": []
+  },
+  "iron_division": {
+   "root": "iron_division",
+   "chain": []
+  },
+  "iron_from_the_north": {
+   "root": "iron_from_the_north",
+   "chain": []
+  },
+  "iron_victory": {
+   "root": "iron_victory",
+   "chain": []
+  },
+  "irregular_recruits": {
+   "root": "irregular_recruits",
+   "chain": []
+  },
+  "is_ii_1944_early": {
+   "root": "is_ii_1944_early",
+   "chain": []
+  },
+  "island_defense": {
+   "root": "island_defense",
+   "chain": []
+  },
+  "island_hopping": {
+   "root": "island_hopping",
+   "chain": []
+  },
+  "isolation": {
+   "root": "isolation",
+   "chain": []
+  },
+  "isu152": {
+   "root": "isu152",
+   "chain": []
+  },
+  "ita_regiment": {
+   "root": "ita_regiment",
+   "chain": []
+  },
+  "j1n1_gekko": {
+   "root": "j1n1_gekko",
+   "chain": []
+  },
+  "j2m_raiden": {
+   "root": "j2m_raiden",
+   "chain": []
+  },
+  "jade_division": {
+   "root": "jade_division",
+   "chain": []
+  },
+  "jagdpanther": {
+   "root": "jagdpanther",
+   "chain": []
+  },
+  "jagdpanzer_iv": {
+   "root": "jagdpanzer_iv",
+   "chain": []
+  },
+  "jet_prototype": {
+   "root": "jet_prototype",
+   "chain": []
+  },
+  "jger_battalion_2": {
+   "root": "jger_battalion_2",
+   "chain": []
+  },
+  "joint_operation": {
+   "root": "joint_operation",
+   "chain": []
+  },
+  "ju_87_b2": {
+   "root": "ju_87_b2",
+   "chain": []
+  },
+  "ju_87_b_stuka": {
+   "root": "ju_87_b_stuka",
+   "chain": []
+  },
+  "ju_88_g6": {
+   "root": "ju_88_g6",
+   "chain": []
+  },
+  "juggernaut": {
+   "root": "juggernaut",
+   "chain": []
+  },
+  "jungle_fever": {
+   "root": "jungle_fever",
+   "chain": []
+  },
+  "jungle_warfare": {
+   "root": "jungle_warfare",
+   "chain": []
+  },
+  "junkers_ju_188_e": {
+   "root": "junkers_ju_188_e",
+   "chain": []
+  },
+  "junkers_ju_88_a": {
+   "root": "junkers_ju_88_a",
+   "chain": []
+  },
+  "kagoshima_regiment": {
+   "root": "kagoshima_regiment",
+   "chain": []
+  },
+  "kamikaze": {
+   "root": "kamikaze",
+   "chain": []
+  },
+  "kanazawa_regiment": {
+   "root": "kanazawa_regiment",
+   "chain": []
+  },
+  "kangaroo_transport": {
+   "root": "kangaroo_transport",
+   "chain": []
+  },
+  "katalina": {
+   "root": "katalina",
+   "chain": []
+  },
+  "katyusha": {
+   "root": "katyusha",
+   "chain": []
+  },
+  "katzmann_regiment": {
+   "root": "katzmann_regiment",
+   "chain": []
+  },
+  "kawanishi_e7k": {
+   "root": "kawanishi_e7k",
+   "chain": []
+  },
+  "kawanishi_h6k": {
+   "root": "kawanishi_h6k",
+   "chain": []
+  },
+  "kawanishi_h8k": {
+   "root": "kawanishi_h8k",
+   "chain": []
+  },
+  "kawasaki_ki10": {
+   "root": "kawasaki_ki10",
+   "chain": []
+  },
+  "kettenkrad": {
+   "root": "kettenkrad",
+   "chain": []
+  },
+  "kfu_regiment": {
+   "root": "kfu_regiment",
+   "chain": []
+  },
+  "ki100_goshikisen": {
+   "root": "ki100_goshikisen",
+   "chain": []
+  },
+  "ki21_sally": {
+   "root": "ki21_sally",
+   "chain": []
+  },
+  "ki27_nate": {
+   "root": "ki27_nate",
+   "chain": []
+  },
+  "ki30_ann": {
+   "root": "ki30_ann",
+   "chain": []
+  },
+  "ki43_hayabusa": {
+   "root": "ki43_hayabusa",
+   "chain": []
+  },
+  "ki43iib_otsu": {
+   "root": "ki43iib_otsu",
+   "chain": []
+  },
+  "ki44_tojo": {
+   "root": "ki44_tojo",
+   "chain": []
+  },
+  "ki45_dragon_slayer_vet": {
+   "root": "ki45_dragon_slayer_vet",
+   "chain": []
+  },
+  "ki46_dinah_iii": {
+   "root": "ki46_dinah_iii",
+   "chain": []
+  },
+  "ki49_storm_dragon": {
+   "root": "ki49_storm_dragon",
+   "chain": []
+  },
+  "ki51_sonia": {
+   "root": "ki51_sonia",
+   "chain": []
+  },
+  "ki61_hien": {
+   "root": "ki61_hien",
+   "chain": []
+  },
+  "ki61ii_tony": {
+   "root": "ki61ii_tony",
+   "chain": []
+  },
+  "ki61itei": {
+   "root": "ki61itei",
+   "chain": []
+  },
+  "ki67_peggy": {
+   "root": "ki67_peggy",
+   "chain": []
+  },
+  "ki83": {
+   "root": "ki83",
+   "chain": []
+  },
+  "ki84_frank": {
+   "root": "ki84_frank",
+   "chain": []
+  },
+  "kikka": {
+   "root": "kikka",
+   "chain": []
+  },
+  "king_tiger": {
+   "root": "king_tiger",
+   "chain": []
+  },
+  "kingfisher": {
+   "root": "kingfisher",
+   "chain": []
+  },
+  "kings_african_rifles": {
+   "root": "kings_african_rifles",
+   "chain": []
+  },
+  "kings_own_scottish": {
+   "root": "kings_own_scottish",
+   "chain": []
+  },
+  "km_admiral_hipper": {
+   "root": "km_admiral_hipper",
+   "chain": []
+  },
+  "km_bismarck": {
+   "root": "km_bismarck",
+   "chain": []
+  },
+  "km_prinz_eugen": {
+   "root": "km_prinz_eugen",
+   "chain": []
+  },
+  "km_tirpitz": {
+   "root": "km_tirpitz",
+   "chain": []
+  },
+  "kokuras_sword": {
+   "root": "kokuras_sword",
+   "chain": []
+  },
+  "komet": {
+   "root": "komet",
+   "chain": []
+  },
+  "kriegsmarine": {
+   "root": "kriegsmarine",
+   "chain": []
+  },
+  "kumamoto_regiment": {
+   "root": "kumamoto_regiment",
+   "chain": []
+  },
+  "kurmark_aufklrung": {
+   "root": "kurmark_aufklrung",
+   "chain": []
+  },
+  "kurume_regiment": {
+   "root": "kurume_regiment",
+   "chain": []
+  },
+  "kv1_1939": {
+   "root": "kv1_1939",
+   "chain": []
+  },
+  "kv1_1941": {
+   "root": "kv1_1941",
+   "chain": []
+  },
+  "kv1s": {
+   "root": "kv1s",
+   "chain": []
+  },
+  "kv2": {
+   "root": "kv2",
+   "chain": []
+  },
+  "kv85": {
+   "root": "kv85",
+   "chain": []
+  },
+  "kyoto_regiment": {
+   "root": "kyoto_regiment",
+   "chain": []
+  },
+  "kyushu_j7w3": {
+   "root": "kyushu_j7w3",
+   "chain": []
+  },
+  "l4_grasshopper": {
+   "root": "l4_grasshopper",
+   "chain": []
+  },
+  "l640": {
+   "root": "l640",
+   "chain": []
+  },
+  "la5": {
+   "root": "la5",
+   "chain": []
+  },
+  "la_decima": {
+   "root": "la_decima",
+   "chain": []
+  },
+  "la_division_leclerc": {
+   "root": "la_division_leclerc",
+   "chain": []
+  },
+  "lancashire_fusiliers": {
+   "root": "lancashire_fusiliers",
+   "chain": []
+  },
+  "lancaster_b_iii": {
+   "root": "lancaster_b_iii",
+   "chain": []
+  },
+  "lancaster_mk_i": {
+   "root": "lancaster_mk_i",
+   "chain": []
+  },
+  "land_of_the_free": {
+   "root": "land_of_the_free",
+   "chain": []
+  },
+  "last_ditch_force": {
+   "root": "last_ditch_force",
+   "chain": []
+  },
+  "last_rites": {
+   "root": "last_rites",
+   "chain": []
+  },
+  "layforce": {
+   "root": "layforce",
+   "chain": []
+  },
+  "legions": {
+   "root": "16th_tarnow_regiment",
+   "chain": [
+    "16th_tarnow_regiment"
+   ]
+  },
+  "lend_lease": {
+   "root": "lend_lease",
+   "chain": []
+  },
+  "leopold": {
+   "root": "leopold",
+   "chain": []
+  },
+  "les_terribles": {
+   "root": "les_terribles",
+   "chain": []
+  },
+  "lesser_of_two_evils": {
+   "root": "lesser_of_two_evils",
+   "chain": []
+  },
+  "liberation": {
+   "root": "liberation",
+   "chain": []
+  },
+  "light_detachment_15": {
+   "root": "light_detachment_15",
+   "chain": []
+  },
+  "light_infantry": {
+   "root": "321st_rifle_regiment",
+   "chain": [
+    "321st_rifle_regiment"
+   ]
+  },
+  "lightning_conquest": {
+   "root": "lightning_conquest",
+   "chain": []
+  },
+  "lightning_strike": {
+   "root": "lightning_strike",
+   "chain": []
+  },
+  "line_of_engagement": {
+   "root": "line_of_engagement",
+   "chain": []
+  },
+  "lion_for_a_day": {
+   "root": "lion_for_a_day",
+   "chain": []
+  },
+  "list_regiment": {
+   "root": "list_regiment",
+   "chain": []
+  },
+  "little_cobra": {
+   "root": "little_cobra",
+   "chain": []
+  },
+  "london_irish_rifles": {
+   "root": "london_irish_rifles",
+   "chain": []
+  },
+  "long_lance": {
+   "root": "imperial_research",
+   "chain": [
+    "expanded_imperial_rd",
+    "imperial_research"
+   ]
+  },
+  "long_range_desert_group": {
+   "root": "long_range_desert_group",
+   "chain": []
+  },
+  "long_range_recon": {
+   "root": "long_range_recon",
+   "chain": []
+  },
+  "long_tom": {
+   "root": "long_tom",
+   "chain": []
+  },
+  "lost_convoy": {
+   "root": "lost_convoy",
+   "chain": []
+  },
+  "lotta_svrd": {
+   "root": "lotta_svrd",
+   "chain": []
+  },
+  "lovat_scouts": {
+   "root": "lovat_scouts",
+   "chain": []
+  },
+  "lublin_rxiii": {
+   "root": "lublin_rxiii",
+   "chain": []
+  },
+  "lure": {
+   "root": "lure",
+   "chain": []
+  },
+  "lurking_danger": {
+   "root": "lurking_danger",
+   "chain": []
+  },
+  "lysander_pl": {
+   "root": "lysander_pl",
+   "chain": []
+  },
+  "m10_wolverine": {
+   "root": "m10_wolverine",
+   "chain": []
+  },
+  "m10a1": {
+   "root": "m10a1",
+   "chain": []
+  },
+  "m1340": {
+   "root": "m1340",
+   "chain": []
+  },
+  "m16_halftrack": {
+   "root": "m16_halftrack",
+   "chain": []
+  },
+  "m18_hellcat": {
+   "root": "m18_hellcat",
+   "chain": []
+  },
+  "m20_scout_car": {
+   "root": "m20_scout_car",
+   "chain": []
+  },
+  "m24_chaffee": {
+   "root": "m24_chaffee",
+   "chain": []
+  },
+  "m26_pershing": {
+   "root": "m26_pershing",
+   "chain": []
+  },
+  "m2a4": {
+   "root": "m2a4",
+   "chain": []
+  },
+  "m36_jackson": {
+   "root": "m36_jackson",
+   "chain": []
+  },
+  "m3_grant": {
+   "root": "m3_grant",
+   "chain": []
+  },
+  "m3_lee": {
+   "root": "m3_lee",
+   "chain": []
+  },
+  "m3a3_honey": {
+   "root": "m3a3_honey",
+   "chain": []
+  },
+  "m4_firefly": {
+   "root": "m4_firefly",
+   "chain": []
+  },
+  "m4_firefly_pl": {
+   "root": "m4_firefly_pl",
+   "chain": []
+  },
+  "m4_sherman": {
+   "root": "m4_sherman",
+   "chain": []
+  },
+  "m4_sherman_pl": {
+   "root": "m4_sherman_pl",
+   "chain": []
+  },
+  "m4a1": {
+   "root": "m4a1",
+   "chain": []
+  },
+  "m4a2": {
+   "root": "m4a2",
+   "chain": []
+  },
+  "m4a3r3_zippo": {
+   "root": "m4a3r3_zippo",
+   "chain": []
+  },
+  "m5_stuart": {
+   "root": "m5_stuart",
+   "chain": []
+  },
+  "m6": {
+   "root": "m6",
+   "chain": []
+  },
+  "m6a1_seiran": {
+   "root": "m6a1_seiran",
+   "chain": []
+  },
+  "m7_priest": {
+   "root": "m7_priest",
+   "chain": []
+  },
+  "m8_greyhound": {
+   "root": "m8_greyhound",
+   "chain": []
+  },
+  "m8_howitzer": {
+   "root": "m8_howitzer",
+   "chain": []
+  },
+  "m_s_406": {
+   "root": "m_s_406",
+   "chain": []
+  },
+  "macchi_c_200": {
+   "root": "macchi_c_200",
+   "chain": []
+  },
+  "macchi_c_202": {
+   "root": "macchi_c_202",
+   "chain": []
+  },
+  "macchi_c_205": {
+   "root": "macchi_c_205",
+   "chain": []
+  },
+  "machines_of_war": {
+   "root": "machines_of_war",
+   "chain": []
+  },
+  "maelstrom": {
+   "root": "maelstrom",
+   "chain": []
+  },
+  "magic": {
+   "root": "magic",
+   "chain": []
+  },
+  "maginot_line": {
+   "root": "maginot_line",
+   "chain": []
+  },
+  "magnificent_seventh": {
+   "root": "magnificent_seventh",
+   "chain": []
+  },
+  "manchester_ia": {
+   "root": "manchester_ia",
+   "chain": []
+  },
+  "manhattan_project": {
+   "root": "us_military_research",
+   "chain": [
+    "advanced_us_research",
+    "expanded_us_research",
+    "us_military_research"
+   ]
+  },
+  "manpower": {
+   "root": "manpower",
+   "chain": []
+  },
+  "maori_battalion": {
+   "root": "maori_battalion",
+   "chain": []
+  },
+  "marder_iii_h": {
+   "root": "marder_iii_h",
+   "chain": []
+  },
+  "mare_nostrum": {
+   "root": "mare_nostrum",
+   "chain": []
+  },
+  "mass_attack": {
+   "root": "mass_attack",
+   "chain": []
+  },
+  "mass_deployment": {
+   "root": "mass_deployment",
+   "chain": []
+  },
+  "materials": {
+   "root": "escort_group",
+   "chain": [
+    "escort_group"
+   ]
+  },
+  "matilda_frog": {
+   "root": "matilda_frog",
+   "chain": []
+  },
+  "matilda_mk_ii": {
+   "root": "matilda_mk_ii",
+   "chain": []
+  },
+  "matilda_mk_iv_vet": {
+   "root": "matilda_mk_iv_vet",
+   "chain": []
+  },
+  "matsue_regiment": {
+   "root": "matsue_regiment",
+   "chain": []
+  },
+  "matsumoto_regiment": {
+   "root": "matsumoto_regiment",
+   "chain": []
+  },
+  "maus": {
+   "root": "maus",
+   "chain": []
+  },
+  "mayhem": {
+   "root": "mayhem",
+   "chain": []
+  },
+  "me_262a_schwalbe": {
+   "root": "me_262a_schwalbe",
+   "chain": []
+  },
+  "me_410_hornisse": {
+   "root": "me_410_hornisse",
+   "chain": []
+  },
+  "me_bf_109_e": {
+   "root": "me_bf_109_e",
+   "chain": []
+  },
+  "me_bf_109_g": {
+   "root": "me_bf_109_g",
+   "chain": []
+  },
+  "me_bf_109_g_fi": {
+   "root": "me_bf_109_g_fi",
+   "chain": []
+  },
+  "me_bf_110": {
+   "root": "me_bf_110",
+   "chain": []
+  },
+  "me_bf_110_e": {
+   "root": "me_bf_110_e",
+   "chain": []
+  },
+  "mediterranean_raid": {
+   "root": "mediterranean_raid",
+   "chain": []
+  },
+  "men_of_steel": {
+   "root": "men_of_steel",
+   "chain": []
+  },
+  "meteor": {
+   "root": "meteor",
+   "chain": []
+  },
+  "mi5": {
+   "root": "mi5",
+   "chain": []
+  },
+  "middlesex_regiment": {
+   "root": "middlesex_regiment",
+   "chain": []
+  },
+  "mig_3": {
+   "root": "mig_3",
+   "chain": []
+  },
+  "mikawa_regiment": {
+   "root": "mikawa_regiment",
+   "chain": []
+  },
+  "minority_recruits": {
+   "root": "minority_recruits",
+   "chain": []
+  },
+  "missing": {
+   "root": "missing",
+   "chain": []
+  },
+  "mist": {
+   "root": "mist",
+   "chain": []
+  },
+  "mito_regiment": {
+   "root": "mito_regiment",
+   "chain": []
+  },
+  "mobile_defense": {
+   "root": "mobile_defense",
+   "chain": []
+  },
+  "mobilization": {
+   "root": "mobilization",
+   "chain": []
+  },
+  "model_25": {
+   "root": "model_25",
+   "chain": []
+  },
+  "molotov_cocktail": {
+   "root": "molotov_cocktail",
+   "chain": []
+  },
+  "momentum": {
+   "root": "momentum",
+   "chain": []
+  },
+  "monastyr": {
+   "root": "monastyr",
+   "chain": []
+  },
+  "monsoon_rain": {
+   "root": "monsoon_rain",
+   "chain": []
+  },
+  "monsoon_rot": {
+   "root": "monsoon_rot",
+   "chain": []
+  },
+  "monty": {
+   "root": "monty",
+   "chain": []
+  },
+  "mosquito_b_mk_iv": {
+   "root": "mosquito_b_mk_iv",
+   "chain": []
+  },
+  "mosquito_f_mk_ii": {
+   "root": "mosquito_f_mk_ii",
+   "chain": []
+  },
+  "mosquito_fb_mk_vi": {
+   "root": "mosquito_fb_mk_vi",
+   "chain": []
+  },
+  "mother_russia": {
+   "root": "mother_russia",
+   "chain": []
+  },
+  "motherland_calls": {
+   "root": "motherland_calls",
+   "chain": []
+  },
+  "motti_tactic": {
+   "root": "motti_tactic",
+   "chain": []
+  },
+  "mountain_offensive": {
+   "root": "mountain_offensive",
+   "chain": []
+  },
+  "mud": {
+   "root": "mud",
+   "chain": []
+  },
+  "murase_battalion": {
+   "root": "murase_battalion",
+   "chain": []
+  },
+  "n1k1_kyofu": {
+   "root": "n1k1_kyofu",
+   "chain": []
+  },
+  "n1kj_shiden": {
+   "root": "n1kj_shiden",
+   "chain": []
+  },
+  "nakajima_b5n2": {
+   "root": "nakajima_b5n2",
+   "chain": []
+  },
+  "nara_regiment": {
+   "root": "nara_regiment",
+   "chain": []
+  },
+  "national_fire_service": {
+   "root": "national_fire_service",
+   "chain": []
+  },
+  "national_service": {
+   "root": "national_service",
+   "chain": []
+  },
+  "naval_battle": {
+   "root": "naval_battle",
+   "chain": []
+  },
+  "naval_bombardment": {
+   "root": "naval_bombardment",
+   "chain": []
+  },
+  "naval_engagement": {
+   "root": "naval_engagement",
+   "chain": []
+  },
+  "naval_operation": {
+   "root": "naval_operation",
+   "chain": []
+  },
+  "naval_power": {
+   "root": "naval_power",
+   "chain": []
+  },
+  "naval_supply_run": {
+   "root": "naval_supply_run",
+   "chain": []
+  },
+  "naval_support": {
+   "root": "naval_support",
+   "chain": []
+  },
+  "naval_task_force": {
+   "root": "naval_task_force",
+   "chain": []
+  },
+  "nebelwerfer_42": {
+   "root": "nebelwerfer_42",
+   "chain": []
+  },
+  "new_doctrine": {
+   "root": "new_doctrine",
+   "chain": []
+  },
+  "night_attack": {
+   "root": "night_attack",
+   "chain": []
+  },
+  "night_bombing": {
+   "root": "night_bombing",
+   "chain": []
+  },
+  "night_hunters": {
+   "root": "night_hunters",
+   "chain": []
+  },
+  "night_patrol": {
+   "root": "night_patrol",
+   "chain": []
+  },
+  "night_raid": {
+   "root": "night_raid",
+   "chain": []
+  },
+  "night_witches": {
+   "root": "night_witches",
+   "chain": []
+  },
+  "no_10_commando": {
+   "root": "no_10_commando",
+   "chain": []
+  },
+  "no_1_commando": {
+   "root": "no_1_commando",
+   "chain": []
+  },
+  "no_3_commando": {
+   "root": "no_3_commando",
+   "chain": []
+  },
+  "no_43_commando": {
+   "root": "no_43_commando",
+   "chain": []
+  },
+  "no_46_commando": {
+   "root": "no_46_commando",
+   "chain": []
+  },
+  "no_9_commando": {
+   "root": "no_9_commando",
+   "chain": []
+  },
+  "no_retreat": {
+   "root": "no_retreat",
+   "chain": []
+  },
+  "no_surrender": {
+   "root": "no_surrender",
+   "chain": []
+  },
+  "nzans": {
+   "root": "nzans",
+   "chain": []
+  },
+  "obice_da_7513": {
+   "root": "obice_da_7513",
+   "chain": []
+  },
+  "observer_corps": {
+   "root": "observer_corps",
+   "chain": []
+  },
+  "old_hares": {
+   "root": "old_hares",
+   "chain": []
+  },
+  "on_the_ascent": {
+   "root": "on_the_ascent",
+   "chain": []
+  },
+  "on_the_horizon": {
+   "root": "on_the_horizon",
+   "chain": []
+  },
+  "one_roof": {
+   "root": "one_roof",
+   "chain": []
+  },
+  "order_227": {
+   "root": "order_227",
+   "chain": []
+  },
+  "order_of_the_day": {
+   "root": "order_of_the_day",
+   "chain": []
+  },
+  "orders_from_above": {
+   "root": "orders_from_above",
+   "chain": []
+  },
+  "orp_byskawica": {
+   "root": "orp_byskawica",
+   "chain": []
+  },
+  "orp_general_haller": {
+   "root": "orp_general_haller",
+   "chain": []
+  },
+  "orp_orze": {
+   "root": "orp_orze",
+   "chain": []
+  },
+  "osaka_regiment": {
+   "root": "osaka_regiment",
+   "chain": []
+  },
+  "ot34": {
+   "root": "ot34",
+   "chain": []
+  },
+  "out_of_the_mist": {
+   "root": "out_of_the_mist",
+   "chain": []
+  },
+  "out_of_the_sun": {
+   "root": "out_of_the_sun",
+   "chain": []
+  },
+  "out_with_the_old": {
+   "root": "out_with_the_old",
+   "chain": []
+  },
+  "outflank": {
+   "root": "outflank",
+   "chain": []
+  },
+  "outmaneuver": {
+   "root": "outmaneuver",
+   "chain": []
+  },
+  "outrage": {
+   "root": "121st_infantry_regiment",
+   "chain": [
+    "121st_infantry_regiment"
+   ]
+  },
+  "overcast": {
+   "root": "overcast",
+   "chain": []
+  },
+  "overpower": {
+   "root": "overpower",
+   "chain": []
+  },
+  "overrun": {
+   "root": "overrun",
+   "chain": []
+  },
+  "overwhelming_force": {
+   "root": "overwhelming_force",
+   "chain": []
+  },
+  "ox_and_bucks": {
+   "root": "ox_and_bucks",
+   "chain": []
+  },
+  "oxford": {
+   "root": "oxford",
+   "chain": []
+  },
+  "p1y1_model_11": {
+   "root": "p1y1_model_11",
+   "chain": []
+  },
+  "p1y_ginga": {
+   "root": "p1y_ginga",
+   "chain": []
+  },
+  "p38d_lightning": {
+   "root": "p38d_lightning",
+   "chain": []
+  },
+  "p38h_lightning": {
+   "root": "p38h_lightning",
+   "chain": []
+  },
+  "p39_airacobra": {
+   "root": "p39_airacobra",
+   "chain": []
+  },
+  "p40_k": {
+   "root": "p40_k",
+   "chain": []
+  },
+  "p40_kittyhawk": {
+   "root": "p40_kittyhawk",
+   "chain": []
+  },
+  "p40_n5": {
+   "root": "p40_n5",
+   "chain": []
+  },
+  "p40_warhawk": {
+   "root": "p40_warhawk",
+   "chain": []
+  },
+  "p40b_tomahawk": {
+   "root": "p40b_tomahawk",
+   "chain": []
+  },
+  "p47d25re": {
+   "root": "p47d25re",
+   "chain": []
+  },
+  "p47d_thunderbolt": {
+   "root": "p47d_thunderbolt",
+   "chain": []
+  },
+  "p51_b": {
+   "root": "p51_b",
+   "chain": []
+  },
+  "p51_mustang": {
+   "root": "p51_mustang",
+   "chain": []
+  },
+  "p61_black_widow": {
+   "root": "p61_black_widow",
+   "chain": []
+  },
+  "pact_of_steel": {
+   "root": "pact_of_steel",
+   "chain": []
+  },
+  "pak_36": {
+   "root": "pak_36",
+   "chain": []
+  },
+  "pak_36_fi": {
+   "root": "pak_36_fi",
+   "chain": []
+  },
+  "pak_38": {
+   "root": "pak_38",
+   "chain": []
+  },
+  "pak_40": {
+   "root": "pak_40",
+   "chain": []
+  },
+  "pams": {
+   "root": "pams",
+   "chain": []
+  },
+  "panther_a": {
+   "root": "panther_a",
+   "chain": []
+  },
+  "panther_a_zimmerit": {
+   "root": "panther_a_zimmerit",
+   "chain": []
+  },
+  "panther_d": {
+   "root": "panther_d",
+   "chain": []
+  },
+  "panther_g": {
+   "root": "panther_g",
+   "chain": []
+  },
+  "panzer_35t": {
+   "root": "panzer_35t",
+   "chain": []
+  },
+  "panzer_38t": {
+   "root": "panzer_38t",
+   "chain": []
+  },
+  "panzer_i_dak": {
+   "root": "panzer_i_dak",
+   "chain": []
+  },
+  "panzer_ia": {
+   "root": "panzer_ia",
+   "chain": []
+  },
+  "panzer_ib_vet": {
+   "root": "panzer_ib_vet",
+   "chain": []
+  },
+  "panzer_iia": {
+   "root": "panzer_iia",
+   "chain": []
+  },
+  "panzer_iic": {
+   "root": "panzer_iic",
+   "chain": []
+  },
+  "panzer_iiie": {
+   "root": "panzer_iiie",
+   "chain": []
+  },
+  "panzer_iiif": {
+   "root": "panzer_iiif",
+   "chain": []
+  },
+  "panzer_iiig": {
+   "root": "panzer_iiig",
+   "chain": []
+  },
+  "panzer_iiih": {
+   "root": "panzer_iiih",
+   "chain": []
+  },
+  "panzer_iiij": {
+   "root": "panzer_iiij",
+   "chain": []
+  },
+  "panzer_iiij_late_vet": {
+   "root": "panzer_iiij_late_vet",
+   "chain": []
+  },
+  "panzer_iiil": {
+   "root": "panzer_iiil",
+   "chain": []
+  },
+  "panzer_iv_f2": {
+   "root": "panzer_iv_f2",
+   "chain": []
+  },
+  "panzer_ivg": {
+   "root": "panzer_ivg",
+   "chain": []
+  },
+  "panzer_ivh_vet": {
+   "root": "panzer_ivh_vet",
+   "chain": []
+  },
+  "panzer_ivj": {
+   "root": "panzer_ivj",
+   "chain": []
+  },
+  "panzerzug_61_bp42": {
+   "root": "panzerzug_61_bp42",
+   "chain": []
+  },
+  "parachute_assault": {
+   "root": "parachute_assault",
+   "chain": []
+  },
+  "parade": {
+   "root": "parade",
+   "chain": []
+  },
+  "partisans": {
+   "root": "partisans",
+   "chain": []
+  },
+  "partnership": {
+   "root": "partnership",
+   "chain": []
+  },
+  "patriotic_firestorm": {
+   "root": "patriotic_firestorm",
+   "chain": []
+  },
+  "patriotic_zeal": {
+   "root": "patriotic_zeal",
+   "chain": []
+  },
+  "patrol": {
+   "root": "patrol",
+   "chain": []
+  },
+  "patton": {
+   "root": "patton",
+   "chain": []
+  },
+  "pb2y_coronado": {
+   "root": "pb2y_coronado",
+   "chain": []
+  },
+  "pb4y2_privateer": {
+   "root": "pb4y2_privateer",
+   "chain": []
+  },
+  "pby_catalina": {
+   "root": "pby_catalina",
+   "chain": []
+  },
+  "penicillin": {
+   "root": "us_military_research",
+   "chain": [
+    "advanced_us_research",
+    "expanded_us_research",
+    "us_military_research"
+   ]
+  },
+  "persian_corridor": {
+   "root": "persian_corridor",
+   "chain": []
+  },
+  "petlyakov_pe2": {
+   "root": "petlyakov_pe2",
+   "chain": []
+  },
+  "petlyakov_pe2ft": {
+   "root": "petlyakov_pe2ft",
+   "chain": []
+  },
+  "phoney_war": {
+   "root": "phoney_war",
+   "chain": []
+  },
+  "pilot_escape": {
+   "root": "pilot_escape",
+   "chain": []
+  },
+  "plan": {
+   "root": "bpf",
+   "chain": [
+    "bpf"
+   ]
+  },
+  "plan_d": {
+   "root": "plan_d",
+   "chain": []
+  },
+  "plan_west": {
+   "root": "plan_west",
+   "chain": []
+  },
+  "planned_attack": {
+   "root": "planned_attack",
+   "chain": []
+  },
+  "polikarpov_po2": {
+   "root": "polikarpov_po2",
+   "chain": []
+  },
+  "polikarpov_po2ii": {
+   "root": "night_witches",
+   "chain": [
+    "night_witches"
+   ]
+  },
+  "pontoon_bridge": {
+   "root": "pontoon_bridge",
+   "chain": []
+  },
+  "potez_63_11": {
+   "root": "potez_63_11",
+   "chain": []
+  },
+  "pound": {
+   "root": "pound",
+   "chain": []
+  },
+  "precision_bombing": {
+   "root": "precision_bombing",
+   "chain": []
+  },
+  "pressurized_cabin": {
+   "root": "us_military_research",
+   "chain": [
+    "expanded_us_research",
+    "us_military_research"
+   ]
+  },
+  "production": {
+   "root": "957_volksgrenadier",
+   "chain": [
+    "957_volksgrenadier"
+   ]
+  },
+  "production_order": {
+   "root": "production_order",
+   "chain": []
+  },
+  "prolonged_siege": {
+   "root": "prolonged_siege",
+   "chain": []
+  },
+  "promotion": {
+   "root": "promotion",
+   "chain": []
+  },
+  "propaganda": {
+   "root": "propaganda",
+   "chain": []
+  },
+  "protect_the_pocket": {
+   "root": "protect_the_pocket",
+   "chain": []
+  },
+  "protected_convoy": {
+   "root": "protected_convoy",
+   "chain": []
+  },
+  "provence_landing": {
+   "root": "provence_landing",
+   "chain": []
+  },
+  "pummel": {
+   "root": "pummel",
+   "chain": []
+  },
+  "punish": {
+   "root": "punish",
+   "chain": []
+  },
+  "pursuit": {
+   "root": "pursuit",
+   "chain": []
+  },
+  "push": {
+   "root": "push",
+   "chain": []
+  },
+  "pz_befehlswagen_35t": {
+   "root": "pz_befehlswagen_35t",
+   "chain": []
+  },
+  "pzl_23_karas": {
+   "root": "pzl_23_karas",
+   "chain": []
+  },
+  "pzl_37_o": {
+   "root": "pzl_37_o",
+   "chain": []
+  },
+  "pzl_p_11": {
+   "root": "pzl_p_11",
+   "chain": []
+  },
+  "pzl_p_7": {
+   "root": "pzl_p_7",
+   "chain": []
+  },
+  "qf_40mm_mk_iii": {
+   "root": "qf_40mm_mk_iii",
+   "chain": []
+  },
+  "queens_own": {
+   "root": "queens_own",
+   "chain": []
+  },
+  "quinine": {
+   "root": "quinine",
+   "chain": []
+  },
+  "raaf_hurricane_trop": {
+   "root": "raaf_hurricane_trop",
+   "chain": []
+  },
+  "raaf_lightning_f4": {
+   "root": "raaf_lightning_f4",
+   "chain": []
+  },
+  "raaf_walrus_vet": {
+   "root": "raaf_walrus_vet",
+   "chain": []
+  },
+  "radar": {
+   "root": "royal_research",
+   "chain": [
+    "royal_research"
+   ]
+  },
+  "radar_alert": {
+   "root": "radar_alert",
+   "chain": []
+  },
+  "raf_buffalo_mk_i": {
+   "root": "raf_buffalo_mk_i",
+   "chain": []
+  },
+  "raf_ground_crew": {
+   "root": "raf_ground_crew",
+   "chain": []
+  },
+  "raf_mitchell": {
+   "root": "raf_mitchell",
+   "chain": []
+  },
+  "raf_mustang": {
+   "root": "raf_mustang",
+   "chain": []
+  },
+  "raid": {
+   "root": "raid",
+   "chain": []
+  },
+  "rally": {
+   "root": "rally",
+   "chain": []
+  },
+  "rally_caledonia": {
+   "root": "rally_caledonia",
+   "chain": []
+  },
+  "rapid_engagement": {
+   "root": "rapid_engagement",
+   "chain": []
+  },
+  "rapid_response": {
+   "root": "rapid_response",
+   "chain": []
+  },
+  "rasputitsa": {
+   "root": "rasputitsa",
+   "chain": []
+  },
+  "rationing": {
+   "root": "rationing",
+   "chain": []
+  },
+  "reckless_assault": {
+   "root": "reckless_assault",
+   "chain": []
+  },
+  "recuperation": {
+   "root": "recuperation",
+   "chain": []
+  },
+  "red_banner": {
+   "root": "red_banner",
+   "chain": []
+  },
+  "red_bull": {
+   "root": "red_bull",
+   "chain": []
+  },
+  "red_dawn": {
+   "root": "red_dawn",
+   "chain": []
+  },
+  "red_devils": {
+   "root": "red_devils",
+   "chain": []
+  },
+  "red_october": {
+   "root": "red_october",
+   "chain": []
+  },
+  "redeployment": {
+   "root": "redeployment",
+   "chain": []
+  },
+  "refit": {
+   "root": "refit",
+   "chain": []
+  },
+  "regia_aeronautica": {
+   "root": "regia_aeronautica",
+   "chain": []
+  },
+  "regia_marina": {
+   "root": "regia_marina",
+   "chain": []
+  },
+  "reich_research": {
+   "root": "reich_research",
+   "chain": []
+  },
+  "reichsbank": {
+   "root": "reichsbank",
+   "chain": []
+  },
+  "reinforcements": {
+   "root": "reinforcements",
+   "chain": []
+  },
+  "reorganize": {
+   "root": "reorganize",
+   "chain": []
+  },
+  "repel_the_attack": {
+   "root": "repel_the_attack",
+   "chain": []
+  },
+  "rescue_mission": {
+   "root": "rescue_mission",
+   "chain": []
+  },
+  "reserves": {
+   "root": "reserves",
+   "chain": []
+  },
+  "resistance_b": {
+   "root": "resistance_b",
+   "chain": []
+  },
+  "resistance_council": {
+   "root": "resistance_council",
+   "chain": []
+  },
+  "resolute_defense": {
+   "root": "resolute_defense",
+   "chain": []
+  },
+  "resourcefulness": {
+   "root": "resourcefulness",
+   "chain": []
+  },
+  "respite": {
+   "root": "respite",
+   "chain": []
+  },
+  "retaliation": {
+   "root": "retaliation",
+   "chain": []
+  },
+  "retribution_l": {
+   "root": "121st_infantry_regiment",
+   "chain": [
+    "outrage",
+    "121st_infantry_regiment"
+   ]
+  },
+  "ride_of_the_valkyries": {
+   "root": "ride_of_the_valkyries",
+   "chain": []
+  },
+  "rm_bersagliere": {
+   "root": "rm_bersagliere",
+   "chain": []
+  },
+  "rm_roma": {
+   "root": "rm_roma",
+   "chain": []
+  },
+  "rnzaf_kittyhawk": {
+   "root": "rnzaf_kittyhawk",
+   "chain": []
+  },
+  "road_to_berlin": {
+   "root": "road_to_berlin",
+   "chain": []
+  },
+  "romanian_bridgehead": {
+   "root": "romanian_bridgehead",
+   "chain": []
+  },
+  "root_out_the_enemy": {
+   "root": "root_out_the_enemy",
+   "chain": []
+  },
+  "rout": {
+   "root": "rout",
+   "chain": []
+  },
+  "routed_troops": {
+   "root": "rally_caledonia",
+   "chain": [
+    "rally_caledonia"
+   ]
+  },
+  "royal_fusiliers": {
+   "root": "royal_fusiliers",
+   "chain": []
+  },
+  "royal_research": {
+   "root": "royal_research",
+   "chain": []
+  },
+  "royal_scots": {
+   "root": "royal_scots",
+   "chain": []
+  },
+  "royal_sussex_regiment": {
+   "root": "royal_sussex_regiment",
+   "chain": []
+  },
+  "royal_ulster_rifles": {
+   "root": "royal_ulster_rifles",
+   "chain": []
+  },
+  "royal_west_kents": {
+   "root": "royal_west_kents",
+   "chain": []
+  },
+  "ruffians": {
+   "root": "ruffians",
+   "chain": []
+  },
+  "rule_britannia": {
+   "root": "rule_britannia",
+   "chain": []
+  },
+  "rule_the_skies": {
+   "root": "rule_the_skies",
+   "chain": []
+  },
+  "run_the_battlefield": {
+   "root": "run_the_battlefield",
+   "chain": []
+  },
+  "rush": {
+   "root": "rush",
+   "chain": []
+  },
+  "rush_production": {
+   "root": "rush_production",
+   "chain": []
+  },
+  "ryhm_susi": {
+   "root": "ryhm_susi",
+   "chain": []
+  },
+  "saar_offensive": {
+   "root": "saar_offensive",
+   "chain": []
+  },
+  "sabae_regiment": {
+   "root": "sabae_regiment",
+   "chain": []
+  },
+  "sabotage": {
+   "root": "sabotage",
+   "chain": []
+  },
+  "sakura_regiment": {
+   "root": "sakura_regiment",
+   "chain": []
+  },
+  "salamander": {
+   "root": "salamander",
+   "chain": []
+  },
+  "sally": {
+   "root": "sally",
+   "chain": []
+  },
+  "salpa_line": {
+   "root": "salpa_line",
+   "chain": []
+  },
+  "sapporo_regiment": {
+   "root": "sapporo_regiment",
+   "chain": []
+  },
+  "savoia_cavalleria": {
+   "root": "savoia_cavalleria",
+   "chain": []
+  },
+  "savoiamarchetti_sm_79": {
+   "root": "savoiamarchetti_sm_79",
+   "chain": []
+  },
+  "sb2c_helldiver": {
+   "root": "sb2c_helldiver",
+   "chain": []
+  },
+  "sbd_3_dauntless": {
+   "root": "sbd_3_dauntless",
+   "chain": []
+  },
+  "scatter_tactics": {
+   "root": "scatter_tactics",
+   "chain": []
+  },
+  "scorched_earth": {
+   "root": "scorched_earth",
+   "chain": []
+  },
+  "scorching_sun": {
+   "root": "scorching_sun",
+   "chain": []
+  },
+  "scouting_party": {
+   "root": "scouting_party",
+   "chain": []
+  },
+  "scrap_metal": {
+   "root": "scrap_metal",
+   "chain": []
+  },
+  "screening_force": {
+   "root": "screening_force",
+   "chain": []
+  },
+  "sd_kfz_10_pak_38": {
+   "root": "sd_kfz_10_pak_38",
+   "chain": []
+  },
+  "sd_kfz_222": {
+   "root": "sd_kfz_222",
+   "chain": []
+  },
+  "sd_kfz_2509": {
+   "root": "sd_kfz_2509",
+   "chain": []
+  },
+  "sdf": {
+   "root": "sdf",
+   "chain": []
+  },
+  "sea_embargo": {
+   "root": "sea_embargo",
+   "chain": []
+  },
+  "sea_patrol": {
+   "root": "sea_patrol",
+   "chain": []
+  },
+  "seabees": {
+   "root": "seabees",
+   "chain": []
+  },
+  "seaborne_invasion": {
+   "root": "seaborne_invasion",
+   "chain": []
+  },
+  "seac": {
+   "root": "seac",
+   "chain": []
+  },
+  "seaforth_highlanders": {
+   "root": "seaforth_highlanders",
+   "chain": []
+  },
+  "seagull": {
+   "root": "seagull",
+   "chain": []
+  },
+  "seahawk": {
+   "root": "seahawk",
+   "chain": []
+  },
+  "second_chance": {
+   "root": "second_chance",
+   "chain": []
+  },
+  "second_front": {
+   "root": "second_front",
+   "chain": []
+  },
+  "secret_operatives": {
+   "root": "secret_operatives",
+   "chain": []
+  },
+  "section_ii": {
+   "root": "section_ii",
+   "chain": []
+  },
+  "seek_and_destroy": {
+   "root": "seek_and_destroy",
+   "chain": []
+  },
+  "semovente_da_7518": {
+   "root": "semovente_da_7518",
+   "chain": []
+  },
+  "semper_fi": {
+   "root": "semper_fi",
+   "chain": []
+  },
+  "sendai_regiment": {
+   "root": "sendai_regiment",
+   "chain": []
+  },
+  "sexton": {
+   "root": "sexton",
+   "chain": []
+  },
+  "shadow_strike": {
+   "root": "shadow_strike",
+   "chain": []
+  },
+  "shark_mk_iii": {
+   "root": "shark_mk_iii",
+   "chain": []
+  },
+  "shelling": {
+   "root": "shelling",
+   "chain": []
+  },
+  "sherwood_foresters": {
+   "root": "sherwood_foresters",
+   "chain": []
+  },
+  "shibata_regiment": {
+   "root": "shibata_regiment",
+   "chain": []
+  },
+  "shifting_attack": {
+   "root": "shifting_attack",
+   "chain": []
+  },
+  "shifting_doctrine": {
+   "root": "shifting_doctrine",
+   "chain": []
+  },
+  "shinyo_motorboats": {
+   "root": "shinyo_motorboats",
+   "chain": []
+  },
+  "shock_attack": {
+   "root": "shock_attack",
+   "chain": []
+  },
+  "shock_tactics": {
+   "root": "shock_tactics",
+   "chain": []
+  },
+  "shoge_detachment": {
+   "root": "shoge_detachment",
+   "chain": []
+  },
+  "shore_bombardment": {
+   "root": "shore_bombardment",
+   "chain": []
+  },
+  "shturmovik_il2m": {
+   "root": "shturmovik_il2m",
+   "chain": []
+  },
+  "siberian_transfer": {
+   "root": "siberian_transfer",
+   "chain": []
+  },
+  "sincerely_yours": {
+   "root": "sincerely_yours",
+   "chain": []
+  },
+  "sissi": {
+   "root": "dark_deeds",
+   "chain": [
+    "dark_deeds"
+   ]
+  },
+  "sissiosasto_5_d": {
+   "root": "sissiosasto_5_d",
+   "chain": []
+  },
+  "sisu": {
+   "root": "sisu",
+   "chain": []
+  },
+  "ski_troops": {
+   "root": "ski_troops",
+   "chain": []
+  },
+  "sky_barons": {
+   "root": "sky_barons",
+   "chain": []
+  },
+  "slashers": {
+   "root": "slashers",
+   "chain": []
+  },
+  "sloped_armor": {
+   "root": "soviet_military_research",
+   "chain": [
+    "advanced_soviet_research",
+    "expanded_soviet_research",
+    "soviet_military_research"
+   ]
+  },
+  "sneak_attack": {
+   "root": "sneak_attack",
+   "chain": []
+  },
+  "sneak_maneuver": {
+   "root": "sneak_maneuver",
+   "chain": []
+  },
+  "sniped": {
+   "root": "sniped",
+   "chain": []
+  },
+  "snowstorm": {
+   "root": "snowstorm",
+   "chain": []
+  },
+  "somua_s35": {
+   "root": "somua_s35",
+   "chain": []
+  },
+  "sortie": {
+   "root": "sortie",
+   "chain": []
+  },
+  "soul_of_old_japan": {
+   "root": "soul_of_old_japan",
+   "chain": []
+  },
+  "southern_plan": {
+   "root": "southern_plan",
+   "chain": []
+  },
+  "soviet_military_research": {
+   "root": "soviet_military_research",
+   "chain": []
+  },
+  "spars": {
+   "root": "spars",
+   "chain": []
+  },
+  "spearhead": {
+   "root": "spearhead",
+   "chain": []
+  },
+  "special_assignment": {
+   "root": "special_assignment",
+   "chain": []
+  },
+  "special_attack": {
+   "root": "special_attack",
+   "chain": []
+  },
+  "special_delivery": {
+   "root": "special_delivery",
+   "chain": []
+  },
+  "special_reinforcements": {
+   "root": "special_reinforcements",
+   "chain": []
+  },
+  "spirit_of_rome": {
+   "root": "spirit_of_rome",
+   "chain": []
+  },
+  "spitfire_mk_ia": {
+   "root": "spitfire_mk_ia",
+   "chain": []
+  },
+  "spitfire_mk_ii": {
+   "root": "spitfire_mk_ii",
+   "chain": []
+  },
+  "spitfire_mk_iia": {
+   "root": "spitfire_mk_iia",
+   "chain": []
+  },
+  "spitfire_mk_v": {
+   "root": "spitfire_mk_v",
+   "chain": []
+  },
+  "spitfire_mk_v_pl": {
+   "root": "spitfire_mk_v_pl",
+   "chain": []
+  },
+  "spoils_of_war": {
+   "root": "spoils_of_war",
+   "chain": []
+  },
+  "spring_offensive": {
+   "root": "spring_offensive",
+   "chain": []
+  },
+  "spy_ring": {
+   "root": "spy_ring",
+   "chain": []
+  },
+  "stalins_organ": {
+   "root": "soviet_military_research",
+   "chain": [
+    "advanced_soviet_research",
+    "expanded_soviet_research",
+    "soviet_military_research"
+   ]
+  },
+  "stand_fast": {
+   "root": "stand_fast",
+   "chain": []
+  },
+  "stand_together": {
+   "root": "stand_together",
+   "chain": []
+  },
+  "standard_ammo": {
+   "root": "soviet_military_research",
+   "chain": [
+    "expanded_soviet_research",
+    "soviet_military_research"
+   ]
+  },
+  "stars_stripes": {
+   "root": "stars_stripes",
+   "chain": []
+  },
+  "stealth_mission": {
+   "root": "stealth_mission",
+   "chain": []
+  },
+  "stiff_upper_lip": {
+   "root": "stiff_upper_lip",
+   "chain": []
+  },
+  "stirling_mk_i_s3": {
+   "root": "stirling_mk_i_s3",
+   "chain": []
+  },
+  "stirling_mk_iii": {
+   "root": "stirling_mk_iii",
+   "chain": []
+  },
+  "storm_division": {
+   "root": "storm_division",
+   "chain": []
+  },
+  "strafing": {
+   "root": "strafing",
+   "chain": []
+  },
+  "stranglehold": {
+   "root": "stranglehold",
+   "chain": []
+  },
+  "strategic_bombing": {
+   "root": "strategic_bombing",
+   "chain": []
+  },
+  "strategic_focus": {
+   "root": "strategic_focus",
+   "chain": []
+  },
+  "strategic_planning": {
+   "root": "strategic_planning",
+   "chain": []
+  },
+  "stretch_the_line": {
+   "root": "stretch_the_line",
+   "chain": []
+  },
+  "strike_from_the_woods": {
+   "root": "strike_from_the_woods",
+   "chain": []
+  },
+  "strike_group": {
+   "root": "strike_group",
+   "chain": []
+  },
+  "strong_bond": {
+   "root": "strong_bond",
+   "chain": []
+  },
+  "stubborn_defense": {
+   "root": "stubborn_defense",
+   "chain": []
+  },
+  "stug_iii_g_schrzen": {
+   "root": "stug_iii_g_schrzen",
+   "chain": []
+  },
+  "stug_iiif": {
+   "root": "stug_iiif",
+   "chain": []
+  },
+  "stug_iiig": {
+   "root": "stug_iiig",
+   "chain": []
+  },
+  "stug_iv": {
+   "root": "stug_iv",
+   "chain": []
+  },
+  "stuka_87g_vet": {
+   "root": "stuka_87g_vet",
+   "chain": []
+  },
+  "sturmbrigade_rhodos": {
+   "root": "sturmbrigade_rhodos",
+   "chain": []
+  },
+  "sturmi": {
+   "root": "sturmi",
+   "chain": []
+  },
+  "stz5_katyusha": {
+   "root": "stz5_katyusha",
+   "chain": []
+  },
+  "su100": {
+   "root": "su100",
+   "chain": []
+  },
+  "su76m": {
+   "root": "su76m",
+   "chain": []
+  },
+  "su85": {
+   "root": "su85",
+   "chain": []
+  },
+  "su_152": {
+   "root": "su_152",
+   "chain": []
+  },
+  "sudden_strike": {
+   "root": "sudden_strike",
+   "chain": []
+  },
+  "sunderland_mk_v": {
+   "root": "sunderland_mk_v",
+   "chain": []
+  },
+  "sunrise_division": {
+   "root": "sunrise_division",
+   "chain": []
+  },
+  "supply_chain": {
+   "root": "supply_chain",
+   "chain": []
+  },
+  "supply_drop": {
+   "root": "supply_drop",
+   "chain": []
+  },
+  "supply_front": {
+   "root": "supply_front",
+   "chain": []
+  },
+  "supply_priorities": {
+   "root": "supply_priorities",
+   "chain": []
+  },
+  "supply_shipment": {
+   "root": "supply_shipment",
+   "chain": []
+  },
+  "supply_shortage": {
+   "root": "supply_shortage",
+   "chain": []
+  },
+  "support_column": {
+   "root": "support_column",
+   "chain": []
+  },
+  "suppression": {
+   "root": "suppression",
+   "chain": []
+  },
+  "surazh_gate": {
+   "root": "surazh_gate",
+   "chain": []
+  },
+  "surging_power": {
+   "root": "surging_power",
+   "chain": []
+  },
+  "surprise_attack": {
+   "root": "surprise_attack",
+   "chain": []
+  },
+  "surprise_engagement": {
+   "root": "surprise_engagement",
+   "chain": []
+  },
+  "surveil": {
+   "root": "surveil",
+   "chain": []
+  },
+  "sustained_pressure": {
+   "root": "sustained_pressure",
+   "chain": []
+  },
+  "swift_response": {
+   "root": "swift_response",
+   "chain": []
+  },
+  "swift_victory": {
+   "root": "swift_victory",
+   "chain": []
+  },
+  "swordfish_mk_i": {
+   "root": "swordfish_mk_i",
+   "chain": []
+  },
+  "sykes_regulars": {
+   "root": "sykes_regulars",
+   "chain": []
+  },
+  "synthetic_oil": {
+   "root": "reich_research",
+   "chain": [
+    "expanded_reich_rd",
+    "reich_research"
+   ]
+  },
+  "synthetic_rubber": {
+   "root": "royal_research",
+   "chain": [
+    "expanded_royal_research",
+    "royal_research"
+   ]
+  },
+  "t19_howitzer": {
+   "root": "t19_howitzer",
+   "chain": []
+  },
+  "t26_fi": {
+   "root": "t26_fi",
+   "chain": []
+  },
+  "t28": {
+   "root": "t28",
+   "chain": []
+  },
+  "t3476d": {
+   "root": "t3476d",
+   "chain": []
+  },
+  "t3485": {
+   "root": "t3485",
+   "chain": []
+  },
+  "t3485_1944": {
+   "root": "t3485_1944",
+   "chain": []
+  },
+  "t3485_1945": {
+   "root": "t3485_1945",
+   "chain": []
+  },
+  "t34_1942_b": {
+   "root": "38th_guard_rifles",
+   "chain": [
+    "38th_guard_rifles"
+   ]
+  },
+  "t34_76_pl": {
+   "root": "t34_76_pl",
+   "chain": []
+  },
+  "t35": {
+   "root": "t35",
+   "chain": []
+  },
+  "t60": {
+   "root": "t60",
+   "chain": []
+  },
+  "t70_b": {
+   "root": "654th_rifles",
+   "chain": [
+    "654th_rifles"
+   ]
+  },
+  "t80": {
+   "root": "t80",
+   "chain": []
+  },
+  "tactical_retreat": {
+   "root": "tactical_retreat",
+   "chain": []
+  },
+  "tactical_strike": {
+   "root": "tactical_strike",
+   "chain": []
+  },
+  "tactical_withdrawal": {
+   "root": "tactical_withdrawal",
+   "chain": []
+  },
+  "takasaki_regiment": {
+   "root": "takasaki_regiment",
+   "chain": []
+  },
+  "take_initiative": {
+   "root": "take_initiative",
+   "chain": []
+  },
+  "take_liberty": {
+   "root": "take_liberty",
+   "chain": []
+  },
+  "tamanskaya": {
+   "root": "tamanskaya",
+   "chain": []
+  },
+  "tank_maneuver": {
+   "root": "aunt_frieda",
+   "chain": [
+    "aunt_frieda"
+   ]
+  },
+  "tank_wedge": {
+   "root": "tank_wedge",
+   "chain": []
+  },
+  "target_acquired": {
+   "root": "target_acquired",
+   "chain": []
+  },
+  "task_force_44": {
+   "root": "task_force_44",
+   "chain": []
+  },
+  "tbf1_avenger": {
+   "root": "tbf1_avenger",
+   "chain": []
+  },
+  "tempest_mk_v": {
+   "root": "tempest_mk_v",
+   "chain": []
+  },
+  "the_alliance": {
+   "root": "the_alliance",
+   "chain": []
+  },
+  "the_american_guard": {
+   "root": "the_american_guard",
+   "chain": []
+  },
+  "the_anzac_spirit": {
+   "root": "the_anzac_spirit",
+   "chain": []
+  },
+  "the_big_three": {
+   "root": "the_big_three",
+   "chain": []
+  },
+  "the_biscuit_boys": {
+   "root": "the_biscuit_boys",
+   "chain": []
+  },
+  "the_bleeders": {
+   "root": "the_bleeders",
+   "chain": []
+  },
+  "the_commonwealth": {
+   "root": "the_commonwealth",
+   "chain": []
+  },
+  "the_dagger_strikes": {
+   "root": "the_dagger_strikes",
+   "chain": []
+  },
+  "the_desert_rats": {
+   "root": "the_desert_rats",
+   "chain": []
+  },
+  "the_deuce": {
+   "root": "the_deuce",
+   "chain": []
+  },
+  "the_double_sunrise": {
+   "root": "the_double_sunrise",
+   "chain": []
+  },
+  "the_empire_strikes": {
+   "root": "the_empire_strikes",
+   "chain": []
+  },
+  "the_glamour_boys": {
+   "root": "the_glamour_boys",
+   "chain": []
+  },
+  "the_great_expanse": {
+   "root": "the_great_expanse",
+   "chain": []
+  },
+  "the_hammer": {
+   "root": "the_hammer",
+   "chain": []
+  },
+  "the_holy_boys": {
+   "root": "the_holy_boys",
+   "chain": []
+  },
+  "the_land_girls": {
+   "root": "the_land_girls",
+   "chain": []
+  },
+  "the_merchant_navy": {
+   "root": "the_merchant_navy",
+   "chain": []
+  },
+  "the_mighty_fall": {
+   "root": "the_mighty_fall",
+   "chain": []
+  },
+  "the_peoples_army": {
+   "root": "the_peoples_army",
+   "chain": []
+  },
+  "the_polar_bears": {
+   "root": "the_polar_bears",
+   "chain": []
+  },
+  "the_pompadours": {
+   "root": "the_pompadours",
+   "chain": []
+  },
+  "the_professionals": {
+   "root": "the_professionals",
+   "chain": []
+  },
+  "the_rangers": {
+   "root": "the_rangers",
+   "chain": []
+  },
+  "the_regulars_vet": {
+   "root": "the_regulars_vet",
+   "chain": []
+  },
+  "the_rock_of_gibraltar": {
+   "root": "the_rock_of_gibraltar",
+   "chain": []
+  },
+  "the_silent_seventh_vet": {
+   "root": "the_silent_seventh_vet",
+   "chain": []
+  },
+  "the_tide_turns": {
+   "root": "the_tide_turns",
+   "chain": []
+  },
+  "the_tigers": {
+   "root": "the_tigers",
+   "chain": []
+  },
+  "the_war_machine": {
+   "root": "the_war_machine",
+   "chain": []
+  },
+  "the_white_death": {
+   "root": "the_white_death",
+   "chain": []
+  },
+  "through_the_breach": {
+   "root": "through_the_breach",
+   "chain": []
+  },
+  "through_the_ice": {
+   "root": "through_the_ice",
+   "chain": []
+  },
+  "thunder_division": {
+   "root": "thunder_division",
+   "chain": []
+  },
+  "thunderbolt": {
+   "root": "thunderbolt",
+   "chain": []
+  },
+  "thunderstorm": {
+   "root": "thunderstorm",
+   "chain": []
+  },
+  "tiger_ie": {
+   "root": "tiger_ie",
+   "chain": []
+  },
+  "tiger_ih": {
+   "root": "tiger_ih",
+   "chain": []
+  },
+  "tiger_moth": {
+   "root": "tiger_moth",
+   "chain": []
+  },
+  "tigercat": {
+   "root": "tigercat",
+   "chain": []
+  },
+  "timely_supplies": {
+   "root": "timely_supplies",
+   "chain": []
+  },
+  "tip_of_the_spear": {
+   "root": "tip_of_the_spear",
+   "chain": []
+  },
+  "tks": {
+   "root": "tks",
+   "chain": []
+  },
+  "to_the_last_man": {
+   "root": "to_the_last_man",
+   "chain": []
+  },
+  "tora_tora_tora": {
+   "root": "tora_tora_tora",
+   "chain": []
+  },
+  "torpedo_attack": {
+   "root": "torpedo_attack",
+   "chain": []
+  },
+  "torrential_rain": {
+   "root": "torrential_rain",
+   "chain": []
+  },
+  "tottori_regiment": {
+   "root": "tottori_regiment",
+   "chain": []
+  },
+  "toyama_regiment": {
+   "root": "toyama_regiment",
+   "chain": []
+  },
+  "tractor_factories": {
+   "root": "tractor_factories",
+   "chain": []
+  },
+  "trento_division": {
+   "root": "trento_division",
+   "chain": []
+  },
+  "tropic_lightning_vet": {
+   "root": "tropic_lightning_vet",
+   "chain": []
+  },
+  "tropical_storm": {
+   "root": "tropical_storm",
+   "chain": []
+  },
+  "tsu_regiment": {
+   "root": "tsu_regiment",
+   "chain": []
+  },
+  "tsuruga_regiment": {
+   "root": "tsuruga_regiment",
+   "chain": []
+  },
+  "tupolev_sb2": {
+   "root": "tupolev_sb2",
+   "chain": []
+  },
+  "tupolev_tb3": {
+   "root": "tupolev_tb3",
+   "chain": []
+  },
+  "tupolev_tu2": {
+   "root": "tupolev_tu2",
+   "chain": []
+  },
+  "turmoil": {
+   "root": "turmoil",
+   "chain": []
+  },
+  "turning_point": {
+   "root": "turning_point",
+   "chain": []
+  },
+  "type_1_37mm": {
+   "root": "type_1_37mm",
+   "chain": []
+  },
+  "type_1_chihe": {
+   "root": "type_1_chihe",
+   "chain": []
+  },
+  "type_3_chinu": {
+   "root": "type_3_chinu",
+   "chain": []
+  },
+  "type_4_chito": {
+   "root": "type_4_chito",
+   "chain": []
+  },
+  "type_4_horo": {
+   "root": "type_4_horo",
+   "chain": []
+  },
+  "type_88_aa_gun": {
+   "root": "type_88_aa_gun",
+   "chain": []
+  },
+  "type_89_chiro": {
+   "root": "type_89_chiro",
+   "chain": []
+  },
+  "type_92_105mm_field_gun": {
+   "root": "type_92_105mm_field_gun",
+   "chain": []
+  },
+  "type_92_jyushokosha": {
+   "root": "type_92_jyushokosha",
+   "chain": []
+  },
+  "type_93": {
+   "root": "type_93",
+   "chain": []
+  },
+  "type_94_tk": {
+   "root": "type_94_tk",
+   "chain": []
+  },
+  "type_94_tk_early": {
+   "root": "type_94_tk_early",
+   "chain": []
+  },
+  "type_95_hago": {
+   "root": "type_95_hago",
+   "chain": []
+  },
+  "type_96_aa_gun": {
+   "root": "type_96_aa_gun",
+   "chain": []
+  },
+  "type_97_chiha": {
+   "root": "type_97_chiha",
+   "chain": []
+  },
+  "type_97_shinhoto": {
+   "root": "type_97_shinhoto",
+   "chain": []
+  },
+  "type_98_keni": {
+   "root": "type_98_keni",
+   "chain": []
+  },
+  "type_xxi_uboat": {
+   "root": "reich_research",
+   "chain": [
+    "advanced_reich_rd",
+    "expanded_reich_rd",
+    "reich_research"
+   ]
+  },
+  "typhoon_mk_ib": {
+   "root": "typhoon_mk_ib",
+   "chain": []
+  },
+  "u16": {
+   "root": "u16",
+   "chain": []
+  },
+  "u375": {
+   "root": "u375",
+   "chain": []
+  },
+  "u48": {
+   "root": "u48",
+   "chain": []
+  },
+  "ultra": {
+   "root": "ultra",
+   "chain": []
+  },
+  "uncle_sam": {
+   "root": "uncle_sam",
+   "chain": []
+  },
+  "under_fire": {
+   "root": "under_fire",
+   "chain": []
+  },
+  "underground_state": {
+   "root": "underground_state",
+   "chain": []
+  },
+  "unexpected_resistance": {
+   "root": "unexpected_resistance",
+   "chain": []
+  },
+  "united_we_stand": {
+   "root": "united_we_stand",
+   "chain": []
+  },
+  "unity_is_strength": {
+   "root": "unity_is_strength",
+   "chain": []
+  },
+  "universal_carrier": {
+   "root": "universal_carrier",
+   "chain": []
+  },
+  "upgrade": {
+   "root": "upgrade",
+   "chain": []
+  },
+  "uprising": {
+   "root": "uprising",
+   "chain": []
+  },
+  "ura": {
+   "root": "ura",
+   "chain": []
+  },
+  "ural_factories": {
+   "root": "ural_factories",
+   "chain": []
+  },
+  "uranprojekt": {
+   "root": "reich_research",
+   "chain": [
+    "advanced_reich_rd",
+    "expanded_reich_rd",
+    "reich_research"
+   ]
+  },
+  "urban_fighting": {
+   "root": "urban_fighting",
+   "chain": []
+  },
+  "us_military_research": {
+   "root": "us_military_research",
+   "chain": []
+  },
+  "us_weather_bureau": {
+   "root": "us_weather_bureau",
+   "chain": []
+  },
+  "usaaf": {
+   "root": "usaaf",
+   "chain": []
+  },
+  "usaaf_spitfire_ix": {
+   "root": "usaaf_spitfire_ix",
+   "chain": []
+  },
+  "usace": {
+   "root": "usace",
+   "chain": []
+  },
+  "uss_archerfish": {
+   "root": "uss_archerfish",
+   "chain": []
+  },
+  "uss_fitch": {
+   "root": "uss_fitch",
+   "chain": []
+  },
+  "uss_missouri": {
+   "root": "uss_missouri",
+   "chain": []
+  },
+  "uss_the_sullivans": {
+   "root": "uss_the_sullivans",
+   "chain": []
+  },
+  "uss_yorktown": {
+   "root": "uss_yorktown",
+   "chain": []
+  },
+  "utsunomiya_regiment": {
+   "root": "utsunomiya_regiment",
+   "chain": []
+  },
+  "uusimaa_regiment": {
+   "root": "uusimaa_regiment",
+   "chain": []
+  },
+  "v1_flying_bomb": {
+   "root": "reich_research",
+   "chain": [
+    "reich_research"
+   ]
+  },
+  "valentine_mk_ii": {
+   "root": "valentine_mk_ii",
+   "chain": []
+  },
+  "valentine_mk_iii": {
+   "root": "valentine_mk_iii",
+   "chain": []
+  },
+  "vanguard": {
+   "root": "vanguard",
+   "chain": []
+  },
+  "veteran_pilots": {
+   "root": "veteran_pilots",
+   "chain": []
+  },
+  "vicious_salvo": {
+   "root": "vicious_salvo",
+   "chain": []
+  },
+  "victory_banners": {
+   "root": "victory_banners",
+   "chain": []
+  },
+  "victory_garden": {
+   "root": "victory_garden",
+   "chain": []
+  },
+  "victory_march": {
+   "root": "victory_march",
+   "chain": []
+  },
+  "vildebeest": {
+   "root": "vildebeest",
+   "chain": []
+  },
+  "vive_la_resistance": {
+   "root": "vive_la_resistance",
+   "chain": []
+  },
+  "volunteer_corps": {
+   "root": "volunteer_corps",
+   "chain": []
+  },
+  "vystrel_course": {
+   "root": "vystrel_course",
+   "chain": []
+  },
+  "wakamatsu_regiment": {
+   "root": "wakamatsu_regiment",
+   "chain": []
+  },
+  "war_bonds": {
+   "root": "war_bonds",
+   "chain": []
+  },
+  "war_production": {
+   "root": "war_production",
+   "chain": []
+  },
+  "wave_after_wave": {
+   "root": "wave_after_wave",
+   "chain": []
+  },
+  "way_of_subjects": {
+   "root": "way_of_subjects",
+   "chain": []
+  },
+  "we_can_do_it": {
+   "root": "we_can_do_it",
+   "chain": []
+  },
+  "welch_regiment": {
+   "root": "welch_regiment",
+   "chain": []
+  },
+  "wellington": {
+   "root": "wellington",
+   "chain": []
+  },
+  "welsh_guards": {
+   "root": "welsh_guards",
+   "chain": []
+  },
+  "wespe": {
+   "root": "wespe",
+   "chain": []
+  },
+  "western_allies": {
+   "root": "western_allies",
+   "chain": []
+  },
+  "whirlwind": {
+   "root": "whirlwind",
+   "chain": []
+  },
+  "white_guard": {
+   "root": "white_guard",
+   "chain": []
+  },
+  "windhund_division": {
+   "root": "windhund_division",
+   "chain": []
+  },
+  "winter_offensive": {
+   "root": "winter_offensive",
+   "chain": []
+  },
+  "winter_regiment": {
+   "root": "winter_regiment",
+   "chain": []
+  },
+  "winter_warfare": {
+   "root": "winter_warfare",
+   "chain": []
+  },
+  "wirbelwind": {
+   "root": "wirbelwind",
+   "chain": []
+  },
+  "wolfhounds_vet": {
+   "root": "wolfhounds_vet",
+   "chain": []
+  },
+  "wolfpack": {
+   "root": "wolfpack",
+   "chain": []
+  },
+  "wolves_of_tuscany": {
+   "root": "wolves_of_tuscany",
+   "chain": []
+  },
+  "women_at_work": {
+   "root": "women_at_work",
+   "chain": []
+  },
+  "workers_unite": {
+   "root": "workers_unite",
+   "chain": []
+  },
+  "yak_3": {
+   "root": "yak_3",
+   "chain": []
+  },
+  "yak_7": {
+   "root": "yak_7",
+   "chain": []
+  },
+  "yak_9": {
+   "root": "yak_9",
+   "chain": []
+  },
+  "yak_9_pl": {
+   "root": "yak_9_pl",
+   "chain": []
+  },
+  "yamagata_regiment": {
+   "root": "yamagata_regiment",
+   "chain": []
+  },
+  "yank": {
+   "root": "yank",
+   "chain": []
+  },
+  "yokosuka_e14y": {
+   "root": "yokosuka_e14y",
+   "chain": []
+  },
+  "your_courage": {
+   "root": "your_courage",
+   "chain": []
+  },
+  "z_special_unit": {
+   "root": "z_special_unit",
+   "chain": []
+  },
+  "zamo_uprising": {
+   "root": "zamo_uprising",
+   "chain": []
+  },
+  "zaza_division": {
+   "root": "zaza_division",
+   "chain": []
+  },
+  "zhukov": {
+   "root": "zhukov",
+   "chain": []
+  },
+  "zis2": {
+   "root": "zis2",
+   "chain": []
+  }
+ }
+}

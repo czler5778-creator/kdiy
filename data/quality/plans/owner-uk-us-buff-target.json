@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "uk-us-buff-target",
+  "name": "英美米色团",
+  "win_condition": "通过美国大量不亏牌（自带抽牌）的贴膜，配合米色团指向贴膜的特性，进行贴膜快攻，配合瓦伦汀坦克进行斩杀",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "cantrip_buff": 3.0,
+      "targeted_buff_payoff": 3.0,
+      "buff": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "cantrip_buff",
+    "targeted_buff_payoff",
+    "buff",
+    "finisher"
+  ],
+  "resource_plan": "贴膜自带抽牌，维持资源与目标触发",
+  "avoid": "不能将所有增益视为等价；区分指向目标与全体增益",
+  "synergies": [
+    {
+      "enabler": "buffs",
+      "beneficiaries": [
+        "for_freedom",
+        "uss_the_sullivans",
+        "quinine"
+      ],
+      "role": "targeted_buff_payoff",
+      "weight": 4,
+      "reason": "被指令/部署指向的米色团与可指向增益配合；全体增益不能自动当作指向"
+    },
+    {
+      "enabler": "valentine_mk_ii",
+      "beneficiaries": [
+        "buffs",
+        "frontier_force",
+        "kings_african_rifles"
+      ],
+      "role": "prior_turn_british_infantry",
+      "weight": 2,
+      "reason": "瓦伦丁的闪击依赖上回合英国步兵部署，存在伙伴不证明时机满足"
+    }
+  ],
+  "reference_id": "b7f78d4427c5c31c5e2c3e9626d22c6c8a53a2e7ce37772bc42b243247b6128d",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

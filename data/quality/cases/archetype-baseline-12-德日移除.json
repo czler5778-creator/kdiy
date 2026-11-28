@@ -1,0 +1,19 @@
+{
+  "scope": "第 12 个校准基准：由所有者提供并说明其打法（控制轴-移除轴-组合技轴共用；一回合多次移除快速出伤）。用于锁定‘移除收益组合’这条判据，防止以后被调参带偏。",
+  "source": "所有者 2026-10-06 给出卡组代码与说明",
+  "name": "德日移除",
+  "code": "%%13|3N3X4s4zeYmaoKqfqlvgwHwXxr;3fE7Eai8qDtGtsvhwAwJwNx8zd;;",
+  "mode": "standard",
+  "expected": {
+    "label": "组合技轴",
+    "accept_labels": ["组合技轴"],
+    "secondary": "控制轴",
+    "mechanic_main_axis": "回手／重用部署轴",
+    "two_phase": false,
+    "removal_combo_available": true,
+    "removal_combo_payoffs": ["金泽联队", "Do 17 Z"],
+    "removal_combo_repeatable": ["He 162 蝾螈"],
+    "removal_combo_double_trigger": ["夜间攻击"],
+    "owner_note": "控制轴-移除轴-组合技轴共用；利奥波德/转变攻击/夜间攻击＋金泽＝一回合多次移除快速出伤；蝾螈是高效的移除发生器（后续回合 1 费就能触发一次移除）"
+  }
+}

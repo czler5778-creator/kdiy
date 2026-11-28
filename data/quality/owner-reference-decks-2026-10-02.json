@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "项目所有者在当前项目聊天提供的10套卡组代码与思路，2026-10-02",
+  "received_at": "2026-10-02",
+  "game_version": null,
+  "mode": null,
+  "strength_evidence": "所有者描述为常见强势卡组，未提供实战样本、胜率或原始构筑日期",
+  "hand_flow_correction": "所有者补充：多抽牌和空手触发并不冲突，若能快速卸牌，就能触发空手特效，从而实现多次少量抽牌",
+  "decks": [
+    {"id":"jp-pl-self-destruction","name":"日波自炸","code":"%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi","description":"通过村濑大队等炸槽组件进行前期超展开铺场进攻，后期则可以通过亡计自炸兵打直伤斩杀，是铺场贴膜快攻。","needs":["self_destruction","swarm","buff","hq_damage"],"resource_plan":"前期炸槽展开，后期自炸直伤","avoid":"不要只看单体模板或将自伤/牺牲一律减分"},
+    {"id":"uk-us-buff-target","name":"英美米色团","code":"%%25|0mgEoopWw7;bqEbohqYtVw0wa;sDvSwbyw;pUsU","description":"通过美国大量不亏牌（自带抽牌）的贴膜，配合米色团指向贴膜的特性，进行贴膜快攻，配合瓦伦汀坦克进行斩杀","needs":["cantrip_buff","targeted_buff_payoff","buff","finisher"],"resource_plan":"贴膜自带抽牌，维持资源与目标触发","avoid":"不能将所有增益视为等价；区分指向目标与全体增益"},
+    {"id":"jp-au-weather-swarm","name":"日澳","code":"%%3a|5Z6B6yhHqDrkwXznzqzvzx;DJE7tFy2;7ltKy9zs;7axX","description":"通过大量日本小单位进行快攻铺场，使用丁格犬侦察车进行过牌和占线，配合第 2/2 先锋营与天气进行贴膜，最后靠 帝国研发出7075铝进行斩杀","needs":["swarm","frontline_draw","weather","buff","research","finisher"],"resource_plan":"占线过牌、天气增益、研发终结","avoid":"研发斩杀需要生成牌及天气配合，不是单纯堆低费"},
+    {"id":"uk-au-generation-control","name":"英澳抽奖","code":"%%2a|0m19DJDSgvoosQsTtXw2y4y7yJyO;0leFqYwby9yc;1VDTyd;DR","description":"凭借英国的抗快，小解，群解对快攻进行控制，并且配合澳新的跳费快速到达后期，在通过大量的开发，偷取地方卡牌来补充资源，持续控场，最后依靠流星进行胜利","needs":["removal","area_removal","ramp","generation","steal","finisher"],"resource_plan":"跳费进入后期，开发/偷取续资源","avoid":"随机生成与确定检索不能给相同稳定性分"},
+    {"id":"us-au-empty-hand","name":"美澳空手","code":"%%5a|bBDBj8xA;bqDHstvSy3;ohxcyw;bODGdvxX","description":"使用美国自控顶，美国不亏牌贴膜，以及美国小单位，配合第 27 机枪营，新西兰第 4 旅等高质量自空手（断水）组件，进行质量铺场快攻，实现多频率，少过牌量来实现资源不匮乏并触发空手特效，来胜利","needs":["empty_hand","deck_top","cantrip_buff","swarm"],"resource_plan":"多次少量补牌、快速卸牌归零触发空手，再补牌持续展开","avoid":"抽牌与空手不天然冲突；需考察抽牌批次、频率、卸牌成本及归零时点，不能统一奖励或惩罚抽牌总量"},
+    {"id":"us-uk-board-ramp","name":"美英铺场小跳","code":"%%52|bCbEDBdkfGtYv6vYyv;08bKDQDRlgrcu8v7w8xA;DMDO;yH","description":"通过第 2 西非旅检索战争机器，进行跳费，配合小单位铺场以及第 15 工兵营进行贴膜与跳费，快速到达后期的同时不缺少场面，方便使用伞降突袭，USS 约克城号等高费铺场，结合神圣男孩步兵团来进行贴膜，最后胜利","needs":["tutor","ramp","swarm","buff","finisher"],"resource_plan":"检索跳费并保持场面，高费铺场续攻","avoid":"只跳费但丢场面的候选不能自动获得高适配分"},
+    {"id":"de-fi-zero-cost-movement","name":"德芬车","code":"%%19|2S303NE1wCxr;2Z3f3X4AoUrKwE;E4nlxoxpza;ux","description":"使用前线与家乡将大量1费牌变为0费，从而快速下牌，配合恩尼格玛与长久围困大量过牌，补充资源，使用洛塔组织给小车减油，从而快速机动，同时携带第 30 步兵团，第 3 装甲掷弹兵团配合坦克（坦克越走，他们的收益越大，所以配合），在辅助一些贴膜即可。属于铺场otk/快攻","needs":["zero_cost","draw","movement","operation_discount","buff","swarm"],"resource_plan":"1到0费倾泻、大量补牌、降低行动成本、移动触发","avoid":"不能把最低减到1的减费当作能支持0费连锁"},
+    {"id":"de-su-veteran-midrange","name":"德苏老兵","code":"%%14|2Z3N4zeYfrjKoSwBxrz6zbzf;3flUtovhz1z9zd;4wxmz0;zc","description":"第 102 掷弹兵团作为高质量1费老兵，配合二号坦克 C 型实现，前期高质量施压，配合苏联高质量老兵（过牌老兵），并具有高质量老兵后期（Ta 152，第 7 步枪兵团，Hs 129，虎王坦克，利奥波德 ），是质量中速","needs":["veteran","veteran_support","draw","finisher"],"resource_plan":"老兵成长与过牌贯穿前后期","avoid":"不能只按晋升前攻防比较，要计晋升成本、时机与成长收益"},
+    {"id":"su-au-control-research","name":"苏澳控","code":"%%4a|8C8U9bDZjWpkppqTrjt3tmvewqyXzC;DJE0frthwoycz0;xmyd;y9","description":"借助澳新的跳费与击退进攻与第 44 特混舰队等高质量解牌与天气，配合苏联本事的解牌与守护，对快攻进行控制，依靠大解场胜利旗帜战略重心，修道院行动来清除对面铺场，以此来到后期凭借高质量单位与苏联研发（斯大林管风琴）取胜","needs":["ramp","removal","area_removal","weather","research","finisher"],"resource_plan":"多类防守/清场跨过前期，跳费研发与后期质量","avoid":"解场要区分目标、范围、代价和己方场面损失"},
+    {"id":"su-uk-ammo-buff","name":"弹药苏","code":"%%42|8CjWppqTqYt3tmvfwqwtyXz5;1ViSwowwwxxlzC;1H9txm;DR","description":"通过第 2 西非旅来前期检索苏联军事研发，在前期研发出二阶段（标准单药），然后依靠减费的单位快速铺场，苏联大量守卫配合皇家西肯特郡团贴膜，并获得闪击，（具有双词条，同时配合西里西亚第 44 团过牌），最后还能胜利旗帜转化皇家西肯特郡团从而otk，是质量铺场中速。","needs":["tutor","research","discount","guard_blitz","buff","draw","finisher"],"resource_plan":"检索研发、减费展开、守护/闪击与双词条补牌、转化终结","avoid":"组合词条/研发阶段是条件性收益，不能分别加分后当作已启动"}
+  ]
+}

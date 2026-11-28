@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "order-resource-loop",
+  "name": "指令回收与资源循环测试思路",
+  "win_condition": "回收指令形成资源循环，解场维持存活；仅示范自定义机制计划，不宣称已有强势卡组",
+  "base": "tempo",
+  "weights": {"attack": 0.4, "defense": 0.8, "roles": {"order_recovery": 6, "frontline_draw": 0.5, "frontline_buff": 0.5, "removal": 5}, "types": {"order": 1.0}},
+  "role_rules": [{"role": "order_recovery", "pattern": "(?:return|add).{0,80}orders?.{0,80}(?:hand|deck)", "interpretation": "指令回收文本候选；目标/否定/时序待复核", "support": {"types": ["order"]}}]
+}

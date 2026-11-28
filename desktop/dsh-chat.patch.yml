@@ -1,0 +1,12 @@
+# YAML 补丁：KDIY 会话（只读）
+# 目的：用 DSH 的 sdk-minimal profile 起一个**只读**会话——模型只根据 KDIY 服务端给的数据上下文回答，
+# 不挂任何 shell/终端工具，避免对话把产品文件改掉。
+# 归属：KDIY 自己的文件，不依赖 CZLH。
+- id: terminal-bash
+  disabled: true
+- id: terminal-pwsh
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true

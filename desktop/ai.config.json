@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "provider": "deepseek-official",
+  "model": "deepseek-flash",
+  "base_url": "https://api.deepseek.com/anthropic",
+  "dsh_cli": "D:\\DSHLL\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "profile": "sdk-minimal",
+  "patch": "dsh-chat.patch.yml",
+  "max_tokens": 1500,
+  "reasoning_effort": "low",
+  "daily_limit": 200,
+  "key_env": "KDIY_AI_KEY",
+  "note": "KDIY 自己的 AI 会话配置：密钥在项目根 ai_key.local.json（或环境变量 KDIY_AI_KEY），不读 CZLH。会话走 DSH SDK（sdk-minimal + 只读 patch）。"
+}

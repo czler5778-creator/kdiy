@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "german-frontline-engine",
+  "name": "德国前线推进与持续抽牌引擎",
+  "win_condition": "争夺前线，持续抽牌维持资源，以推进增益放大交换；依当前整组，不靠固定快攻标签",
+  "base": "aggro",
+  "weights": {"roles": {"frontline_draw": 6, "frontline_buff": 6, "discount": 1.5}},
+  "role_rules": [],
+  "evidence": "所有者前线抽牌/增益评价；权重为本地初值，非环境实证"
+}

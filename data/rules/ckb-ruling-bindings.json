@@ -1,0 +1,1135 @@
+{
+ "schema": 1,
+ "item": "ITEM-0091",
+ "note": "CKB（W-25）建库时把本文件导入两表：owner_rulings(ruling_id, quote, effect, date, source) 与 card_ruling(card_id, ruling_id, scope_kind)；CKB 的每条子句解读须引用 official_text 或 ruling_ref 之一，否则标记为无依据解释（C 级）。",
+ "source_ledger": "data\\rules\\rulings-unified.json",
+ "bindings": [
+  {
+   "ruling_id": "R1-basis-accounting",
+   "aliases": [
+    "R1"
+   ],
+   "topic": "basis accounting",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "我回答的那些都判断为官方",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R2-random",
+   "aliases": [
+    "R2"
+   ],
+   "topic": "random",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "用引擎种子化 RNG，同种子可复现即可",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R3-group-scope",
+   "aliases": [
+    "R3"
+   ],
+   "topic": "group scope",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "目标包含总部，所有包括友方敌方",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R4-unspecified-scope",
+   "aliases": [
+    "R4"
+   ],
+   "topic": "unspecified scope",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "没有说是敌方则是友方",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R5-removal-condition",
+   "aliases": [
+    "R5"
+   ],
+   "topic": "removal condition",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "条件不满足→什么都不发生，且不消耗费用/次数",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R6-choice-model",
+   "aliases": [
+    "R6"
+   ],
+   "topic": "choice model",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "从两个分支中选一个执行，费用只付一次",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R7-granted-ability",
+   "aliases": [
+    "R7"
+   ],
+   "topic": "granted ability",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "持续到该单位离场（或注明回合结束）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R8-quoted-name",
+   "aliases": [
+    "R8"
+   ],
+   "topic": "quoted name",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "加入是凭空造牌，抽是从牌库中抽对应的牌",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R9-condition-slot",
+   "aliases": [
+    "R9"
+   ],
+   "topic": "condition slot",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "按字面严格求值；判不出则拒绝",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R10-repair-semantics",
+   "aliases": [
+    "R10"
+   ],
+   "topic": "repair semantics",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "无修复n点的描述，只有完全修复和获得n点防御力，后者可以超出原本防御力",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R11-adjacency",
+   "aliases": [
+    "R11"
+   ],
+   "topic": "adjacency",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "同一阵线左右紧邻的单位，不跨空位",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R12-trigger-order",
+   "aliases": [
+    "R12"
+   ],
+   "topic": "trigger order",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "触发从句先于主句结算",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R13-draw-subject",
+   "aliases": [
+    "R13"
+   ],
+   "topic": "draw subject",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "未写「敌方」即抽该方自己的牌；写了则按字面",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R14-deck-shuffle",
+   "aliases": [
+    "R14"
+   ],
+   "topic": "deck shuffle",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "取牌后洗切；同名多张随机取一张（走种子化 RNG）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R15-veteran",
+   "aliases": [
+    "R15"
+   ],
+   "topic": "veteran",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "以卡池属性 BecomesVeteran／VeteranOf 为评审依据",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R16-fatigue",
+   "aliases": [
+    "R16"
+   ],
+   "topic": "fatigue",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "1。但收到的疲劳伤害是递增的（1，2，3，4）且与协力伤害（同一个东西不同叫法）共同计数",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R17-split-algorithm",
+   "aliases": [
+    "R17"
+   ],
+   "topic": "split algorithm",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "逐点随机落点：每 1 点单独随机选一个仍存活的敌方目标",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R18-armor-scope",
+   "aliases": [
+    "R18"
+   ],
+   "topic": "armor scope",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "重甲只减伤对战伤害",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R19-bare-object-side",
+   "aliases": [
+    "R19"
+   ],
+   "topic": "bare object side",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "任意（玩家选目标，不限阵营）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R20-bare-defense-self",
+   "aliases": [
+    "R20"
+   ],
+   "topic": "bare defense self",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "作用于本单位",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R21-elite-rarity",
+   "aliases": [
+    "R21"
+   ],
+   "topic": "elite rarity",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "1.精英就是卡牌稀有度的精英",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R22-navy-name-prefix",
+   "aliases": [
+    "R22"
+   ],
+   "topic": "navy name prefix",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "海军就是名字前带各个海军字母（IJN，HMS，KM，USS，RM，ORP）缩写的卡牌（除HMS塔尔博特）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R23-exile-keyword",
+   "aliases": [
+    "R23"
+   ],
+   "topic": "exile keyword",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "流亡是指带流亡词条的单位（不知道你知不知道流亡对应的国家）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R24-main-country",
+   "aliases": [
+    "R24"
+   ],
+   "topic": "main country",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "主国就是当前构筑的主国",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R25-special-units-pending",
+   "aliases": [
+    "R25"
+   ],
+   "topic": "special units pending",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "特种包括如图单位（另包括第46突击旅）…以及前一章所有英国突击队",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R26-special-unit-list",
+   "aliases": [
+    "R26"
+   ],
+   "topic": "special unit list",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "第10伞兵营，第1伞兵营，第5伞兵营，第2伞兵营，第6空降旅，第7苏格兰边民营，牛津郡和汉白金郡轻步兵团，第2伞兵营c连，第1伞降旅，皇家苏格兰团，女王直属英格兰边民团，以及所有英国突击队（第9突击队，第1突击队，第43突击队，第46突击旅，第10突击队，第3突击队）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R27-removal-return-timing",
+   "aliases": [
+    "R27"
+   ],
+   "topic": "removal return timing",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "1）移除一个单位若无返回的描述，则永不返回；2）同1，来源失去则立即回，返回时加入支援阵线（最右侧），满了则不加入；3）同2所解释的",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R28-returned-unit-is-fresh",
+   "aliases": [
+    "R28"
+   ],
+   "topic": "returned unit is fresh",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "3.相当于一个新的同名字单位，未行动（相当于刚部署/加入，只有有闪击才能动）",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R29-special-last-item",
+   "aliases": [
+    "R29"
+   ],
+   "topic": "special last item",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "A",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R30-support-full-means-never",
+   "aliases": [
+    "R30"
+   ],
+   "topic": "support full means never",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "a",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R39-a",
+   "aliases": [
+    "R39"
+   ],
+   "topic": "a",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "1.是包括自己，没有说“其他”的“友方”都包含自己",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R39-b",
+   "aliases": [
+    "R39"
+   ],
+   "topic": "b",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "2.是",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R40-german-tank-weight-by-cost",
+   "aliases": [
+    "R40"
+   ],
+   "topic": "german tank weight by cost",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "德国轻型坦克是花费1-3k的坦克，中或重型是4k及以上",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R41-passive-triggers-never-need-player-target",
+   "aliases": [
+    "R41"
+   ],
+   "topic": "passive triggers never need player target",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "H2被动触发不会有“需要玩家选靶”的效果，除非特殊点名在使用时（指令的使用，单位的部署）进行选靶",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R42-weather-and-revealed-as-state-fury-equals-fury",
+   "aliases": [
+    "R42"
+   ],
+   "topic": "weather and revealed as state fury equals fury",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "是，是",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R43-ki61ii-tony-uses-bridge-add-mechanism",
+   "aliases": [
+    "R43"
+   ],
+   "topic": "ki61ii tony uses bridge add mechanism",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "3。采用与遥远的桥相同的加入机制",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "R44-intel-stacks-random-unseen-reveal",
+   "aliases": [
+    "R44"
+   ],
+   "topic": "intel stacks random unseen reveal",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "a。情报可以叠加，取合计，情报1+情报2=情报3，随机看3张未看见的敌方手牌，标记为明牌\nb.带有明牌的卡使用即为使用明牌",
+   "source": "artifacts/sim/owner-rulings-20261008/rulings.json"
+  },
+  {
+   "ruling_id": "DOC-R44-收缴-Seize",
+   "aliases": [
+    "R44",
+    "R44-收缴-Seize"
+   ],
+   "topic": "收缴（Seize）",
+   "scope_kind": "cards",
+   "card_ids": [
+    "3rd_canadian_division",
+    "depot_raid",
+    "entrenched",
+    "frozen_assets",
+    "infantry_regiment_2",
+    "infantry_regiment_61",
+    "on_the_ascent",
+    "out_of_the_mist",
+    "raf_mitchell",
+    "scrap_metal",
+    "winter_regiment"
+   ],
+   "card_count": 11,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "能力 · 收缴：友方回合，收缴卡牌消灭敌方单位时，将被消灭单位的 1/1 复制加入手牌，其至多花费 3 点指挥点。",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R45-研发-凭空造牌",
+   "aliases": [
+    "R45",
+    "R45-研发-凭空造牌"
+   ],
+   "topic": "研发＝凭空造牌",
+   "scope_kind": "cards",
+   "card_ids": [
+    "expanded_imperial_rd",
+    "expanded_reich_rd",
+    "expanded_royal_research",
+    "expanded_soviet_research",
+    "expanded_us_research",
+    "imperial_research",
+    "reich_research",
+    "royal_research",
+    "soviet_military_research",
+    "spy_ring",
+    "us_military_research"
+   ],
+   "card_count": 11,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "你看研发的描述，就是凭空造牌",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R46-构筑之外",
+   "aliases": [
+    "R46",
+    "R46-构筑之外"
+   ],
+   "topic": "构筑之外",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "给39张牌打个标记，除了这39张牌以外的都是构筑之外",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R47-明牌查看与失效",
+   "aliases": [
+    "R47",
+    "R47-明牌查看与失效"
+   ],
+   "topic": "明牌查看与失效",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "随时可以看对方的明牌，对方牌放回牌堆顶则不再明牌",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R48-弃牌归属与随机-选择",
+   "aliases": [
+    "R48",
+    "R48-弃牌归属与随机-选择"
+   ],
+   "topic": "弃牌归属与随机/选择",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "没有额外描述下是我方手牌弃掉，随机还是选择是需要额外描述的。",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R49-转化-换成目标卡原始数据",
+   "aliases": [
+    "R49",
+    "R49-转化-换成目标卡原始数据"
+   ],
+   "topic": "转化＝换成目标卡原始数据",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "转化是把a变成b卡（b卡最原本的数据），不继承任何东西。",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R50-反制激活窗口",
+   "aliases": [
+    "R50",
+    "R50-反制激活窗口"
+   ],
+   "topic": "反制激活窗口",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "使用反制后视为激活，直到下一个友方回合开始时，若还在手上，取消激活",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R51-对抗条件修正",
+   "aliases": [
+    "R51",
+    "R51-对抗条件修正"
+   ],
+   "topic": "对抗条件修正",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "攻/守双向，不打总部，（但其他额外的特效伤害也会加成），当前值",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R52-随机策略-种子化-RNG",
+   "aliases": [
+    "R52",
+    "R52-随机策略-种子化-RNG"
+   ],
+   "topic": "随机策略＝种子化 RNG",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "都可以",
+   "source": "docs/tasks/2026-10-08-ITEM-0091-待所有者裁定清单.md"
+  },
+  {
+   "ruling_id": "DOC-R53-预报-天气-27-张",
+   "aliases": [
+    "R53",
+    "R53-预报-天气-27-张"
+   ],
+   "topic": "预报／天气 27 张",
+   "scope_kind": "cards",
+   "card_ids": [
+    "22nd_pioneers",
+    "coastwatchers",
+    "cruiser_scouts",
+    "duck",
+    "kawanishi_h8k",
+    "kingfisher",
+    "overcast",
+    "raaf_walrus",
+    "task_force_44",
+    "us_weather_bureau",
+    "wx_blue_sky_2a",
+    "wx_blue_sky_2b",
+    "wx_blue_sky_2c",
+    "wx_blue_sky_4a",
+    "wx_blue_sky_4b",
+    "wx_blue_sky_4c",
+    "wx_blue_sky_6a",
+    "wx_blue_sky_6b",
+    "wx_blue_sky_6c",
+    "wx_gale_2a",
+    "wx_gale_2b",
+    "wx_gale_2c",
+    "wx_gale_4a",
+    "wx_gale_4b",
+    "wx_gale_4c",
+    "wx_gale_6a",
+    "wx_gale_6b",
+    "wx_gale_6c",
+    "wx_mist_2a",
+    "wx_mist_2b",
+    "wx_mist_2c",
+    "wx_mist_4a",
+    "wx_mist_4b",
+    "wx_mist_4c",
+    "wx_mist_6a",
+    "wx_mist_6b",
+    "wx_mist_6c",
+    "yokosuka_e14y"
+   ],
+   "card_count": 38,
+   "not_in_catalog": [
+    "wx_blue_sky_2a",
+    "wx_blue_sky_2b",
+    "wx_blue_sky_2c",
+    "wx_blue_sky_4a",
+    "wx_blue_sky_4b",
+    "wx_blue_sky_4c",
+    "wx_blue_sky_6a",
+    "wx_blue_sky_6b",
+    "wx_blue_sky_6c",
+    "wx_gale_2a",
+    "wx_gale_2b",
+    "wx_gale_2c",
+    "wx_gale_4a",
+    "wx_gale_4b",
+    "wx_gale_4c",
+    "wx_gale_6a",
+    "wx_gale_6b",
+    "wx_gale_6c",
+    "wx_mist_2a",
+    "wx_mist_2b",
+    "wx_mist_2c",
+    "wx_mist_4a",
+    "wx_mist_4b",
+    "wx_mist_4c",
+    "wx_mist_6a",
+    "wx_mist_6b",
+    "wx_mist_6c"
+   ],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "预报 → 选大方向（蓝天/迷雾/狂风）→ 每个费用档（2k/4k/6k）从 3 个变体里随机展示 1 个（共 3 张）→ 玩家 3 选 1 → 下个友方回合开始时（抽牌后）加入手牌；一方一回合只能使用一个天气，可以预报多次。",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R54-随机敌方目标-单位-总部",
+   "aliases": [
+    "R54",
+    "R54-随机敌方目标-单位-总部"
+   ],
+   "topic": "随机敌方目标＝单位+总部",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "会，目标是单位+总部。",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R55-构筑之外-卡号不在初始-39-张",
+   "aliases": [
+    "R55",
+    "R55-构筑之外-卡号不在初始-39-张"
+   ],
+   "topic": "构筑之外＝卡号不在初始 39 张",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "B（卡号不在初始 39 张即算，含手牌/场上）",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R56-唯一最高-最低-并列不满足",
+   "aliases": [
+    "R56",
+    "R56-唯一最高-最低-并列不满足"
+   ],
+   "topic": "唯一最高/最低＝并列不满足",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "B（并列 ⇒ 不满足\"唯一\"）",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R57-复制落点",
+   "aliases": [
+    "R57",
+    "R57-复制落点"
+   ],
+   "topic": "复制落点",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "凭空造算卡组外；加入战场/手牌/牌库需要具体描述",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R58-算作-归属改写-只加判据",
+   "aliases": [
+    "R58",
+    "R58-算作-归属改写-只加判据"
+   ],
+   "topic": "算作/归属改写＝只加判据",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "只添加判据，若步兵有'也算作坦克'，可以即既是步兵也是坦克。",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R59-转换为-1-个单位",
+   "aliases": [
+    "R59",
+    "R59-转换为-1-个单位"
+   ],
+   "topic": "转换为 1 个单位",
+   "scope_kind": "cards",
+   "card_ids": [
+    "5th_wilno_brigade"
+   ],
+   "card_count": 1,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "需要具体的描述，如转化为溃军，或友方单位部署时，转化为那个单位，等等。",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R60-回指-递归与继承",
+   "aliases": [
+    "R60",
+    "R60-回指-递归与继承"
+   ],
+   "topic": "回指／递归与继承",
+   "scope_kind": "cards",
+   "card_ids": [
+    "123s",
+    "crossfire",
+    "kokuras_sword"
+   ],
+   "card_count": 3,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "123s 可以递归；crossfire 无限重复直到无单位；kokuras_sword 可以无限继承；工程护栏每事件最多 200 次递归。",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R61-多触发段顺序",
+   "aliases": [
+    "R61",
+    "R61-多触发段顺序"
+   ],
+   "topic": "多触发段顺序",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "A（从左到右、逐段按上一段结算后的场面求值）",
+   "source": "docs/tasks/2026-10-20-ITEM-0091-裁定结果-R53-R61.md"
+  },
+  {
+   "ruling_id": "DOC-R62-揭示-隐蔽",
+   "aliases": [
+    "R62",
+    "R62-揭示-隐蔽"
+   ],
+   "topic": "揭示／隐蔽",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "隐蔽只能被：敌方单位攻击指向、己方主动攻击、或牌文明确写「揭示/可对隐蔽造成影响」的牌 揭示；其它方式不能影响。",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R62-R64-20261021.md"
+  },
+  {
+   "ruling_id": "DOC-R63-天气全部做完",
+   "aliases": [
+    "R63",
+    "R63-天气全部做完"
+   ],
+   "topic": "天气全部做完",
+   "scope_kind": "cards",
+   "card_ids": [
+    "22nd_pioneers",
+    "coastwatchers",
+    "cruiser_scouts",
+    "duck",
+    "kawanishi_h8k",
+    "kingfisher",
+    "overcast",
+    "raaf_walrus",
+    "task_force_44",
+    "us_weather_bureau",
+    "wx_blue_sky_2a",
+    "wx_blue_sky_2b",
+    "wx_blue_sky_2c",
+    "wx_blue_sky_4a",
+    "wx_blue_sky_4b",
+    "wx_blue_sky_4c",
+    "wx_blue_sky_6a",
+    "wx_blue_sky_6b",
+    "wx_blue_sky_6c",
+    "wx_gale_2a",
+    "wx_gale_2b",
+    "wx_gale_2c",
+    "wx_gale_4a",
+    "wx_gale_4b",
+    "wx_gale_4c",
+    "wx_gale_6a",
+    "wx_gale_6b",
+    "wx_gale_6c",
+    "wx_mist_2a",
+    "wx_mist_2b",
+    "wx_mist_2c",
+    "wx_mist_4a",
+    "wx_mist_4b",
+    "wx_mist_4c",
+    "wx_mist_6a",
+    "wx_mist_6b",
+    "wx_mist_6c",
+    "yokosuka_e14y"
+   ],
+   "card_count": 38,
+   "not_in_catalog": [
+    "wx_blue_sky_2a",
+    "wx_blue_sky_2b",
+    "wx_blue_sky_2c",
+    "wx_blue_sky_4a",
+    "wx_blue_sky_4b",
+    "wx_blue_sky_4c",
+    "wx_blue_sky_6a",
+    "wx_blue_sky_6b",
+    "wx_blue_sky_6c",
+    "wx_gale_2a",
+    "wx_gale_2b",
+    "wx_gale_2c",
+    "wx_gale_4a",
+    "wx_gale_4b",
+    "wx_gale_4c",
+    "wx_gale_6a",
+    "wx_gale_6b",
+    "wx_gale_6c",
+    "wx_mist_2a",
+    "wx_mist_2b",
+    "wx_mist_2c",
+    "wx_mist_4a",
+    "wx_mist_4b",
+    "wx_mist_4c",
+    "wx_mist_6a",
+    "wx_mist_6b",
+    "wx_mist_6c"
+   ],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "天气全部做完（按 R53 口径完整实现 27 张族，不做子集、不做豁免）。",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R62-R64-20261021.md"
+  },
+  {
+   "ruling_id": "DOC-R64-四个小口径",
+   "aliases": [
+    "R64",
+    "R64-四个小口径"
+   ],
+   "topic": "四个小口径",
+   "scope_kind": "cards",
+   "card_ids": [
+    "18e_rgiment",
+    "g4m1_betty",
+    "second_front"
+   ],
+   "card_count": 3,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "18e_rgiment 触发后永久生效；加入总部相邻处＝支援阵线中总部右侧；g4m1_betty 支援阵线满则不加入进弃牌；second_front 单位与复制均最原始版本加入支援阵线最右。",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R62-R64-20261021.md"
+  },
+  {
+   "ruling_id": "DOC-R65-随机分配-逐点独立-目标含总部",
+   "aliases": [
+    "R65",
+    "R65-随机分配-逐点独立-目标含总部"
+   ],
+   "topic": "随机分配＝逐点独立、目标含总部",
+   "scope_kind": "cards",
+   "card_ids": [
+    "1081st_smolensk",
+    "158th_bushmasters",
+    "b29_superfortress",
+    "flight_to_oblivion",
+    "ijn_shinano",
+    "long_tom",
+    "m8_howitzer",
+    "retribution_c",
+    "sabae_regiment",
+    "stalins_organ",
+    "thunderstorm"
+   ],
+   "card_count": 11,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "每一点独立随机，\"目标\"任何时候都是\"单位\"+\"总部\"",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R65-R67-20261022.md"
+  },
+  {
+   "ruling_id": "DOC-R66-动员-mobilize",
+   "aliases": [
+    "R66",
+    "R66-动员-mobilize"
+   ],
+   "topic": "动员（mobilize）",
+   "scope_kind": "cards",
+   "card_ids": [
+    "1st_airborne",
+    "2e_brigade",
+    "2nd_parachute",
+    "43e_rgiment_motoris",
+    "48e_rgiment_dinfanterie",
+    "5th_parachute_brigade",
+    "73e_rgiment_dinfanterie",
+    "commandos_kieffer"
+   ],
+   "card_count": 8,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "动员单位回合开始时获得 +1+1，受到伤害后会失去动员。",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R65-R67-20261022.md"
+  },
+  {
+   "ruling_id": "DOC-R67-空地基线与-c6n",
+   "aliases": [
+    "R67",
+    "R67-空地基线与-c6n"
+   ],
+   "topic": "空地基线与 c6n",
+   "scope_kind": "cards",
+   "card_ids": [
+    "c6n_saiun",
+    "f1m2_pete"
+   ],
+   "card_count": 2,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "陆军一直可以攻击空军（不考虑烟幕时）；c6n 的支援阵线限制只有本卡；双方反制无法触发是本单位持续特效（特效存在期间双方反制均无法触发）。",
+   "source": "docs/rules/ITEM-0091-所有者裁定-R65-R67-20261022.md"
+  },
+  {
+   "ruling_id": "SP-20261022-panzer-vet-base",
+   "aliases": [],
+   "topic": "panzer_ib_vet 同名取基础版",
+   "scope_kind": "cards",
+   "card_ids": [
+    "panzer_ib_vet",
+    "panzer_ib"
+   ],
+   "card_count": 2,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "取panzer_ib",
+   "source": "docs/tasks/2026-10-22-ITEM-0091-任务顺序表.md"
+  },
+  {
+   "ruling_id": "SP-20261022-infantry-regiment-2",
+   "aliases": [],
+   "topic": "被收缴 1/1 复制单位可消灭其伤害过的单位",
+   "scope_kind": "cards",
+   "card_ids": [
+    "infantry_regiment_2"
+   ],
+   "card_count": 1,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "友方的被收缴的单位（1-1 的复制的那个被收缴）可以消灭受到该单位伤害的单位",
+   "source": "docs/tasks/2026-10-22-ITEM-0091-任务顺序表.md"
+  },
+  {
+   "ruling_id": "ANS-Q-20261022-02",
+   "aliases": [
+    "Q-20261022-02"
+   ],
+   "topic": "219 派生知识层 snapshot 是否可作为版本升级证据",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "所有者 2026-10-22 答复：接受派生知识层（derived from 219 release candidate）作为 0031 版本升级证据；文档保留 derived 标注",
+   "source": "owner answer (ask_guard)"
+  },
+  {
+   "ruling_id": "ANS-Q-20261022-01",
+   "aliases": [
+    "Q-20261022-01"
+   ],
+   "topic": "是否现在执行一次 219 回滚演练（rollback 219 再切回）",
+   "scope_kind": "family-or-general",
+   "card_ids": [],
+   "card_count": 0,
+   "not_in_catalog": [],
+   "evidence_tier": "owner-ruling (R1：视为官方)",
+   "quote": "所有者 2026-10-22 答复：关于回滚，可以做（授权执行 219 回滚演练；演练后必须切回 219）",
+   "source": "owner answer (ask_guard)"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "max_concurrent_subagents": 3,
+  "lead": {
+    "model": "gpt-6.1-sol",
+    "effort": "medium",
+    "instructions": "负责理解需求、规划、复杂实现、审查和最终验收。明确任务边界后再委派。"
+  },
+  "worker": {
+    "model": "gpt-6-luna",
+    "effort": "medium",
+    "instructions": "只执行边界清楚、低风险、可独立验证的任务。遇到需求歧义、接口或范围变化时返回主 Agent。"
+  },
+  "escalation": {
+    "model": "gpt-6-astra",
+    "effort": "high",
+    "instructions": "只处理重大架构决策或主 Agent 无法可靠解决的问题，并说明升级原因和证据。"
+  }
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KDIY</title>
+<script>
+/* 在样式表之前确定初始主题：localStorage 键 kdy-theme 优先，否则跟随 prefers-color-scheme。
+   首屏就把 data-theme 写成 light / dark，避免闪一下，也让按钮文案一开始就是中文。 */
+(function () {
+  var saved = null;
+  try { saved = window.localStorage.getItem("kdy-theme"); } catch (err) { saved = null; }
+  var theme;
+  if (saved === "light" || saved === "dark") {
+    theme = saved;
+  } else {
+    theme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", theme);
+})();
+</script>
+<link rel="stylesheet" href="shell.css" />
+</head>
+<body data-active-mode="cards">
+  <header id="topbar">
+    <div class="brand">KDIY</div>
+    <nav id="mode-switch" aria-label="模式切换">
+      <button type="button" class="mode-btn is-active" data-mode="cards">卡牌库</button>
+      <button type="button" class="mode-btn" data-mode="deck_review">卡组评审</button>
+      <button type="button" class="mode-btn" data-mode="deck_build">智能组建</button>
+      <button type="button" class="mode-btn" data-mode="deck" hidden>卡组</button>
+      <button type="button" class="mode-btn" data-mode="diy">DIY</button>
+    </nav>
+    <button type="button" id="theme-toggle" aria-pressed="false" data-theme-state="light"
+            aria-label="当前浅色主题，点击切换到深色主题"
+            title="当前浅色主题，点击切换到深色主题">浅色</button>
+    <div id="status" role="status" aria-live="polite">就绪</div>
+  </header>
+
+  <main id="shell">
+    <aside id="left" class="col" data-col="left">
+      <div class="col-head">
+        <span class="col-title">左栏：筛选 / 卡牌库</span>
+        <button type="button" class="col-toggle" data-toggle="left" aria-expanded="true"
+                aria-controls="left" title="折叠/展开左栏">«</button>
+      </div>
+      <div class="col-body left-split">
+        <section class="block block-compact">
+          <h2>项目</h2>
+          <p class="muted">资产 / 记忆以当前项目为准。</p>
+        </section>
+        <!-- 卡牌库模式：筛选 + 全库列表 -->
+        <div id="library-left" class="left-block">
+          <!-- 筛选：与 SQL 同口径的 卡包/类型/国家/费用 -->
+          <section class="block block-filter">
+            <h2>筛选</h2>
+            <div id="filter-slot" class="filter-slot" data-role="filter-slot"></div>
+          </section>
+          <!-- 卡牌库：列表与命中数，放在左栏下方 -->
+          <section class="library-pane" data-role="library-root" aria-label="卡牌库">
+            <div id="center-content" data-role="mode-root">
+              <p class="muted">正在加载卡牌库…</p>
+            </div>
+          </section>
+        </div>
+        <!-- 卡组模式：这套卡组的清单与卡图 -->
+        <section id="deck-left" class="deck-left" hidden aria-label="卡组清单">
+          <div id="deck-left-head" class="deck-left-head">
+            <span class="muted">贴卡组代码后显示这套卡组</span>
+          </div>
+          <div id="deck-left-list" class="deck-left-list"></div>
+        </section>
+      </div>
+    </aside>
+
+    <section id="center" class="col col-center" data-col="center">
+      <div class="col-head">
+        <span class="col-title">主区：会话</span>
+        <span id="mode-label" class="muted"></span>
+        <button type="button" class="col-toggle" data-toggle="center" aria-expanded="true"
+                aria-controls="center" title="折叠/展开主区">«</button>
+      </div>
+      <div class="col-body center-body">
+        <!-- 中栏分页：会话 / 卡图（卡图含卡组解析面板与卡图墙） -->
+        <div id="center-tabs" class="center-tabs" role="tablist" aria-label="主区视图">
+          <button type="button" id="tab-chat" class="center-tab is-active" data-tab="chat"
+                  role="tab" aria-selected="true" aria-controls="chat-pane">会话</button>
+          <button type="button" id="tab-gallery" class="center-tab" data-tab="gallery"
+                  role="tab" aria-selected="false" aria-controls="center-workspace">卡图</button>
+        </div>
+        <!-- 卡图页：卡组解析面板 + 卡图墙；单卡模式显示大图 -->
+        <div id="center-workspace" class="center-workspace" hidden></div>
+        <!-- 会话：本地解析优先，未命中走 DSH 真 AI（只读） -->
+        <section id="chat-pane" class="center-pane chat-pane is-active" data-pane="chat"
+                 role="tabpanel" aria-label="会话">
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <input id="chat-input" class="chat-input" type="text"
+                   placeholder="问卡或说需求：如「基础 步兵」「看 掷弹兵团」「有哪些 2 费苏联步兵？」"
+                   aria-label="会话输入" />
+            <button type="submit" class="chat-send">发送</button>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <aside id="right" class="col" data-col="right">
+      <div class="col-head">
+        <span class="col-title">右栏（具体信息）</span>
+        <button type="button" class="col-toggle" data-toggle="right" aria-expanded="true"
+                aria-controls="right" title="折叠/展开右栏">«</button>
+      </div>
+      <!-- 右栏具体信息：由 mode_session.js 统一渲染（单卡/卡牌库/DIY 6 段，卡组 7 段） -->
+      <div id="right-session" class="col-body" data-role="session-root">
+        <p class="muted">从卡牌库点一张卡，或对会话说「看 &lt;卡名&gt;」，这里显示具体信息。</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="shell.js"></script>
+  <script src="mode_session.js"></script>
+  <script src="mode_cards.js"></script>
+  <script src="gallery.js"></script>
+  <script src="review.js"></script>
+  <script src="mode_deck.js"></script>
+  <script src="deck_pages.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

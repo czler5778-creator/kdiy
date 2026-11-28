@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "jp-pl-self-destruction",
+  "name": "日波自炸",
+  "win_condition": "通过村濑大队等炸槽组件进行前期超展开铺场进攻，后期则可以通过亡计自炸兵打直伤斩杀，是铺场贴膜快攻。",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "self_destruction": 3.0,
+      "swarm": 3.0,
+      "buff": 3.0,
+      "hq_damage": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "self_destruction",
+    "swarm",
+    "buff",
+    "hq_damage"
+  ],
+  "resource_plan": "前期炸槽展开，后期自炸直伤",
+  "avoid": "不要只看单体模板或将自伤/牺牲一律减分",
+  "synergies": [
+    {
+      "enabler": "murase_battalion",
+      "beneficiaries": [
+        "air_land_sea",
+        "40th_cavalry_regiment",
+        "desperate_measures",
+        "shinyo_motorboats",
+        "special_attack"
+      ],
+      "role": "slot_loss_credit",
+      "weight": 4,
+      "reason": "指挥点槽损失组件配合村濑当回合回费；一回合一次，不能无限叠加"
+    },
+    {
+      "enabler": "114th_infantry_regiment",
+      "beneficiaries": [
+        "144th_infantry_regiment",
+        "special_attack",
+        "40th_cavalry_regiment"
+      ],
+      "role": "death_effect_chain",
+      "weight": 3,
+      "reason": "亡计重复与亡计收益形成后期直伤/资源路径；具体触发顺序未模拟"
+    }
+  ],
+  "reference_id": "d51fe9836a2e4bc8ebad2c2cb030d5eba87d929066157d9c66c7f67383e2639d",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

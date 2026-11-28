@@ -1,0 +1,117 @@
+{
+  "name": "德美大跳",
+  "mode": "classic",
+  "goal": "德美大跳：低费跳槽接大跳费，稳场后用高费部署效果、单位场面与舰船直伤兑现。",
+  "strategy": {
+    "summary": "主线：前期低费跳槽，中期战争需要接反潜巡逻加速至高费兑现；美国是盟国时反潜还随机消灭一个敌军。106与额外增槽配合补牌，但不能为了先下它放弃必要的提前跳费或解场。",
+    "resource_plan": "费用分布：≤2 费 8 副本、3–4 费 8 副本、≥5 费 23 副本。跳费来源 12 副本、补牌与生成 8 副本、资源压制 6 副本。资源要点：先解决\"启动件能不能到手上\"，再谈上限。",
+    "win_condition": "主线：前期低费跳槽，中期战争需要接反潜巡逻加速至高费兑现；美国是盟国时反潜还随机消灭一个敌军。106与额外增槽配合补牌，但不能为了先下它放弃必要的提前跳费或解场。 收尾：四号H部署战斗、复仇者处理大单位，利奥波德/一触即溃重置场面；豹D攻击附带总部伤害，虎王/鼠式/装甲列车提供质量，舰船直伤收尾。扩大优势需己方占前线；转变攻击可重用部署，激励部队给高行动费单位增益并免行动费。",
+    "opening": "留牌：优先战争机器、闪击战法、He115；战争需要在能承受投入时留，对快考虑合适反制/解场，106不默认单独留。7费反潜巡逻和更高费终端先换掉，不把所有跳费都当起手必留。 牌表数量核对（副本数本身不代表必需）：反潜巡逻×3、闪击战法×2、He 115×1、战争需要×2、战争机器×3。",
+    "pitfalls": "风险：连续跳费不处理敌场；把随机解当保证解到目标；扩大优势无己方前线失效；要塞烧己方10张牌、鼠式清双方低费单位。虎王不是抽到就自动斩杀，仍须德国单位数量、部署预算、前线与行动机会。 牌表数量核对（副本数本身不代表必需）：扩大优势×1。",
+    "corrections": "所有者2026-10-11，最后六套其余适用确认；含第19/20套先前修正：其余适用，完成最终核验\nCodex2026-10-11，绑定当前官方v218牌表的数量注记；战术采用所有者已确认结论：此条为牌表事实注记，不是所有者新增战术回答。",
+    "axes": [
+      {
+        "name": "跳费／高费兑现轴",
+        "role": "main",
+        "conditions": "意图：资源加速；配对 8 条；收益端 2 张/2 副本，来源端 4 张/9 副本",
+        "notes": "来源：第 106 军需连、反潜巡逻、战争需要、战争机器；收益：BP-42 装甲列车、德意志帝国研发；所有者确认大跳费主线。",
+        "sources": [
+          "106th_quartermasters",
+          "asw_patrol",
+          "in_hour_of_need",
+          "the_war_machine"
+        ],
+        "payoffs": [
+          "panzerzug_61_bp42",
+          "reich_research"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "断水／限制对手资源轴",
+        "role": "auxiliary",
+        "conditions": "意图：资源压制；配对 2 条；收益端 2 张/2 副本，来源端 2 张/2 副本",
+        "notes": "来源：KM 希佩尔海军上将号、战争海军；收益：战争海军、KM 希佩尔海军上将号",
+        "sources": [
+          "km_admiral_hipper",
+          "kriegsmarine"
+        ],
+        "payoffs": [
+          "kriegsmarine",
+          "km_admiral_hipper"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "4攻轴",
+        "role": "auxiliary",
+        "conditions": "意图：其他；配对 7 条；收益端 1 张/2 副本，来源端 6 张/7 副本",
+        "notes": "来源：虎王坦克、利奥波德、鼠式坦克、豹式坦克 D 型；收益：四号坦克 H 型",
+        "sources": [
+          "king_tiger",
+          "leopold",
+          "maus",
+          "panther_d",
+          "panzer_iiij_late",
+          "panzerzug_61_bp42"
+        ],
+        "payoffs": [
+          "panzer_ivh"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "回手／重用部署轴",
+        "role": "auxiliary",
+        "conditions": "意图：威胁处理；配对 16 条；收益端 7 张/10 副本，来源端 2 张/2 副本",
+        "notes": "来源：KM 希佩尔海军上将号、转变攻击；收益：第 20 装甲掷弹兵团、Fw 190 A-3/U3、利奥波德、鼠式坦克；重用部署为高费兑现工具。",
+        "sources": [
+          "km_admiral_hipper",
+          "shifting_attack"
+        ],
+        "payoffs": [
+          "20_panzergrenadier",
+          "fw_190_jagdbomber",
+          "leopold",
+          "maus",
+          "panzer_ivh",
+          "panzerzug_61_bp42",
+          "tbf1_avenger"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "走路／行动收益轴",
+        "role": "auxiliary",
+        "conditions": "意图：场面收益；配对 1 条；收益端 1 张/1 副本，来源端 1 张/1 副本",
+        "notes": "来源：激励部队；收益：虎王坦克",
+        "sources": [
+          "bolster_the_ranks"
+        ],
+        "payoffs": [
+          "king_tiger"
+        ],
+        "card_ids": []
+      },
+      {
+        "name": "高油／行动费用轴",
+        "role": "auxiliary",
+        "conditions": "意图：其他；配对 5 条；收益端 1 张/1 副本，来源端 5 张/5 副本",
+        "notes": "来源：虎王坦克、利奥波德、鼠式坦克、豹式坦克 D 型；收益：激励部队",
+        "sources": [
+          "king_tiger",
+          "leopold",
+          "maus",
+          "panther_d",
+          "panzerzug_61_bp42"
+        ],
+        "payoffs": [
+          "bolster_the_ranks"
+        ],
+        "card_ids": []
+      }
+    ]
+  },
+  "code": "%%15|2L2Q31343Y3b3k4o4zcqeYgLgUiajKnDnsoKqftgu0;djj1nwoPqdqe;bKmI;",
+  "note": "已答复字段按具体牌表绑定所有者原话；程序结构推导与实测分开，历史保留。"
+}

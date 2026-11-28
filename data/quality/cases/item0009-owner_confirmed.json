@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "kind": "recommendation_case",
+  "id": "item0009-owner_confirmed",
+  "source": {
+    "path": "artifacts/item-0009/live-cases.json",
+    "sha256": "36785adb181d837838fd54fb2e40f6a60f63f5c29de0ef3339584268079ba828",
+    "entry": "owner_confirmed",
+    "captured_at": "2026-10-02T06:30:32.663717+00:00"
+  },
+  "request": {
+    "code": "%%12|;;oV;3L3Pi5qgqhtuxpxqzc",
+    "mode": "standard",
+    "goal": "最多换3张，保留核心，改善前期构筑",
+    "constraints": {
+      "max_replacements": 3,
+      "locked_cards": [
+        "102_grenadier"
+      ]
+    },
+    "model_id": "f8ccc1ac189546d59aa9bd22b6ca53cc"
+  },
+  "before": {
+    "main": "Germany",
+    "ally": null,
+    "hq": "Danzig",
+    "cards": [
+      {
+        "card_id": "102_grenadier",
+        "count": 4
+      },
+      {
+        "card_id": "10_5_cm_lefh",
+        "count": 4
+      },
+      {
+        "card_id": "113_schtzen",
+        "count": 4
+      },
+      {
+        "card_id": "136_gebirgsjger",
+        "count": 4
+      },
+      {
+        "card_id": "18_infantry_regiment",
+        "count": 4
+      },
+      {
+        "card_id": "1_infantry_regiment",
+        "count": 4
+      },
+      {
+        "card_id": "2_marine_division",
+        "count": 4
+      },
+      {
+        "card_id": "304_panzergrenadier",
+        "count": 4
+      },
+      {
+        "card_id": "30_infantry_regiment",
+        "count": 4
+      },
+      {
+        "card_id": "342_fsiliers",
+        "count": 3
+      }
+    ]
+  },
+  "after": {
+    "main": "Germany",
+    "ally": null,
+    "hq": "Danzig",
+    "cards": [
+      {
+        "card_id": "102_grenadier",
+        "count": 4
+      },
+      {
+        "card_id": "10_5_cm_lefh",
+        "count": 4
+      },
+      {
+        "card_id": "113_schtzen",
+        "count": 4
+      },
+      {
+        "card_id": "136_gebirgsjger",
+        "count": 4
+      },
+      {
+        "card_id": "18_infantry_regiment",
+        "count": 4
+      },
+      {
+        "card_id": "1_infantry_regiment",
+        "count": 1
+      },
+      {
+        "card_id": "22_infantry_regiment",
+        "count": 1
+      },
+      {
+        "card_id": "27_fsiliers",
+        "count": 1
+      },
+      {
+        "card_id": "2_marine_division",
+        "count": 4
+      },
+      {
+        "card_id": "304_panzergrenadier",
+        "count": 4
+      },
+      {
+        "card_id": "30_infantry_regiment",
+        "count": 4
+      },
+      {
+        "card_id": "342_fsiliers",
+        "count": 3
+      },
+      {
+        "card_id": "36_kradschtzen",
+        "count": 1
+      }
+    ]
+  },
+  "status": "proposed",
+  "explanations": [
+    {
+      "remove_id": "1_infantry_regiment",
+      "add_id": "22_infantry_regiment",
+      "count": 1,
+      "reason": "第1步兵团无效果、仅1/1白板；第22步兵团同为2费，在友方回合结束时若前线有友方单位即可抽1张牌，补足当前为0的过牌能力并让前期更稳定。",
+      "remove_card": {
+        "card_id": "1_infantry_regiment",
+        "import_id": "3P",
+        "name": "第 1 步兵团",
+        "effect": null,
+        "cost": 1,
+        "type": "infantry",
+        "attributes": null,
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Standard",
+        "can_create": null
+      },
+      "add_card": {
+        "card_id": "22_infantry_regiment",
+        "import_id": "3Q",
+        "name": "第 22 步兵团",
+        "effect": "友方回合结束时，若前线有友方单位，抽 1 张牌。",
+        "cost": 2,
+        "type": "infantry",
+        "attributes": null,
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Special",
+        "can_create": null
+      },
+      "reason_source": "模型解释，未验证目标满足或语义正确性"
+    },
+    {
+      "remove_id": "1_infantry_regiment",
+      "add_id": "27_fsiliers",
+      "count": 1,
+      "reason": "第27燧发枪兵团为2费1/1冲击/羁绊，且德国单位加入手牌时使其-1花费（至少1），降低后续单位开销，改善前期节奏。",
+      "remove_card": {
+        "card_id": "1_infantry_regiment",
+        "import_id": "3P",
+        "name": "第 1 步兵团",
+        "effect": null,
+        "cost": 1,
+        "type": "infantry",
+        "attributes": null,
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Standard",
+        "can_create": null
+      },
+      "add_card": {
+        "card_id": "27_fsiliers",
+        "import_id": "wK",
+        "name": "第 27 燧发枪兵团",
+        "effect": "德国单位加入手牌时，使其获得 -1 花费，至少为 1。",
+        "cost": 2,
+        "type": "infantry",
+        "attributes": [
+          "shock",
+          "bond"
+        ],
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Limited",
+        "can_create": null
+      },
+      "reason_source": "模型解释，未验证目标满足或语义正确性"
+    },
+    {
+      "remove_id": "1_infantry_regiment",
+      "add_id": "36_kradschtzen",
+      "count": 1,
+      "reason": "第36摩托化步兵营在友方德国单位移至前线时使其+1攻击并-1行动花费，配合第18步兵团、第342燧发枪兵营等前线构筑显著提升前期交换效率。",
+      "remove_card": {
+        "card_id": "1_infantry_regiment",
+        "import_id": "3P",
+        "name": "第 1 步兵团",
+        "effect": null,
+        "cost": 1,
+        "type": "infantry",
+        "attributes": null,
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Standard",
+        "can_create": null
+      },
+      "add_card": {
+        "card_id": "36_kradschtzen",
+        "import_id": "xy",
+        "name": "第 36 摩托化步兵营",
+        "effect": "友方德国单位移至前线时，使其获得 +1 攻击力和 -1 行动花费。",
+        "cost": 2,
+        "type": "infantry",
+        "attributes": null,
+        "collectible": true,
+        "faction": "Germany",
+        "exile": null,
+        "reserved": false,
+        "rarity": "Special",
+        "can_create": null
+      },
+      "reason_source": "模型解释，未验证目标满足或语义正确性"
+    }
+  ],
+  "proof": null,
+  "model": {
+    "execution": "saved_live_response",
+    "name": "deepseek-flash",
+    "profile_id": "f8ccc1ac189546d59aa9bd22b6ca53cc",
+    "provider": "unknown"
+  },
+  "data": {
+    "game_version": 218,
+    "catalog_version": "e3a425ebbb36040880c038f7378d09d7819eb72d1b6f2c6d85558663947397ed",
+    "profile_version": "5efd4d1bc13b2dded97812352692da1d6606f16a6208cb0155dee667eddf34df",
+    "verified_at": "2026-10-01T16:57:48.297941+00:00",
+    "database_sha256": "a338f916be79c1bbd96b6fa058b06ac101e1a941c2c5f006c36b88c6903ee993"
+  },
+  "reference_decks": [],
+  "reference_status": "No reference deck dataset used; ITEM-0014 pending",
+  "coverage": "One owner-confirmed Germany deck; inventory/budget/no-change variants; not all nations or modes"
+}

@@ -1,0 +1,191 @@
+## 1. 当前阶段
+
+2026-11-28：KDIY 可用评审产品 v1 已落地。单卡右栏和 `/api/card/review` 增加来源哈希绑定的模板机制状态与待复核原因；1646 张卡均有索引，20 张当前模板机制已核实、1626 张待复核，**全部现有数值仍仅供未校准筛查**。索引来源变化时不沿用旧认证状态；`review_readiness.py --queue` 按影响排序待审模板。浏览器探针与接口实测通过；新便携包 `dist/portable/kdiy-portable-20261128-review-ready-v1.zip` 已包内自检。证据见 `D:\项目\CZLH\docs\evidence\2026-11-28-kdiy-review-product\README.md`。v2 定价、DIY/卡组逐卡统一及参数校准仍未完成。
+
+2026-11-28：单卡评价体系 v2 总计划正在实施，**未完成**。历史 471 模板中 1 条误匹配“随机消灭”的手牌授予桥已退役，另新增 1 条 `2e_rmt` 回合开始触发模板；当前 471 个有效模板（历史有效 470 + 新增 1），隔离 v2 候选为显式归类 225/名称回退 246/无归类 0，9 个哈希绑定核验、53 个候选、409 个未复核；主占模仍有 148 张 `unknown_templates` 卡，M1 门禁未通过。先前 8 张误匹配卡已重编并重建 v0；本轮又将 `2e_rmt` 从静态光环移到友方回合开始事件路径，并删除 `909th_roslavl` 同句误命中的 `grant_keyword`，仅刷新 7 张 L1 快照。1646 张总量不变，最新 v0 派生数据只变 2 张：`2e_rmt` 总分/deck 值仍 13.2/12.32；`909th_roslavl` 为 18.2→16.2、17.52→14.77。原档案/v0 已备份，差异可重跑，L1 编译漂移 0/1646。`2e_rmt` 场景单测覆盖回合前后、重复触发与来源离场；另 6 张静态光环 v2 已拆分牌文语义但仍为候选。**未接入 v2 定价或 UI**，数值仍未校准。定向 54/54、桌面自测 54/54、数据目录 42 条 PASS；修复后的完整轮次退出码 0，571 套件、5470 测试、0 跳过、11/11 门禁及回执通过。回归通过不等于 M1 验收。证据与限制见 `D:\项目\CZLH\docs\evidence\2026-11-28-kdiy-eval-v2\README.md`；总计划与状态见交接包 `MASTER-PLAN.md` / `STATUS.md`。
+
+2026-11-28：单卡天气机制评估 v1 补充。复用 R53 的 27 张虚拟 `wx_*` 变体，21 张官方卡增加天气角色字段（方向入口 3、预报来源 10、观察者 2、天气条件 7、减费 1；角色可重叠）；入口不可打出/不占构筑位，UI 不显示其误导性残差/卡组值。`weather_eval.py` 在调用方提供局面效用及手牌/使用/延迟参数时精确枚举 27 种预报展示组合；默认 `value=null`、未校准，不把示例值当强度。4 张卡的天气元效果误分类已修正；原先验总分、档位和全部 deck 值保持不变。天气评估单测 6/6、模拟器天气流程 9/9、天气 UI 5/5、原 UI 17/17；新便携包 `dist/portable/kdiy-portable-20261128-weather-v1.zip`（1309 文件）构建自检及包内 API 通过。证据与限制见 `D:\项目\CZLH\docs\evidence\2026-11-28-kdiy-weather\README.md`。
+
+
+2026-11-28：单卡评价体系 v1 收口。右栏已在强度解析与使用方向之间显示卡组维度六字段；元效果模板覆盖从 435/471 提至 450/471（95.54%），21 个 unknown 保留。重生成占模派生数据后总卡 1646、基础 1473、全部 deck 数值与 summary 未变，仅 19 张卡的 meta 字段变化；UI 探针 17/17（含卡组段字段/顺序/未校准断言），`desktop/app.py --selftest` 54/54，`ai_bridge.py --selftest` 通过。新便携包 `dist/portable/kdiy-portable-20261128-card-eval-v1.zip`（1306 文件，11.8 MB）构建自检与包内单卡接口通过，旧包保留。Hedonic 融合为可选项，本轮不接；所有先验参数/价值未做模拟校准，模板识别率不代表实战强度。完整证据：`D:\项目\CZLH\docs\evidence\2026-11-28-kdiy-card-eval\README.md`；交接状态：`D:\项目\CZLH\docs\handoff\kdiy-card-eval\STATUS.md`。
+
+2026-11-27：分阶段发布复核补齐进程内版本快照与运行中 HTTP 服务自动重启；独立夹具演练 22 阶段、85/85 检查通过，服务同一端口实测 219→220→219；定向单测 15/15、门禁 11/11。证据见 `docs/tasks/2026-11-26-数据版本与反馈闭环优化.md` §6 与 `artifacts/releases/drills/20261126T162513Z/report.json`。官方尚未推出下一版，生产维持物理层 v219 是正确现状。所有者确认 11 条历史参考构筑来自 v218，独立复核原始来源哈希及 v218 卡牌 ID 后 ITEM-0013 验收①通过；验收②仍缺真人实战/人工评价，见同任务 §7–§8。
+
+2026-10-27：工程项已收口——工作项 81 完成 / 3 待评估（ITEM-0013 版本维护与推荐评价闭环、ITEM-0016 实战反馈分析、ITEM-0035 官方数据许可）；ITEM-0043 已关闭并入 ITEM-0017；剩余仅需所有者数据/授权。门禁 9/9；浏览器回归 verify_learning 14/14 PASS。
+
+- 历史归档（轮 ≤ 393）：[docs/history/STATE-archive-20261027.md](history/STATE-archive-20261027.md)
+- 2026-10-26 · 轮 422（b422-specialization）：ITEM-0012 收尾完成。①`tools/mvp/ai_search.py`（搜索式候选＋独立结构批评者，40 候选/beam 3×2/最优 0.9831，零随机数可复现，`strategy_quality=未验证`）→ `artifacts/item-0012/ai-search.json`；②评测集 10→38 例（fact10/combo14/refusal8/quality6，引用 1.0、拒答 1.0、D 级 0、重跑一致）→ `artifacts/kb/ai-eval-422.json`；③`model_routing.py` 档位映射＋真实探测（reasoner 0.756s/chat 0.563s，缺端点零请求）＋A 兜底 → `artifacts/item-0012/model-routing-422.json`。平台：专业化承接 resolved、`item.verdict` 3/3 → ITEM-0012 完成、开放承接 0。测试：`test_sim_ai_specialization_422`（10）、`test_ai_eval_422`（14）。门禁 8/8。
+- 限制：批评者非策略预言机；评测集不调 LLM；组合上限 13 条；路由每档 1 次且命名等价性未核实；不推导胜率。
+
+- 2026-10-26 · 轮 421（b421-live）：所有者提供 DeepSeek 端点/密钥后完成**真实模型联调**：`strategy_e2e.py --send` 2 次调用（call1 被本地校验拒绝 COPY_LIMIT/DECK_SIZE/INVALID_COUNT，call2 通过），`--verify-live` 9 项 check 全 true（代码往返、validation、路线审查、起手 4/5+1 与二次换牌拒绝绑定 sha、配置标识、规则版本、替代卡 102_grenadier→158_nachschub）。ITEM-0040 逐条验收 **3/3 → 完成**，其开放阻塞承接按证据 resolved。ITEM-0012 第三条 `strategy-verification.json` 改为从证据读取，现 acceptance=[true,true,true]，但项仍被 `KARDS-AI-SPECIALIZATION` 阻塞，保持待验证。过程修掉：回执被测试覆盖事故（加守卫并重发）、219 迁移遗留（写死 218 的 validate 与 UI 夹具/pin）、两处过强表述。
+- 限制：真实样本仅 2 次；策略质量未验证、不推导胜率；ITEM-0012 未完成。
+
+- 2026-10-26 · 轮 420（b420-endpoint）：真实发送改为**端点门**。事实更正：本机无外部模型端点（三个环境变量全空、ModelStore 0 profile、平台 deepseek 未配置、无本地模型服务），授权只是第二条件。`tools/mvp/strategy_e2e.py` 三档：`--check-destination`（缺端点 exit 3 逐项列缺）／`--send`（≤3 次、重试≤2、逐次输入输出与拒绝原因、不落密钥）／默认回归（永不联网，写 `live-send.json`）。`authorization_scope` 写死目的地/内容/次数/重试，`real_send_status` 由探测得出。新增 `tools/mvp/test_strategy_live_send_420.py` 9 项全绿；旧 e2e 套件两处旧期望按事实同步。ITEM-0012 点③ 保持 2/3，记"2026-10-24 真实 3 次不达标"，措辞改"待端点配置"。门禁 8/8。
+- 剩余：端点三值配置后 `--send`；不配置则保持零发送、不标通过。
+
+- 2026-10-26 · 轮 419（b419-close）：ITEM-0091 收尾完成。派生 219 启用（`1af6add9…`，仅 6 条 en-EN；回滚落点＝官方 219 基线 `8f2b…`）；DRAW-NAMED 三项口径＝明文规范 `docs/rules/ITEM-0091-牌文取牌口径.md`＋`tools/sim/named_target.py`＋22 项测试（全池 115 处具名引用零漂移）；REAA 8 问逐条处置归档。平台一条同事务：5 条承接按证据 resolved ＋ `item.verdict` 4/4 通过 ⇒ **ITEM-0091＝完成，开放承接 0、observe 0**。读数：编译 1553/0/0、回执 1553/476/236/16、manifest 959、CKB 13/13；fast_pins 539/0 失败；kit b419-close PASS 8/8（source_unchanged=true）。
+- 限制（不得删除）：219 的 6 条英文以公告为准、客户端未核；NAMED-1／DRAW-1／SHUFFLE-1 为本项目明文规范、与官方条文一致性未证；REAA 答复为外部输入、Q6 的 4 张重连卡未定位；ITEM-0040 真实发送／ITEM-0012 点③ 不属于本项验收。
+
+2026-10-25 ITEM-0091 轮 418（**0040 单位口径更正＋W67 英文修订暂存**）：
+· 更正轮 417 误报：user JSON **197,556 字符**（UTF-8 316,866 字节）≤ 声明 200,000 **字符**，未超限；预览同时记 chars/bytes 与单位说明；
+· W67 预置：`stage_en_correction` 生成 219 派生副本（derived id `1af6add9…`），相对官方 219 **只差 6 条 en-EN**、
+  17 个中文/数值字段保持原值（合计 23 字段）；暂存 `artifacts/…/derived-219-en-staging.json`，未写 releases/、consumer 仍绑官方 219；
+· 启用需所有者批准（官方 EN 快照或授权派生 release）；回归 strategy_e2e 6 项、en_staging 5 项通过；两尺 1553/0/0 不变。
+
+2026-10-25 ITEM-0091 轮 417（**ITEM-0040 发送预览（未发送）＋收口复核刷新**）：
+· `send_preview` 走真实 `model_call` 构造请求体但在 `_model_attempt` 前中止：system 1,809 字、user JSON **316,866 bytes**
+  （context 197,556、候选 155）、无网络/不读密钥；产物 send-preview.json（would_send=false）；
+· 发现 payload 超原声明 200,000 → authorization_scope 记录实测值并要求授权时确认或裁剪（裁剪未实现）；
+· 收口复核刷新：11 承接全分类——本地完成待载体 2（W53/W55）、外部输入 4（DRAW/REAA/0040 授权/W67 所有者决定）、
+  依赖 0012 自身 5、未分类 0；结果 SCOPE_COMPLETE_WITH_EXTERNAL_BLOCKERS（本地待执行=0）；
+· 回归：strategy_e2e 6 项、closure_review 6 项通过；两尺 1553/0/0 不变。
+
+2026-10-25 ITEM-0091 轮 416（**W55 真实版本往返 PASS；W67 转所有者决定**）：
+· 真仓 219→官方218→官方219 两次 apply（新 DB/上下文/规则/绑定）、hook 两次 changed=12、两组补丁值探针全对；
+· 真回滚 219→218 后逐文件字节等于 218 快照；回滚 218→219 后逐文件字节等于开演前 219 快照（人工说明未被覆盖）；
+· CKB 重验重建 13/13 verified、G1–G6 PASS、coverage gate_ok；两尺 1553/0/0、manifest 959 不变；
+· W55 工作完成（覆盖守卫要求保留 open 作点2/4 载体，待总验收裁决）；W67 转「待所有者决定：官方 EN 快照或授权派生 release」；
+· 产物 real-version-roundtrip-416.json（16 项检查全 PASS）＋任务文档。
+
+2026-10-25 ITEM-0091 轮 415（**218↔219 唯一差异三源核对（含图片识图）＋W67 新发现**）：
+· 所有者给 B 站 opus（218/219 唯一区别）；原页验证码拦截→官方同源 Steam API/更新页/17173，12 卡图下载留 sha256；
+· release 逐字段 diff：**12 卡 / 17 个 zh-Hans＋数值叶子字段**（新增/移除 0）；图片独有字段经 vision 识图与 diff 双向核对
+  （2 西非旅费1→2/防2→3、238 联队防3→2、特攻费2→3、图-2 费4→3/防4→3、RAAF 防4→5、喀尔巴阡攻4→2＋改钢铁师等）；
+· **新发现 W67**：219 release 的 en-EN 未随补丁更新（6 卡；17＋6＝登记口径 23 字段）；两尺按 zh-Hans 不受影响；
+· W55 外部依赖解除（真实 219→218→219 往返改为本地待执行）；W53 仍本地完成待载体；
+· 新增 patch_diff_218_219（5 项测试/PASS）；产物 patch-218-219-evidence.json＋差异核对/外部输入说明文档；
+· 事故如实记录：本轮开轮忘记 `round_clock.py start`，**无官方墙钟**（不补记、不伪造时长）。
+
+2026-10-25 ITEM-0091 轮 414（**目标收口复核**）：
+· 新增 closure_review_414：当前 10 条开放承接全分类——本地完成待载体 1（W53，7/7）、需外部输入 4
+  （W55／DRAW-NAMED／REAA-DECRYPT／ITEM-0040）、依赖 ITEM-0012 自身 5；unclassified=0；
+· 结论 SCOPE_COMPLETE_WITH_EXTERNAL_BLOCKERS：0033/0034/W66 完成、W53 本地完成、0040 待授权、W55 待版本数据、
+  0012 点③待 0040；两尺 1553/0/0、证据索引缺失 0、CKB 13/13 verified；
+· 所有者输入清单：0040 授权（目的地/内容/次数）、W55 版本数据或 218 快照、DRAW/REAA 口径。
+
+2026-10-25 ITEM-0091 轮 413（**收口就绪审计（现行事实）**）：
+· 新增 acceptance_readiness_413：两尺/回执/manifest/claims（1553/0/0、1553/476/236、959、66）、
+  21 项证据索引（存在+sha256，缺失 0）、开放阻塞承接、四验收点现行覆盖、依赖状态、CKB 13/13 verified；
+· 点覆盖：1＝DRAW/REAA/W53、2/4＝W55、3＝W53（W53 作点3载体待总验收裁决关闭）；结论 READY_WITH_GAPS；
+· 产物 acceptance-readiness-413.json ＋ 收口就绪文档；历史快照 360/367/394 不回改；
+· 守卫 test_sim_acceptance_readiness_413（6 项/18.2s）；两尺 1553/0/0 不变。
+
+2026-10-25 ITEM-0091 轮 412（**组合验证性能：共享只读 CardFacts**）：
+· 根因：每个组合 handler 新建 CardFacts ⇒ 第二把尺 audit（按 facts 实例缓存）每组合重扫全池；
+· combo_verify 新增 shared_facts() 单例并用于全部 handler/session：e2e 219.7s→**42.7s**（5.1×）、
+  test_sim_case_combos_410 24.7s→**7.3s**（3.4×）；组合仍 13、e2e ok、语义与期望不变；
+· 守卫 test_sim_combo_perf_412（3 项）：单例、预热后两组合验证 <3s、e2e 工件 13 组合 ok；
+· 两尺 1553/0/0 不变；gates 8/8、kit PASS 8/8。
+
+2026-10-25 ITEM-0091 轮 411（**W66 修复：升级备份/回滚防污染＋受控演练**）：
+· upgrade_release：备份 MANIFEST 升 schema2（版本+每文件 sha256）；apply 前置拒绝「已同版本重拍」（ALREADY_AT_VERSION）
+  与「备份已存在」（需 --refresh-backup 改名留档）；rollback 先验可用性/污染/哈希/恢复后版本，失败 exit 2；
+· 沙箱受控演练 5/5 PASS（字节往返、同版本拒绝、旧格式拒绝、篡改拒绝、备份不覆盖）；真实 219 污染备份被只读拒绝
+  （legacy_no_version_no_hash），--rollback 219 返回 2、--apply 返回 3 且不写；
+· W66 resolved（点4由 W55 继续承载）；W55 保持 open：真实升级未触发＋218 快照缺失致真实回滚不可执行；
+· 回归 test_sim_upgrade_backup_411（4 项/0.2s）；迁移索引重生成；两尺 1553/0/0 不变。
+
+2026-10-25 ITEM-0091 轮 410（**W53 7/7 完成；覆盖守卫机制查明**）：
+· 最后 2 个案例种子：德美大跳→maus_sweep（消灭费≤3单位，每消灭 1 个 2 伤；destroyed 2/damage 4，反例只剩低费=0 伤、
+  无低费=不消灭）；美英跳→usaaf_filtered_draw（抽 1 美国轰炸机＋1 美国战斗机；反例无美国空军=明确拒绝且指令留手）；
+· 均 L3/B＋反例＋replay_hash；CKB combos 11→13（13/13 verified）、G1–G6 PASS、coverage gate_ok、e2e 13 组合；
+  回归 test_sim_case_combos_410（5 项）；
+· 尝试 resolved W53 被平台覆盖守卫拒绝（『修改会丢失验收承接：[(ITEM-0091, 3)]』）——查明是 workpool.py:117-119：
+  项未完成时不能删掉某验收点的最后一条阻塞承接；故 W53 记「工作完成」，承接保留到总验收/缺口裁决时关闭；
+· 两尺 1553/0/0 不变；gates 8/8、kit PASS 8/8。
+
+2026-10-25 ITEM-0091 轮 409（**W53 再转化 2 个案例种子：日德剃头／美法高油，6/7**）：
+· ki30_hq_chip：Ki-30 攻击附带 2 点总部伤害（攻击单位为目标也触发；不出手=0）；
+  michigan_high_op：2nd_michigan 让行动费≥3 友军行动 +2 指挥点（leopold op3 → +2；低行动费/无观察者=0）；
+· 均 L3/B＋反例＋replay_hash 并入 CKB：combos 9→11（全部 verified），G1–G6 PASS、coverage gate_ok、e2e 11 组合；
+  回归 test_sim_case_combos_409（5 项）；W53 进度 4/7→6/7，剩德美大跳／美英跳；
+· 两尺 1553/0/0 不变；gates 8/8、kit PASS 8/8。
+
+2026-10-25 ITEM-0091 轮 408（**W53 案例种子：虎王 OTK／美英铺场小跳 → L3/B**）：
+· 两个新组合 handler：虎王按友方德国单位数获指挥点（自身计入/非德国不计，gain 6 vs 2）；工兵营按前线占位加槽＋全体加攻
+  （slot+2/attack+2 vs 空前线 0）；spec 绑定假设队列 case id，combo_verify verified=true（含反例＋replay_hash）；
+· CKB combos 7→9（案例来源 2→4），G1–G6 PASS、coverage gate_ok、e2e 9 组合通过；回归 test_sim_case_combos_408（5 项）；
+· W53 保持 open：剩余 德美大跳／日德剃头／美英跳／美法高油；
+· 两尺 1553/0/0 不变；gates 8/8、kit PASS 8/8。
+
+2026-10-25 ITEM-0091 轮 407（**ITEM-0040 本地端到端回归＋真实发送授权范围**）：
+· 新增 strategy_e2e：11 个具名用例（受控响应走产品 construct_ai 的成功/纠正/拒绝/重试上限/服务错误＋真实引擎起手 4/5+1
+  与双方换牌替代＋同方二次换牌真实拒绝＋路线审查），证据分级 controlled/local_real/local_analysis，无 real_ai；
+· 真实发送固定 blocked_pending_authorization（目的地/内容/次数/密钥策略/前置/采证清单），**不发送、不伪造联调**；
+· ITEM-0040 追加证据但状态仍「待评估」；承接 gap 收敛为「所有者具体授权＋真实响应绑定」；0012 点③仅差该真实联调；
+· fast_pins 529/0、gates 8/8、kit PASS 8/8（533 套件/5265 tests/0 skipped、source_unchanged）；两尺 1553/0/0 不变；
+· 剩余：ITEM-0040（待授权）、0012 点③（差 0040）、DRAW/REAA-DECRYPT、W53/W55。
+
+2026-10-25 ITEM-0091 轮 406（**ITEM-0033 完成：盟国自动比较**）：
+· 新增 ally_selection：主国固定→比较纯主国与合法盟国（官方候选＋轴证据）、按风格固定维度取舍、指定盟国硬限制、
+  同一套规则/预算/核心校验、拒绝路径可重跑；自动比较 10 个合法候选选中 USA，两具名反例（苏联防守 vs 日本发力时段）选择互换；
+· ITEM-0033 逐条验收 3/3 → 完成；两条 0033 承接与 0012 的 0033 依赖缺口同事务 resolved；
+· 修正 tool_ownership 规则写在代码常量里（轮 405 只改 JSON 会被重生成冲掉），4 条显式归属前移到兜底前；
+· fast_pins 528/0、gates 8/8、kit PASS 8/8（532 套件/5260 tests/0 skipped、source_unchanged）；两尺 1553/0/0 不变；
+· 剩余：ITEM-0040（需独立回归集＋真实发送授权）、0012 点③（差 0040）、DRAW/REAA-DECRYPT、W53/W55。
+
+2026-10-25 ITEM-0091 轮 405（**ITEM-0034 验收② 收口**）：
+· 五种坏上手/打断情形进真实引擎：失败事件（2 伤无收益触发／无晋升／窗口抽不到来源／部署拒绝零副作用／来源被消灭）
+  ＋返回层（2/2/1/3/4）＋各自 1 张组件改动（规则/库存/锁卡/上限/往返全过）＋独立轨迹真实 promote/promote_face_fired（总部伤害 2→4）；
+· ITEM-0034 逐条验收 3/3 → 完成；三条 0034 承接与 0012 的 0034 依赖缺口同事务 resolved；
+· fast_pins 527/0、gates 8/8、kit PASS 8/8（531 套件/5253 tests/0 skipped、source_unchanged）；两尺 1553/0/0 不变；
+· 剩余：ITEM-0033/0040、0012 点③、DRAW/REAA-DECRYPT、W53/W55。
+
+2026-10-25 ITEM-0091 轮 404：
+· 天气×老兵 L3/B；CKB 7 组合；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8；
+· 剩余 0033/0034/0040、0012点③、DRAW/REAA-DECRYPT、W53/W55。
+
+2026-10-25 ITEM-0091 轮 403：
+· ITEM-0039 完成；模型路由落地；回滚守卫；gates 8/8、fast_pins 526/0、kit PASS 8/8；
+· 剩余 0033/0034/0040、0012点③、DRAW/REAA-DECRYPT、W53/W55。
+
+2026-10-25 ITEM-0091 轮 401（**ITEM-0044 真正解决**）：
+· PLAN：计数脚本/当前值/历史归档/归属规则实做；
+· L4C：shot-game l4 write+pointers+report 全 PASS；
+· ITEM-0044 重新完成，DEVELOP 重关；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8。
+
+2026-10-25 ITEM-0091 轮 400（**依赖链阻塞确认**）：
+· 1646 验收材料稳定；平台承接连续4轮被 ITEM-0044/ITEM-0012 阻塞；
+· W53/W55 增强项剩余；无源码变更未跑 kit。
+
+2026-10-25 ITEM-0091 轮 399（**晋升口径改正**）：
+· 12th_guards 自己升为老兵并抽2（所有者澄清）；错误修正已回滚；
+· 错误组合已删除，CKB 6 组合；W65 非缺陷关闭；W53 open；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8；全池 1646/0/0。
+
+2026-10-25 ITEM-0091 轮 398（**W65 发现**）：
+· 老兵晋升主语可疑：观察者自己晋升→W65 open；
+· W54 完成；W53 暂不以该路径入库；
+· 无源码变更，未跑 kit；平台依赖仍阻塞。
+
+2026-10-25 ITEM-0091 轮 397（**W54 完成**）：
+· 页面目视验收：headless Edge 全页截图 + 证据；
+· W54 resolved；W53/W55 与平台依赖剩余；
+· 无源码变更，未跑 kit。
+
+2026-10-25 ITEM-0091 轮 396（**依赖链调查**）：
+· ITEM-0044 被 PLAN/L4C 阻塞；ITEM-0012 点③ 2/3；
+· 平台覆盖守卫不允许绕开承接；
+· 卡牌/规则/验收材料已完成；无源码变更，未跑 kit。
+
+2026-10-25 ITEM-0091 轮 395（**依赖核验；218 残留修复**）：
+· build.py 3 处 218 修复；ITEM-0012 121 断言但 2/3；ITEM-0044 门禁全过但 2 条嵌套缺口；
+· DEVELOP/DRAW/REAA-DECRYPT 平台承接仍阻塞（实现已完成）；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8。
+
+2026-10-24 ITEM-0091 轮 394（**总验收材料完成**）：
+· 1646 双尺 1646/0/0；条款 unknown 0；边界 1646/1646；证据/限制/回滚齐全；
+· ACCEPTANCE-4、REAA-DEEP resolved；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8；
+· 剩余平台依赖（DRAW/DEVELOP/REAA-DECRYPT）与 W53–W55。
+
+2026-10-24 ITEM-0091 轮 393（**DEVELOP 逐卡完成，平台承接阻塞**）：
+· 5 张整句开发模板＋22 张审计 unknown=0；
+· fast_pins 526/0、gates 8/8、kit PASS 8/8；全池 1646/0/0；
+· DEVELOP-CATEGORY 平台承接依赖 ITEM-0044（待评估），保持 open。
+
+<!-- CURRENT-COUNTS:START -->
+当前口径以 `docs/COUNTS.md` / `artifacts/mechanics/current-counts.json` 为准；历史计数见 `docs/history/2026-10-25-counts-archive.md`。
+<!-- CURRENT-COUNTS:END -->

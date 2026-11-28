@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "us-uk-defensive-ramp",
+  "name": "美英跳",
+  "win_condition": "通过第 2 西非旅检索战争机器，保证即使上手，依靠大量跳费快速度过前期，配合英国回血与小群解来支撑到后期，费用高后，依靠美国质量大单位/大指令来获胜",
+  "base": "control",
+  "weights": {
+    "roles": {
+      "tutor": 3.0,
+      "ramp": 3.0,
+      "heal": 3.0,
+      "area_removal": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "tutor",
+    "ramp",
+    "heal",
+    "area_removal",
+    "finisher"
+  ],
+  "resource_plan": "大量跳费加回血/小群解过渡，进入高费单位与大指令终结",
+  "avoid": "跳费收益须扣除前期存活代价；最低费检索依牌库剩余副本/并列候选，不能把手牌副本当成可检索目标",
+  "synergies": [
+    {
+      "enabler": "2nd_west_africa",
+      "beneficiaries": [
+        "the_war_machine"
+      ],
+      "role": "redundant_ramp_tutor",
+      "weight": 3,
+      "reason": "战争机器两副本可提高上手后的剩余目标冗余，但美国陆军航空队也是2费指令并列候选；不保证命中战争机器"
+    },
+    {
+      "enabler": "war_bonds",
+      "beneficiaries": [
+        "b29_superfortress",
+        "naval_battle",
+        "seaborne_invasion",
+        "the_professionals"
+      ],
+      "role": "defensive_high_cost_ramp",
+      "weight": 4,
+      "reason": "大跳费使高费单位/大指令可更早部署；仍依赖回血小解撑住前期"
+    },
+    {
+      "enabler": "fortification",
+      "beneficiaries": [
+        "forward_observers",
+        "seahawk",
+        "593rd_jasco"
+      ],
+      "role": "survival_bridge",
+      "weight": 2,
+      "reason": "回血、减伤和小群解构成跳费的存活桥梁；不同敌方伤害类型不能视作等价防护"
+    }
+  ],
+  "reference_id": "477c43eb05270a2a85410c1bebf8728653959720390ab65bf053a9463a6849f3",
+  "source": {
+    "path": "data/quality/owner-reference-deck-11-2026-10-02.json",
+    "sha256": "a2bb5030dad5985a87a055d86696065c2a3b61179cb7c329366d461025f8824e"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

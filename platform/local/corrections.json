@@ -1,0 +1,237 @@
+{
+ "schema_version": 1,
+ "corrections": [
+  {
+   "id": "ea81fc99d9ab44ae9d8538e1b0618a55",
+   "created_at": "2026-10-06T02:35:54+08:00",
+   "kind": "card_role",
+   "title": "返回手牌判为断水，不是解场",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T02:35:54+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack",
+        "km_admiral_hipper"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "狼群战术与KM希佩尔海军上将号的返回手牌属于断水；卡组没有回手收益时不得判为移除/回手。",
+      "source": "所有者 2026-10-06"
+     }
+    },
+    {
+     "revision": 2,
+     "saved_at": "2026-10-06T02:35:54+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack",
+        "km_admiral_hipper"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "狼群战术与KM希佩尔海军上将号的返回手牌属于断水；卡组没有回手收益时不得判为移除/回手。",
+      "source": "所有者 2026-10-06",
+      "work_item": "ITEM-0058"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dac6d11976c647c4990ef47897944bf0",
+   "created_at": "2026-10-06T03:03:22+08:00",
+   "kind": "card_role",
+   "title": "只针对狼群战术",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T03:03:22+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "x",
+      "source": "所有者"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a80bcd06a0804e299aec5aa15e1a1b76",
+   "created_at": "2026-10-06T03:03:22+08:00",
+   "kind": "card_role",
+   "title": "用于登记的纠错",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T03:03:22+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "x",
+      "source": "所有者"
+     }
+    }
+   ]
+  },
+  {
+   "id": "7543ee65c4574e409ac466d36e386f5c",
+   "created_at": "2026-10-06T03:03:26+08:00",
+   "kind": "card_role",
+   "title": "返回手牌判为断水（含弃牌）",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T03:03:26+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "返回手牌不处理场上威胁。",
+      "source": "所有者"
+     }
+    },
+    {
+     "revision": 2,
+     "saved_at": "2026-10-06T03:03:26+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack",
+        "km_admiral_hipper"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "补充弃牌也算断水。",
+      "source": "所有者"
+     }
+    },
+    {
+     "revision": 3,
+     "saved_at": "2026-10-06T03:03:26+08:00",
+     "active": false,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack",
+        "km_admiral_hipper"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "补充弃牌也算断水。",
+      "source": "所有者"
+     }
+    }
+   ]
+  },
+  {
+   "id": "2afa3006fc3e412890ecbe6964346b47",
+   "created_at": "2026-10-06T03:03:26+08:00",
+   "kind": "card_role",
+   "title": "并发检查",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T03:03:26+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [
+        "wolfpack"
+       ],
+       "route_keywords": []
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "x",
+      "source": "所有者"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a675715aaade4f438e58ff719fd66419",
+   "created_at": "2026-10-06T03:03:26+08:00",
+   "kind": "card_role",
+   "title": "返回手牌判为断水",
+   "revisions": [
+    {
+     "revision": 1,
+     "saved_at": "2026-10-06T03:03:26+08:00",
+     "active": true,
+     "fields": {
+      "matcher": {
+       "card_ids": [],
+       "route_keywords": [],
+       "effect_contains": "返回手牌"
+      },
+      "verdict": {
+       "role": "denial"
+      },
+      "scope": "global",
+      "finding": "程序判断错误",
+      "body": "返回手牌属于断水。",
+      "source": "所有者"
+     }
+    }
+   ]
+  }
+ ]
+}

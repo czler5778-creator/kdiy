@@ -1,0 +1,25 @@
+{
+  "requested_at": "2026-10-10T19:06:05+00:00",
+  "port": 8766,
+  "pids": [
+    17020
+  ],
+  "restart": true,
+  "origin": "dsh-2026-10-11-item0077-instruction",
+  "helper_pid": 50732,
+  "status": "restarted",
+  "new_pid": 37532,
+  "killed": [
+    17020
+  ],
+  "kill_failed": [],
+  "error": "",
+  "finished_at": "2026-10-10T19:06:09+00:00",
+  "owners_after": [
+    37532
+  ],
+  "late_killed": [],
+  "new_pid_alive": true,
+  "state_path": "platform/service_restart.json",
+  "answers_after": true
+}

@@ -1,0 +1,63 @@
+const {enableTabNavigation}=require('./browser_tabs.cjs');
+async function fillOpen(page,selector,value){const el=page.locator(selector);await el.evaluate(n=>{for(let p=n.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});await el.fill(value);}
+// Actual browser + local HTTP model fixture; never a live model quality claim.
+const fs=require('fs'),path=require('path'),assert=require('assert'),http=require('http'),{spawn}=require('child_process');
+const {chromium}=require('C:/Users/pc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const root=path.resolve(__dirname,'../..'),out=path.join(root,'artifacts/item-0001');
+const python='C:/Users/pc/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe';
+const fixture=JSON.parse(fs.readFileSync(path.join(out,'fixture-proposal.json'),'utf8'));
+const code=fs.readFileSync(path.join(out,'example-code.txt'),'utf8');
+const change=fixture.changes.map(({remove_id,add_id,count,reason})=>({remove_id,add_id,count,reason}));
+let calls=0,processHandle,browser;const errors=[],checks=[],routed=[];
+const fake=http.createServer((req,res)=>{let data='';req.on('data',d=>data+=d);req.on('end',()=>{calls++;const body=JSON.parse(data);routed.push({model:body.model,authorization:req.headers.authorization,path:req.url});assert(body.messages[1].content.includes('candidates'));res.setHeader('Content-Type','application/json');const context=JSON.parse(body.messages[1].content);if(context.goal==='测试服务失败'){res.statusCode=503;res.end('{"error":"fixture failure"}');return;}const broken=context.goal==='测试修正失败'||(context.goal==='测试修正后成功'&&!context.correction);res.end(JSON.stringify({choices:[{message:{content:JSON.stringify({changes:broken?[{...change[0],add_id:'unknown-card'}]:change})}}]}));});});
+async function run(){
+await new Promise(r=>fake.listen(18767,'127.0.0.1',r));
+processHandle=spawn(python,['tools/mvp/server.py','--port','18766'],{cwd:root,env:{...process.env,KARDS_MODEL_STORAGE:'memory',KARDS_AI_URL:'http://127.0.0.1:18767/chat/completions',KARDS_AI_MODEL:'fixture-only',KARDS_AI_KEY:'fixture-not-real'},windowsHide:true,stdio:'pipe'});
+await new Promise((resolve,reject)=>{processHandle.stdout.once('data',resolve);processHandle.once('exit',c=>reject(Error('server exited '+c)));});
+browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'});const page=await browser.newPage();enableTabNavigation(page);page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:18766');await page.locator('#code').fill(code);await page.locator('#goal').fill('改善前期');
+await page.locator('#import').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('原卡组合法'));checks.push('import renders real catalog cards and validates');
+assert.equal(await page.locator('.card').count(),fixture.original.cards.length);assert.equal(await page.locator('#output').inputValue(),code);
+assert((await page.locator('#insights').innerText()).includes('部署费'));assert((await page.locator('#advice').innerText()).includes('起手候选'));checks.push('traceable diagnostics and deck-specific opening/play advice render');
+await page.locator('.lock[value="102_grenadier"]').check();
+await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);assert.equal(await page.locator('#output').inputValue(),code);checks.push('recommendation pending acceptance retains original export');
+await page.locator('#reject').click();assert.equal(await page.locator('#output').inputValue(),code);checks.push('reject retains original');
+await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);await page.locator('#accept').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('已接受'));assert.equal(await page.locator('#output').inputValue(),fixture.code);checks.push('accept revalidates and exports modified deck');
+await page.locator('#code').fill(code+'x');assert.equal(await page.locator('#output').inputValue(),'');await page.locator('#import').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('两字符'));checks.push('invalid edited input clears previous export and reports reason');
+const forbidden=await page.request.post('http://127.0.0.1:18766/api/recommend',{headers:{Origin:'https://evil.example'},data:{}});assert.equal(forbidden.status(),403);checks.push('cross-origin model spending blocked');
+assert.equal(errors.length,0);assert.equal(calls,2);
+await page.locator('#model-section > details > summary').click();await page.locator('#model-editor summary').click();
+await page.locator('#model-name').fill('网页模型B');await page.locator('#model-url').fill('http://127.0.0.1:18767/second');await page.locator('#model-name-api').fill('fixture-b');await page.locator('#model-key').fill('fixture-secret-b');await page.locator('#save-model').click();
+await page.waitForFunction(()=>document.querySelector('#model-status').textContent.includes('已保存'));assert.equal(await page.locator('#model-key').inputValue(),'');
+let profiles=await (await page.request.get('http://127.0.0.1:18766/api/models')).json();assert.equal(profiles.models.length,2);assert(!JSON.stringify(profiles).includes('fixture-secret-b'));assert(!JSON.stringify(profiles).includes('fixture-not-real'));checks.push('web adds second model and secret not returned');
+await page.locator('#edit-model').click();assert.equal(await page.locator('#model-key').inputValue(),'');await page.locator('#model-name-api').fill('fixture-b-edited');await page.locator('#save-model').click();await page.waitForFunction(()=>document.querySelector('#model-select').selectedOptions[0].textContent.includes('fixture-b-edited'));
+await page.locator('#code').fill(code);await page.locator('#import').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('原卡组合法'));await page.locator('#model-select').selectOption(profiles.models.find(m=>m.model==='fixture-b').id);await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);
+assert.deepEqual(routed[2],{model:'fixture-b-edited',authorization:'Bearer fixture-secret-b',path:'/second'});checks.push('selected edited web model uses retained key and correct endpoint');
+await page.locator('#model-select').selectOption('environment');assert(await page.locator('#accept').isDisabled());await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);assert.equal(routed[3].model,'fixture-only');checks.push('switching models clears stale proposal and routes next request');
+const b=profiles.models.find(m=>m.model==='fixture-b');await page.locator('#model-select').selectOption(b.id);await page.locator('#delete-model').click();await page.waitForFunction(()=>document.querySelector('#model-select').options.length===1);
+const deleted=await page.request.post('http://127.0.0.1:18766/api/recommend',{data:{model_id:b.id}});assert.equal(deleted.status(),400);assert.equal(calls,4);checks.push('deleted profile rejected without outbound model request');
+const impossible=await page.request.post('http://127.0.0.1:18766/api/recommend',{data:{model_id:'environment',code,mode:'standard',goal:'改善前期',constraints:{max_replacements:0}}});
+const proof=await impossible.json();assert.equal(proof.status,'no_feasible_change');assert.equal(proof.code,code);assert.equal(calls,4);checks.push('zero-change proof returns valid original without spending model request');
+const inventory=Object.fromEntries(fixture.original.cards.map(e=>[e.card_id,e.count]));
+await fillOpen(page,'#constraints',JSON.stringify({inventory_policy:'craft',inventory,inventory_complete:true,wildcards:{Standard:1,Limited:0,Special:0,Elite:0}}));
+await page.locator('#import').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('原卡组合法'));
+await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);
+assert(await page.locator('.alternative button').count()>0);await page.locator('.alternative button').first().click();assert.equal(await page.locator('#output').inputValue(),code);
+await page.locator('#accept').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('已接受'));
+assert.equal(await page.locator('#output').inputValue(),code);checks.push('owned shortage alternative is reviewed revalidated and accepted');
+await page.context().grantPermissions(['clipboard-read','clipboard-write']);await page.locator('#copy').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('已复制'));assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),code);checks.push('actual clipboard copy contains accepted import code');
+assert.equal(calls,5);assert.equal(errors.length,0);
+await page.locator('#goal').fill('测试修正失败');await page.locator('#recommend').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('三次'));
+assert.equal(await page.locator('#output').inputValue(),code);assert(await page.locator('#accept').isDisabled());assert((await page.locator('#trace').textContent()).includes('MODEL_CONTRACT'));checks.push('three failed corrections visible and original export retained');
+await page.locator('#goal').fill('测试服务失败');await page.locator('#recommend').click();await page.waitForFunction(()=>/模型调用失败|模型服务HTTP 503/.test(document.querySelector('#status').textContent));assert.equal(await page.locator('#output').inputValue(),code);assert(await page.locator('#accept').isDisabled());checks.push('real HTTP503 produces safe visible service error and retains original');
+await page.locator('#goal').fill('测试修正后成功');await page.locator('#recommend').click();await page.waitForFunction(()=>!document.querySelector('#accept').disabled);assert((await page.locator('#trace').textContent()).includes('MODEL_CONTRACT'));checks.push('failed contract feedback reaches HTTP model and second response succeeds');
+assert.equal(calls,11);assert.equal(errors.length,0);
+await page.setViewportSize({width:390,height:844});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));checks.push('mobile viewport no horizontal overflow');
+const src=fs.readFileSync(path.join(root,'artifacts/item-0003/official-3653-8778751a5604d231.js'),'utf8');
+const parser=src.slice(src.indexOf('function $(e)'),src.indexOf('function j(){',src.indexOf('function $(e)')));
+const official=new Function(parser+';return $;')();const parsed=official(fixture.code);assert(parsed);assert.equal(parsed[2].length,39);checks.push('captured official parser accepts exported syntax and 39 card tokens');
+fs.writeFileSync(path.join(out,'browser-tests.json'),JSON.stringify({result:'PASS',checks,model_calls:calls,page_errors:errors,scope:'real local browser+HTTP flow, controlled model endpoint, offline official parser; no live AI or official builder/client acceptance'},null,2));
+console.log(JSON.stringify({result:'PASS',checks:checks.length,model_calls:calls}));
+}
+run().catch(e=>{console.error(e);process.exitCode=1;fs.writeFileSync(path.join(out,'browser-tests.json'),JSON.stringify({result:'FAIL',error:String(e),checks},null,2));}).finally(async()=>{if(browser)await browser.close();if(processHandle)processHandle.kill();fake.close();});
+

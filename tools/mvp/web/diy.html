@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KARDS · DIY 制作与评审</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/diy.css"></head>
+<body><main>
+<nav class="workspace-nav" aria-label="工作台"><a href="/">官方卡组构筑</a><a href="/diy" aria-current="page">DIY 制作／评审</a></nav>
+<header><span>KARDS / 设计工作台</span><h1>让一张新卡的取舍说得清楚</h1><p>先写玩法目标，再对照真实卡牌，检查机制依据与反制空间。</p><p id="diy-version" role="status">正在读取对标卡池…</p></header>
+<div class="diy-layout">
+<section aria-labelledby="editor-title"><h2 id="editor-title">01 · 制作规格</h2>
+<form id="diy-form">
+<label>卡名<input id="diy-name" maxlength="100" required placeholder="给你的设计起个名字"></label>
+<div class="row"><label>国家<select id="diy-nation"></select></label><label>类型<select id="diy-type"></select></label></div>
+<div class="row"><label>部署费<input id="diy-cost" type="number" min="0" max="99" step="1" value="3" required></label><label>稀有度<select id="diy-rarity"></select></label></div>
+<div id="diy-unit"><div class="row"><label>攻击<input id="diy-attack" type="number" min="0" max="99" step="1" value="3"></label><label>防御<input id="diy-defense" type="number" min="0" max="99" step="1" value="4"></label><label>行动费<input id="diy-operation" type="number" min="0" max="99" step="1" value="1"></label></div></div>
+<label>关键词（用中文逗号分隔）<input id="diy-keywords" maxlength="1200" placeholder="例如：隐蔽，揭示"></label>
+<label>效果<textarea id="diy-effect" rows="4" maxlength="4000" placeholder="写明触发时机、目标范围、数量与结算边界"></textarea></label>
+<label>设计目标<textarea id="diy-intent" rows="2" maxlength="2000" placeholder="它为哪种打法补什么能力？代价是什么？"></textarea></label>
+<label>理想发挥场景<textarea id="diy-positive" rows="2" maxlength="2000" placeholder="初始局面、操作与预期收益"></textarea></label>
+<label>受针对／失效场景<textarea id="diy-negative" rows="2" maxlength="2000" placeholder="对手如何应对？条件不满足时会怎样？"></textarea></label>
+<details><summary>对标范围与卡面故事</summary><label>对标模式<select id="diy-mode"><option value="standard">标准（绑定218）</option><option value="classic">经典（绑定218）</option></select></label><label>指定官方 cardId（可选，逗号分隔，最多5张）<input id="diy-benchmarks" maxlength="1000" placeholder="留空时按同类型、最近费用、同国优先查找"></label><label>卡面故事<textarea id="diy-story" rows="2" maxlength="2000"></textarea></label></details>
+<button id="diy-review" type="submit" disabled>生成初步评审</button><button id="diy-example" type="button" disabled>载入设计示例</button>
+</form>
+<details class="file-tools"><summary>保存与恢复设计</summary><p>设计保存为独立 JSON 文件，可在下次主动导入。下载文件包含规格、对标来源与最近一次评审。</p><button id="diy-download" type="button" disabled>下载设计 JSON</button><label>导入自己的设计 JSON<input id="diy-file" type="file" accept=".json,application/json" disabled></label></details>
+<p id="diy-status" role="status" aria-live="polite">填写规格后生成评审。</p></section>
+<section class="diy-results" tabindex="0" aria-labelledby="results-title"><h2 id="results-title">02 · 对标与评审</h2><div id="diy-result" aria-live="polite"><p>评审会分别展示字段问题、官方卡差异、机制来源和经验建议。</p><p>正反场景由作者填写；完整规则结算与实战平衡仍需独立验证。</p></div></section>
+</div><footer>DIY 设计独立于官方构筑与模拟卡池。此页不会生成游戏导入代码。对标绑定已归档版本，不表示实时环境强度。</footer>
+</main><script src="/diy.js"></script></body></html>

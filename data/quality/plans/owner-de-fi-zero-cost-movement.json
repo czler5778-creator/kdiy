@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "de-fi-zero-cost-movement",
+  "name": "德芬车",
+  "win_condition": "使用前线与家乡将大量1费牌变为0费，从而快速下牌，配合恩尼格玛与长久围困大量过牌，补充资源，使用洛塔组织给小车减油，从而快速机动，同时携带第 30 步兵团，第 3 装甲掷弹兵团配合坦克（坦克越走，他们的收益越大，所以配合），在辅助一些贴膜即可。属于铺场otk/快攻",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "zero_cost": 3.0,
+      "draw": 3.0,
+      "movement": 3.0,
+      "operation_discount": 3.0,
+      "buff": 3.0,
+      "swarm": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "zero_cost",
+    "draw",
+    "movement",
+    "operation_discount",
+    "buff",
+    "swarm"
+  ],
+  "resource_plan": "1到0费倾泻、大量补牌、降低行动成本、移动触发",
+  "avoid": "不能把最低减到1的减费当作能支持0费连锁",
+  "synergies": [
+    {
+      "enabler": "front_and_homeland",
+      "beneficiaries": [
+        "30_infantry_regiment",
+        "panzer_ia",
+        "sd_kfz_222"
+      ],
+      "role": "odd_german_cost_reduction",
+      "weight": 4,
+      "reason": "仅牌库奇数费德国牌减1可把1费变0；最低减到1的其他减费不等价"
+    },
+    {
+      "enabler": "lotta_svrd",
+      "beneficiaries": [
+        "3_panzergrenadier",
+        "30_infantry_regiment",
+        "panther_a_zimmerit"
+      ],
+      "role": "operation_chain",
+      "weight": 4,
+      "reason": "降低行动费支持多次行动；行动次数与永久/当回合收益需区别"
+    }
+  ],
+  "reference_id": "2613fbd547122d082c0b4de5ec308dd28594b1ccfb1a0c0e8e85ecb7926fbe60",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

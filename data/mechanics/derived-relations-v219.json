@@ -1,0 +1,7283 @@
+{
+ "schema": 1,
+ "item": "ITEM-0091",
+ "task": "W-17",
+ "relations": [
+  {
+   "kind": "BecomesVeteran",
+   "source": "102_grenadier",
+   "target_name": "",
+   "target": "102_grenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "102_grenadier_vet",
+   "target_name": "",
+   "target": "102_grenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "102nd_rifles",
+   "target_name": "",
+   "target": "102nd_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "102nd_rifles",
+   "target_name": "",
+   "target": "the_hammer",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "102nd_rifles_vet",
+   "target_name": "",
+   "target": "102nd_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "1081st_smolensk",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "108_panzergrenadier",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "119_grenadier",
+   "target_name": "",
+   "target": "119_grenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "119_grenadier_vet",
+   "target_name": "",
+   "target": "119_grenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "121st_infantry_regiment",
+   "target_name": "",
+   "target": "outrage",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "1271st_rifles",
+   "target_name": "",
+   "target": "reserves",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "12th_guards_mechanised",
+   "target_name": "",
+   "target": "12th_guards_mechanised_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "12th_guards_mechanised_vet",
+   "target_name": "",
+   "target": "12th_guards_mechanised",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "14_panzergrenadier",
+   "target_name": "",
+   "target": "14_panzergrenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "14_panzergrenadier_vet",
+   "target_name": "",
+   "target": "14_panzergrenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "14th_guard_rifles",
+   "target_name": "",
+   "target": "14th_guard_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "14th_guard_rifles_vet",
+   "target_name": "",
+   "target": "14th_guard_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "151st_infantry_regiment",
+   "target_name": "",
+   "target": "amphibious_assault",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "151st_infantry_regiment",
+   "target_name": "",
+   "target": "expansion",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "151st_infantry_regiment",
+   "target_name": "",
+   "target": "for_prosperity",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "15th_wolves_regiment",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "16th_infantry_brigade",
+   "target_name": "",
+   "target": "16th_infantry_brigade_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "16th_infantry_brigade_vet",
+   "target_name": "",
+   "target": "16th_infantry_brigade",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "16th_tarnow_regiment",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "178th_guard_rifles",
+   "target_name": "",
+   "target": "89th_infantry_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "179th_tomahawks",
+   "target_name": "",
+   "target": "179th_tomahawks_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "179th_tomahawks_vet",
+   "target_name": "",
+   "target": "179th_tomahawks",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "182_landwehr",
+   "target_name": "",
+   "target": "182_landwehr_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "182_landwehr_vet",
+   "target_name": "",
+   "target": "182_landwehr",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "18th_bersaglieri",
+   "target_name": "",
+   "target": "9th_bersaglieri",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "190th_guard_rifles",
+   "target_name": "",
+   "target": "190th_guard_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "190th_guard_rifles_vet",
+   "target_name": "",
+   "target": "190th_guard_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "1er_bcp",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "1st_rifles",
+   "target_name": "",
+   "target": "2nd_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "20_panzergrenadier",
+   "target_name": "",
+   "target": "panzer_35t",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "20_panzergrenadier",
+   "target_name": "",
+   "target": "combined_arms",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "216th_guards",
+   "target_name": "",
+   "target": "216th_guards_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "216th_guards_vet",
+   "target_name": "",
+   "target": "216th_guards",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "22nd_guards_brigade",
+   "target_name": "",
+   "target": "22nd_guards_brigade_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "22nd_guards_brigade_vet",
+   "target_name": "",
+   "target": "22nd_guards_brigade",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "22nd_marines",
+   "target_name": "",
+   "target": "22nd_marines_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "22nd_marines_vet",
+   "target_name": "",
+   "target": "22nd_marines",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "252nd_rifles",
+   "target_name": "",
+   "target": "252nd_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "252nd_rifles_vet",
+   "target_name": "",
+   "target": "252nd_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "252nd_rifles_vet",
+   "target_name": "",
+   "target": "252nd_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "25th_infantry_regiment",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "266th_guard_rifles",
+   "target_name": "",
+   "target": "266th_guard_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "266th_guard_rifles_vet",
+   "target_name": "",
+   "target": "266th_guard_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "269th_rifles",
+   "target_name": "",
+   "target": "269th_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "269th_rifles_vet",
+   "target_name": "",
+   "target": "269th_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "269th_rifles_vet",
+   "target_name": "",
+   "target": "269th_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "272nd_guards",
+   "target_name": "",
+   "target": "iosef_stalin_ii",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "27e_dia",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "312th_novgorod",
+   "target_name": "",
+   "target": "6th_motor_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "321st_rifle_regiment",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "327th_pathfinders",
+   "target_name": "",
+   "target": "327th_pathfinders_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "327th_pathfinders_vet",
+   "target_name": "",
+   "target": "327th_pathfinders",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "35_grenadier",
+   "target_name": "",
+   "target": "35_grenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "35_grenadier_vet",
+   "target_name": "",
+   "target": "35_grenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "38th_guard_rifles",
+   "target_name": "",
+   "target": "t34_1942",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "392nd_rifles",
+   "target_name": "",
+   "target": "392nd_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "392nd_rifles_vet",
+   "target_name": "",
+   "target": "392nd_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "3rd_carpathian",
+   "target_name": "",
+   "target": "24th_uan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "3rd_morskoi_pekhoty",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "3rd_morskoi_pekhoty",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "414th_rifles",
+   "target_name": "",
+   "target": "97th_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "41st_infantry_regiment",
+   "target_name": "",
+   "target": "death_from_above",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "41st_infantry_regiment",
+   "target_name": "",
+   "target": "unity_is_strength",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "41st_infantry_regiment",
+   "target_name": "",
+   "target": "we_can_do_it",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "47th_infantry_regiment",
+   "target_name": "",
+   "target": "47th_infantry_regiment_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "47th_infantry_regiment_vet",
+   "target_name": "",
+   "target": "47th_infantry_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "503rd_motors",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "50_infantry_regiment",
+   "target_name": "",
+   "target": "50_infantry_regiment_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "50_infantry_regiment_vet",
+   "target_name": "",
+   "target": "50_infantry_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "511th_regiment",
+   "target_name": "",
+   "target": "511th_regiment_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "511th_regiment_vet",
+   "target_name": "",
+   "target": "511th_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "573rd_rifles",
+   "target_name": "",
+   "target": "16th_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "5e_cuirassiers",
+   "target_name": "",
+   "target": "18e_rgiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "5th_bersaglieri",
+   "target_name": "",
+   "target": "18th_bersaglieri",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "62nd_armored_infantry",
+   "target_name": "",
+   "target": "m4_sherman",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "641st_rifles",
+   "target_name": "",
+   "target": "641st_rifles_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "641st_rifles_vet",
+   "target_name": "",
+   "target": "641st_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "64_panzergrenadier",
+   "target_name": "",
+   "target": "64_panzergrenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "64_panzergrenadier_vet",
+   "target_name": "",
+   "target": "64_panzergrenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "64_panzergrenadier_vet",
+   "target_name": "",
+   "target": "64_panzergrenadier_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "654th_rifles",
+   "target_name": "",
+   "target": "t70",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "6th_airborne",
+   "target_name": "",
+   "target": "t34_1942_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "6th_brigade_nz",
+   "target_name": "",
+   "target": "6th_brigade_nz_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "6th_brigade_nz_vet",
+   "target_name": "",
+   "target": "6th_brigade_nz",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "7075_aluminium",
+   "target_name": "",
+   "target": "a6m2_zero",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "740th_rifle_regiment",
+   "target_name": "",
+   "target": "arctic_convoy",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "740th_rifle_regiment",
+   "target_name": "",
+   "target": "burning_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "740th_rifle_regiment",
+   "target_name": "",
+   "target": "the_hammer",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "77th_regiment",
+   "target_name": "",
+   "target": "20th_infantry_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "7_schtzen",
+   "target_name": "",
+   "target": "7_schtzen_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "7_schtzen_vet",
+   "target_name": "",
+   "target": "7_schtzen",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "7th_brigade",
+   "target_name": "",
+   "target": "7th_brigade_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "7th_brigade_vet",
+   "target_name": "",
+   "target": "7th_brigade",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "866th_rifles",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "92_infantry_regiment",
+   "target_name": "",
+   "target": "blitzkrieg",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "92_infantry_regiment",
+   "target_name": "",
+   "target": "sky_barons",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "92_infantry_regiment",
+   "target_name": "",
+   "target": "tactical_strike",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "957_volksgrenadier",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "97th_rifles",
+   "target_name": "",
+   "target": "414th_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "9th_bersaglieri",
+   "target_name": "",
+   "target": "18th_bersaglieri",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "a_bridge_too_far",
+   "target_name": "",
+   "target": "panzer_iiij",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "ace_of_spades",
+   "target_name": "",
+   "target": "ace_of_spades_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "ace_of_spades_vet",
+   "target_name": "",
+   "target": "ace_of_spades",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_imperial_rd",
+   "target_name": "",
+   "target": "7075_aluminium",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_imperial_rd",
+   "target_name": "",
+   "target": "imperial_weapon_no_2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_reich_rd",
+   "target_name": "",
+   "target": "type_xxi_uboat",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_reich_rd",
+   "target_name": "",
+   "target": "uranprojekt",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_royal_research",
+   "target_name": "",
+   "target": "active_sonar",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_royal_research",
+   "target_name": "",
+   "target": "bletchley_park",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_soviet_research",
+   "target_name": "",
+   "target": "sloped_armor",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_soviet_research",
+   "target_name": "",
+   "target": "stalins_organ",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_us_research",
+   "target_name": "",
+   "target": "penicillin",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "advanced_us_research",
+   "target_name": "",
+   "target": "manhattan_project",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "aichi_d3a1",
+   "target_name": "",
+   "target": "aichi_d3a2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "air_cover",
+   "target_name": "",
+   "target": "brewster_f2a",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "air_strips",
+   "target_name": "",
+   "target": "breda_ba_65",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "air_strips",
+   "target_name": "",
+   "target": "rm_roma",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "airdrop",
+   "target_name": "",
+   "target": "2nd_parachute",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "area_bombardment",
+   "target_name": "",
+   "target": "lancaster_mk_i",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "arming_the_resistance",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "aunt_frieda",
+   "target_name": "",
+   "target": "tank_maneuver",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "aunt_frieda",
+   "target_name": "",
+   "target": "air_support",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "b25_h",
+   "target_name": "",
+   "target": "gunship_mission",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "blitz_doctrine",
+   "target_name": "",
+   "target": "contest_doctrine",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "blue_and_gray",
+   "target_name": "",
+   "target": "outrage",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "bp43_armored_train",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "bpf",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "bpf",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "bpf",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "bt7_1937",
+   "target_name": "",
+   "target": "bt7_1937_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "bt7_1937_vet",
+   "target_name": "",
+   "target": "bt7_1937",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "capitulation",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "cedar_division",
+   "target_name": "",
+   "target": "cedar_division_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "cedar_division_vet",
+   "target_name": "",
+   "target": "cedar_division",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "coastwatchers",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "coastwatchers",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "coastwatchers",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "cold_trap",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "coldstream_guards",
+   "target_name": "",
+   "target": "naval_support",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "commando_raid",
+   "target_name": "",
+   "target": "no_10_commando",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "conscripts",
+   "target_name": "",
+   "target": "reserves",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "cruiser_scouts",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "cruiser_scouts",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "cruiser_scouts",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "cyclone_division",
+   "target_name": "",
+   "target": "cyclone_division_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "cyclone_division_vet",
+   "target_name": "",
+   "target": "cyclone_division",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "danuta",
+   "target_name": "",
+   "target": "4tp",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "dark_deeds",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "decisive_defense",
+   "target_name": "",
+   "target": "6th_alpini_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "deep_operation",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "desert_dust",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "do_or_die",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "do_or_die",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "duck",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "duck",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "duck",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "dug_in",
+   "target_name": "",
+   "target": "shifting_doctrine",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "engage_at_range",
+   "target_name": "",
+   "target": "engage_up_close",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "entanglement",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "escort_group",
+   "target_name": "",
+   "target": "materials",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "escort_group",
+   "target_name": "",
+   "target": "armaments",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_imperial_rd",
+   "target_name": "",
+   "target": "long_lance",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_imperial_rd",
+   "target_name": "",
+   "target": "advanced_imperial_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_imperial_rd",
+   "target_name": "",
+   "target": "7075_aluminium",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_imperial_rd",
+   "target_name": "",
+   "target": "imperial_weapon_no_2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_reich_rd",
+   "target_name": "",
+   "target": "synthetic_oil",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_reich_rd",
+   "target_name": "",
+   "target": "advanced_reich_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_reich_rd",
+   "target_name": "",
+   "target": "type_xxi_uboat",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_reich_rd",
+   "target_name": "",
+   "target": "uranprojekt",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_royal_research",
+   "target_name": "",
+   "target": "synthetic_rubber",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_royal_research",
+   "target_name": "",
+   "target": "advanced_royal_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_royal_research",
+   "target_name": "",
+   "target": "active_sonar",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_royal_research",
+   "target_name": "",
+   "target": "bletchley_park",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_soviet_research",
+   "target_name": "",
+   "target": "standard_ammo",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_soviet_research",
+   "target_name": "",
+   "target": "advanced_soviet_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_soviet_research",
+   "target_name": "",
+   "target": "sloped_armor",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_soviet_research",
+   "target_name": "",
+   "target": "stalins_organ",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_us_research",
+   "target_name": "",
+   "target": "pressurized_cabin",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_us_research",
+   "target_name": "",
+   "target": "advanced_us_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_us_research",
+   "target_name": "",
+   "target": "penicillin",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expanded_us_research",
+   "target_name": "",
+   "target": "manhattan_project",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "expeditionary_corps",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "f4f4_wildcat",
+   "target_name": "",
+   "target": "brewster_f2a",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "fiat_br_20",
+   "target_name": "",
+   "target": "3rd_alpini_regiment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "first_responders",
+   "target_name": "",
+   "target": "5th_brigade",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "first_to_fight",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "form_battle_line",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "front_formation",
+   "target_name": "",
+   "target": "t34_1942_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "frontal_assault",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "frontier_force",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "frozen_assets",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "furor",
+   "target_name": "",
+   "target": "outrage",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "fw_189",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "fw_ta_152",
+   "target_name": "",
+   "target": "fw_ta_152_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "fw_ta_152_vet",
+   "target_name": "",
+   "target": "fw_ta_152",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "gunboat_hit",
+   "target_name": "",
+   "target": "gunboat_run",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "gunboat_raid",
+   "target_name": "",
+   "target": "gunboat_hit",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "gunboat_raid",
+   "target_name": "",
+   "target": "gunboat_run",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hampshire_regiment",
+   "target_name": "",
+   "target": "convoy_hx_175",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hampshire_regiment",
+   "target_name": "",
+   "target": "fortification",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hampshire_regiment",
+   "target_name": "",
+   "target": "the_desert_rats",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "happy_time",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "heartland_defense",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "heinkel_he_115",
+   "target_name": "",
+   "target": "spoils_of_war",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hms_hermes",
+   "target_name": "",
+   "target": "swordfish_mk_i",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hms_illustrious",
+   "target_name": "",
+   "target": "swordfish_mk_i",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hms_sceptre",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "home_defense",
+   "target_name": "",
+   "target": "type_3_chinu",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "home_defense",
+   "target_name": "",
+   "target": "aichi_d3a2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "home_guard",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "hurricane_mk_iic_trop",
+   "target_name": "",
+   "target": "hurricane_mk_iic_trop_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "hurricane_mk_iic_trop_vet",
+   "target_name": "",
+   "target": "hurricane_mk_iic_trop",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "hurricane_mk_iic_trop_vet",
+   "target_name": "",
+   "target": "hurricane_mk_iic_trop_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "i15_chaika",
+   "target_name": "",
+   "target": "i16_ishak",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "balloon_bombs",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "expanded_imperial_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "long_lance",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "advanced_imperial_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "7075_aluminium",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_research",
+   "target_name": "",
+   "target": "imperial_weapon_no_2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "imperial_weapon_no_2",
+   "target_name": "",
+   "target": "kikka",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "infantry_regiment_56",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "iron_victory",
+   "target_name": "",
+   "target": "t34_1942",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "irregular_recruits",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "irregular_recruits",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "is_ii_1944_early",
+   "target_name": "",
+   "target": "42nd_rifles",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "jagdpanzer_iv",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "jger_battalion_2",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "ju_87_b2",
+   "target_name": "",
+   "target": "dive_bombing",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "ki45_dragon_slayer",
+   "target_name": "",
+   "target": "ki45_dragon_slayer_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "ki45_dragon_slayer_vet",
+   "target_name": "",
+   "target": "ki45_dragon_slayer",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "kikka",
+   "target_name": "",
+   "target": "kamikaze",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "kingfisher",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "kingfisher",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "kingfisher",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "km_prinz_eugen",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "last_rites",
+   "target_name": "",
+   "target": "kamikaze",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "liberation",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "m4a2",
+   "target_name": "",
+   "target": "m4a2",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "manchester_ia",
+   "target_name": "",
+   "target": "precision_bombing",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "matilda_mk_iv",
+   "target_name": "",
+   "target": "matilda_mk_iv_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "matilda_mk_iv_vet",
+   "target_name": "",
+   "target": "matilda_mk_iv",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "men_of_steel",
+   "target_name": "",
+   "target": "the_hammer",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "middlesex_regiment",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "mobile_defense",
+   "target_name": "",
+   "target": "t70_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "momentum",
+   "target_name": "",
+   "target": "panzer_ib",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "mosquito_b_mk_iv",
+   "target_name": "",
+   "target": "mosquito_f_mk_ii",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "mosquito_f_mk_ii",
+   "target_name": "",
+   "target": "mosquito_b_mk_iv",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "n1k1_kyofu",
+   "target_name": "",
+   "target": "ijn_mikura",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "naval_task_force",
+   "target_name": "",
+   "target": "naval_bombardment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "naval_task_force",
+   "target_name": "",
+   "target": "supply_shipment",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "night_raid",
+   "target_name": "",
+   "target": "no_10_commando",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "night_witches",
+   "target_name": "",
+   "target": "polikarpov_po2ii",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "night_witches",
+   "target_name": "",
+   "target": "from_the_people",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "no_46_commando",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "no_46_commando",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "no_surrender",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "order_of_the_day",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "orp_general_haller",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "out_with_the_old",
+   "target_name": "",
+   "target": "yak_9",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "overcast",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "overcast",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "overcast",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_ib",
+   "target_name": "",
+   "target": "panzer_ib_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_ib_vet",
+   "target_name": "",
+   "target": "panzer_ib",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_iiij_late",
+   "target_name": "",
+   "target": "panzer_iiij_late_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_iiij_late_vet",
+   "target_name": "",
+   "target": "panzer_iiij_late",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_ivh",
+   "target_name": "",
+   "target": "panzer_ivh_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_ivh_vet",
+   "target_name": "",
+   "target": "panzer_ivh",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "panzerzug_61_bp42",
+   "target_name": "",
+   "target": "59_panzergrenadier",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "parachute_assault",
+   "target_name": "",
+   "target": "506th_airborne",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "pb2y_coronado",
+   "target_name": "",
+   "target": "brewster_f2a",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "plan_west",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "planned_attack",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "planned_attack",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "polikarpov_po2ii",
+   "target_name": "",
+   "target": "from_the_people",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "pressurized_cabin",
+   "target_name": "",
+   "target": "b29_superfortress",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "production_order",
+   "target_name": "",
+   "target": "b24d",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "production_order",
+   "target_name": "",
+   "target": "b24j",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "protected_convoy",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "protected_convoy",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "pzl_23_karas",
+   "target_name": "",
+   "target": "section_ii",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "raaf_walrus",
+   "target_name": "",
+   "target": "raaf_walrus_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "raaf_walrus",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "heatwave",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "jungle_fever",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "scorching_sun",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "deluge",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "torrential_rain",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "monsoon_rain",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "thunderstorm",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "tropical_storm",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "cyclone",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "rally_caledonia",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "rapid_response",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "red_dawn",
+   "target_name": "",
+   "target": "from_the_people",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "v1_flying_bomb",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "expanded_reich_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "synthetic_oil",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "advanced_reich_rd",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "type_xxi_uboat",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reich_research",
+   "target_name": "",
+   "target": "uranprojekt",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "reserves",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "resistance_council",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "rout",
+   "target_name": "",
+   "target": "routed_troops",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "radar",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "expanded_royal_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "synthetic_rubber",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "advanced_royal_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "active_sonar",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_research",
+   "target_name": "",
+   "target": "bletchley_park",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_sussex_regiment",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_sussex_regiment",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "royal_sussex_regiment",
+   "target_name": "",
+   "target": "production",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "saar_offensive",
+   "target_name": "",
+   "target": "cross_of_lorraine",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "salpa_line",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "scouting_party",
+   "target_name": "",
+   "target": "33rd_recon",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "screening_force",
+   "target_name": "",
+   "target": "sbd_3_dauntless",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "semper_fi",
+   "target_name": "",
+   "target": "22nd_marines",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "siberian_transfer",
+   "target_name": "",
+   "target": "t34_1942_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "ski_troops",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "slashers",
+   "target_name": "",
+   "target": "garrison",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "sloped_armor",
+   "target_name": "",
+   "target": "iosef_stalin_ii",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "sortie",
+   "target_name": "",
+   "target": "frappe",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "aerosani",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "expanded_soviet_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "standard_ammo",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "advanced_soviet_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "sloped_armor",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "soviet_military_research",
+   "target_name": "",
+   "target": "stalins_organ",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "spy_ring",
+   "target_name": "",
+   "target": "imperial_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "spy_ring",
+   "target_name": "",
+   "target": "reich_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "spy_ring",
+   "target_name": "",
+   "target": "royal_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "spy_ring",
+   "target_name": "",
+   "target": "soviet_military_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "spy_ring",
+   "target_name": "",
+   "target": "us_military_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "stirling_mk_i_s3",
+   "target_name": "",
+   "target": "gladiator_escort",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "stirling_mk_iii",
+   "target_name": "",
+   "target": "carpet_bombing",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "stretch_the_line",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "strike_from_the_woods",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "stuka_87g",
+   "target_name": "",
+   "target": "stuka_87g_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "stuka_87g_vet",
+   "target_name": "",
+   "target": "stuka_87g",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "stz5_katyusha",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "t60",
+   "target_name": "",
+   "target": "t34_1942",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "tank_maneuver",
+   "target_name": "",
+   "target": "air_support",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "task_force_44",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "task_force_44",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "task_force_44",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "the_peoples_army",
+   "target_name": "",
+   "target": "light_infantry",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "the_regulars",
+   "target_name": "",
+   "target": "the_regulars_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "the_regulars",
+   "target_name": "",
+   "target": "unity_is_strength",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "the_regulars_vet",
+   "target_name": "",
+   "target": "the_regulars",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "the_silent_seventh",
+   "target_name": "",
+   "target": "the_silent_seventh_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "the_silent_seventh_vet",
+   "target_name": "",
+   "target": "the_silent_seventh",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "the_white_death",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "tigercat",
+   "target_name": "",
+   "target": "sbd_3_dauntless",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "tractor_factories",
+   "target_name": "",
+   "target": "t34_1942",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "tropic_lightning",
+   "target_name": "",
+   "target": "tropic_lightning_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "tropic_lightning_vet",
+   "target_name": "",
+   "target": "tropic_lightning",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "tupolev_tb3",
+   "target_name": "",
+   "target": "i16_ishak",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "type_94_tk",
+   "target_name": "",
+   "target": "surprise_attack",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "underground_state",
+   "target_name": "",
+   "target": "legions",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "universal_carrier",
+   "target_name": "",
+   "target": "blast",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "universal_carrier",
+   "target_name": "",
+   "target": "plan",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "depth_charges",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "expanded_us_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "pressurized_cabin",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "advanced_us_research",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "penicillin",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_military_research",
+   "target_name": "",
+   "target": "manhattan_project",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_weather_bureau",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_weather_bureau",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "us_weather_bureau",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "uss_yorktown",
+   "target_name": "",
+   "target": "brewster_f2a",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "uusimaa_regiment",
+   "target_name": "",
+   "target": "sissi",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "vive_la_resistance",
+   "target_name": "",
+   "target": "resistance_b",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "wolfhounds",
+   "target_name": "",
+   "target": "wolfhounds_vet",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "wolfhounds_vet",
+   "target_name": "",
+   "target": "wolfhounds",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "yokosuka_e14y",
+   "target_name": "",
+   "target": "blue_sky",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "yokosuka_e14y",
+   "target_name": "",
+   "target": "mist",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "can_create",
+   "source": "yokosuka_e14y",
+   "target_name": "",
+   "target": "gale",
+   "fragment": "",
+   "source_of_truth": "library-v219.relations",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "102_grenadier",
+   "target_name": "",
+   "target": "102_grenadier_vet",
+   "fragment": "BecomesVeteran:102_grenadier_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "102_grenadier_vet",
+   "target_name": "",
+   "target": "102_grenadier",
+   "fragment": "VeteranOf:102_grenadier",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "102nd_rifles",
+   "target_name": "",
+   "target": "102nd_rifles_vet",
+   "fragment": "BecomesVeteran:102nd_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "102nd_rifles_vet",
+   "target_name": "",
+   "target": "102nd_rifles",
+   "fragment": "VeteranOf:102nd_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "119_grenadier",
+   "target_name": "",
+   "target": "119_grenadier_vet",
+   "fragment": "BecomesVeteran:119_grenadier_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "119_grenadier_vet",
+   "target_name": "",
+   "target": "119_grenadier",
+   "fragment": "VeteranOf:119_grenadier",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "12th_guards_mechanised",
+   "target_name": "",
+   "target": "12th_guards_mechanised_vet",
+   "fragment": "BecomesVeteran:12th_guards_mechanised_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "12th_guards_mechanised_vet",
+   "target_name": "",
+   "target": "12th_guards_mechanised",
+   "fragment": "VeteranOf:12th_guards_mechanised",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "14_panzergrenadier",
+   "target_name": "",
+   "target": "14_panzergrenadier_vet",
+   "fragment": "BecomesVeteran:14_panzergrenadier_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "14_panzergrenadier_vet",
+   "target_name": "",
+   "target": "14_panzergrenadier",
+   "fragment": "VeteranOf:14_panzergrenadier",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "14th_guard_rifles",
+   "target_name": "",
+   "target": "14th_guard_rifles_vet",
+   "fragment": "BecomesVeteran:14th_guard_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "14th_guard_rifles_vet",
+   "target_name": "",
+   "target": "14th_guard_rifles",
+   "fragment": "VeteranOf:14th_guard_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "16th_infantry_brigade",
+   "target_name": "",
+   "target": "16th_infantry_brigade_vet",
+   "fragment": "BecomesVeteran:16th_infantry_brigade_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "16th_infantry_brigade_vet",
+   "target_name": "",
+   "target": "16th_infantry_brigade",
+   "fragment": "VeteranOf:16th_infantry_brigade",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "179th_tomahawks",
+   "target_name": "",
+   "target": "179th_tomahawks_vet",
+   "fragment": "BecomesVeteran:179th_tomahawks_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "179th_tomahawks_vet",
+   "target_name": "",
+   "target": "179th_tomahawks",
+   "fragment": "VeteranOf:179th_tomahawks",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "182_landwehr",
+   "target_name": "",
+   "target": "182_landwehr_vet",
+   "fragment": "BecomesVeteran:182_landwehr_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "182_landwehr_vet",
+   "target_name": "",
+   "target": "182_landwehr",
+   "fragment": "VeteranOf:182_landwehr",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "190th_guard_rifles",
+   "target_name": "",
+   "target": "190th_guard_rifles_vet",
+   "fragment": "BecomesVeteran:190th_guard_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "190th_guard_rifles_vet",
+   "target_name": "",
+   "target": "190th_guard_rifles",
+   "fragment": "VeteranOf:190th_guard_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "216th_guards",
+   "target_name": "",
+   "target": "216th_guards_vet",
+   "fragment": "BecomesVeteran:216th_guards_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "216th_guards_vet",
+   "target_name": "",
+   "target": "216th_guards",
+   "fragment": "VeteranOf:216th_guards",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "22nd_guards_brigade",
+   "target_name": "",
+   "target": "22nd_guards_brigade_vet",
+   "fragment": "BecomesVeteran:22nd_guards_brigade_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "22nd_guards_brigade_vet",
+   "target_name": "",
+   "target": "22nd_guards_brigade",
+   "fragment": "VeteranOf:22nd_guards_brigade",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "22nd_marines",
+   "target_name": "",
+   "target": "22nd_marines_vet",
+   "fragment": "BecomesVeteran:22nd_marines_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "22nd_marines_vet",
+   "target_name": "",
+   "target": "22nd_marines",
+   "fragment": "VeteranOf:22nd_marines",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "252nd_rifles",
+   "target_name": "",
+   "target": "252nd_rifles_vet",
+   "fragment": "BecomesVeteran:252nd_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "252nd_rifles_vet",
+   "target_name": "",
+   "target": "252nd_rifles",
+   "fragment": "VeteranOf:252nd_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "266th_guard_rifles",
+   "target_name": "",
+   "target": "266th_guard_rifles_vet",
+   "fragment": "BecomesVeteran:266th_guard_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "266th_guard_rifles_vet",
+   "target_name": "",
+   "target": "266th_guard_rifles",
+   "fragment": "VeteranOf:266th_guard_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "269th_rifles",
+   "target_name": "",
+   "target": "269th_rifles_vet",
+   "fragment": "BecomesVeteran:269th_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "269th_rifles_vet",
+   "target_name": "",
+   "target": "269th_rifles",
+   "fragment": "VeteranOf:269th_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "327th_pathfinders",
+   "target_name": "",
+   "target": "327th_pathfinders_vet",
+   "fragment": "BecomesVeteran:327th_pathfinders_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "327th_pathfinders_vet",
+   "target_name": "",
+   "target": "327th_pathfinders",
+   "fragment": "VeteranOf:327th_pathfinders",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "35_grenadier",
+   "target_name": "",
+   "target": "35_grenadier_vet",
+   "fragment": "BecomesVeteran:35_grenadier_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "35_grenadier_vet",
+   "target_name": "",
+   "target": "35_grenadier",
+   "fragment": "VeteranOf:35_grenadier",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "392nd_rifles",
+   "target_name": "",
+   "target": "392nd_rifles_vet",
+   "fragment": "BecomesVeteran:392nd_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "392nd_rifles_vet",
+   "target_name": "",
+   "target": "392nd_rifles",
+   "fragment": "VeteranOf:392nd_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "47th_infantry_regiment",
+   "target_name": "",
+   "target": "47th_infantry_regiment_vet",
+   "fragment": "BecomesVeteran:47th_infantry_regiment_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "47th_infantry_regiment_vet",
+   "target_name": "",
+   "target": "47th_infantry_regiment",
+   "fragment": "VeteranOf:47th_infantry_regiment",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "50_infantry_regiment",
+   "target_name": "",
+   "target": "50_infantry_regiment_vet",
+   "fragment": "BecomesVeteran:50_infantry_regiment_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "50_infantry_regiment_vet",
+   "target_name": "",
+   "target": "50_infantry_regiment",
+   "fragment": "VeteranOf:50_infantry_regiment",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "511th_regiment",
+   "target_name": "",
+   "target": "511th_regiment_vet",
+   "fragment": "BecomesVeteran:511th_regiment_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "511th_regiment_vet",
+   "target_name": "",
+   "target": "511th_regiment",
+   "fragment": "VeteranOf:511th_regiment",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "641st_rifles",
+   "target_name": "",
+   "target": "641st_rifles_vet",
+   "fragment": "BecomesVeteran:641st_rifles_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "641st_rifles_vet",
+   "target_name": "",
+   "target": "641st_rifles",
+   "fragment": "VeteranOf:641st_rifles",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "64_panzergrenadier",
+   "target_name": "",
+   "target": "64_panzergrenadier_vet",
+   "fragment": "BecomesVeteran:64_panzergrenadier_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "64_panzergrenadier_vet",
+   "target_name": "",
+   "target": "64_panzergrenadier",
+   "fragment": "VeteranOf:64_panzergrenadier",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "6th_brigade_nz",
+   "target_name": "",
+   "target": "6th_brigade_nz_vet",
+   "fragment": "BecomesVeteran:6th_brigade_nz_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "6th_brigade_nz_vet",
+   "target_name": "",
+   "target": "6th_brigade_nz",
+   "fragment": "VeteranOf:6th_brigade_nz",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "7_schtzen",
+   "target_name": "",
+   "target": "7_schtzen_vet",
+   "fragment": "BecomesVeteran:7_schtzen_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "7_schtzen_vet",
+   "target_name": "",
+   "target": "7_schtzen",
+   "fragment": "VeteranOf:7_schtzen",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "7th_brigade",
+   "target_name": "",
+   "target": "7th_brigade_vet",
+   "fragment": "BecomesVeteran:7th_brigade_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "7th_brigade_vet",
+   "target_name": "",
+   "target": "7th_brigade",
+   "fragment": "VeteranOf:7th_brigade",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "ace_of_spades",
+   "target_name": "",
+   "target": "ace_of_spades_vet",
+   "fragment": "BecomesVeteran:ace_of_spades_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "ace_of_spades_vet",
+   "target_name": "",
+   "target": "ace_of_spades",
+   "fragment": "VeteranOf:ace_of_spades",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "bt7_1937",
+   "target_name": "",
+   "target": "bt7_1937_vet",
+   "fragment": "BecomesVeteran:bt7_1937_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "bt7_1937_vet",
+   "target_name": "",
+   "target": "bt7_1937",
+   "fragment": "VeteranOf:bt7_1937",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "cedar_division",
+   "target_name": "",
+   "target": "cedar_division_vet",
+   "fragment": "BecomesVeteran:cedar_division_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "cedar_division_vet",
+   "target_name": "",
+   "target": "cedar_division",
+   "fragment": "VeteranOf:cedar_division",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "cyclone_division",
+   "target_name": "",
+   "target": "cyclone_division_vet",
+   "fragment": "BecomesVeteran:cyclone_division_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "cyclone_division_vet",
+   "target_name": "",
+   "target": "cyclone_division",
+   "fragment": "VeteranOf:cyclone_division",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "fw_ta_152",
+   "target_name": "",
+   "target": "fw_ta_152_vet",
+   "fragment": "BecomesVeteran:fw_ta_152_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "fw_ta_152_vet",
+   "target_name": "",
+   "target": "fw_ta_152",
+   "fragment": "VeteranOf:fw_ta_152",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "hurricane_mk_iic_trop",
+   "target_name": "",
+   "target": "hurricane_mk_iic_trop_vet",
+   "fragment": "BecomesVeteran:hurricane_mk_iic_trop_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "hurricane_mk_iic_trop_vet",
+   "target_name": "",
+   "target": "hurricane_mk_iic_trop",
+   "fragment": "VeteranOf:hurricane_mk_iic_trop",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "ki45_dragon_slayer",
+   "target_name": "",
+   "target": "ki45_dragon_slayer_vet",
+   "fragment": "BecomesVeteran:ki45_dragon_slayer_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "ki45_dragon_slayer_vet",
+   "target_name": "",
+   "target": "ki45_dragon_slayer",
+   "fragment": "VeteranOf:ki45_dragon_slayer",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "matilda_mk_iv",
+   "target_name": "",
+   "target": "matilda_mk_iv_vet",
+   "fragment": "BecomesVeteran:matilda_mk_iv_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "matilda_mk_iv_vet",
+   "target_name": "",
+   "target": "matilda_mk_iv",
+   "fragment": "VeteranOf:matilda_mk_iv",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_ib",
+   "target_name": "",
+   "target": "panzer_ib_vet",
+   "fragment": "BecomesVeteran:panzer_ib_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_ib_vet",
+   "target_name": "",
+   "target": "panzer_ib",
+   "fragment": "VeteranOf:panzer_ib",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_iiij_late",
+   "target_name": "",
+   "target": "panzer_iiij_late_vet",
+   "fragment": "BecomesVeteran:panzer_iiij_late_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_iiij_late_vet",
+   "target_name": "",
+   "target": "panzer_iiij_late",
+   "fragment": "VeteranOf:panzer_iiij_late",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "panzer_ivh",
+   "target_name": "",
+   "target": "panzer_ivh_vet",
+   "fragment": "BecomesVeteran:panzer_ivh_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "panzer_ivh_vet",
+   "target_name": "",
+   "target": "panzer_ivh",
+   "fragment": "VeteranOf:panzer_ivh",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "raaf_walrus",
+   "target_name": "",
+   "target": "raaf_walrus_vet",
+   "fragment": "BecomesVeteran:raaf_walrus_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "raaf_walrus_vet",
+   "target_name": "",
+   "target": "raaf_walrus",
+   "fragment": "VeteranOf:raaf_walrus",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "stuka_87g",
+   "target_name": "",
+   "target": "stuka_87g_vet",
+   "fragment": "BecomesVeteran:stuka_87g_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "stuka_87g_vet",
+   "target_name": "",
+   "target": "stuka_87g",
+   "fragment": "VeteranOf:stuka_87g",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "the_regulars",
+   "target_name": "",
+   "target": "the_regulars_vet",
+   "fragment": "BecomesVeteran:the_regulars_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "the_regulars_vet",
+   "target_name": "",
+   "target": "the_regulars",
+   "fragment": "VeteranOf:the_regulars",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "the_silent_seventh",
+   "target_name": "",
+   "target": "the_silent_seventh_vet",
+   "fragment": "BecomesVeteran:the_silent_seventh_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "the_silent_seventh_vet",
+   "target_name": "",
+   "target": "the_silent_seventh",
+   "fragment": "VeteranOf:the_silent_seventh",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "tropic_lightning",
+   "target_name": "",
+   "target": "tropic_lightning_vet",
+   "fragment": "BecomesVeteran:tropic_lightning_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "tropic_lightning_vet",
+   "target_name": "",
+   "target": "tropic_lightning",
+   "fragment": "VeteranOf:tropic_lightning",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "BecomesVeteran",
+   "source": "wolfhounds",
+   "target_name": "",
+   "target": "wolfhounds_vet",
+   "fragment": "BecomesVeteran:wolfhounds_vet",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "VeteranOf",
+   "source": "wolfhounds_vet",
+   "target_name": "",
+   "target": "wolfhounds",
+   "fragment": "VeteranOf:wolfhounds",
+   "source_of_truth": "facts.raw_attributes",
+   "status": "resolved"
+  },
+  {
+   "kind": "promotes",
+   "source": "102nd_rifles_vet",
+   "target_name": "铁锤",
+   "target": "the_hammer",
+   "fragment": "兵时，将 1 张“铁锤”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "1081st_smolensk",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "友方使用“爆破”时，造成",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "108_panzergrenadier",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "的敌方单位转换为“溃军”，使其撤",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "promotes",
+   "source": "119_grenadier",
+   "target_name": "第 35 掷弹兵团",
+   "target": "35_grenadier",
+   "fragment": "若有友方“第 35 掷弹兵团”，升为老",
+   "candidates": [
+    "35_grenadier",
+    "35_grenadier_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "121st_infantry_regiment",
+   "target_name": "激怒",
+   "target": "outrage",
+   "fragment": "亡计：将 1 张“激怒”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "1271st_rifles",
+   "target_name": "预备役",
+   "target": "reserves",
+   "fragment": "部署：将 1 张“预备役”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "151st_infantry_regiment",
+   "target_name": "两栖进攻",
+   "target": "amphibious_assault",
+   "fragment": "部署：从“两栖进攻”、“扩张",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "151st_infantry_regiment",
+   "target_name": "扩张",
+   "target": "expansion",
+   "fragment": "从“两栖进攻”、“扩张”和“为了",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "151st_infantry_regiment",
+   "target_name": "为了繁荣",
+   "target": "for_prosperity",
+   "fragment": "攻”、“扩张”和“为了繁荣”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "15th_wolves_regiment",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "1 个单位转换为“溃军”。若是友",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "16th_tarnow_regiment",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "牌时，将 1 个“军团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "178th_guard_rifles",
+   "target_name": "步兵第 89 团",
+   "target": "89th_infantry_regiment",
+   "fragment": "亡计：将 1 个“步兵第 89 团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "18th_bersaglieri",
+   "target_name": "第 9 神射手团",
+   "target": "9th_bersaglieri",
+   "fragment": "部署：将 1 张“第 9 神射手团”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "1er_bcp",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "敌方抽取“抵抗”时，友方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "1st_rifles",
+   "target_name": "摩托化步兵第 2 师",
+   "target": "2nd_rifles",
+   "fragment": "亡计：将 1 个“摩托化步兵第 2 师”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "20_panzergrenadier",
+   "target_name": "35(t) 坦克",
+   "target": "panzer_35t",
+   "fragment": "部署：将 1 张“35(t) 坦克”和 1 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "20_panzergrenadier",
+   "target_name": "协同作战",
+   "target": "combined_arms",
+   "fragment": "坦克”和 1 张“协同作战”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "24th_cavalry_regiment",
+   "target_name": "骑兵第二十四联队",
+   "target": "24th_cavalry_regiment",
+   "fragment": "亡计：抽 1 张“骑兵第二十四联队”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "25th_infantry_regiment",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "束时，将 1 个“轻步兵”加入同一",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "272nd_guards",
+   "target_name": "IS-2",
+   "target": "iosef_stalin_ii",
+   "fragment": "亡计：将 1 个“IS-2”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "27e_dia",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "敌方抽取“抵抗”时，对敌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "312th_novgorod",
+   "target_name": "摩托化步兵第 6 团",
+   "target": "6th_motor_rifles",
+   "fragment": "牌时，将 1 个“摩托化步兵第 6 团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "321st_rifle_regiment",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "亡计：将 1 个“轻步兵”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "32nd_infantry_regiment",
+   "target_name": "第 32 步兵团",
+   "target": "32nd_infantry_regiment",
+   "fragment": "部署：抽 1 张“第 32 步兵团”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "promotes",
+   "source": "35_grenadier",
+   "target_name": "第 119 掷弹兵团",
+   "target": "119_grenadier",
+   "fragment": "若有友方“第 119 掷弹兵团”，升为老",
+   "candidates": [
+    "119_grenadier",
+    "119_grenadier_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "38th_guard_rifles",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": " 3，将 1 个“T-34 1942”加入支援",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "transforms",
+   "source": "3rd_carpathian",
+   "target_name": "钢铁师",
+   "target": "iron_division",
+   "fragment": "个友方单位转换为“钢铁师”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "3rd_morskoi_pekhoty",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "部署：将 1 个“轻步兵”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "3rd_morskoi_pekhoty",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "阵线，将 1 张“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "414th_rifles",
+   "target_name": "步兵第 97 团",
+   "target": "97th_rifles",
+   "fragment": "亡计：将 1 张“步兵第 97 团”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "41st_infantry_regiment",
+   "target_name": "死神降临",
+   "target": "death_from_above",
+   "fragment": "部署：从“死神降临”、“团结",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "41st_infantry_regiment",
+   "target_name": "团结就是力量",
+   "target": "unity_is_strength",
+   "fragment": "从“死神降临”、“团结就是力量”和“我们",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "41st_infantry_regiment",
+   "target_name": "我们能做到！",
+   "target": "we_can_do_it",
+   "fragment": "团结就是力量”和“我们能做到！”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "4th_alpini_regiment",
+   "target_name": "第 4 山地团",
+   "target": "4th_alpini_regiment",
+   "fragment": "张牌，将 1 张“第 4 山地团”加入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "503rd_motors",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "部署：使所有友方“轻步兵”获得 +",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "573rd_rifles",
+   "target_name": "步兵第 16 团",
+   "target": "16th_rifles",
+   "fragment": "亡计：将 2 个“步兵第 16 团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "5e_cuirassiers",
+   "target_name": "第 18 团",
+   "target": "18e_rgiment",
+   "fragment": "单位，将 1 张“第 18 团”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "5th_bersaglieri",
+   "target_name": "第 18 神射手团",
+   "target": "18th_bersaglieri",
+   "fragment": "亡计：将 1 张“第 18 神射手团”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "62nd_armored_infantry",
+   "target_name": "M4 谢尔曼",
+   "target": "m4_sherman",
+   "fragment": "没有，将 1 张“M4 谢尔曼”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "654th_rifles",
+   "target_name": "T-70",
+   "target": "t70",
+   "fragment": "部署：将 1 个“T-70”加入支援",
+   "candidates": [
+    "t70",
+    "t70_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "mentions",
+   "source": "67th_baranovichi",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "友方“轻步兵”具有山地",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "6th_airborne",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": "部署：将 1 个“T-34 1942”加入支援",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "7075_aluminium",
+   "target_name": "A6M2 零战",
+   "target": "a6m2_zero",
+   "fragment": "将 3 张“A6M2 零战”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "740th_rifle_regiment",
+   "target_name": "北极护航队",
+   "target": "arctic_convoy",
+   "fragment": "部署：从“北极护航队”、“燃烧",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "740th_rifle_regiment",
+   "target_name": "燃烧的天空",
+   "target": "burning_sky",
+   "fragment": "“北极护航队”、“燃烧的天空”和“铁锤",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "740th_rifle_regiment",
+   "target_name": "铁锤",
+   "target": "the_hammer",
+   "fragment": "“燃烧的天空”和“铁锤”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "77th_regiment",
+   "target_name": "塞班混成守备队",
+   "target": "20th_infantry_regiment",
+   "fragment": "位后，将 1 个“塞班混成守备队”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "866th_rifles",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "亡计：将 2 张“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "92_infantry_regiment",
+   "target_name": "闪电战",
+   "target": "blitzkrieg",
+   "fragment": "部署：从“闪电战”、“空中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "92_infantry_regiment",
+   "target_name": "空中男爵",
+   "target": "sky_barons",
+   "fragment": "：从“闪电战”、“空中男爵”和“战术",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "92_infantry_regiment",
+   "target_name": "战术打击",
+   "target": "tactical_strike",
+   "fragment": "、“空中男爵”和“战术打击”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "957_volksgrenadier",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "部署：将 1 张“生产”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "97th_rifles",
+   "target_name": "步兵第 414 团",
+   "target": "414th_rifles",
+   "fragment": "亡计：将 1 张“步兵第 414 团”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "9th_bersaglieri",
+   "target_name": "第 18 神射手团",
+   "target": "18th_bersaglieri",
+   "fragment": "亡计：将 1 张“第 18 神射手团”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "a_bridge_too_far",
+   "target_name": "三号坦克 J 型",
+   "target": "panzer_iiij",
+   "fragment": "可能，将 1 个“三号坦克 J 型”加入前线",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "advanced_imperial_rd",
+   "target_name": "7075 铝",
+   "target": "7075_aluminium",
+   "fragment": "抉择：将 1 张“7075 铝” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_imperial_rd",
+   "target_name": "皇国二号兵器",
+   "target": "imperial_weapon_no_2",
+   "fragment": "铝” 或 1 张“皇国二号兵器”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_reich_rd",
+   "target_name": "XXI 级 U 型潜艇",
+   "target": "type_xxi_uboat",
+   "fragment": "抉择：将 1 张“XXI 级 U 型潜艇” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_reich_rd",
+   "target_name": "铀工程",
+   "target": "uranprojekt",
+   "fragment": "艇” 或 1 张“铀工程”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "advanced_royal_research",
+   "target_name": "主动声纳",
+   "target": "active_sonar",
+   "fragment": "抉择：将 1 张“主动声纳” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "alias"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_royal_research",
+   "target_name": "布莱切利庄园",
+   "target": "bletchley_park",
+   "fragment": "纳” 或 1 张“布莱切利庄园”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "advanced_soviet_research",
+   "target_name": "倾斜装甲",
+   "target": "sloped_armor",
+   "fragment": "抉择：将 1 张“倾斜装甲” 或 3",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_soviet_research",
+   "target_name": "斯大林管风琴",
+   "target": "stalins_organ",
+   "fragment": "甲” 或 3 张“斯大林管风琴”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "advanced_us_research",
+   "target_name": "青霉素",
+   "target": "penicillin",
+   "fragment": "抉择：将 1 张“青霉素” 或 2",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "advanced_us_research",
+   "target_name": "曼哈顿计划",
+   "target": "manhattan_project",
+   "fragment": "素” 或 2 张“曼哈顿计划”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "aichi_d3a1",
+   "target_name": "D3A2 九九舰爆",
+   "target": "aichi_d3a2",
+   "fragment": "回合，将 1 个“D3A2 九九舰爆”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "aichi_d3a2",
+   "target_name": "D3A 九九舰爆",
+   "target": "aichi_d3a2",
+   "fragment": " 1 个其他友方“D3A 九九舰爆”，具有 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "alias"
+  },
+  {
+   "kind": "generates",
+   "source": "air_cover",
+   "target_name": "F2A 水牛",
+   "target": "brewster_f2a",
+   "fragment": "将 2 个“F2A 水牛”加入战场",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "air_strips",
+   "target_name": "布雷达 Ba.65",
+   "target": "breda_ba_65",
+   "fragment": "将 1 张“布雷达 Ba.65”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "air_strips",
+   "target_name": "RM 罗马号",
+   "target": "rm_roma",
+   "fragment": "手中，将 1 张“RM 罗马号”置于卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "airdrop",
+   "target_name": "第 2 伞兵旅",
+   "target": "2nd_parachute",
+   "fragment": "单位，将 2 个“第 2 伞兵旅”加入前线",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "ancient_empire",
+   "target_name": "古老帝国",
+   "target": "ancient_empire",
+   "fragment": " 8，抽 1 张“古老帝国”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "area_bombardment",
+   "target_name": "兰开斯特 Mk I",
+   "target": "lancaster_mk_i",
+   "fragment": "将 1 个“兰开斯特 Mk I”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "arming_the_resistance",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "等同于溢出伤害的“抵抗”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "audacity",
+   "target_name": "D3A2 九九舰爆",
+   "target": "aichi_d3a2",
+   "fragment": "将 1 个“D3A2 九九舰爆”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "aunt_frieda",
+   "target_name": "坦克机动",
+   "target": "tank_maneuver",
+   "fragment": "+1。将 1 张“坦克机动”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "b25_h",
+   "target_name": "炮艇任务",
+   "target": "gunship_mission",
+   "fragment": "部署：将 1 张“炮艇任务”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "blitz_doctrine",
+   "target_name": "竞争战法",
+   "target": "contest_doctrine",
+   "fragment": "坦克。将 1 张“竞争战法”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "blue_and_gray",
+   "target_name": "激怒",
+   "target": "outrage",
+   "fragment": "灭时，将 1 张“激怒”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "bocage_warfare",
+   "target_name": "移至前线时，获得 +2+2。",
+   "target": null,
+   "fragment": "个友方单位获得：“移至前线时，获得 +2+2。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "bp43_armored_train",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "束时，将 1 个“轻步兵”加入同一",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "bpf",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "从“爆破”、“计划",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "bpf",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "从“爆破”、“计划”和“生产",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "bpf",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "破”、“计划”和“生产”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "capitulation",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "有敌方单位转换为“溃军”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "carrier_battle",
+   "target_name": "航母战",
+   "target": "carrier_battle",
+   "fragment": " 3 点伤害。将“航母战”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "cold_trap",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "时，加入 1 张“游击队员”，使其成",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "coldstream_guards",
+   "target_name": "海军支援",
+   "target": "naval_support",
+   "fragment": "部署：将 1 张“海军支援”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "colossus",
+   "target_name": "抽 1 张牌。",
+   "target": null,
+   "fragment": "卡组。使其获得：“抽 1 张牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "commando_raid",
+   "target_name": "第 10 突击队",
+   "target": "no_10_commando",
+   "fragment": "伤害。将 2 个“第 10 突击队”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "conscripts",
+   "target_name": "预备役",
+   "target": "reserves",
+   "fragment": "单位，将 1 张“预备役”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "contest_doctrine",
+   "target_name": "友方坦克部署时，使其获得 +1+1。",
+   "target": null,
+   "fragment": "使友方总部获得：“友方坦克部署时，使其获得 +1+1。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "corps_command",
+   "target_name": "使用时，随机消灭 1 个敌方单位。",
+   "target": null,
+   "fragment": "最右侧手牌获得：“使用时，随机消灭 1 个敌方单位。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "danuta",
+   "target_name": "4TP",
+   "target": "4tp",
+   "fragment": "1 个具有闪击的“4TP”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "dark_deeds",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "decisive_defense",
+   "target_name": "第 6 山地团",
+   "target": "6th_alpini_regiment",
+   "fragment": "部时，将 1 个“第 6 山地团”加入总部",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "decoy_tactics",
+   "target_name": "被敌方指向或攻击时，敌方随机弃 1 张牌。",
+   "target": null,
+   "fragment": "伏击和冲击，且：“被敌方指向或攻击时，敌方随机弃 1 张牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "deep_operation",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "将 2 张“轻步兵”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "deep_operation",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "手牌，使手牌中的“轻步兵”获得闪击",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "defeat_in_detail",
+   "target_name": "本单位对敌方总部造成伤害时，获得 +1+1。",
+   "target": null,
+   "fragment": "有友方单位获得：“本单位对敌方总部造成伤害时，获得 +1+1。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "depths_of_winter",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "所有单位。将等量“轻步兵”加入同一",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "desert_dust",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "单位。将 2 个“卫戍”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "diplomatic_attach",
+   "target_name": "外交专员",
+   "target": "diplomatic_attach",
+   "fragment": "每使用过 1 张“外交专员”，伤害 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "do_or_die",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "灭时，将 1 张“爆破”和 1 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "do_or_die",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "爆破”和 1 张“生产”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "dug_in",
+   "target_name": "转变战法",
+   "target": "shifting_doctrine",
+   "fragment": "伤害。将 1 张“转变战法”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "duty_bound",
+   "target_name": "责无旁贷",
+   "target": "duty_bound",
+   "fragment": "每使用过 1 张“责无旁贷”，额外获",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "duty_is_a_mountain",
+   "target_name": "本单位的亡计额外触发一次。",
+   "target": null,
+   "fragment": "有友方单位获得：“本单位的亡计额外触发一次。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "emergency_measures",
+   "target_name": "皇家空军地勤",
+   "target": "raf_ground_crew",
+   "fragment": "喷火，将 1 个“皇家空军地勤”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "engage_at_range",
+   "target_name": "近距离交战",
+   "target": "engage_up_close",
+   "fragment": "返回卡组，转换为“近距离交战”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "entanglement",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "御力。将 1 个“卫戍”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "escort_group",
+   "target_name": "原料",
+   "target": "materials",
+   "fragment": "抉择：将 1 张“原料” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "escort_group",
+   "target_name": "军备",
+   "target": "armaments",
+   "fragment": "料” 或 1 张“军备”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "expanded_imperial_rd",
+   "target_name": "氧气鱼雷",
+   "target": "long_lance",
+   "fragment": "抉择：将 1 张“氧气鱼雷” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expanded_imperial_rd",
+   "target_name": "高级帝国研发",
+   "target": "advanced_imperial_rd",
+   "fragment": "雷” 或 1 张“高级帝国研发”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "expanded_reich_rd",
+   "target_name": "合成机油",
+   "target": "synthetic_oil",
+   "fragment": "抉择：将 1 张“合成机油” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expanded_reich_rd",
+   "target_name": "高级德意志帝国研发",
+   "target": "advanced_reich_rd",
+   "fragment": "油” 或 1 张“高级德意志帝国研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "expanded_royal_research",
+   "target_name": "合成橡胶",
+   "target": "synthetic_rubber",
+   "fragment": "抉择：将 1 张“合成橡胶” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expanded_royal_research",
+   "target_name": "高级皇家研发",
+   "target": "advanced_royal_research",
+   "fragment": "胶” 或 1 张“高级皇家研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "expanded_soviet_research",
+   "target_name": "标准弹药",
+   "target": "standard_ammo",
+   "fragment": "抉择：将 1 张“标准弹药” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expanded_soviet_research",
+   "target_name": "高级苏联研发",
+   "target": "advanced_soviet_research",
+   "fragment": "药” 或 1 张“高级苏联研发”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "expanded_us_research",
+   "target_name": "加压舱",
+   "target": "pressurized_cabin",
+   "fragment": "抉择：将 1 张“加压舱” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expanded_us_research",
+   "target_name": "高级美国研发",
+   "target": "advanced_us_research",
+   "fragment": "舱” 或 1 张“高级美国研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "expeditionary_corps",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "部署：将 1 张“抵抗”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "f4f4_wildcat",
+   "target_name": "F2A 水牛",
+   "target": "brewster_f2a",
+   "fragment": "线时，将 1 个“F2A 水牛”加入相邻",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "feigned_retreat",
+   "target_name": "友方单位部署时，抽 1 张牌。",
+   "target": null,
+   "fragment": "使友方总部获得：“友方单位部署时，抽 1 张牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "fiat_br_20",
+   "target_name": "第 3 山地团",
+   "target": "3rd_alpini_regiment",
+   "fragment": "部署：将 2 个“第 3 山地团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "firewall",
+   "target_name": "无法攻击敌方总部",
+   "target": null,
+   "fragment": "1 个单位获得：“无法攻击敌方总部”。",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "first_responders",
+   "target_name": "第 5 步兵旅",
+   "target": "5th_brigade",
+   "fragment": "束时，将 1 个“第 5 步兵旅”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "first_to_fight",
+   "target_name": "本单位交战并存活后，将 1 个“军团",
+   "target": null,
+   "fragment": "个友方单位获得：“本单位交战并存活后，将 1 个“军团”加入支援",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "form_battle_line",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "抉择：将 3 个“轻步兵”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "frontal_assault",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "使所有友方“轻步兵”获得 +",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "frontal_assault",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "+2。若没有友方“轻步兵”，将 2",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "frontal_assault",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "兵”，将 2 张“轻步兵”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "frontal_defense",
+   "target_name": "友方回合结束时，对所有单位造成 1 点伤害。",
+   "target": null,
+   "fragment": "个友方单位获得：“友方回合结束时，对所有单位造成 1 点伤害。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "frontier_force",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "部署：将 1 张“卫戍”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "frozen_assets",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "将 1 个“游击队员”加入 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "furor",
+   "target_name": "激怒",
+   "target": "outrage",
+   "fragment": "单位。将 1 张“激怒”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "fw_189",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "牌时，将 1 张“生产”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "gladiator_escort",
+   "target_name": "斯特林 Mk I S3",
+   "target": "stirling_mk_i_s3",
+   "fragment": "“斯特林 Mk I S3”受到伤害",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "greater_purpose",
+   "target_name": "亡计：抽 1 张牌。",
+   "target": null,
+   "fragment": "有友方单位获得：“亡计：抽 1 张牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "gunboat_hit",
+   "target_name": "炮艇出击",
+   "target": "gunboat_run",
+   "fragment": "伤害。将 1 张“炮艇出击”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "gunboat_raid",
+   "target_name": "炮艇命中",
+   "target": "gunboat_hit",
+   "fragment": "伤害。将 1 张“炮艇命中”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "hampshire_regiment",
+   "target_name": "HX 175 护航队",
+   "target": "convoy_hx_175",
+   "fragment": "部署：从“HX 175 护航队”、“沙漠",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "hampshire_regiment",
+   "target_name": "沙漠之鼠",
+   "target": "the_desert_rats",
+   "fragment": "75 护航队”、“沙漠之鼠”和“防御",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "hampshire_regiment",
+   "target_name": "防御工事",
+   "target": "fortification",
+   "fragment": "、“沙漠之鼠”和“防御工事”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "happy_time",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "中，将两者转换为“计划”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "heartland_defense",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "害时，将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "heinkel_he_115",
+   "target_name": "战利品",
+   "target": "spoils_of_war",
+   "fragment": "击后，将 1 张“战利品”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "hel",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "使 1 个“军团”获得 +",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "hel",
+   "target_name": "友方总部具有免疫。",
+   "target": null,
+   "fragment": "6 防御力，且：“友方总部具有免疫。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "hms_hermes",
+   "target_name": "剑鱼 Mk I",
+   "target": "swordfish_mk_i",
+   "fragment": "将数个“剑鱼 Mk I”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "hms_illustrious",
+   "target_name": "剑鱼 Mk I",
+   "target": "swordfish_mk_i",
+   "fragment": "将 2 个“剑鱼 Mk I”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "hms_sceptre",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "将其反制，转换为“计划”并返回手",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "home_defense",
+   "target_name": "三式中战车",
+   "target": "type_3_chinu",
+   "fragment": "花费为 4 。将“三式中战车”和“D3",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "home_defense",
+   "target_name": "D3A2 九九舰爆",
+   "target": "aichi_d3a2",
+   "fragment": "“三式中战车”和“D3A2 九九舰爆”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "home_guard",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "伤害。将 1 张“卫戍”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "i15_chaika",
+   "target_name": "伊-16 毛驴",
+   "target": "i16_ishak",
+   "fragment": "亡计：将 1 个“伊-16 毛驴”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "ijn_mikura",
+   "target_name": "IJN 御藏号",
+   "target": "ijn_mikura",
+   "fragment": "束时，抽 1 张“IJN 御藏号”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "ijn_yamato",
+   "target_name": "亡计：对敌方总部造成 2 点伤害。",
+   "target": null,
+   "fragment": "方日本单位获得：“亡计：对敌方总部造成 2 点伤害。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "mentions",
+   "source": "imperial_research",
+   "target_name": "气球炸弹",
+   "target": "balloon_bombs",
+   "fragment": "抉择：将 1 张“气球炸弹” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "imperial_research",
+   "target_name": "扩展帝国研发",
+   "target": "expanded_imperial_rd",
+   "fragment": "弹” 或 1 张“扩展帝国研发”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "imperial_weapon_no_2",
+   "target_name": "试制橘花",
+   "target": "kikka",
+   "fragment": "将 4 张“试制橘花”置于卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "infantry_regiment_56",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "部署：将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "infantry_regiment_56",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "支援阵线，使友方“游击队员”获得 +",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "iron_victory",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": " 张，将 1 张“T-34 1942”加入手牌",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "irregular_recruits",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "机将总计 2 张“轻步兵”和/或“",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "irregular_recruits",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "“轻步兵”和/或“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "is_ii_1944_early",
+   "target_name": "步兵第 42 团",
+   "target": "42nd_rifles",
+   "fragment": "计：加入 2 个“步兵第 42 团”。使其中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "jagdpanzer_iv",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "张敌方手牌转换为“生产”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "jger_battalion_2",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "部署：将 1 张“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "ju_87_b2",
+   "target_name": "俯冲轰炸",
+   "target": "dive_bombing",
+   "fragment": "部署：将 1 张“俯冲轰炸”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "jungle_warfare",
+   "target_name": "亡计：随机对 1 个敌方目标造成 2 点伤害。",
+   "target": null,
+   "fragment": "1 个单位获得：“亡计：随机对 1 个敌方目标造成 2 点伤害。”触发其亡",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "promotes",
+   "source": "ki45_dragon_slayer",
+   "target_name": "Ki-45 二式复战 屠龙",
+   "target": "ki45_dragon_slayer",
+   "fragment": "友方部署的第一张“Ki-45 二式复战 屠龙”，升为老",
+   "candidates": [
+    "ki45_dragon_slayer",
+    "ki45_dragon_slayer_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "mentions",
+   "source": "kikka",
+   "target_name": "神风特攻队",
+   "target": "kamikaze",
+   "fragment": "亡计：将 4 张“神风特攻队”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "km_prinz_eugen",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "回卡组顶并转换为“生产”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "last_rites",
+   "target_name": "神风特攻队",
+   "target": "kamikaze",
+   "fragment": "将 8 张“神风特攻队”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "liberation",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "将 3 张“抵抗”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "line_of_engagement",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "将 2 张“轻步兵”加入战场",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "long_range_desert_group",
+   "target_name": "消灭受到本单位伤害的单位。",
+   "target": null,
+   "fragment": "使友方单位获得：“消灭受到本单位伤害的单位。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "m4a2",
+   "target_name": "M4A2",
+   "target": "m4a2",
+   "fragment": "部署：将 1 个“M4A2”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "maginot_line",
+   "target_name": "无法撤退或被抑制。",
+   "target": null,
+   "fragment": " +3+4，且：“无法撤退或被抑制。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "manchester_ia",
+   "target_name": "精准轰炸",
+   "target": "precision_bombing",
+   "fragment": "部署：将 1 张“精准轰炸”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "men_of_steel",
+   "target_name": "铁锤",
+   "target": "the_hammer",
+   "fragment": " 或 将 1 张“铁锤”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "middlesex_regiment",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "部署：将 1 张“卫戍”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "mobile_defense",
+   "target_name": "T-70",
+   "target": "t70",
+   "fragment": "将 2 个“T-70”加入支援",
+   "candidates": [
+    "t70",
+    "t70_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "momentum",
+   "target_name": "一号坦克 B 型",
+   "target": "panzer_ib",
+   "fragment": "单位，将 2 个“一号坦克 B 型”加入前线",
+   "candidates": [
+    "panzer_ib",
+    "panzer_ib_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "transforms",
+   "source": "mosquito_b_mk_iv",
+   "target_name": "蚊式 F Mk II",
+   "target": "mosquito_f_mk_ii",
+   "fragment": "合结束时，转换为“蚊式 F Mk II”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "mosquito_f_mk_ii",
+   "target_name": "蚊式 B Mk IV",
+   "target": "mosquito_b_mk_iv",
+   "fragment": "合结束时，转换为“蚊式 B Mk IV”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "n1k1_kyofu",
+   "target_name": "IJN 御藏号",
+   "target": "ijn_mikura",
+   "fragment": "部署：将 1 张“IJN 御藏号”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "nara_regiment",
+   "target_name": "无法攻击敌方总部",
+   "target": null,
+   "fragment": "所有友方单位忽略“无法攻击敌方总部”。",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "naval_task_force",
+   "target_name": "海军轰炸",
+   "target": "naval_bombardment",
+   "fragment": "抉择：将 1 张“海军轰炸” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "naval_task_force",
+   "target_name": "运输补给",
+   "target": "supply_shipment",
+   "fragment": "炸” 或 1 张“运输补给”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "new_doctrine",
+   "target_name": "无法攻击敌方总部",
+   "target": null,
+   "fragment": " 1 个单位忽略“无法攻击敌方总部”。",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "copies",
+   "source": "night_raid",
+   "target_name": "第 10 突击队",
+   "target": "no_10_commando",
+   "fragment": "手中，将 1 个“第 10 突击队”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "night_witches",
+   "target_name": "波-2-II",
+   "target": "polikarpov_po2ii",
+   "fragment": "将 3 张“波-2-II”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "no_46_commando",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "部署：将 1 张“爆破”和 1 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "no_46_commando",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "爆破”和 1 张“计划”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "no_retreat",
+   "target_name": "无法撤退或被抑制。",
+   "target": null,
+   "fragment": "1 个单位获得：“无法撤退或被抑制。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "no_surrender",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "将数个“轻步兵”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "on_the_horizon",
+   "target_name": "无法攻击敌方总部。",
+   "target": null,
+   "fragment": "位具有免疫，且：“无法攻击敌方总部。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "order_of_the_day",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "将 2 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "order_of_the_day",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "阵线。使所有友方“游击队员”获得：“",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "order_of_the_day",
+   "target_name": "敌方指向或攻击本单位时，+1 花费。",
+   "target": null,
+   "fragment": "游击队员”获得：“敌方指向或攻击本单位时，+1 花费。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "transforms",
+   "source": "orp_general_haller",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "其相邻单位转换为“溃军”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "transforms",
+   "source": "out_with_the_old",
+   "target_name": "雅克-9",
+   "target": "yak_9",
+   "fragment": "亡计，将其转换为“雅克-9”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "outrage",
+   "target_name": "惩戒",
+   "target": "retribution",
+   "fragment": "开发 1 张“惩戒”。",
+   "candidates": [
+    "retribution",
+    "retribution_b",
+    "retribution_c",
+    "retribution_d",
+    "retribution_e",
+    "retribution_f",
+    "retribution_g",
+    "retribution_h",
+    "retribution_i",
+    "retribution_j",
+    "retribution_k",
+    "retribution_l"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "promotes",
+   "source": "panzer_ib_vet",
+   "target_name": "一号坦克 B 型",
+   "target": "panzer_ib",
+   "fragment": "兵时，将 1 张“一号坦克 B 型”加入手牌",
+   "candidates": [
+    "panzer_ib",
+    "panzer_ib_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "panzerzug_61_bp42",
+   "target_name": "第 59 装甲掷弹兵团",
+   "target": "59_panzergrenadier",
+   "fragment": "2 个具有闪击的“第 59 装甲掷弹兵团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "parachute_assault",
+   "target_name": "第 506 空降步兵团",
+   "target": "506th_airborne",
+   "fragment": "将数个“第 506 空降步兵团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "pb2y_coronado",
+   "target_name": "F2A 水牛",
+   "target": "brewster_f2a",
+   "fragment": "抽取：将 1 个“F2A 水牛”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "persian_corridor",
+   "target_name": "亡计：触发所有友方苏联单位的亡计。",
+   "target": null,
+   "fragment": "或美国单位获得：“亡计：触发所有友方苏联单位的亡计。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "plan_west",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "将 2 个“军团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "planned_attack",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "伤害并将 1 张“计划”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "planned_attack",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "张牌并将 1 张“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "polikarpov_po2ii",
+   "target_name": "来自人民",
+   "target": "from_the_people",
+   "fragment": "亡计：将 1 张“来自人民”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "pressurized_cabin",
+   "target_name": "B-29 超级堡垒",
+   "target": "b29_superfortress",
+   "fragment": "将 1 张“B-29 超级堡垒”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "production_order",
+   "target_name": "B-24D",
+   "target": "b24d",
+   "fragment": "抉择：将 1 张“B-24D” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "production_order",
+   "target_name": "B-24J",
+   "target": "b24j",
+   "fragment": "D” 或 1 张“B-24J”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "protected_convoy",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "将 1 张“生产”和 1 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "protected_convoy",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "生产”和 1 张“计划”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "pzl_23_karas",
+   "target_name": "总参二局",
+   "target": "section_ii",
+   "fragment": "束时，将 1 张“总参二局”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "rally_caledonia",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "1 个具有闪击的“溃军”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "rapid_response",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "单位，将 1 个“军团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "reckless_assault",
+   "target_name": "本单位造成伤害时，对友方总部造成等量伤害。",
+   "target": null,
+   "fragment": " +2+2，且：“本单位造成伤害时，对友方总部造成等量伤害。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "red_dawn",
+   "target_name": "来自人民",
+   "target": "from_the_people",
+   "fragment": " 或 将 1 张“来自人民”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "reich_research",
+   "target_name": "V-1 飞行炸弹",
+   "target": "v1_flying_bomb",
+   "fragment": "抉择：将 1 张“V-1 飞行炸弹” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "reich_research",
+   "target_name": "扩展德意志帝国研发",
+   "target": "expanded_reich_rd",
+   "fragment": "弹” 或 1 张“扩展德意志帝国研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "reserves",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "将 2 张“轻步兵”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "reserves",
+   "target_name": "预备役",
+   "target": "reserves",
+   "fragment": "每使用过 1 张“预备役”，额外加",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "resistance_council",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "伤害。将 1 张“抵抗”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "retribution_g",
+   "target_name": "惩戒",
+   "target": "retribution",
+   "fragment": "开发 2 张“惩戒”。",
+   "candidates": [
+    "retribution",
+    "retribution_b",
+    "retribution_c",
+    "retribution_d",
+    "retribution_e",
+    "retribution_f",
+    "retribution_g",
+    "retribution_h",
+    "retribution_i",
+    "retribution_j",
+    "retribution_k",
+    "retribution_l"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "retribution_j",
+   "target_name": "亡计：将 1 张复制加入所有者手牌。",
+   "target": null,
+   "fragment": "个友方单位获得：“亡计：将 1 张复制加入所有者手牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "transforms",
+   "source": "rout",
+   "target_name": "溃军",
+   "target": "routed_troops",
+   "fragment": "2 的单位转换为“溃军”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "royal_research",
+   "target_name": "雷达",
+   "target": "radar",
+   "fragment": "抉择：将 1 张“雷达” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "royal_research",
+   "target_name": "扩展皇家研发",
+   "target": "expanded_royal_research",
+   "fragment": "达” 或 1 张“扩展皇家研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "royal_sussex_regiment",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "友方“爆破”造成的伤",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "royal_sussex_regiment",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "1。\\r\\n友方“计划”抽取的卡",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "royal_sussex_regiment",
+   "target_name": "生产",
+   "target": "production",
+   "fragment": "1。\\r\\n友方“生产”增加的指",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "saar_offensive",
+   "target_name": "洛林十字",
+   "target": "cross_of_lorraine",
+   "fragment": "指令，将 1 张“洛林十字”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "salpa_line",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "salpa_line",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "阵线，使所有友方“游击队员”获得 +",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "scouting_party",
+   "target_name": "搜索第三十三联队",
+   "target": "33rd_recon",
+   "fragment": "将 2 个“搜索第三十三联队”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "screening_force",
+   "target_name": "F2A 水牛",
+   "target": "brewster_f2a",
+   "fragment": "每有 1 个友方“F2A 水牛”，具有 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "screening_force",
+   "target_name": "SBD 3 无畏",
+   "target": "sbd_3_dauntless",
+   "fragment": "花费。将 2 个“SBD 3 无畏”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "seek_and_destroy",
+   "target_name": "本单位攻击敌方总部后，抽 1 张牌。",
+   "target": null,
+   "fragment": "有友方单位获得：“本单位攻击敌方总部后，抽 1 张牌。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "transforms",
+   "source": "semper_fi",
+   "target_name": "第 22 陆战团",
+   "target": "22nd_marines",
+   "fragment": "的 4 张转换为“第 22 陆战团”。使其算",
+   "candidates": [
+    "22nd_marines",
+    "22nd_marines_vet"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "siberian_transfer",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": "将 1 个“T-34 1942”加入支援",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "ski_troops",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "，然后将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "slashers",
+   "target_name": "卫戍",
+   "target": "garrison",
+   "fragment": "活后，将 1 个“卫戍”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "sloped_armor",
+   "target_name": "IS-2",
+   "target": "iosef_stalin_ii",
+   "fragment": "将 1 个“IS-2”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "sortie",
+   "target_name": "攻击",
+   "target": "frappe",
+   "fragment": " 或 将 1 张“攻击”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "soviet_military_research",
+   "target_name": "气动雪橇",
+   "target": "aerosani",
+   "fragment": "抉择：将 1 张“气动雪橇” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "soviet_military_research",
+   "target_name": "扩展苏联研发",
+   "target": "expanded_soviet_research",
+   "fragment": "橇” 或 1 张“扩展苏联研发”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "stirling_mk_i_s3",
+   "target_name": "角斗士护航机",
+   "target": "gladiator_escort",
+   "fragment": "部署：将 1 个“角斗士护航机”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "stirling_mk_iii",
+   "target_name": "地毯式轰炸",
+   "target": "carpet_bombing",
+   "fragment": "部署：将 1 张“地毯式轰炸”洗入卡组",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "stretch_the_line",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "将 1 个“军团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "stretch_the_line",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "，触发等同于友方“军团”数量的情",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "strike_from_the_woods",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "单位。将 1 个“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "stz5_katyusha",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "伤害时，将等量的“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "support_column",
+   "target_name": "相邻陆军具有 +1 攻击力和 -1 行动花费。",
+   "target": null,
+   "fragment": "1 个单位获得：“相邻陆军具有 +1 攻击力和 -1 行动花费。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "t60",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": "亡计：将 1 张“T-34 1942”加入手牌",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "generates",
+   "source": "take_initiative",
+   "target_name": "先发制人",
+   "target": "take_initiative",
+   "fragment": "抽 1 张牌。将“先发制人”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "tank_maneuver",
+   "target_name": "空中支援",
+   "target": "air_support",
+   "fragment": "+1。将 1 张“空中支援”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "the_peoples_army",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "将数张“轻步兵”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "promotes",
+   "source": "the_regulars_vet",
+   "target_name": "团结就是力量",
+   "target": "unity_is_strength",
+   "fragment": "兵时，将 1 张“团结就是力量”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "the_white_death",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "1 个具有闪击的“游击队员”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "tigercat",
+   "target_name": "SBD 3 无畏",
+   "target": "sbd_3_dauntless",
+   "fragment": "束时，将 1 个“SBD 3 无畏”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "tractor_factories",
+   "target_name": "T-34 1942",
+   "target": "t34_1942",
+   "fragment": "将 2 个“T-34 1942”加入支援",
+   "candidates": [
+    "t34_1942",
+    "t34_1942_b"
+   ],
+   "source_of_truth": "card_text",
+   "status": "resolved_multi"
+  },
+  {
+   "kind": "mentions",
+   "source": "tropic_lightning_vet",
+   "target_name": "好人寥寥",
+   "target": "a_few_good_men",
+   "fragment": "方回合开始时，从“好人寥寥”、“胁迫",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "tropic_lightning_vet",
+   "target_name": "胁迫",
+   "target": "duress",
+   "fragment": "从“好人寥寥”、“胁迫”和“为了",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "tropic_lightning_vet",
+   "target_name": "为了自由",
+   "target": "for_freedom",
+   "fragment": "寥”、“胁迫”和“为了自由”中开发 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "tupolev_tb3",
+   "target_name": "伊-16 毛驴",
+   "target": "i16_ishak",
+   "fragment": "部署：将 2 个“伊-16 毛驴”加入本单",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "type_94_tk",
+   "target_name": "偷袭",
+   "target": "surprise_attack",
+   "fragment": "部署：将 1 张“偷袭”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "underground_state",
+   "target_name": "军团",
+   "target": "legions",
+   "fragment": "撤退。将 1 个“军团”加入支援",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "universal_carrier",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": "友方“计划”具有 -",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "universal_carrier",
+   "target_name": "计划",
+   "target": "plan",
+   "fragment": " 花费。友方使用“计划”时，将 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "universal_carrier",
+   "target_name": "爆破",
+   "target": "blast",
+   "fragment": "”时，将 1 张“爆破”加入手中",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "us_military_research",
+   "target_name": "深水炸弹",
+   "target": "depth_charges",
+   "fragment": "抉择：将 1 张“深水炸弹” 或 1",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "us_military_research",
+   "target_name": "扩展美国研发",
+   "target": "expanded_us_research",
+   "fragment": "弹” 或 1 张“扩展美国研发”加入手牌",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "uss_yorktown",
+   "target_name": "F2A 水牛",
+   "target": "brewster_f2a",
+   "fragment": "将 4 个“F2A 水牛”加入战场",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "uusimaa_regiment",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "友方“游击队员”对总部造",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "generates",
+   "source": "uusimaa_regiment",
+   "target_name": "游击队员",
+   "target": "sissi",
+   "fragment": "束时，将 1 个“游击队员”加入同一",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "vanguard",
+   "target_name": "本单位造成伤害时，使友方总部获得同等防御力。",
+   "target": null,
+   "fragment": "位获得闪击，且：“本单位造成伤害时，使友方总部获得同等防御力。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "victory_garden",
+   "target_name": "亡计：使卡组顶的单位获得 +1+1。",
+   "target": null,
+   "fragment": "有美国单位获得：“亡计：使卡组顶的单位获得 +1+1。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "generates",
+   "source": "vive_la_resistance",
+   "target_name": "抵抗",
+   "target": "resistance_b",
+   "fragment": "将 2 张“抵抗”加入敌方",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "mentions",
+   "source": "wakamatsu_regiment",
+   "target_name": "马坦尼考守备队",
+   "target": "wakamatsu_regiment",
+   "fragment": "计：消灭所有友方“马坦尼考守备队”。",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "way_of_subjects",
+   "target_name": "使用时，使友方总部获得 +1 防御力。",
+   "target": null,
+   "fragment": "牌获得协力，且：“使用时，使友方总部获得 +1 防御力。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  },
+  {
+   "kind": "mentions",
+   "source": "workers_unite",
+   "target_name": "轻步兵",
+   "target": "light_infantry",
+   "fragment": "弃掉所有“轻步兵”。每弃 ",
+   "candidates": [],
+   "source_of_truth": "card_text",
+   "status": "resolved"
+  },
+  {
+   "kind": "ability_quote",
+   "source": "yank",
+   "target_name": "每回合，友方首次开发时，再开发 1 张“惩戒",
+   "target": null,
+   "fragment": "使友方总部获得：“每回合，友方首次开发时，再开发 1 张“惩戒”。”",
+   "source_of_truth": "card_text",
+   "status": "not_a_card_reference"
+  }
+ ],
+ "by_kind": {
+  "BecomesVeteran": 88,
+  "VeteranOf": 88,
+  "can_create": 303,
+  "promotes": 6,
+  "mentions": 74,
+  "transforms": 15,
+  "generates": 163,
+  "ability_quote": 31,
+  "copies": 1
+ },
+ "by_status": {
+  "resolved": 720,
+  "resolved_multi": 16,
+  "alias": 2,
+  "not_a_card_reference": 31
+ },
+ "unresolved": [],
+ "aliases": {
+  "主动声纳": "active_sonar",
+  "D3A 九九舰爆": "aichi_d3a2"
+ },
+ "assumption": "衍生关系＝官方 relations 表＋属性层 veteran＋牌文引号引用（按上下文分类）。引号内是完整句子的按\"授予能力\"排除（不是卡牌引用）；未解析名称如实列出，不猜。",
+ "generated_from": "tools/sim/derived_relations.py（读 data/mechanics/library-v219.sqlite3 的 relations 表 + CardFacts 属性层 + 牌文引号引用）",
+ "source_sha256": {
+  "data/mechanics/library-v219.sqlite3": "86b7b7a2d0ee4fafd3ae44211881dabde55d1aa5c9d40fa307022c283ab7853d"
+ },
+ "library_version": null
+}

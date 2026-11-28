@@ -1,0 +1,8238 @@
+{
+ "schema": "kdiy.card-usage/1",
+ "generated_at": "2026-11-27T23:39:59+08:00",
+ "game_version": 219,
+ "total": 1646,
+ "items": {
+  "1005th_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "101_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "101st_airborne": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "101st_bezhitsa": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "102_grenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "102_grenadier_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "102nd_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "102nd_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "103rd_cavalry_recon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "104_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "104th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "106th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "106th_quartermasters": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1081st_smolensk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "108_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1097_volksgrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "109th_combat_engineers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "10_5_cm_lefh": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "10th_engineers_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "10th_guards_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "10th_para_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "10th_recon": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "110_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "110e_rgiment_motoris": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "111th_indian_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "112th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "113_schtzen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "114th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "115th_separate_btn": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "116th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "118th_mixed_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "119_grenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "119_grenadier_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "11th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "120mm_m1_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "121st_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "122nd_korsun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "123s": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "125th_la_spezia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "125th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1271st_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "128th_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "12th_guards_mechanised": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "12th_guards_mechanised_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "12th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "12th_uan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "132nd_omsk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "133rd_ironman": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1357th_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "136_gebirgsjger": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "139_gebirgsjger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "13_gebirgsjger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "13e_dragons": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "13th_engineers_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "13th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "141_gebirgsjger": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "142nd_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "144th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "146th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "14_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "14_panzergrenadier_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "14th_brigade_nz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "14th_guard_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "14th_guard_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "151st_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "152e_rgiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "152mm_howitzer_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "155_c_modle_1917": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "155mm_1918_model": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "158_nachschub": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "158th_bushmasters": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "15_aufklrung": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "15_cm_autokanone": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "15th_cavalry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "15th_engineers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "15th_motor_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "15th_recce": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "15th_wolves_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "162nd_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "164th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "169_grenadiers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "16th_infantry_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "16th_infantry_brigade_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "16th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "16th_tarnow_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "171_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "173rd_guard_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "174th_independent": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "175th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "175th_motorized": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "178th_guard_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "179th_tomahawks": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "179th_tomahawks_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "17_pounder": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "17th_infantry_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "17th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "17th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "182_landwehr": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "182_landwehr_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "185th_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "185th_folgore": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "186th_folgore": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "186th_recon_company": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "18_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "18e_rgiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "18th_bersaglieri": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "190th_guard_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "190th_guard_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "199th_rifle_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1er_bcp": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1er_hussards": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1er_rgiment_tranger": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1re_bfl": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_airborne": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_airlanding_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_cavalry_troop": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_defense_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_florida": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_grenadier_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_gurkha_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_london_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_marines": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_san_marco": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_signal_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "1st_taipei_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_texas_infantry": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "1st_yokosuka": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "204th_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "20_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "20th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "211th_tokyo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "214th_amur": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "216th_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "216th_guards_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "220th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "222nd_guard_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "22_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "22nd_guards_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "22nd_guards_brigade_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "22nd_marines": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "22nd_marines_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "22nd_pioneers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "238th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "24th_cavalry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "24th_uan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "252nd_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "252nd_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "25_marines": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "25_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "25_pounder": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "25_pounder_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "25th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "266th_guard_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "266th_guard_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "269th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "269th_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "26_engineer_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "26th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "272nd_guards": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "27_fsiliers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "27e_dia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "27th_mg_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "289th_gatchina": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "28_jger_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "28cm_coastal_howitzer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "28th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2_marine_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2_pounder": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2e_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2e_rima": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2e_rmt": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2e_zouaves": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_alpini_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_california": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2nd_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_marines_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_michigan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_para_c": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2nd_parachute": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_raiding_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "2nd_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "2nd_west_africa": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "304_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "306th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "30_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "30th_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "312th_novgorod": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "31e_algriens": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "321st_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "327th_pathfinders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "327th_pathfinders_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "329th_engineer_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "32nd_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "332nd_engineer_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "334th_mountain_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "336th_guards_naval": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "33_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "33rd_livorno_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "33rd_recon": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "342_fsiliers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "34th_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "34th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "35_grenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "35_grenadier_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "35th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "35th_mountain_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "35th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "361_afrika_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "36_kradschtzen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "36th_cavalry": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "37_mm_antiaircraft_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "37mm_bofors_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "37mm_m1_aa_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "388th_independent": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "38th_guard_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "38th_independent": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "392nd_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "392nd_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "394th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "39_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "39th_bologna_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "39th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3_7_antiair_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3_7_inch_mountain_howitzer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3_7cm_flak_37": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3_fallschirmjger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3inch_m5": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3rd_alpini_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3rd_canadian_division": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3rd_carpathian": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3rd_guards_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3rd_kure_snlf": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3rd_maizuru_snlf": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3rd_marine_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "3rd_mixed_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3rd_morskoi_pekhoty": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "3rd_yokosuka": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "40_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "40_royal_marine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "40th_cavalry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "414th_rifles": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "41st_bicycle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "41st_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "42nd_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "432_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "43_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "43e_rgiment_motoris": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "442nd_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "44th_silesia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "456th_rifle_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "45_mm_antitank_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "461st_rifles": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "463rd_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "46th_indian_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "47th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "47th_infantry_regiment_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "48e_rgiment_dinfanterie": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "48th_armored_infantry": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "49th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "49th_karachev": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "4_fallschirmjger": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4_pioneer_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "4e_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_alabama": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_alpini_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_brigade_nz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_guards_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_kuban_cossacks": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4th_marines": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "4tp": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "503rd_motors": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "506th_airborne": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "507th_pir": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "50_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "50_infantry_regiment_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "511th_airborne": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "511th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "511th_regiment_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "51e_rgiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "51st_recon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "51st_rifle_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "52k": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "54th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "554th_rifle_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "55th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "56_jger_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "56th_recon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "573rd_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "57th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "58th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "593rd_jasco": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "59_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "5e_chasseurs": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5e_cuirassiers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_bersaglieri": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_legions_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_medical_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "5th_parachute_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "5th_rangers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_sasebo_snlf": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "5th_wilno_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "60th_cavalry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "60th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "61st_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "61st_kirkenes": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "62_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "62nd_armored_infantry": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "641st_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "641st_rifles_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "64_panzergrenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "64_panzergrenadier_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "654th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "66th_independent": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "676th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "67th_baranovichi": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "6_pounder": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "6th_airborne": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "6th_airlanding_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "6th_alpini_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "6th_brigade_nz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "6th_brigade_nz_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "6th_infantry_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "6th_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "6th_marine_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "6th_motor_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "6th_naval_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7075_aluminium": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "70th_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "71st_zhytomyr": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "738_jger_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "73e_rgiment_dinfanterie": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "73rd_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "740th_rifle_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "74_panzergrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "74th_silesian_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "756th_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "75mm_field_artillery": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "75mm_mountain_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "75mm_pack_howitzer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "75th_rangers": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "75th_rifle_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "76_mm_howitzer_1939": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "76th_napoli": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "77th_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "77th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "78th_steel_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "78th_yongsan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "79th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7_schtzen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "7_schtzen_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7th_alpini_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "7th_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "7th_brigade_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7th_recon": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7th_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7th_scottish_borderers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "7tp": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "80th_pasubio": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "81_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "83rd_naval_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "845th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "84th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "85_pioneer_company": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "85mm_d44_field_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "866th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "87_grenadier": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "88_mm_flak": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "89th_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "8_fallschirmjger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "8e_marocains": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "8th_cavalry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "8th_marines": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "909th_roslavl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "91st_astrakhan": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "92_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "92nd_naval_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "93rd_messina": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "957_volksgrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "95th_rifle_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "96_infantry_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "97th_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "980_volksgrenadier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "989_infantry_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "99th_infantry_battalion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "99th_kholm": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "9_2_coastal_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "9th_bersaglieri": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "9th_guards_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a20_havoc": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a20b": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "a24_banshee": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a26_invader": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a34_comet": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "a36_apache": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a5m4_claude": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "a6m221_zero": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "a6m2_zero": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a6m3_zeke": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "a_bridge_too_far": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "a_few_good_men": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "aa_barrage": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ace_of_spades": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "ace_of_spades_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "act_on_the_intel": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "active_sonar": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "admiral_yamamoto": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "advanced_imperial_rd": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "advanced_reich_rd": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "advanced_royal_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "advanced_soviet_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "advanced_us_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "aerial_reconnaissance": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "aerosani": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "afrika_korps": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "against_the_odds": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "agency_africa": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "aichi_d3a1": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "aichi_d3a2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "aid_to_the_front": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_blitz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_corps_ferrying": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_cover": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_escort": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_land_sea": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_power": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "air_strips": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_superiority": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "air_support": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "airdrop": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "airstrike": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "akita_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "albacore_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "allied_research_effort": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "alpenfestung": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "america_at_war": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "amphibious_assault": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ancestral_call": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ancient_empire": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "anders_army": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "annihilation": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "arado_ar_196": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "arctic_convoy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "area_bombardment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "argyllshire_highlanders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "armaments": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "arming_the_resistance": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "asw_patrol": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "at_all_cost": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "atlantic_command": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "atlantic_convoy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ats": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "attack_in_the_colonies": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "attrition": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "audacity": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "aunt_frieda": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "avro_anson": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "awoken_giant": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b17_flying_fortress": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b17f": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b24_liberator": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b24d": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b24j": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b25_h": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b25_mitchell": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b26_groupe_bretagne": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b26_marauder": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b29_superfortress": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b4_203mm_howitzer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b5n_kate": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "b6n_tenzan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "b7a2_ryusei": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "baker_street_irregulars": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "balloon_bombs": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "baltimore_mk_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "baluch_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "banzai": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "barracuda": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "barrage": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "battery": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "battle_mk_i_pl": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "battle_valor": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "beaufighter_tf_mk_x": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "beaufighter_vi_f": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bergmann_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "beriev_be4": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "betasom": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bf_109e7_trop": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bf_110_c_zerstrer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "big_red_one": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bl_4_5_medium_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "black_prince": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "black_watch": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blackburn_skua_mk_ii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "blackout": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blade_of_the_samurai": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blast": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blenheim_mk_i": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "blenheim_mk_iv": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bletchley_park": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blitz_doctrine": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "blitzkrieg": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bloch_mb_152": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blockade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blohm_voss_bv_138": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "blood_red_sky": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bloody_eleventh": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bloody_sickle": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blue_and_gray": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "blue_legion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "blue_sky": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bm13n_us6": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bocage_warfare": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bolster_the_ranks": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bomber_mafia": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bomber_run": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bombing_raid": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bp43_armored_train": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bpf": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "breaking_point": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "breakout": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "breakthrough": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "breda_ba_65": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "brewster_f2a": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "brute_force": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bryansk_irregulars": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bt7": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "bt7_1937": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "bt7_1937_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "buffs": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "burning_sky": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "burning_sun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "burst_of_fire": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "buzz_bomb": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "by_the_sword": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "bypass": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "c47_skytrain": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "c6n_saiun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cadet_nurse_corps": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "call_to_the_colonies": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "calliope": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "calm_before_the_storm": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cameronians": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "campaign_trail": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cannone_da_47": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "capitulation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "caproni_ca_133": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "careless_talk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "carpet_bombing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "carrier_battle": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "carrier_cover": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "case_blue": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "case_yellow": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cedar_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "cedar_division_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "chain_home": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "char_b1_bis": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "chasing_shadows": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cheshire_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "churchill_mk_iii_avre": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "churchill_mk_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "claim_objective": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "claim_the_skies": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "close_air_support": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "close_call": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "close_combat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "coastal_battalion_7": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "coastwatchers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cobelligerents": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "code_of_bushido": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cold_trap": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "coldstream_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "colonial_dreams": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "colossus": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "combined_arms": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "combined_chiefs_of_staff": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "command_failure": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "commando_raid": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "commandos_kieffer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "commit_the_reserves": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "committed_crew": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "compromise": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "confusion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "conquest": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "conscripts": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "contest_doctrine": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "convoy_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "convoy_hx_175": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "corps_command": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "corsair_f4u1c": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "corsair_f4u1d": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "costly_victory": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "counter_offensive": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "counter_strike": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "counterattack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "covert_operation": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "creeping_barrage": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "critical_damage": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "critical_hit": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cromwell_mk_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cross_of_lorraine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "crossfire": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cruiser_mk_iii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cruiser_scouts": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "crusader_mk_ii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "cup_of_tea": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cyclone": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "cyclone_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "cyclone_division_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "d4y_suisei": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "danuta": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "daring_strike": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "dark_deeds": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dawn_operations": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "daylight_bombing": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "deadly_duty": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "death_from_above": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "decisive_defense": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "decoy_tactics": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "deep_operation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "defeat_in_detail": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "defend_in_depth": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "defend_the_nation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "defiant_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "delaying_tactics": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "deluge": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "depot_raid": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "depth_charges": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "depths_of_winter": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "desert_dust": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "desert_push": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "desert_raid": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "desperate_measures": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "detached_battalion_4": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "detailed_recon": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "devils_brigade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "dewoitine_d_520": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dilemma": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dingo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "diplomatic_attach": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "direct_hit": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "distant_front": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "dive_bombing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "diversion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "divine_wind": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "do_or_die": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dornier_do_17z": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dornier_do_18g": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dornier_do_217": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "double_strength": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "dowding_system": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "drive_into_the_sea": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "duck": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "dug_in": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "duress": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "duty_bound": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "duty_is_a_mountain": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "e13a_jake": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "eagle_claws": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "eagle_day": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "east_surrey_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "eastern_front_bound": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "echelon": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "edge_of_the_empire": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "elusive_force": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "embargo": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "emergency_measures": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "empire_of_the_sun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "encirclement": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "enemy_at_the_gates": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "enemy_contact": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "enemy_sighted": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "enemy_spotted": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "engage_at_range": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "engage_up_close": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "enigma": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "entanglement": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "entrapment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "entrenched": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "envelop": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "escaut_plan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "escort_group": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "evasive_action": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "exhaust_all_options": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "exiled_forces": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expanded_imperial_rd": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expanded_reich_rd": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expanded_royal_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expanded_soviet_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expanded_us_research": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expansion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "expeditionary_corps": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "experimental_flight": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "exploit_the_gap": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "exposed": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "extended_barrage": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "f1m2_pete": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "f4f3_wildcat": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "f4f4_wildcat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "f6f3_hellcat": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "f6f5_hellcat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "farman_f_222": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fast_heinz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "feigned_retreat": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "feldherrnhalle_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ferocious_assault": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fiat_br_20": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fiat_c_r_32": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fiat_c_r_42": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fiat_g_50": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fiat_g_50_fi": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fiat_g_55": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "field_hospital": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "field_recon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fiery_ambush": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fieseler_fi_156": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fifth_ohio": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "final_push": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "finest_hour": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "finnish_boys": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "firebomb": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "firewall": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "first_responders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "first_to_fight": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "five_year_plan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "flammpanzer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "flight_to_oblivion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "focused_attack": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fog_of_war": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "foiled_plans": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fokker_d_xxi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "for_freedom": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "for_glory": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "for_prosperity": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "for_the_emperor": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "for_the_king": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "forced_surrender": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "forged_in_fire": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "form_battle_line": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fortification": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fortified_position": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fortunes_of_war": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "forward_base": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "forward_observers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "frappe": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "free_french_navy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "french_75": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fresh_recruits": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "friendly_fire": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "from_the_deep": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "from_the_people": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "front_and_homeland": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "front_formation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "frontal_assault": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "frontal_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "frontier_force": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "frozen_assets": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fukuoka_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "furor": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "fw_189": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fw_190_a": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fw_190_f9": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fw_190_jagdbomber": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fw_200_condor": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "fw_ta_152": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "fw_ta_152_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "g4m1_betty": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "gale": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gambit": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "garrison": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gathering_storm": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gebirgspionier_95": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "gifu_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gladiator_escort": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gladiator_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "glide_bombing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gordon_highlanders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "grand_plans": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "great_patriotic_war": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "greater_purpose": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "green_howards": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "greif": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "grenadier_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "grim_day": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "grounded": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "grumman_goose": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "guerilla_warfare_school": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gunboat_hit": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gunboat_raid": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "gunboat_run": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "gunship_mission": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "h39_swg": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "h75c1": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "halifax_b_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hammer_home": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hampden_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hampshire_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "happy_time": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "harass": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hasty_reinforcements": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "heartland_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heatwave": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heinkel_he_111": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heinkel_he_115": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heinkel_he_219": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heinkel_he_59": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hel": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hell_on_wheels": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "henschel_hs_123": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "henschel_hs_126": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "henschel_hs_129": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "heroes_of_the_soviet_union": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hidden_plans": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "high_altitude_bombing": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "himeji_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hirosaki_brigade": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "his_majestys_chosen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hit_the_drop_point": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hmas_warramunga": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hms_belfast": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hms_formidable": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hms_hermes": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hms_illustrious": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hms_sceptre": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hms_talbot": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hold_the_line": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "home_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "home_guard": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "honor": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "honor_and_loyalty": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "honorable_death": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "honorifics": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hotchkiss_h35": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hudson_mk_iii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hull_down": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "human_torpedo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "humber_mk_ii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "humber_mk_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hummel": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "hurricane_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hurricane_mk_iia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hurricane_mk_iic_trop": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "hurricane_mk_iic_trop_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "hurricane_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "i15_chaika": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "i16_ishak": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "i_stridsgruppen": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ijn_akagi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ijn_mikura": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ijn_shinano": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ijn_shirakumo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ijn_yamato": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "il2m_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ilyushin_il10": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ilyushin_il2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "imperial_decree": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "imperial_order": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "imperial_research": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "imperial_strength": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "imperial_weapon_no_2": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "in_hour_of_need": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "in_the_navy": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "industrial_might": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "infantry_regiment_11": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "infantry_regiment_13": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "infantry_regiment_2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "infantry_regiment_25": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "infantry_regiment_36": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "infantry_regiment_56": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "infantry_regiment_61": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "infiltrate": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ingenuity": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "inniskilling_fusiliers": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "interception": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "iosef_stalin_ii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "irish_guards": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "iron_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "iron_from_the_north": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "iron_victory": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "irregular_recruits": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "is_ii_1944_early": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "island_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "island_hopping": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "isolation": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "isu152": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ita_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "j1n1_gekko": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "j2m_raiden": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "jade_division": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "jagdpanther": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "jagdpanzer_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "jet_prototype": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "jger_battalion_2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "joint_operation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ju_87_b2": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ju_87_b_stuka": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ju_88_g6": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "juggernaut": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "jungle_fever": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "jungle_warfare": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "junkers_ju_188_e": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "junkers_ju_88_a": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "kagoshima_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kamikaze": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kanazawa_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kangaroo_transport": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "katalina": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "katyusha": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "katzmann_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kawanishi_e7k": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "kawanishi_h6k": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "kawanishi_h8k": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kawasaki_ki10": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kettenkrad": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kfu_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki100_goshikisen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki21_sally": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ki27_nate": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ki30_ann": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki43_hayabusa": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki43iib_otsu": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki44_tojo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki45_dragon_slayer": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "ki45_dragon_slayer_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki46_dinah_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki49_storm_dragon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ki51_sonia": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ki61_hien": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki61ii_tony": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki61itei": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki67_peggy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ki83": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ki84_frank": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kikka": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "king_tiger": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kingfisher": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kings_african_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kings_own_scottish": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "km_admiral_hipper": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "km_bismarck": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "km_prinz_eugen": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "km_tirpitz": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kokuras_sword": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "komet": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "kriegsmarine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kumamoto_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kurmark_aufklrung": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "kurume_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kv1_1939": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kv1_1941": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kv1s": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kv2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kv85": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kyoto_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "kyushu_j7w3": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "l4_grasshopper": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "l640": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "la5": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "la_decima": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "la_division_leclerc": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lancashire_fusiliers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lancaster_b_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lancaster_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "land_of_the_free": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "last_ditch_force": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "last_rites": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "layforce": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "legions": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lend_lease": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "leopold": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "les_terribles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lesser_of_two_evils": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "liberation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "light_detachment_15": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "light_infantry": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lightning_conquest": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "lightning_strike": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "line_of_engagement": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lion_for_a_day": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "list_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "little_cobra": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "london_irish_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "long_lance": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "long_range_desert_group": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "long_range_recon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "long_tom": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "lost_convoy": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "lotta_svrd": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lovat_scouts": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lublin_rxiii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "lure": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "lurking_danger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "lysander_pl": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m10_wolverine": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m10a1": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m1340": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m16_halftrack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m18_hellcat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m20_scout_car": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m24_chaffee": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m26_pershing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m2a4": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m36_jackson": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m3_grant": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m3_lee": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m3a3_honey": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4_firefly": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4_firefly_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4_sherman": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4_sherman_pl": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m4a1": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4a2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m4a3r3_zippo": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m5_stuart": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m6": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m6a1_seiran": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "m7_priest": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m8_greyhound": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m8_howitzer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "m_s_406": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "macchi_c_200": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "macchi_c_202": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "macchi_c_205": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "machines_of_war": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "maelstrom": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "magic": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "maginot_line": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "magnificent_seventh": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "manchester_ia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "manhattan_project": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "manpower": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "maori_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "marder_iii_h": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mare_nostrum": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mass_attack": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mass_deployment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "materials": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "matilda_frog": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "matilda_mk_ii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "matilda_mk_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "matilda_mk_iv_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "matsue_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "matsumoto_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "maus": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mayhem": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "me_262a_schwalbe": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "me_410_hornisse": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "me_bf_109_e": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "me_bf_109_g": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "me_bf_109_g_fi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "me_bf_110": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "me_bf_110_e": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mediterranean_raid": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "men_of_steel": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "meteor": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mi5": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "middlesex_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mig_3": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mikawa_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "minority_recruits": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "missing": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mist": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mito_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mobile_defense": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mobilization": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "model_25": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "molotov_cocktail": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "momentum": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "monastyr": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "monsoon_rain": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "monsoon_rot": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "monty": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mosquito_b_mk_iv": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mosquito_f_mk_ii": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mosquito_fb_mk_vi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mother_russia": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "motherland_calls": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "motti_tactic": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "mountain_offensive": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "mud": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "murase_battalion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "n1k1_kyofu": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "n1kj_shiden": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "nakajima_b5n2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "nara_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "national_fire_service": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "national_service": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "naval_battle": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "naval_bombardment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "naval_engagement": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "naval_operation": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "naval_power": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "naval_supply_run": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "naval_support": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "naval_task_force": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "nebelwerfer_42": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "new_doctrine": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "night_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "night_bombing": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "night_hunters": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "night_patrol": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "night_raid": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "night_witches": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "no_10_commando": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "no_1_commando": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "no_3_commando": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "no_43_commando": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "no_46_commando": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "no_9_commando": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "no_retreat": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "no_surrender": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "nzans": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "obice_da_7513": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "observer_corps": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "old_hares": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "on_the_ascent": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "on_the_horizon": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "one_roof": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "order_227": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "order_of_the_day": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "orders_from_above": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "orp_byskawica": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "orp_general_haller": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "orp_orze": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "osaka_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ot34": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "out_of_the_mist": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "out_of_the_sun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "out_with_the_old": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "outflank": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "outmaneuver": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "outrage": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "overcast": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "overpower": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "overrun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "overwhelming_force": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ox_and_bucks": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "oxford": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p1y1_model_11": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p1y_ginga": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p38d_lightning": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p38h_lightning": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p39_airacobra": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p40_k": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p40_kittyhawk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p40_n5": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p40_warhawk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p40b_tomahawk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p47d25re": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p47d_thunderbolt": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p51_b": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "p51_mustang": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "p61_black_widow": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pact_of_steel": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pak_36": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pak_36_fi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pak_38": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pak_40": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pams": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panther_a": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panther_a_zimmerit": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panther_d": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panther_g": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panzer_35t": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_38t": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_i_dak": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_ia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_ib": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "panzer_ib_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iic": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iiie": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panzer_iiif": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iiig": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panzer_iiih": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iiij": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iiij_late": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "panzer_iiij_late_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iiil": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_iv_f2": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panzer_ivg": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "panzer_ivh": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "panzer_ivh_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzer_ivj": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "panzerzug_61_bp42": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "parachute_assault": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "parade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "partisans": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "partnership": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "patriotic_firestorm": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "patriotic_zeal": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "patrol": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "patton": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pb2y_coronado": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pb4y2_privateer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pby_catalina": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "penicillin": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "persian_corridor": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "petlyakov_pe2": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "petlyakov_pe2ft": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "phoney_war": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pilot_escape": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "plan": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "plan_d": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "plan_west": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "planned_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "polikarpov_po2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "polikarpov_po2ii": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pontoon_bridge": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "potez_63_11": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pound": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "precision_bombing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pressurized_cabin": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "production": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "production_order": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "prolonged_siege": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "promotion": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "propaganda": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "protect_the_pocket": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "protected_convoy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "provence_landing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pummel": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "punish": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "pursuit": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "push": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pz_befehlswagen_35t": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pzl_23_karas": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pzl_37_o": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pzl_p_11": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "pzl_p_7": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "qf_40mm_mk_iii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "queens_own": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "quinine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raaf_hurricane_trop": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raaf_lightning_f4": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raaf_walrus": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "raaf_walrus_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "radar": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "radar_alert": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raf_buffalo_mk_i": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "raf_ground_crew": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raf_mitchell": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "raf_mustang": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "raid": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "rally": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rally_caledonia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rapid_engagement": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "rapid_response": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "rasputitsa": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rationing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "reckless_assault": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "recuperation": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "red_banner": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "red_bull": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "red_dawn": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "red_devils": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "red_october": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "redeployment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "refit": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "regia_aeronautica": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "regia_marina": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "reich_research": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "reichsbank": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "reinforcements": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "reorganize": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "repel_the_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rescue_mission": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "reserves": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "resistance_b": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "resistance_council": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "resolute_defense": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "resourcefulness": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "respite": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retaliation": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_b": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_c": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_d": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_e": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_f": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_g": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_h": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_i": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_j": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_k": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "retribution_l": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ride_of_the_valkyries": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "rm_bersagliere": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rm_roma": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rnzaf_kittyhawk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "road_to_berlin": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "romanian_bridgehead": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "root_out_the_enemy": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "rout": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "routed_troops": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "royal_fusiliers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "royal_research": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "royal_scots": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "royal_sussex_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "royal_ulster_rifles": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "royal_west_kents": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ruffians": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rule_britannia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rule_the_skies": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "run_the_battlefield": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rush": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "rush_production": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ryhm_susi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "saar_offensive": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sabae_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sabotage": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sakura_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "salamander": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sally": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "salpa_line": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sapporo_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "savoia_cavalleria": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "savoiamarchetti_sm_79": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sb2c_helldiver": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sbd_3_dauntless": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "scatter_tactics": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "scorched_earth": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "scorching_sun": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "scouting_party": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "scrap_metal": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "screening_force": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sd_kfz_10_pak_38": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sd_kfz_222": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sd_kfz_2509": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sdf": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sea_embargo": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sea_patrol": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "seabees": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "seaborne_invasion": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "seac": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "seaforth_highlanders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "seagull": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "seahawk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "second_chance": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "second_front": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "secret_operatives": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "section_ii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "seek_and_destroy": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "semovente_da_7518": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "semper_fi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sendai_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sexton": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "shadow_strike": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shark_mk_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shelling": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sherwood_foresters": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shibata_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shifting_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shifting_doctrine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shinyo_motorboats": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shock_attack": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "shock_tactics": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shoge_detachment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "shore_bombardment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "shturmovik_il2m": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "siberian_transfer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sincerely_yours": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sissi": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sissiosasto_5_d": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sisu": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ski_troops": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sky_barons": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "slashers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sloped_armor": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sneak_attack": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sneak_maneuver": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sniped": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "snowstorm": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "somua_s35": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sortie": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "soul_of_old_japan": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "southern_plan": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "soviet_military_research": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spars": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spearhead": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "special_assignment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "special_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "special_delivery": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "special_reinforcements": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spirit_of_rome": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spitfire_mk_ia": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spitfire_mk_ii": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "spitfire_mk_iia": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "spitfire_mk_v": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spitfire_mk_v_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spoils_of_war": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spring_offensive": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "spy_ring": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stalins_organ": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stand_fast": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stand_together": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "standard_ammo": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stars_stripes": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stealth_mission": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stiff_upper_lip": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stirling_mk_i_s3": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stirling_mk_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "storm_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "strafing": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stranglehold": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "strategic_bombing": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "strategic_focus": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "strategic_planning": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stretch_the_line": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "strike_from_the_woods": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "strike_group": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "strong_bond": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stubborn_defense": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stug_iii_g_schrzen": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stug_iiif": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stug_iiig": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stug_iv": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "stuka_87g": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "stuka_87g_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sturmbrigade_rhodos": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "sturmi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "stz5_katyusha": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "su100": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "su76m": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "su85": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "su_152": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sudden_strike": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sunderland_mk_v": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sunrise_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "supply_chain": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "supply_drop": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "supply_front": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "supply_priorities": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "supply_shipment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "supply_shortage": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "support_column": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "suppression": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "surazh_gate": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "surging_power": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "surprise_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "surprise_engagement": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "surveil": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sustained_pressure": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "swift_response": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "swift_victory": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "swordfish_mk_i": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "sykes_regulars": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "synthetic_oil": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "synthetic_rubber": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t19_howitzer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t26_fi": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t28": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "t3476d": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t3485": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "t3485_1944": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t3485_1945": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t34_1942": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t34_1942_b": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t34_76_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t35": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "t60": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t70": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t70_b": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "t80": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tactical_retreat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tactical_strike": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tactical_withdrawal": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "takasaki_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "take_initiative": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "take_liberty": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tamanskaya": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tank_maneuver": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tank_wedge": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "target_acquired": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "task_force_44": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tbf1_avenger": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tempest_mk_v": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_alliance": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_american_guard": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_anzac_spirit": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_big_three": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_biscuit_boys": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_bleeders": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_commonwealth": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_dagger_strikes": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_desert_rats": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_deuce": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_double_sunrise": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_empire_strikes": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_glamour_boys": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_great_expanse": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_hammer": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_holy_boys": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_land_girls": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_merchant_navy": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_mighty_fall": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "the_peoples_army": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_polar_bears": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_pompadours": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_professionals": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_rangers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_regulars": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": true
+  },
+  "the_regulars_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_rock_of_gibraltar": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_silent_seventh": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "the_silent_seventh_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_tide_turns": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_tigers": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_war_machine": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "the_white_death": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "through_the_breach": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "through_the_ice": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "thunder_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "thunderbolt": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "thunderstorm": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tiger_ie": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tiger_ih": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tiger_moth": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tigercat": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "timely_supplies": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tip_of_the_spear": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tks": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "to_the_last_man": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tora_tora_tora": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "torpedo_attack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "torrential_rain": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tottori_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "toyama_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tractor_factories": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "trento_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tropic_lightning": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "tropic_lightning_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tropical_storm": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tsu_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tsuruga_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tupolev_sb2": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "tupolev_tb3": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "tupolev_tu2": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "turmoil": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "turning_point": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_1_37mm": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_1_chihe": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_3_chinu": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_4_chito": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_4_horo": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_88_aa_gun": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_89_chiro": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_92_105mm_field_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_92_jyushokosha": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_93": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_94_tk": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_94_tk_early": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_95_hago": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_96_aa_gun": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_97_chiha": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_97_shinhoto": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "type_98_keni": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "type_xxi_uboat": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "typhoon_mk_ib": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "u16": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "u375": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "u48": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ultra": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uncle_sam": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "under_fire": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "underground_state": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "unexpected_resistance": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "united_we_stand": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "unity_is_strength": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "universal_carrier": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "upgrade": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "uprising": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "ura": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "ural_factories": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uranprojekt": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "urban_fighting": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "us_military_research": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "us_weather_bureau": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "usaaf": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "usaaf_spitfire_ix": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "usace": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uss_archerfish": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uss_fitch": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uss_missouri": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uss_the_sullivans": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uss_yorktown": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "utsunomiya_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "uusimaa_regiment": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "v1_flying_bomb": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "valentine_mk_ii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "valentine_mk_iii": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "vanguard": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "veteran_pilots": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "vicious_salvo": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "victory_banners": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "victory_garden": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "victory_march": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "vildebeest": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "vive_la_resistance": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "volunteer_corps": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "vystrel_course": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wakamatsu_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "war_bonds": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "war_production": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "wave_after_wave": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "way_of_subjects": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "we_can_do_it": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "welch_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "wellington": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "welsh_guards": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wespe": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "western_allies": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "whirlwind": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "white_guard": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "windhund_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "winter_offensive": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "winter_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "winter_warfare": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wirbelwind": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wolfhounds": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": true
+  },
+  "wolfhounds_vet": {
+   "collectible": false,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wolfpack": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "wolves_of_tuscany": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "women_at_work": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "workers_unite": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "yak_3": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "yak_7": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "yak_9": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "yak_9_pl": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "yamagata_regiment": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "yank": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  },
+  "yokosuka_e14y": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "your_courage": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "z_special_unit": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "zamo_uprising": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "zaza_division": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "zhukov": {
+   "collectible": true,
+   "reserved": false,
+   "only_spawnable": false
+  },
+  "zis2": {
+   "collectible": true,
+   "reserved": true,
+   "only_spawnable": false
+  }
+ }
+}

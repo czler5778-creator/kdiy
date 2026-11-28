@@ -1,0 +1,545 @@
+{
+ "schema": 1,
+ "note": "本项目（kards-diy）的 L4 采纳声明：事实来源与 pin 在 tools/mechanics/domain.py（唯一写死处），交付物、门禁、判据来源与一致性对在此登记。工作项以 @L4:<id> 指向交付物，不再枚举产物与哈希。声明随项目走，不随程序；程序侧沿用的判据与规则另在 collab-system/platform/l4/ 并注明各自出处。",
+ "facts": {
+  "module": "tools/mechanics/domain.py",
+  "module_note": "该模块暴露 facts()、PINS、invariant_failures()；L4 只负责引擎与契约，派生逻辑仍在项目侧"
+ },
+ "deliverables": [
+  {
+   "id": "library",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "data/mechanics/library-v218.json",
+    "data/mechanics/library-v218.sqlite3",
+    "data/mechanics/机制索引.md"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/library.py verify",
+   "verification": "artifacts/mechanics/build-summary.json",
+   "proves": "1646 张官方卡的只读库：属性、机制条目、绑定与关系；不宣称可执行语义"
+  },
+  {
+   "id": "sources",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "artifacts/mechanics/sourced-rules-verification.json",
+    "artifacts/mechanics/item0017-gap-audit.json"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/verify_sourced_rules.py --record",
+   "verification": "artifacts/mechanics/sourced-rules-verification.json",
+   "proves": "每条机制按来源分级并逐个锚点复验；缺口台账逐条列已答/仍缺/依据"
+  },
+  {
+   "id": "card-semantics",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "data/mechanics/card-semantics-v218/LATEST"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/card_semantics.py",
+   "verification": "artifacts/mechanics/item0017-continuation.json",
+   "proves": "官方双语卡文逐从句索引：全部从句带标签、跨语言差异逐卡判定；索引层，非可执行语义"
+  },
+  {
+   "id": "owner-answers",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "data/mechanics/player-reports.json"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/check_answer_integrity.py",
+   "verification": "artifacts/mechanics/sourced-rules-verification.json",
+   "proves": "所有者答复逐字归档、officially_verified=false，且必须声明它未覆盖什么"
+  },
+  {
+   "id": "trace-scenarios",
+   "item": "ITEM-0042",
+   "artifacts": [
+    "artifacts/mechanics/trace-scenarios.json",
+    "artifacts/mechanics/复现清单.md"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/verify_trace_scenarios.py --record",
+   "verification": "artifacts/mechanics/trace-scenarios-verification.json",
+   "proves": "16 个客户端采集场景，覆盖全部时序缺口；清单内不含任何已录制轨迹"
+  },
+  {
+   "id": "timing-contracts",
+   "item": "ITEM-0043",
+   "artifacts": [
+    "artifacts/mechanics/timing-contracts.json"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/build_timing_contracts.py --record",
+   "verification": "artifacts/mechanics/timing-contracts-verification.json",
+   "proves": "19 条时序边界逐条给出初始状态/动作/预期/判定与来源强弱；resolved 只对官方条文为真"
+  },
+  {
+   "id": "client-pool",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "artifacts/client/offline-vs-online.json",
+    "artifacts/mechanics/sources/support-articles-v2.json",
+    "artifacts/mechanics/client-version-2026-10-04/manifest.json"
+   ],
+   "verified_by": "python -X utf8 tools/client/compare_offline_online.py",
+   "verification": "artifacts/client/offline-vs-online.json",
+   "proves": "官方在线卡池与本地 v218 快照逐字段一致；客户端版本来自所有者截图"
+  },
+  {
+   "id": "single-source",
+   "item": "ITEM-0044",
+   "artifacts": [
+    "tools/mechanics/domain.py",
+    "tools/mechanics/fact_guard.py",
+    "tools/mechanics/tool_ownership.py",
+    "platform/tool-ownership.json",
+    "collab-system/platform/l4/__init__.py",
+    "collab-system/platform/l4/facts.py",
+    "collab-system/platform/l4/gates.py",
+    "collab-system/platform/l4/manifest.py",
+    "collab-system/platform/l4/pointers.py",
+    "collab-system/platform/l4/rules.py",
+    "collab-system/platform/l4/rules.json",
+    "collab-system/platform/l4/contract.json",
+    "platform/l4.json",
+    "collab-system/platform/l4/conventions.py",
+    "collab-system/platform/l4/conventions.json",
+    "collab-system/platform/l4/consistency.py",
+    "collab-system/platform/l4/ledger.py"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/tool_ownership.py --json",
+   "verification": "platform/tool-ownership.json",
+   "proves": "派生事实单一来源；代码内无重复字面量；tools/ 模块全部有工作项归属；统一管理机制已提升为协作系统 L4 层"
+  },
+  {
+   "id": "gates",
+   "item": "ITEM-0044",
+   "artifacts": [
+    "artifacts/mechanics/gates.json",
+    "docs/GATES.md",
+    "tools/mechanics/gates.py",
+    "tools/mechanics/check_answer_integrity.py",
+    "tools/mechanics/check_item_pointers.py",
+    "collab-system/platform/test_l4.py",
+    "collab-system/platform/test_l4_negver.py",
+    "collab-system/platform/test_l4_conventions.py",
+    "collab-system/platform/test_l4_coverage.py",
+    "collab-system/platform/test_l4_onboarding.py"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/gates.py --write",
+   "verification": "artifacts/mechanics/gates.json",
+   "proves": "每个门禁登记并声明 covers 与 not_checked；门禁运行结果入档",
+   "verification_is_self_referential": true,
+   "note": "该交付物的校验记录由门禁运行自身写入，因此只查存在性，避免失败自我强化"
+  },
+  {
+   "id": "manifest",
+   "item": "ITEM-0044",
+   "artifacts": [
+    "artifacts/mechanics/deliverables.json",
+    "docs/DELIVERABLES.md",
+    "tools/mechanics/manifest.py"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/manifest.py --write",
+   "verification": "artifacts/mechanics/deliverables.json",
+   "proves": "交付物、验证命令、证明内容与哈希的唯一来源",
+   "verification_is_self_referential": true,
+   "note": "该交付物的校验记录由门禁运行自身写入，因此只查存在性，避免失败自我强化"
+  },
+  {
+   "id": "diy-review",
+   "item": "ITEM-0047",
+   "artifacts": [
+    "tools/mvp/diy.py",
+    "tools/mvp/web/diy.html",
+    "tools/mvp/web/diy.js",
+    "tools/mvp/web/diy.css",
+    "tools/mvp/test_diy.py",
+    "tools/mvp/test_diy_browser.cjs",
+    "tools/mvp/verify_diy.py",
+    "artifacts/diy/verification.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_diy.py --record",
+   "verification": "artifacts/diy/verification.json",
+   "proves": "独立规格编辑/官方快照对标/来源边界/JSON保存导入及本地HTTP、Edge、MVP回归；不证明对局平衡或完整语义"
+  },
+  {
+   "id": "construction-methods",
+   "item": "ITEM-0034",
+   "artifacts": [
+    "tools/mvp/deck_methods.py",
+    "tools/mvp/deck_resources.py",
+    "tools/mvp/web/methods.js",
+    "tools/mvp/test_deck_methods.py",
+    "tools/mvp/test_deck_methods_browser.cjs",
+    "tools/mvp/verify_deck_methods.py",
+    "artifacts/deck-methods/verification.json",
+    "artifacts/deck-methods/owner-reports.json",
+    "artifacts/deck-methods/browser.json",
+    "tools/mvp/test_deck_scenarios.py",
+    "artifacts/deck-methods/scenario-checks.json",
+    "tools/mvp/probe_deck_methods.py",
+    "artifacts/deck-methods/live.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_deck_methods.py",
+   "verification": "artifacts/deck-methods/verification.json",
+   "proves": "组卡方法、条件轴、原组思路、结构复测与给定上手/预算的面板核算；11例及本地受控AI/实际Edge；不证明完整效果结算或策略质量"
+  },
+  {
+   "id": "deck-learning",
+   "item": "ITEM-0048",
+   "artifacts": [
+    "tools/mvp/learning.py",
+    "tools/mvp/web/learning.js",
+    "tools/mvp/test_learning.py",
+    "tools/mvp/test_learning_browser.cjs",
+    "artifacts/learning/browser.json",
+    "artifacts/learning/live.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_learning.py",
+   "verification": "artifacts/learning/verification.json",
+   "proves": "原分析与用户修订持久案例、版本模式及日期筛选、三条AI请求真实检索；临时合成案例，不证明模型微调或实战环境"
+  },
+  {
+   "id": "friendly-ui",
+   "item": "ITEM-0049",
+   "artifacts": [
+    "tools/mvp/friendly_ui.py",
+    "tools/mvp/web/friendly.js",
+    "tools/mvp/web/index.html",
+    "tools/mvp/web/style.css",
+    "tools/mvp/test_friendly_ui.py",
+    "tools/mvp/test_friendly_ui.cjs",
+    "tools/mvp/verify_friendly_ui.py",
+    "artifacts/friendly-ui/browser.json",
+    "artifacts/friendly-ui/live.json",
+    "artifacts/friendly-ui/desktop.png",
+    "artifacts/friendly-ui/mobile.png"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_friendly_ui.py",
+   "verification": "artifacts/friendly-ui/verification.json",
+   "proves": "官方国家中文与澳新盟国、卡名数量/中文轴及自由思路/资源路径、收藏预算备份、实际Edge及响应布局；不证明实战或模型策略"
+  },
+  {
+   "id": "tabs-ui",
+   "item": "ITEM-0050",
+   "artifacts": [
+    "tools/mvp/web/tabs.js",
+    "tools/mvp/web/index.html",
+    "tools/mvp/web/style.css",
+    "tools/mvp/browser_tabs.cjs",
+    "tools/mvp/test_tabs_ui.cjs",
+    "tools/mvp/verify_tabs_ui.py",
+    "artifacts/tabs-ui/browser.json",
+    "artifacts/tabs-ui/desktop.png",
+    "artifacts/tabs-ui/mobile.png"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_tabs_ui.py",
+   "verification": "artifacts/tabs-ui/verification.json",
+   "proves": "独立功能分页、共享模式模型、原DOM状态保留、直达/浏览器返回/键盘与窄屏实际Edge；临时案例不写生产库"
+  },
+  {
+   "id": "value-system-engine",
+   "item": "ITEM-0052",
+   "artifacts": [
+    "tools/mvp/value_system.py",
+    "tools/mvp/web/value.js",
+    "artifacts/value-system/verification.json",
+    "artifacts/value-system/live-value.json",
+    "artifacts/value-system/browser.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_value_system.py",
+   "verification": "artifacts/value-system/verification.json",
+   "proves": "官方事实与条件轴价值、前后副本职责及日期案例进入三条AI链；受控模型与Edge验证，不证明实战强度或胜率"
+  },
+  {
+   "id": "workitems-audit",
+   "item": "ITEM-0053",
+   "artifacts": [
+    "tools/mechanics/audit_workitems.py",
+    "artifacts/value-system/workitems-audit.json",
+    "artifacts/value-system/工作项检查.md"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/audit_workitems.py",
+   "verification": "artifacts/value-system/workitems-audit.json",
+   "proves": "全工作项编号父项、逐条完成证据引用与未完成承接一致性；不替代历史业务验证"
+  },
+  {
+   "id": "independent-pages",
+   "item": "ITEM-0054",
+   "artifacts": [
+    "tools/mvp/web/tabs.js",
+    "tools/mvp/web/understanding.js",
+    "tools/mvp/web/methods.js",
+    "tools/mvp/web/learning.js",
+    "tools/mvp/test_independent_pages.cjs",
+    "tools/mvp/probe_independent_pages.cjs",
+    "artifacts/independent-pages/verification.json",
+    "artifacts/independent-pages/browser.json",
+    "artifacts/independent-pages/live.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/verify_independent_pages.py",
+   "verification": "artifacts/independent-pages/verification.json",
+   "proves": "六个直达URL与独立卡组输入/目标/模式模型选择，学习本页分析与人工案例，明确复制快照，Edge隔离和正式服务本地分析；共享账号模型/收藏设置，不证明实战"
+  },
+  {
+   "id": "provider-diagnostics",
+   "item": "ITEM-0055",
+   "artifacts": [
+    "tools/mvp/engine.py",
+    "tools/mvp/understanding.py",
+    "tools/mvp/server.py",
+    "tools/mvp/test_provider_diagnostics.py",
+    "artifacts/understanding/provider-diagnostics.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_provider_diagnostics.py",
+   "verification": "artifacts/understanding/provider-diagnostics.json",
+   "proves": "模型失败分类（HTTP/网络、信封、缺choices、空内容、截断、契约拒绝）、仅按证据触发的一次重试与AI报告修正回喂、理解页422归类；受控响应测试，不改写实战或策略结论"
+  },
+  {
+   "id": "deck-strategy",
+   "item": "ITEM-0056",
+   "artifacts": [
+    "tools/mvp/understanding.py",
+    "tools/mvp/engine.py",
+    "tools/mvp/build.py",
+    "tools/mvp/server.py",
+    "tools/mvp/web/understanding.js",
+    "tools/mvp/web/style.css",
+    "tools/mvp/test_strategy.py",
+    "tools/mvp/audit_prompt_suggestions.py",
+    "artifacts/understanding/strategy-tests.json",
+    "artifacts/understanding/strategy-live.json",
+    "artifacts/understanding/prompt-ab.json",
+    "artifacts/understanding/prompt-ab-runs.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_strategy.py",
+   "verification": "artifacts/understanding/strategy-tests.json",
+   "proves": "整组思路（主轴/启动/运转/资源/条件化终结/风险/缺口）由卡牌原文与数量合成、AI整组理解按字段校验并与本地结果同显、该思路进入换卡/从零/理解三条AI链；不证明策略质量、上手概率或实战强度"
+  },
+  {
+   "id": "corrections",
+   "item": "ITEM-0063",
+   "artifacts": [
+    "tools/mvp/corrections.py",
+    "tools/mvp/server.py",
+    "tools/mvp/understanding.py",
+    "tools/mvp/engine.py",
+    "tools/mvp/web/index.html",
+    "tools/mvp/web/corrections.js",
+    "tools/mvp/web/understanding.js",
+    "tools/mvp/test_corrections.py",
+    "artifacts/understanding/corrections-tests.json"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_corrections.py",
+   "verification": "artifacts/understanding/corrections-tests.json",
+   "proves": "所有者纠错在卡牌平台内记录并被程序应用（可改修订/停用）、待核查去向可覆盖、可经平台自己的preview→create登记为工作项并回写编号、启用的纠错作为所有者已核实知识进入AI上下文；不证明纠错覆盖面、平台状态回读或人评可用性"
+  },
+  {
+   "id": "deck-radar",
+   "item": "ITEM-0064",
+   "artifacts": [
+    "tools/mvp/radar.py",
+    "tools/mvp/value_system.py",
+    "tools/mvp/understanding.py",
+    "tools/mvp/web/radar.js",
+    "tools/mvp/web/style.css",
+    "tools/mvp/web/index.html",
+    "tools/mvp/test_radar.py",
+    "artifacts/understanding/radar-tests.json",
+    "artifacts/understanding/radar-single.png",
+    "artifacts/understanding/radar-before-after.png"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_radar.py",
+   "verification": "artifacts/understanding/radar-tests.json",
+   "proves": "解析／生成／换卡前后共用的九轴雷达图：固定计数规则、0-4级、锚点/依据/反例齐备、可复算、改动按规则升降、换卡给出逐轴前后对照；不证明阈值校准、轴间相关性或视觉人评"
+  },
+  {
+   "id": "derivation-pools",
+   "item": "ITEM-0068",
+   "artifacts": [
+    "tools/mvp/derive.py",
+    "tools/mvp/understanding.py",
+    "tools/mvp/test_strategy.py",
+    "docs/tasks/2026-10-06-派生池与生成卡能力集.md"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_strategy.py",
+   "verification": "artifacts/understanding/strategy-tests.json",
+   "proves": "生成卡的派生池按官方can_create/牌文卡名/可确定属性筛选得出、可达能力集（含目标卡属性与原文）、不可确定的池子如实标记不猜测；不证明词条级筛选、抽取概率或非开发类带出方式"
+  },
+  {
+   "id": "keyword-layers",
+   "item": "ITEM-0070",
+   "artifacts": [
+    "tools/mvp/derive.py",
+    "tools/mvp/understanding.py",
+    "tools/mvp/test_strategy.py",
+    "docs/tasks/2026-10-06-A3按卡面补属性-词条分层.md"
+   ],
+   "verified_by": "python -X utf8 tools/mvp/test_strategy.py",
+   "verification": "artifacts/understanding/strategy-tests.json",
+   "proves": "词条分层：印制词条（官方attributes＋所有者卡面补录，逐条带来源）与牌文引用/授予分开、'具有'歧义按条件前缀区分、未确认的卡不凭空多出印制词条；不证明词条词表完备或卡面词条的自动补录"
+  },
+  {
+   "id": "current-rules",
+   "item": "ITEM-0017",
+   "artifacts": [
+    "tools/mechanics/current_rules.py",
+    "data/mechanics/current-rules-v218.json",
+    "data/mechanics/当前机制裁定.md",
+    "tools/mechanics/test_current_rules.py",
+    "artifacts/mechanics/current-rules-tests.json"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/current_rules.py verify",
+   "verification": "artifacts/mechanics/current-rules-verification.json",
+   "proves": "既有所有者官方裁定逐条原文与来源哈希、历史未决裁定、当前查询及未知拒绝；不证明完整模拟或未回答语义"
+  },
+  {
+   "id": "owner-asks",
+   "item": "ITEM-0096",
+   "artifacts": [
+    "docs/rules/RULE-KARDS-0008-向所有者提问的格式.md",
+    "platform/owner-asks.json"
+   ],
+   "verified_by": "python -X utf8 tools/mechanics/owner_asks.py --json",
+   "verification": "platform/owner-asks.json",
+   "proves": "向所有者提交问题/裁决时，每条 ask_owner 记录都有内容、动作、默认后果与工作项指向；只给编号或状态词会被门禁拦下"
+  }
+ ],
+ "gates": [
+  "l4.facts-single-source",
+  "l4.facts-invariants",
+  "l4.deliverables-manifest",
+  "l4.pointers",
+  "l4.tool-ownership",
+  "l4.gates-registry",
+  "l4.authority-vs-derived",
+  "l4.rule-metadata",
+  "l4.criteria-registry",
+  "l4.negver-recorded",
+  "l4.criteria-enforcement",
+  "l4.generated-declaration",
+  "l4.evidence-for-completion",
+  "l4.acceptance-self-consistent",
+  "l4.runtime-state-preserved",
+  "l4.scratch-not-evidence",
+  "l4.destination-registered",
+  "l4.declaration-sufficient",
+  "l4.entry-document"
+ ],
+ "rules": [
+  "RULE-L4-0001",
+  "RULE-L4-0002",
+  "RULE-L4-0003",
+  "RULE-L4-0004",
+  "RULE-L4-0005",
+  "RULE-L4-0006",
+  "RULE-L4-0007",
+  "RULE-L4-0008",
+  "RULE-L4-0009",
+  "RULE-L4-0010",
+  "RULE-L4-0011",
+  "RULE-L4-0012"
+ ],
+ "pointer_records": [
+  "artifacts/mechanics/deliverables.json"
+ ],
+ "consistency_pairs": [
+  {
+   "id": "registry-vs-snapshot",
+   "authority_kind": "registry",
+   "authority": "docs/工作项登记册.md",
+   "derived": "platform/data.json",
+   "derived_key": "items",
+   "derived_item_key": "id",
+   "regenerate": "python -X utf8 collab-system/platform/build_data.py",
+   "note": "登记册是权威、data.json 是派生快照；快照自身的过期标记是按时间的，因此这里比对内容（id 集合），并点名报出少了哪些、多了哪些"
+  }
+ ],
+ "generated_files": [
+  "docs/DELIVERABLES.md",
+  "docs/GATES.md",
+  "artifacts/mechanics/deliverables.json",
+  "artifacts/mechanics/gates.json"
+ ],
+ "ledger": {
+  "change_log": {
+   "path": "docs/工作项登记册.md",
+   "deletion_markers": [
+    "删除 ITEM-",
+    "移除 ITEM-",
+    "墓碑 ITEM-"
+   ],
+   "note": "登记册末尾的「## 平台变更记录」段按「<时间> · <会话> · 新增/更新/删除 ITEM-xxxx」记录；标记写成「删除 ITEM-」而不是裸「删除」，因为登记册正文行里也出现过「删除」二字（ITEM-0002/ITEM-0008 的说明），裸标记会把表内行误当墓碑。"
+  },
+  "done": [
+   "完成",
+   "关闭"
+  ],
+  "awaiting_owner": [
+   "待用户验收"
+  ],
+  "defect": [
+   "待修复",
+   "缺陷"
+  ],
+  "owner_value": "所有者"
+ },
+ "runtime_state": {
+  "dirs": [
+   "sessions"
+  ],
+  "suites": [
+   "collab-system/platform/test_*.py",
+   "collab-system/platform/test_*.cjs"
+  ],
+  "guard": "collab-system/platform/test_core.py",
+  "root_names": [
+   "ROOT",
+   "root",
+   "project_root",
+   "core.ROOT",
+   "REPO",
+   "repo"
+  ]
+ },
+ "scratch": {
+  "dir": "scratch",
+  "evidence_fields": [
+   "evidence"
+  ]
+ },
+ "task_docs": {
+  "glob": "docs/tasks/*.md",
+  "destination_markers": [
+   "并入",
+   "归入",
+   "记入",
+   "挂到",
+   "挂入",
+   "承接"
+  ],
+  "external_items": [
+   {
+    "id": "ITEM-0328",
+    "project": "协作系统",
+    "document": "docs/tasks/2026-10-09-工作项池事务修复.md"
+   }
+  ]
+ },
+ "records": {
+  "manifest": "artifacts/mechanics/deliverables.json",
+  "hash_exclude": [
+   "artifacts/mechanics/gates.json",
+   "docs/GATES.md"
+  ]
+ },
+ "entry_docs": [
+  {
+   "path": "AGENTS.md",
+   "max_lines": 120,
+   "required_anchors": [
+    "卡牌范围与已有文件保护",
+    "协作流程"
+   ]
+  }
+ ],
+ "closure_rule": "RULE-KARDS-0002"
+}

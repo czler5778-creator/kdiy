@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "us-uk-board-ramp",
+  "name": "美英铺场小跳",
+  "win_condition": "通过第 2 西非旅检索战争机器，进行跳费，配合小单位铺场以及第 15 工兵营进行贴膜与跳费，快速到达后期的同时不缺少场面，方便使用伞降突袭，USS 约克城号等高费铺场，结合神圣男孩步兵团来进行贴膜，最后胜利",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "tutor": 3.0,
+      "ramp": 3.0,
+      "swarm": 3.0,
+      "buff": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "tutor",
+    "ramp",
+    "swarm",
+    "buff",
+    "finisher"
+  ],
+  "resource_plan": "检索跳费并保持场面，高费铺场续攻",
+  "avoid": "只跳费但丢场面的候选不能自动获得高适配分",
+  "synergies": [
+    {
+      "enabler": "2nd_west_africa",
+      "beneficiaries": [
+        "the_war_machine"
+      ],
+      "role": "lowest_order_tutor_ramp",
+      "weight": 4,
+      "reason": "检索最低费指令配合战争机器；需检查其他指令费用及手牌/牌库状态"
+    },
+    {
+      "enabler": "15th_engineers",
+      "beneficiaries": [
+        "parachute_assault",
+        "seaborne_invasion",
+        "uss_yorktown"
+      ],
+      "role": "board_and_ramp",
+      "weight": 3,
+      "reason": "前线数量决定增益/跳费，展开与跳费相互支持但有槽位和部署顺序限制"
+    }
+  ],
+  "reference_id": "d8218e822ed8260fe13aa6437dd42c7ca53fb314cb5a5e4414fb4524a45f596e",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}

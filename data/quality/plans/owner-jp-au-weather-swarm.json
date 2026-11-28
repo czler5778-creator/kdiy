@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "jp-au-weather-swarm",
+  "name": "日澳",
+  "win_condition": "通过大量日本小单位进行快攻铺场，使用丁格犬侦察车进行过牌和占线，配合第 2/2 先锋营与天气进行贴膜，最后靠 帝国研发出7075铝进行斩杀",
+  "base": "tempo",
+  "weights": {
+    "roles": {
+      "swarm": 3.0,
+      "frontline_draw": 3.0,
+      "weather": 3.0,
+      "buff": 3.0,
+      "research": 3.0,
+      "finisher": 3.0
+    }
+  },
+  "role_rules": [],
+  "mechanism_needs": [
+    "swarm",
+    "frontline_draw",
+    "weather",
+    "buff",
+    "research",
+    "finisher"
+  ],
+  "resource_plan": "占线过牌、天气增益、研发终结",
+  "avoid": "研发斩杀需要生成牌及天气配合，不是单纯堆低费",
+  "synergies": [
+    {
+      "enabler": "22nd_pioneers",
+      "beneficiaries": [
+        "task_force_44",
+        "raaf_walrus",
+        "kawanishi_h8k",
+        "yokosuka_e14y"
+      ],
+      "role": "forecast_buff",
+      "weight": 4,
+      "reason": "预报来源配合先锋营全体增益；牌库中天气组件不代表已在场触发"
+    },
+    {
+      "enabler": "dingo",
+      "beneficiaries": [
+        "type_93",
+        "22nd_pioneers"
+      ],
+      "role": "hq_attack_draw",
+      "weight": 2,
+      "reason": "总部攻击补牌与单位增益；要能实际攻击总部，不能按每次普通攻击算抽牌"
+    }
+  ],
+  "reference_id": "7debece704bb2648322edec1969d19c3655a5d44cddb55e375620502f88d597b",
+  "source": {
+    "path": "data/quality/owner-reference-decks-2026-10-02.json",
+    "sha256": "adcf05b2ac23b15971b0f71b18f3e5b06173bbf564a4b8c964e79e0a5216c022"
+  },
+  "scope": "Owner strategy calibration, not verified strength; evaluated under local v218 snapshot"
+}
