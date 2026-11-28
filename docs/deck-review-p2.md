@@ -61,7 +61,7 @@ counter 反制
 
 ```text
 P0/P1a/P1b/P2 tests: 9/9
-全量：35/35
+全量：37/37
 SELFTEST OK (54 checks)
 UI probe: 18/18
 ```
