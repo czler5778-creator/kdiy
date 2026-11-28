@@ -60,8 +60,8 @@ counter 反制
 ## 验证
 
 ```text
-P0/P1a/P1b/P2 tests: 8/8
-全量：33/33
+P0/P1a/P1b/P2 tests: 9/9
+全量：34/34
 SELFTEST OK (54 checks)
 UI probe: 18/18
 ```
