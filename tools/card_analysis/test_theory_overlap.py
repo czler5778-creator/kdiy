@@ -1,6 +1,7 @@
 import unittest
 
-from .ability_model import effect_points
+from .ability_model import effect_points, text_points
+from .meta_effects import meta_from_template
 
 
 class TheoryOverlapTests(unittest.TestCase):
@@ -43,6 +44,24 @@ class TheoryOverlapTests(unittest.TestCase):
                                          "对 1 个友方单位造成 1 点伤害。随机对 1 个敌方单位造成 4 点伤害。")
         self.assertEqual(points, 3.0)
         self.assertTrue(any(item["template"] == "self_damage_text" for item in detail))
+
+    def test_selecting_existing_hand_card_is_not_a_draw(self):
+        points, detail, unknown = effect_points([{"name": "select_from_hand"}],
+                                                [], 0, 0, "选择 1 张手牌。")
+        self.assertEqual((points, unknown), (0.5, []))
+        self.assertEqual(detail[0]["class"], "selection")
+        self.assertEqual(meta_from_template({"name": "select_from_hand"},
+                                            {"effect": "选择 1 张手牌。"})["verb"],
+                         "select_from_hand")
+
+    def test_text_fallback_does_not_repeat_priced_buff(self):
+        card = {"effect": "若可能，将目标单位升为老兵，使其获得 +2+4。"}
+        self.assertEqual(text_points(card, [{"class": "buff", "points": 6.0}])[0], 0.0)
+
+    def test_text_fallback_still_handles_default_buff_quantity(self):
+        card = {"effect": "前线每有 1 个敌方单位，获得一次 +2+2。"}
+        self.assertEqual(text_points(card, [{"class": "buff", "points": 0.7,
+                                              "default": True}])[0], 4.0)
 
 
 if __name__ == "__main__":

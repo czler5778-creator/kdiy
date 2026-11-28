@@ -312,6 +312,16 @@ def build(out_root: Path, name: str, do_zip: bool, skip_check: bool) -> Path:
             raise SystemExit("包内理论测评检查失败：%s %s" % (
                 check["theory_review"], theory.stderr.decode("utf-8", "replace")[:300]))
         print("  SELF-CHECK %s" % check["theory_review"])
+        theory_consistency = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.theory_consistency"],
+            cwd=str(package), capture_output=True, timeout=120,
+        )
+        check["theory_consistency"] = theory_consistency.stdout.decode("utf-8", "replace").strip()
+        if theory_consistency.returncode != 0:
+            raise SystemExit("包内理论账数检查失败：%s %s" % (
+                check["theory_consistency"],
+                theory_consistency.stderr.decode("utf-8", "replace")[:300]))
+        print("  SELF-CHECK %s" % check["theory_consistency"])
         proc = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.deck_service",
              "--code", DEFAULT_SAMPLE],

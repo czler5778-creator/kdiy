@@ -26,6 +26,7 @@ VERBS = {
     "weather_cost_discount": lambda n: 0.0,  # 依赖天气使用机会
     "conditional_cost_discount": lambda n: 0.0,  # 依赖当回合天气条件
     "mitigate": lambda n: 0.0,  # 持续减伤有识别，价值未校准
+    "select_from_hand": lambda n: 0.5 * n,  # 选择已有手牌的低置信灵活性先验，不是抽牌
     "set_defense": lambda n: 0.0,  # 设为固定值，收益取决于旧防御力
     "unknown": lambda n: 0.0,
 }
@@ -52,6 +53,9 @@ def meta_from_template(template, card):
     name = str(template.get("name") or "")
     value = template.get("value")
     text = str(card.get("effect") or "")
+    if name == "select_from_hand":
+        return {"verb": "select_from_hand", "quantity": 1.0,
+                "target": "own_hand", "uncalibrated": True}
     if name == "defense_set":
         return {"verb": "set_defense", "quantity": _number(value), "uncalibrated": True}
     if name.startswith("draw"):

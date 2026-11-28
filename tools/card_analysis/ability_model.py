@@ -250,6 +250,12 @@ def effect_points(template_details, keywords, attack, defense, text=""):
         overlaps["damage_multiplier_vs"] = "double_damage_vs_type"
     for item in template_details or []:
         name = str(item.get("name") or "")
+        if name == "select_from_hand":
+            total += 0.5
+            detail.append({"template": name, "class": "selection", "points": 0.5,
+                           "confidence": "low", "assumption": "selection_followup_unpriced",
+                           "note": "选择已有手牌不等于抽牌；仅给 0.5 点未校准灵活性先验，后续效果另计"})
+            continue
         if name in overlaps:
             detail.append({"template": name, "class": "overlap", "points": 0.0,
                            "confidence": "low", "overlap_of": overlaps[name],
@@ -347,20 +353,27 @@ def band_for(residual, ratio, sample):
     return "同组正常"
 
 
-def text_points(card):
+def text_points(card, priced_details=()):
     """模板没给数值时，从卡文抽可量化的占模；只做低置信补足。"""
     text = str(card.get("effect") or "")
     attack = card.get("attack") or 0
     defense = card.get("defense") or 0
     points = 0.0
     notes = []
+    has_priced_buff = any(item.get("class") in ("buff", "buff_aoe")
+                          and (item.get("points") or 0) > 0 and not item.get("default")
+                          for item in priced_details)
     for match in re.finditer(r"获得\s*(\d+)\s*个指挥点槽", text):
         points += 3.0 * float(match.group(1))
         notes.append("获得指挥点槽 " + match.group(1))
     for match in re.finditer(r"\+(\d+)\s*[+＋]\s*(\d+)", text):
+        if has_priced_buff:
+            continue
         points += float(match.group(1)) + float(match.group(2))
         notes.append("+" + match.group(1) + "+" + match.group(2))
     for match in re.finditer(r"具有\s*\+(\d+)\s*攻击力", text):
+        if has_priced_buff:
+            continue
         points += float(match.group(1))
         notes.append("+" + match.group(1) + " 攻击")
     if "攻击力和防御力翻倍" in text or "攻击力与防御力翻倍" in text:
@@ -497,7 +510,7 @@ def build(db_path=None):
                                                  card.get("attack"), card.get("defense"),
                                                  card.get("effect"))
             if unknown or any(item.get("default") for item in edetail):
-                bonus, notes = text_points(card)
+                bonus, notes = text_points(card, edetail)
                 if bonus:
                     ep = round(ep + bonus, 2)
                     edetail.append({"template": "text_heuristic", "class": "text",
