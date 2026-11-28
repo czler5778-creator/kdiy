@@ -41,6 +41,11 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
         self.assertNotIn("deal_damage_target", card["unknown_templates"])
         self.assertEqual(evaluate(card)["status"], "decomposed")
 
+    def test_simple_aliases_are_resolved(self):
+        partial_ids = {card["id"] for card in self.result["partial"]}
+        for card_id in ("182_landwehr_vet", "37mm_m1_aa_gun", "593rd_jasco"):
+            self.assertNotIn(card_id, partial_ids)
+
     def test_fight_enemy_unit_is_priced_as_assumption(self):
         partial_ids = {card["id"] for card in self.result["partial"]}
         self.assertNotIn("113_schtzen", partial_ids)

@@ -30,11 +30,11 @@
    "阶段卡": 10
   },
   "confidence": {
-   "medium": 406,
-   "low": 1146,
+   "medium": 408,
+   "low": 1144,
    "high": 94
   },
-  "unknown_cards": 148,
+  "unknown_cards": 145,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -8035,16 +8035,17 @@
    "printed_cost": 4,
    "stat_points": 10.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 10.6,
+   "effect_points": 1.5,
+   "total_points": 12.1,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "action_cp_refund",
-     "class": "unknown",
-     "points": 0.0,
-     "confidence": "low",
-     "note": "未量化模板",
+     "class": "resource",
+     "value": 1.0,
+     "points": 1.5,
+     "confidence": "medium",
+     "note": "每点 CP/费用资源",
      "default": true
     }
    ],
@@ -8068,23 +8069,21 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 9.23
+    "deck_value": 10.73
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "action_cp_refund"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "action_cp_refund"
    ],
    "budget": 11.3,
-   "residual": -0.7,
-   "ratio": 0.938,
+   "residual": 0.8,
+   "ratio": 1.071,
    "band": "同组正常",
-   "confidence": "low",
+   "confidence": "medium",
    "sample_size": 80
   },
   {
@@ -17801,8 +17800,8 @@
    "printed_cost": 3,
    "stat_points": 3.6,
    "keyword_points": 1.3,
-   "effect_points": 0.0,
-   "total_points": 4.9,
+   "effect_points": 1.5,
+   "total_points": 6.4,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -17818,10 +17817,11 @@
    "effects_detail": [
     {
      "template": "reset_attack_power",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -17845,21 +17845,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 4.55
+    "deck_value": 6.05
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "reset_attack_power"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "reset_attack_power"
    ],
    "budget": 5.6,
-   "residual": -0.7,
-   "ratio": 0.875,
+   "residual": 0.8,
+   "ratio": 1.143,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 19
@@ -24222,8 +24220,8 @@
    "printed_cost": 1,
    "stat_points": 2.4,
    "keyword_points": 1.2,
-   "effect_points": 2.0,
-   "total_points": 5.6,
+   "effect_points": 0.8,
+   "total_points": 4.4,
    "keywords_detail": [
     {
      "keyword": "smokescreen",
@@ -24239,18 +24237,12 @@
    "effects_detail": [
     {
      "template": "hq_damage_reduction",
-     "class": "unknown",
-     "points": 0.0,
-     "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "受到伤害 -1"
+     "class": "protection",
+     "value": 1.0,
+     "points": 0.8,
+     "confidence": "medium",
+     "note": "每点治疗/总部防御",
+     "default": false
     }
    ],
    "choice_value": 0.0,
@@ -24274,13 +24266,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 4.35
+    "deck_value": 3.15
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hq_damage_reduction"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -24289,10 +24279,10 @@
     "hq_damage_reduction"
    ],
    "budget": 5.3,
-   "residual": 0.3,
-   "ratio": 1.057,
+   "residual": -0.9,
+   "ratio": 0.83,
    "band": "同组正常",
-   "confidence": "low",
+   "confidence": "medium",
    "sample_size": 73
   },
   {
