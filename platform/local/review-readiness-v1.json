@@ -7,12 +7,12 @@
   },
   "inputs_sha256": {
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-    "platform/local/card-occupancy-v0.json": "78acaee4146b6c72d54872973b816c7fd4cf6e162e57cd0bbf2c5d37c74adc3b",
+    "platform/local/card-occupancy-v0.json": "6b9fc3643d1dea67de8fd63ceed1399e18b288764ac4c9dbd7394f165bdd6fe2",
     "platform/local/card-dossiers.json": "07c60e57c27f653a7eb516273e51c4df1a571df812a48fb2012f5a40c382d4a2",
     "tools/card_analysis/meta-review-v2.json": "620f9a65dcc409cf8126a8733386a7b5bb84f4ef8963402b40efa77dc4d2bd20",
-    "tools/card_analysis/meta_effects.py": "4011019643a6c7e370a53ddf067944d4bd4f89ebb4c26fee280c5ed8bf90f009",
+    "tools/card_analysis/meta_effects.py": "ef77ba8e4b212df229dfb73eb7cd4ca7bb644b16d4d16bde0dd9f14cf59958f8",
     "tools/card_analysis/review_readiness.py": "6156691d70b60484c484b408c7f6ca14c9e23ec3350ba21fea5d4d558535f9d1",
-    "tools/card_analysis/ability_model.py": "3841901e595179d93d27e6d55775e3384c0b287117b29359892223b9ecca2b11",
+    "tools/card_analysis/ability_model.py": "979f8e07e50d6b9b06b16be09add3b0e0bb058ee62f213bc9ca9e8b693ebf011",
     "tools/sim/effect_lang.py": "982f9309a1290b690afd4487af2b26e3c2151ff4fb5ccda76405cf5c3be398de"
   },
   "cards": {
@@ -15561,14 +15561,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",
@@ -21261,14 +21261,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",
@@ -22074,14 +22074,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",

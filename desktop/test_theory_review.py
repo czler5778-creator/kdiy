@@ -30,7 +30,8 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["cards_total"], 1646)
         self.assertEqual(sum(result["status_counts"].values()), 1646)
         self.assertEqual(result["uncalibrated"], 1646)
-        self.assertEqual(len(result["partial_cards"]), 148)
+        self.assertEqual(len(result["partial_cards"]),
+                         sum(bool(card["unknown_templates"]) for card in cards))
 
 
 if __name__ == "__main__":

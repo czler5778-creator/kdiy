@@ -239,8 +239,27 @@ def effect_points(template_details, keywords, attack, defense, text=""):
     total = 0.0
     detail = []
     unknown = []
+    names = {str(item.get("name") or "") for item in template_details or []}
+    # L1 can emit a broad matcher and a more specific matcher for the same
+    # sentence. Keep the facts, but price the event only once.
+    overlaps = {}
+    if "damage_enemy_unit" in names:
+        overlaps.update({"damage_any_unit": "damage_enemy_unit",
+                         "damage_typed": "damage_enemy_unit"})
+    if "double_damage_vs_type" in names:
+        overlaps["damage_multiplier_vs"] = "double_damage_vs_type"
     for item in template_details or []:
         name = str(item.get("name") or "")
+        if name in overlaps:
+            detail.append({"template": name, "class": "overlap", "points": 0.0,
+                           "confidence": "low", "overlap_of": overlaps[name],
+                           "note": "同一句效果已由更具体模板计价"})
+            continue
+        if name == "defense_set":
+            unknown.append(name)
+            detail.append({"template": name, "class": "state_dependent", "points": 0.0,
+                           "confidence": "low", "note": "设为固定防御值；价值依原防御而变，不能按增益计价"})
+            continue
         cls = classify_template(name)
         spec = EFFECT_CLASSES[cls]
         explicit = isinstance(item.get("value"), (int, float)) and not isinstance(item.get("value"), bool)
@@ -274,6 +293,22 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                        "points": round(points, 2), "confidence": spec["conf"],
                        "note": spec["note"],
                        "default": (not explicit and inferred is None)})
+    if "随机触发一项" in str(text or "") and len([row for row in detail if row.get("points", 0) > 0]) > 1:
+        options = [row for row in detail if row.get("points", 0) > 0]
+        for row in options:
+            row["points"] = round(row["points"] / len(options), 2)
+            row["confidence"] = "low"
+            row["assumption"] = "random_choice_equal_probability"
+            row["note"] += "；随机选项按等概率一项估值，触发次数未校准"
+        total = sum(row["points"] for row in detail)
+    friendly_damage = re.search(r"对\s*1\s*个友方单位造成\s*(\d+)\s*点伤害", str(text or ""))
+    if friendly_damage and not any(str(row.get("template") or "").startswith("self_damage") for row in detail):
+        loss = float(friendly_damage.group(1))
+        total -= loss
+        detail.append({"template": "self_damage_text", "class": "drawback",
+                       "points": -loss, "confidence": "low",
+                       "assumption": "friendly_damage_linear",
+                       "note": "卡文中直接伤害友方单位；按每点 -1 的先验扣除"})
     return round(total, 2), detail, unknown
 
 

@@ -94,6 +94,7 @@
     grant_keyword: "授予关键词", discard: "弃牌", choice: "抉择",
     weather: "天气变化", mitigate: "持续减伤", forecast: "预报",
     weather_cost_discount: "天气牌减费", conditional_cost_discount: "天气条件减费",
+    set_defense: "防御设为固定值",
   };
 
   function metaText(record) {

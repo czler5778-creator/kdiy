@@ -20,7 +20,8 @@ OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 def evaluate(record: dict) -> dict:
     unknown = list(record.get("unknown_templates") or [])
     assumed = sorted({str(item.get("template") or "") for item in
-                      record.get("effects_detail") or [] if item.get("default")})
+                      record.get("effects_detail") or []
+                      if item.get("default") or item.get("assumption")})
     inferred = sorted({str(item.get("template") or "") for item in
                        record.get("effects_detail") or []
                        if item.get("template") == "text_heuristic"})

@@ -26,6 +26,7 @@ VERBS = {
     "weather_cost_discount": lambda n: 0.0,  # 依赖天气使用机会
     "conditional_cost_discount": lambda n: 0.0,  # 依赖当回合天气条件
     "mitigate": lambda n: 0.0,  # 持续减伤有识别，价值未校准
+    "set_defense": lambda n: 0.0,  # 设为固定值，收益取决于旧防御力
     "unknown": lambda n: 0.0,
 }
 
@@ -51,6 +52,8 @@ def meta_from_template(template, card):
     name = str(template.get("name") or "")
     value = template.get("value")
     text = str(card.get("effect") or "")
+    if name == "defense_set":
+        return {"verb": "set_defense", "quantity": _number(value), "uncalibrated": True}
     if name.startswith("draw"):
         return {"verb": "draw", "quantity": _number(value)}
     if name.startswith("damage"):
@@ -146,7 +149,13 @@ def meta_from_template(template, card):
 
 def meta_effects(template_details, card):
     out = []
+    names = {str(item.get("name") or "") for item in template_details or []}
     for template in template_details or []:
+        name = str(template.get("name") or "")
+        if (name in ("damage_any_unit", "damage_typed") and "damage_enemy_unit" in names):
+            continue
+        if name == "damage_multiplier_vs" and "double_damage_vs_type" in names:
+            continue
         meta = meta_from_template(template, card)
         if not meta:
             continue
