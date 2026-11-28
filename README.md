@@ -183,4 +183,4 @@ python tools\portable\build_package.py --name kdiy-portable-YYYYMMDD
 
 ## License
 
-License 尚未指定；在所有者选择许可证前，默认保留所有权利。若希望他人自由复用，请补 `LICENSE`（如 MIT）。
+MIT。见 [LICENSE](LICENSE)。
