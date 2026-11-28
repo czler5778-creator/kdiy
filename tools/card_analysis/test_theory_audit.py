@@ -1,4 +1,7 @@
+import json
 import unittest
+
+from desktop.theory_review import OCCUPANCY, evaluate
 
 from .theory_audit import build_audit
 
@@ -30,6 +33,13 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
         self.assertEqual(sum(counts.values()), self.result["cards_total"])
         self.assertEqual(counts.get("partial"), self.result["partial_count"])
         self.assertEqual(counts.get("assumed"), self.result["assumed_count"])
+
+    def test_deal_damage_target_is_decomposed(self):
+        cards = {card["id"]: card for card in json.loads(
+            OCCUPANCY.read_text(encoding="utf-8"))["cards"]}
+        card = cards["a6m2_zero"]
+        self.assertNotIn("deal_damage_target", card["unknown_templates"])
+        self.assertEqual(evaluate(card)["status"], "decomposed")
 
     def test_fight_enemy_unit_is_priced_as_assumption(self):
         partial_ids = {card["id"] for card in self.result["partial"]}

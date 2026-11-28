@@ -21,20 +21,20 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 484,
-   "明显高于同组": 249,
+   "同组正常": 487,
+   "明显高于同组": 247,
    "明显低于同组": 127,
-   "略高": 164,
+   "略高": 163,
    "数据不足": 413,
    "略低": 199,
    "阶段卡": 10
   },
   "confidence": {
-   "medium": 405,
-   "low": 1147,
+   "medium": 406,
+   "low": 1146,
    "high": 94
   },
-  "unknown_cards": 149,
+  "unknown_cards": 148,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -95,10 +95,10 @@
    "15th_engineers",
    "dawn_operations",
    "fieseler_fi_156",
+   "ki44_tojo",
    "tsuruga_regiment",
    "3rd_maizuru_snlf",
-   "80th_pasubio",
-   "71st_zhytomyr"
+   "80th_pasubio"
   ]
  },
  "cards": [
@@ -33043,8 +33043,8 @@
    "printed_cost": 4,
    "stat_points": 7.2,
    "keyword_points": 1.2,
-   "effect_points": 0.0,
-   "total_points": 8.4,
+   "effect_points": 1.0,
+   "total_points": 9.4,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -33060,11 +33060,12 @@
    "effects_detail": [
     {
      "template": "deal_damage_target",
-     "class": "unknown",
-     "points": 0.0,
-     "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "class": "damage_single",
+     "value": 1.0,
+     "points": 1.0,
+     "confidence": "medium",
+     "note": "每点单体伤害",
+     "default": false
     }
    ],
    "choice_value": 0.0,
@@ -33088,13 +33089,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 8.28
+    "deck_value": 9.28
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deal_damage_target"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -33102,11 +33101,11 @@
    "templates": [
     "deal_damage_target"
    ],
-   "budget": 9.2,
-   "residual": -0.8,
-   "ratio": 0.913,
+   "budget": 9.4,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
-   "confidence": "low",
+   "confidence": "medium",
    "sample_size": 27
   },
   {
@@ -33190,9 +33189,9 @@
    "templates": [
     "cost_delta"
    ],
-   "budget": 9.2,
-   "residual": 1.2,
-   "ratio": 1.13,
+   "budget": 9.4,
+   "residual": 1.0,
+   "ratio": 1.106,
    "band": "略高",
    "confidence": "medium",
    "sample_size": 27
@@ -40341,9 +40340,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 9.2,
-   "residual": -2.0,
-   "ratio": 0.783,
+   "budget": 9.4,
+   "residual": -2.2,
+   "ratio": 0.766,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 27
@@ -40416,9 +40415,9 @@
    "templates": [
     "action_cost_delta"
    ],
-   "budget": 9.2,
-   "residual": -2.7,
-   "ratio": 0.707,
+   "budget": 9.4,
+   "residual": -2.9,
+   "ratio": 0.691,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 27
@@ -51797,9 +51796,9 @@
    "templates": [
     "damage_bonus_vs"
    ],
-   "budget": 9.2,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 9.4,
+   "residual": -0.2,
+   "ratio": 0.979,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 27
@@ -57518,10 +57517,10 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 9.2,
-   "residual": 2.0,
-   "ratio": 1.217,
-   "band": "明显高于同组",
+   "budget": 9.4,
+   "residual": 1.8,
+   "ratio": 1.191,
+   "band": "略高",
    "confidence": "medium",
    "sample_size": 27
   },
@@ -61374,10 +61373,10 @@
    "templates": [
     "turn_end_enemy_no_deploy_hq_damage"
    ],
-   "budget": 9.2,
-   "residual": 1.0,
-   "ratio": 1.109,
-   "band": "略高",
+   "budget": 9.4,
+   "residual": 0.8,
+   "ratio": 1.085,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 27
   },
@@ -61608,9 +61607,9 @@
    "templates": [
     "promote"
    ],
-   "budget": 9.2,
-   "residual": 1.3,
-   "ratio": 1.141,
+   "budget": 9.4,
+   "residual": 1.1,
+   "ratio": 1.117,
    "band": "略高",
    "confidence": "low",
    "sample_size": 27
@@ -61681,9 +61680,9 @@
    "templates": [
     "suppress_target"
    ],
-   "budget": 9.2,
-   "residual": 1.5,
-   "ratio": 1.163,
+   "budget": 9.4,
+   "residual": 1.3,
+   "ratio": 1.138,
    "band": "略高",
    "confidence": "low",
    "sample_size": 27
@@ -70966,9 +70965,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 9.2,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 9.4,
+   "residual": -0.2,
+   "ratio": 0.979,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 27
@@ -73569,9 +73568,9 @@
    "templates": [
     "damage_hq"
    ],
-   "budget": 9.2,
-   "residual": -1.6,
-   "ratio": 0.826,
+   "budget": 9.4,
+   "residual": -1.8,
+   "ratio": 0.809,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 27
@@ -73726,9 +73725,9 @@
    "templates": [
     "enemy_hand_discard_by_unit_filter"
    ],
-   "budget": 9.2,
-   "residual": -2.8,
-   "ratio": 0.696,
+   "budget": 9.4,
+   "residual": -3.0,
+   "ratio": 0.681,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 27
@@ -73793,9 +73792,9 @@
    "templates": [
     "promote"
    ],
-   "budget": 9.2,
-   "residual": -1.5,
-   "ratio": 0.837,
+   "budget": 9.4,
+   "residual": -1.7,
+   "ratio": 0.819,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 27
@@ -73845,9 +73844,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.2,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 9.4,
+   "residual": -0.2,
+   "ratio": 0.979,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 27
@@ -74482,9 +74481,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 9.2,
-   "residual": 3.0,
-   "ratio": 1.326,
+   "budget": 9.4,
+   "residual": 2.8,
+   "ratio": 1.298,
    "band": "明显高于同组",
    "confidence": "high",
    "sample_size": 27
@@ -76336,10 +76335,10 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 9.2,
-   "residual": 2.05,
-   "ratio": 1.223,
-   "band": "明显高于同组",
+   "budget": 9.4,
+   "residual": 1.85,
+   "ratio": 1.197,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 27
   },
@@ -76556,9 +76555,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.2,
-   "residual": -1.0,
-   "ratio": 0.891,
+   "budget": 9.4,
+   "residual": -1.2,
+   "ratio": 0.872,
    "band": "略低",
    "confidence": "high",
    "sample_size": 27
@@ -83849,9 +83848,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 9.2,
-   "residual": -2.0,
-   "ratio": 0.783,
+   "budget": 9.4,
+   "residual": -2.2,
+   "ratio": 0.766,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 27
@@ -83933,9 +83932,9 @@
    "templates": [
     "grant_keyword"
    ],
-   "budget": 9.2,
-   "residual": 2.2,
-   "ratio": 1.239,
+   "budget": 9.4,
+   "residual": 2.0,
+   "ratio": 1.213,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 27
@@ -84167,9 +84166,9 @@
    "templates": [
     "observer_attack_after_exile_double_copy"
    ],
-   "budget": 9.2,
-   "residual": -5.8,
-   "ratio": 0.37,
+   "budget": 9.4,
+   "residual": -6.0,
+   "ratio": 0.362,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 27
@@ -84397,10 +84396,10 @@
    "templates": [
     "in_hand_cost_delta"
    ],
-   "budget": 9.2,
-   "residual": 1.0,
-   "ratio": 1.109,
-   "band": "略高",
+   "budget": 9.4,
+   "residual": 0.8,
+   "ratio": 1.085,
+   "band": "同组正常",
    "confidence": "medium",
    "sample_size": 27
   },
@@ -85646,9 +85645,9 @@
    "templates": [
     "convert_self_to_named"
    ],
-   "budget": 9.2,
-   "residual": 0.7,
-   "ratio": 1.076,
+   "budget": 9.4,
+   "residual": 0.5,
+   "ratio": 1.053,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 27
@@ -90928,9 +90927,9 @@
    "templates": [
     "static_stat_aura"
    ],
-   "budget": 9.2,
-   "residual": 0.5,
-   "ratio": 1.054,
+   "budget": 9.4,
+   "residual": 0.3,
+   "ratio": 1.032,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 27
@@ -91083,9 +91082,9 @@
    "templates": [
     "unit_combat_damage_reduction"
    ],
-   "budget": 9.2,
-   "residual": -2.0,
-   "ratio": 0.783,
+   "budget": 9.4,
+   "residual": -2.2,
+   "ratio": 0.766,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 27
@@ -91320,9 +91319,9 @@
    "templates": [
     "action_cost_delta"
    ],
-   "budget": 9.2,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 9.4,
+   "residual": -0.2,
+   "ratio": 0.979,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 27
@@ -96370,9 +96369,9 @@
     "draw",
     "hq_defense"
    ],
-   "budget": 9.2,
-   "residual": -0.4,
-   "ratio": 0.957,
+   "budget": 9.4,
+   "residual": -0.6,
+   "ratio": 0.936,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 27
@@ -98948,9 +98947,9 @@
     "draw",
     "cost_delta"
    ],
-   "budget": 9.2,
-   "residual": 1.5,
-   "ratio": 1.163,
+   "budget": 9.4,
+   "residual": 1.3,
+   "ratio": 1.138,
    "band": "略高",
    "confidence": "low",
    "sample_size": 27
@@ -104341,9 +104340,9 @@
    "templates": [
     "remove_self_until_next_friendly_turn"
    ],
-   "budget": 9.2,
-   "residual": -1.2,
-   "ratio": 0.87,
+   "budget": 9.4,
+   "residual": -1.4,
+   "ratio": 0.851,
    "band": "略低",
    "confidence": "low",
    "sample_size": 27
@@ -110120,9 +110119,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 9.2,
-   "residual": 2.3,
-   "ratio": 1.25,
+   "budget": 9.4,
+   "residual": 2.1,
+   "ratio": 1.223,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 27
@@ -110212,9 +110211,9 @@
    "templates": [
     "deploy_branch_buff_air_else_fury"
    ],
-   "budget": 9.2,
-   "residual": 4.2,
-   "ratio": 1.457,
+   "budget": 9.4,
+   "residual": 4.0,
+   "ratio": 1.426,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 27
@@ -123700,10 +123699,10 @@
    "templates": [
     "draw"
    ],
-   "budget": 9.2,
-   "residual": 1.0,
-   "ratio": 1.109,
-   "band": "略高",
+   "budget": 9.4,
+   "residual": 0.8,
+   "ratio": 1.085,
+   "band": "同组正常",
    "confidence": "high",
    "sample_size": 27
   },
@@ -129227,9 +129226,9 @@
    "templates": [
     "group_aura_modifier"
    ],
-   "budget": 9.2,
-   "residual": 0.4,
-   "ratio": 1.043,
+   "budget": 9.4,
+   "residual": 0.2,
+   "ratio": 1.021,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 27

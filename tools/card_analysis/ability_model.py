@@ -109,6 +109,7 @@ TEMPLATE_RULES = [
     ("damage_any_unit", "damage_single"),
     ("damage_typed", "damage_single"),
     ("damage_multiplier", "damage_single"),
+    ("deal_damage_target", "damage_single"),
     ("fight_enemy_unit", "fight"),
     ("damage_hq", "damage_hq"),
     ("draw", "draw"),
