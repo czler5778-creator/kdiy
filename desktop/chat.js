@@ -75,7 +75,10 @@
       button.type = "button";
       button.className = "chat-choice";
       var count = (item.changes || []).length || 1;
-      button.textContent = "建议 " + (index + 1) + " · " + count + " 处 · Δ" + item.delta;
+      var review = item.deck_review || {};
+      var grade = review.grade_after || review.grade || {};
+      button.textContent = "建议 " + (index + 1) + " · " + count + " 处 · Δ" + item.delta
+        + (grade.letter ? " · 评级 " + grade.letter : "");
       button.addEventListener("click", function () {
         if (KDIY.DeckPages && KDIY.DeckPages.applySuggestionFromChat) {
           KDIY.DeckPages.applySuggestionFromChat(index);

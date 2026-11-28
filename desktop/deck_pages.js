@@ -370,13 +370,37 @@
     var keyCards = payload.key_cards || [];
     var types = payload.type_counts || {};
     var curve = (payload.curve && payload.curve.hist) || {};
-    function chips(obj, suffix) {
-      return Object.keys(obj).map(function (key) {
-        return '<span class="rv-chip">' + esc(key) + " " + obj[key] + (suffix || "") + "</span>";
+    var grade = payload.grade || {};
+    var gradeDims = grade.dimensions || {};
+    var confidence = payload.confidence || {};
+    var unknown = payload.unknown_cards || [];
+    var topChanges = payload.top_changes || [];
+    var openingProb = payload.opening_probability || {};
+    var archetype = payload.archetype || {};
+    var packageGraph = payload.package_graph || [];
+    var threatCoverage = payload.threat_coverage || {};
+    var dimLabels = {
+      legality: "合法性", structure: "结构", synergy: "协同",
+      consistency: "一致性", direction: "方向"
+    };
+    function dimsHtml() {
+      return Object.keys(dimLabels).map(function (key) {
+        var item = gradeDims[key];
+        if (!item) return "";
+        return '<div class="rv-dim"><span>' + esc(dimLabels[key]) + "</span>"
+          + '<b>' + esc(item.letter) + "</b>"
+          + '<div class="rv-dim-bar"><i style="width:' + Math.max(2, Number(item.score) || 0) + '%"></i></div></div>';
       }).join("");
     }
     host.innerHTML = '<section class="review-panel">'
       + '<div class="rv-head"><div class="rv-title">卡组评审</div>'
+      + '<div class="rv-grade-line">'
+      + (grade.letter ? '<b class="rv-grade-letter">' + esc(grade.letter) + "</b>" : "")
+      + '<span>结构评级</span>'
+      + '<span>置信' + esc(confidence.label || "?") + "</span>"
+      + (confidence.evidence_coverage !== undefined
+        ? '<span>证据覆盖 ' + Math.round((Number(confidence.evidence_coverage) || 0) * 100) + "%</span>" : "")
+      + "</div>"
       + '<div class="rv-meta">' + stats.total + " 张 · " + esc(label("nations", payload.deck.main))
       + (payload.deck.ally ? " + " + esc(label("nations", payload.deck.ally)) : "")
       + " · " + (stats.validation.valid ? "校验通过" : "校验失败") + "</div></div>"
@@ -394,7 +418,32 @@
       + '<p>曲线：' + (Object.keys(curve).length
         ? Object.keys(curve).map(function (key) {
           return '<span class="rv-chip">' + key + "费 " + curve[key] + "</span>";
-        }).join("") : "未知") + "</p></section>"
+        }).join("") : "未知") + "</p>"
+      + (unknown.length ? '<p class="rv-warn">未收录：' + unknown.slice(0, 5).map(function (card) {
+        return esc(card.name) + "×" + card.count;
+      }).join("、") + (unknown.length > 5 ? " 等" : "") + "</p>" : "")
+      + "</section>"
+      + (openingProb.by_turn ? '<section class="rv-block"><h3>起手概率</h3>'
+        + '<div class="rv-grid"><div>无≤2费起手 <b>' + esc(openingProb.p_no_early) + "%</b></div>"
+        + '<div>≥3张6费+ <b>' + esc(openingProb.p_high_clump) + "%</b></div>"
+        + '<div>手牌假设 <b>' + esc((openingProb.assumptions && openingProb.assumptions.hand) || 4) + " 张</b></div></div>"
+        + '<p>' + openingProb.by_turn.map(function (turn) {
+          return "T" + turn.turn + " " + turn.p_playable + "%";
+        }).join(" · ") + "</p>"
+        + '<p class="muted">无放回静态概率；未计换牌/对手互动，不是胜率。</p></section>' : "")
+      + (archetype.checks ? '<section class="rv-block"><h3>原型 / 目标区间</h3>'
+        + '<p><b>' + esc(archetype.label || archetype.key || "未知") + "</b> · "
+        + esc(archetype.source || "") + " · 前期 " + esc(archetype.early) + " 张（目标 ≥"
+        + esc(archetype.early_min) + "，" + esc(archetype.early_status) + "）</p>"
+        + '<table class="review-table"><thead><tr><th>轴</th><th>当前</th><th>目标</th><th>状态</th></tr></thead><tbody>'
+        + archetype.checks.map(function (item) {
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.count) + "</td><td>"
+            + esc(item.target[0] + "–" + item.target[1]) + "</td><td>" + esc(item.status) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">' + esc(archetype.note || "启发式目标区间，不是胜率。") + "</p></section>" : "")
+      + (grade.letter ? '<section class="rv-block"><h3>结构评级</h3>'
+        + '<div class="rv-dims">' + dimsHtml() + "</div>"
+        + '<p class="muted">五维结构评级，不是胜率；低置信/未收录会降低结论置信。</p></section>' : "")
       + '<section class="rv-block"><h3>结构判断</h3>'
       + '<p class="rv-text">' + esc(payload.verdict || "暂无判断") + "</p></section>"
       + '<section class="rv-block"><h3>优势</h3>'
@@ -403,11 +452,41 @@
       + '<section class="rv-block"><h3>短板</h3>'
       + (weaknesses.length ? "<ul>" + weaknesses.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>"
         : '<p class="muted">未识别明显结构短板。</p>') + "</section>"
+      + '<section class="rv-block"><h3>优先修改</h3>'
+      + (topChanges.length ? '<ol class="rv-changes">' + topChanges.map(function (item) {
+        return "<li><b>" + esc(item.action) + "</b><span>" + esc(item.reason) + "</span></li>";
+      }).join("") + "</ol>" : '<p class="muted">暂无建议。</p>') + "</section>"
       + '<section class="rv-block"><h3>轴 / 包</h3><table class="review-table"><thead><tr>'
-      + "<th>轴</th><th>数量</th><th>状态</th></tr></thead><tbody>"
+      + "<th>轴</th><th>主角色</th><th>唯一</th><th>状态</th></tr></thead><tbody>"
       + packages.map(function (item) {
-        return "<tr><td>" + esc(item.label) + "</td><td>" + item.count + "</td><td>" + esc(item.status) + "</td></tr>";
+        return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.count)
+          + (item.raw_count !== undefined ? ' <span class="muted">/ ' + esc(item.raw_count) + " 全角色</span>" : "")
+          + "</td><td>" + esc(item.unique === undefined ? "-" : item.unique) + "</td><td>"
+          + esc(item.status) + "</td></tr>";
       }).join("") + "</tbody></table></section>"
+      + (packageGraph.length ? '<section class="rv-block"><h3>包协同</h3>'
+        + '<table class="review-table"><thead><tr><th>包</th><th>状态</th><th>开牌 → 收益</th></tr></thead><tbody>'
+        + packageGraph.map(function (item) {
+          var enablers = (item.enablers || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          var payoffs = (item.payoffs || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.status) + "</td><td>"
+            + enablers + " → " + payoffs + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">包协同是启发式：开牌/收益都要有，才叫完整；不是胜率。</p></section>' : "")
+      + (threatCoverage.matrix ? '<section class="rv-block"><h3>威胁覆盖</h3>'
+        + '<table class="review-table"><thead><tr><th>威胁</th><th>状态</th><th>候选答案</th></tr></thead><tbody>'
+        + threatCoverage.matrix.map(function (item) {
+          var names = (item.answers || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.status) + "</td><td>"
+            + names + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">' + esc(threatCoverage.note || "启发式，不是规则保证。") + "</p></section>" : "")
       + '<section class="rv-block"><h3>使用方向</h3>'
       + '<p><b>' + esc((payload.direction && payload.direction.pace) || "未知") + "</b></p>"
       + '<p>' + esc((payload.direction && payload.direction.plan) || "") + "</p></section>"

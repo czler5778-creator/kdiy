@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 
 from . import deck_axes
 from . import meta_effects as meta_lib
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
 from . import weather_eval
 from pathlib import Path
 
@@ -84,6 +85,7 @@ EFFECT_CLASSES = {
     "damage_hq":     {"value": 0.7, "mult": 1.0, "conf": "medium", "note": "每点总部伤害"},
     "damage_aoe":    {"value": 1.0, "mult": 2.0, "conf": "low", "note": "每点 AoE × 2 目标"},
     "removal":       {"value": 3.0, "mult": 0.6, "conf": "low", "note": "消灭/移除，按平均单位价值 × 命中率"},
+    "fight":         {"value": 1.0, "mult": 0.8, "conf": "low", "note": "与敌方单位战斗，暂按己方攻击力×0.8；不建模战损"},
     "buff":          {"value": 1.0, "mult": 1.0, "conf": "medium", "note": "每点攻防增益"},
     "buff_aoe":      {"value": 1.0, "mult": 2.0, "conf": "low", "note": "群体增益 × 2 目标"},
     "keyword_grant": {"value": 2.0, "mult": 1.0, "conf": "low", "note": "授予关键词，按关键词占模"},
@@ -107,6 +109,8 @@ TEMPLATE_RULES = [
     ("damage_any_unit", "damage_single"),
     ("damage_typed", "damage_single"),
     ("damage_multiplier", "damage_single"),
+    ("deal_damage_target", "damage_single"),
+    ("fight_enemy_unit", "fight"),
     ("damage_hq", "damage_hq"),
     ("draw", "draw"),
     ("select_from_hand", "draw"),
@@ -117,6 +121,7 @@ TEMPLATE_RULES = [
     ("destroy_target", "removal"),
     ("random_destroy", "removal"),
     ("bounce_to_hand", "disruption"),
+    ("reset_attack_power", "disruption"),
     ("suppress_target", "disruption"),
     ("enemy_discard", "disruption"),
     ("self_buff", "buff"),
@@ -126,16 +131,20 @@ TEMPLATE_RULES = [
     ("grant_keyword", "keyword_grant"),
     ("grant_cp_slot", "resource"),
     ("grant_cp", "resource"),
+    ("action_cp_refund", "resource"),
     ("lose_cp_slot", "resource"),
     ("lose_cp", "resource"),
     ("cost_delta", "resource"),
     ("action_cost_delta", "resource"),
     ("promote", "promote"),
     ("heal_or_repair", "protection"),
+    ("hq_damage_reduction", "protection"),
+    ("defense_distribute_random", "protection"),
     ("hq_defense", "protection"),
     ("repair", "protection"),
     ("choice", "flex"),
     ("static_rule", "static"),
+    ("set_weather_sunny", "static"),
 ]
 NEGATIVE_PREFIXES = ("lose_cp", "damage_own_hq", "self_damage", "discard", "cost_increase", "fatigue", "destroy_self")
 
@@ -239,8 +248,81 @@ def effect_points(template_details, keywords, attack, defense, text=""):
     total = 0.0
     detail = []
     unknown = []
+    names = {str(item.get("name") or "") for item in template_details or []}
+    # L1 can emit a broad matcher and a more specific matcher for the same
+    # sentence. Keep the facts, but price the event only once.
+    overlaps = {}
+    if "damage_enemy_unit" in names:
+        overlaps.update({"damage_any_unit": "damage_enemy_unit",
+                         "damage_typed": "damage_enemy_unit"})
+    if "double_damage_vs_type" in names:
+        overlaps["damage_multiplier_vs"] = "double_damage_vs_type"
     for item in template_details or []:
         name = str(item.get("name") or "")
+        if name == "temporary_buff":
+            overlap = temporary_buff_overlap(item, template_details, str(text or ""))
+            if overlap:
+                detail.append({"template": name, "class": "overlap", "points": 0.0,
+                               "confidence": "low", "overlap_of": overlap,
+                               "note": "同一句临时增益已由另一模板计价"})
+                continue
+        if name == "select_from_hand":
+            total += 0.5
+            detail.append({"template": name, "class": "selection", "points": 0.5,
+                           "confidence": "low", "assumption": "selection_followup_unpriced",
+                           "note": "选择已有手牌不等于抽牌；仅给 0.5 点未校准灵活性先验，后续效果另计"})
+            continue
+        if name in overlaps:
+            detail.append({"template": name, "class": "overlap", "points": 0.0,
+                           "confidence": "low", "overlap_of": overlaps[name],
+                           "note": "同一句效果已由更具体模板计价"})
+            continue
+        if name == "deal_damage_target":
+            pass
+        if name in ("order_damage_overflow_hq", "frontline_damage_then_draw",
+                    "order_damage_overflow_resistance"):
+            if name == "order_damage_overflow_hq":
+                points, assumption = 4.0, "overflow_to_hq_unpriced"
+                note = "按 4 点单体伤害；溢出到总部的部分未定价"
+            elif name == "frontline_damage_then_draw":
+                points, assumption = 2.0, "conditional_draw_unpriced"
+                note = "按 2 点前排伤害；击杀后抽牌未定价"
+            else:
+                points, assumption = 5.0, "overflow_resistance_unpriced"
+                note = "按 5 点单体伤害；溢出加入抵抗未定价"
+            total += points
+            detail.append({"template": name, "class": "damage_single",
+                           "points": points, "confidence": "low",
+                           "assumption": assumption, "note": note})
+            continue
+        if name == "timed_no_orders":
+            total += 2.0
+            detail.append({"template": name, "class": "disruption",
+                           "points": 2.0, "confidence": "low",
+                           "assumption": "order_lock_one_turn",
+                           "note": "敌方下回合无法使用指令；按 2 点先验"})
+            continue
+        if name == "timed_enemy_cp_loss_next_turn":
+            total += 3.0
+            detail.append({"template": name, "class": "resource",
+                           "points": 3.0, "confidence": "low",
+                           "assumption": "enemy_cp_loss_two_next_turn",
+                           "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
+            continue
+        if name == "defense_set":
+            unknown.append(name)
+            detail.append({"template": name, "class": "state_dependent", "points": 0.0,
+                           "confidence": "low", "note": "设为固定防御值；价值依原防御而变，不能按增益计价"})
+            continue
+        if name == "fight_enemy_unit":
+            fight_value = max(1.0, float(attack or 1))
+            points = round(fight_value * 0.8, 2)
+            total += points
+            detail.append({"template": name, "class": "fight", "value": fight_value,
+                           "points": points, "confidence": "low",
+                           "assumption": "fight_uses_attack_no_combat_loss",
+                           "note": "按己方攻击力×0.8 的先验；未建模己方战损/目标防御"})
+            continue
         cls = classify_template(name)
         spec = EFFECT_CLASSES[cls]
         explicit = isinstance(item.get("value"), (int, float)) and not isinstance(item.get("value"), bool)
@@ -263,17 +345,41 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             detail.append({"template": name, "class": "unknown", "points": 0.0,
                            "confidence": "low", "note": "未量化模板", "default": True})
             continue
+        cost_scope = None
+        if name in COST_DELTA_TEMPLATES:
+            direction = cost_benefit(value, str(text or ""))
+            if direction is not None:
+                benefit, cost_scope = direction
+                points = benefit * spec["value"] * spec["mult"]
         if name.startswith(NEGATIVE_PREFIXES):
             points = -abs(points)
-        if cls == "resource" and "cost" in name and value < 0:
+        if cls == "resource" and "cost" in name and value < 0 and cost_scope is None:
             points = abs(points)
         if name.startswith("damage_bonus_vs") and value < 0:
             points = abs(value) * 2.0
         total += points
         detail.append({"template": name, "class": cls, "value": value,
                        "points": round(points, 2), "confidence": spec["conf"],
-                       "note": spec["note"],
-                       "default": (not explicit and inferred is None)})
+                       "note": ("敌方涨费是收益；友方或自身涨费是代价，幅度未校准"
+                                if cost_scope and value > 0 else spec["note"]),
+                       "default": (not explicit and inferred is None),
+                       **({"assumption": "cost_scope_frequency_unpriced"} if cost_scope else {})})
+    if "随机触发一项" in str(text or "") and len([row for row in detail if row.get("points", 0) > 0]) > 1:
+        options = [row for row in detail if row.get("points", 0) > 0]
+        for row in options:
+            row["points"] = round(row["points"] / len(options), 2)
+            row["confidence"] = "low"
+            row["assumption"] = "random_choice_equal_probability"
+            row["note"] += "；随机选项按等概率一项估值，触发次数未校准"
+        total = sum(row["points"] for row in detail)
+    friendly_damage = re.search(r"对\s*1\s*个友方单位造成\s*(\d+)\s*点伤害", str(text or ""))
+    if friendly_damage and not any(str(row.get("template") or "").startswith("self_damage") for row in detail):
+        loss = float(friendly_damage.group(1))
+        total -= loss
+        detail.append({"template": "self_damage_text", "class": "drawback",
+                       "points": -loss, "confidence": "low",
+                       "assumption": "friendly_damage_linear",
+                       "note": "卡文中直接伤害友方单位；按每点 -1 的先验扣除"})
     return round(total, 2), detail, unknown
 
 
@@ -312,20 +418,27 @@ def band_for(residual, ratio, sample):
     return "同组正常"
 
 
-def text_points(card):
+def text_points(card, priced_details=()):
     """模板没给数值时，从卡文抽可量化的占模；只做低置信补足。"""
     text = str(card.get("effect") or "")
     attack = card.get("attack") or 0
     defense = card.get("defense") or 0
     points = 0.0
     notes = []
+    has_priced_buff = any(item.get("class") in ("buff", "buff_aoe")
+                          and (item.get("points") or 0) > 0 and not item.get("default")
+                          for item in priced_details)
     for match in re.finditer(r"获得\s*(\d+)\s*个指挥点槽", text):
         points += 3.0 * float(match.group(1))
         notes.append("获得指挥点槽 " + match.group(1))
     for match in re.finditer(r"\+(\d+)\s*[+＋]\s*(\d+)", text):
+        if has_priced_buff:
+            continue
         points += float(match.group(1)) + float(match.group(2))
         notes.append("+" + match.group(1) + "+" + match.group(2))
     for match in re.finditer(r"具有\s*\+(\d+)\s*攻击力", text):
+        if has_priced_buff:
+            continue
         points += float(match.group(1))
         notes.append("+" + match.group(1) + " 攻击")
     if "攻击力和防御力翻倍" in text or "攻击力与防御力翻倍" in text:
@@ -462,7 +575,7 @@ def build(db_path=None):
                                                  card.get("attack"), card.get("defense"),
                                                  card.get("effect"))
             if unknown or any(item.get("default") for item in edetail):
-                bonus, notes = text_points(card)
+                bonus, notes = text_points(card, edetail)
                 if bonus:
                     ep = round(ep + bonus, 2)
                     edetail.append({"template": "text_heuristic", "class": "text",

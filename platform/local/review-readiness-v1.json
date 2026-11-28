@@ -2,17 +2,17 @@
   "schema": "kdiy.review-readiness/1",
   "cards_total": 1646,
   "counts": {
-    "needs_review": 1626,
-    "verified": 20
+    "needs_review": 1625,
+    "verified": 21
   },
   "inputs_sha256": {
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-    "platform/local/card-occupancy-v0.json": "78acaee4146b6c72d54872973b816c7fd4cf6e162e57cd0bbf2c5d37c74adc3b",
+    "platform/local/card-occupancy-v0.json": "788d1ea194629cc04573253800c82ef5035855a5406c0b8e79b16d9162dfe567",
     "platform/local/card-dossiers.json": "07c60e57c27f653a7eb516273e51c4df1a571df812a48fb2012f5a40c382d4a2",
     "tools/card_analysis/meta-review-v2.json": "620f9a65dcc409cf8126a8733386a7b5bb84f4ef8963402b40efa77dc4d2bd20",
-    "tools/card_analysis/meta_effects.py": "4011019643a6c7e370a53ddf067944d4bd4f89ebb4c26fee280c5ed8bf90f009",
+    "tools/card_analysis/meta_effects.py": "48ef29f50ca776c9f08533059915d83cc9d4ed7076c91159ae0f0403e89abde6",
     "tools/card_analysis/review_readiness.py": "6156691d70b60484c484b408c7f6ca14c9e23ec3350ba21fea5d4d558535f9d1",
-    "tools/card_analysis/ability_model.py": "3841901e595179d93d27e6d55775e3384c0b287117b29359892223b9ecca2b11",
+    "tools/card_analysis/ability_model.py": "55b9d5aea4b1bd3b261df88fd17d18afcf7f2a86447761818d2c127b63149b04",
     "tools/sim/effect_lang.py": "982f9309a1290b690afd4487af2b26e3c2151ff4fb5ccda76405cf5c3be398de"
   },
   "cards": {
@@ -435,7 +435,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -516,7 +515,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -1659,7 +1657,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -1864,7 +1861,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -3785,7 +3781,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         },
@@ -4115,7 +4110,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -5105,7 +5099,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -5610,7 +5603,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -7684,7 +7676,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -8750,7 +8741,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -8994,7 +8984,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -9471,7 +9460,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -10076,7 +10064,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -11223,7 +11210,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -12375,7 +12361,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -13148,7 +13133,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -13228,11 +13212,9 @@
       "source_model": "v0-prior"
     },
     "elusive_force": {
-      "mechanism_status": "needs_review",
+      "mechanism_status": "verified",
       "valuation_status": "screening_only",
-      "reasons": [
-        "主占模有未量化模板"
-      ],
+      "reasons": [],
       "templates": [
         {
           "template": "timed_no_orders",
@@ -13247,7 +13229,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -13816,7 +13797,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -15530,7 +15510,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -15550,7 +15529,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -15561,14 +15539,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",
@@ -16040,7 +16018,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -16317,7 +16294,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -16649,7 +16625,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -16995,7 +16970,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         },
@@ -18654,7 +18628,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -18851,7 +18824,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -19322,7 +19294,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -20682,7 +20653,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -20749,7 +20719,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -21261,14 +21230,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",
@@ -21929,7 +21898,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -22074,14 +22042,14 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
+        "主占模有未量化模板",
         "模板语义尚未逐项核实",
-        "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
       ],
       "templates": [
         {
           "template": "defense_set",
-          "classification": "fallback",
+          "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
             "target",
@@ -22183,7 +22151,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -22645,7 +22612,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -24307,7 +24273,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -25267,7 +25232,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -27647,7 +27611,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         },
@@ -28858,7 +28821,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -29548,7 +29510,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -30311,7 +30272,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }
@@ -32523,7 +32483,6 @@
           "classification": "explicit",
           "review_status": "unreviewed",
           "field_gaps": [
-            "target",
             "timing"
           ]
         }

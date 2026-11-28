@@ -892,6 +892,19 @@ body[data-active-mode="diy"] #center-workspace {
 }
 .rv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 8px; }
 .rv-grid b { color: var(--text); }
+.rv-grade-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-top: 4px; color: var(--muted); font-size: 11px; }
+.rv-grade-letter { font-size: 26px; line-height: 1; color: var(--accent); font-weight: 700; }
+.rv-dims { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin: 4px 0 6px; }
+.rv-dim { border: 1px solid var(--line); border-radius: 4px; padding: 4px 5px; min-width: 0; }
+.rv-dim span { display: block; color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rv-dim b { display: block; color: var(--text); font-size: 13px; margin-top: 1px; }
+.rv-dim-bar { height: 3px; border-radius: 3px; background: var(--line); margin-top: 3px; overflow: hidden; }
+.rv-dim-bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.rv-changes { margin: 0; padding-left: 16px; }
+.rv-changes li { margin: 3px 0; line-height: 1.5; }
+.rv-changes li b { color: var(--text); }
+.rv-changes li span { display: block; color: var(--muted); font-size: 11px; }
+.rv-warn { color: #b8542b; }
 .rv-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
 .rv-chip {
   padding: 1px 6px;

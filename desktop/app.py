@@ -27,6 +27,11 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+if __package__:
+    from .theory_review import evaluate as evaluate_theory
+else:
+    from theory_review import evaluate as evaluate_theory
+
 APP_TITLE = "KDIY"
 WINDOW_W = 1200
 WINDOW_H = 800
@@ -902,6 +907,7 @@ class KDIYHandler(BaseHTTPRequestHandler):
             payload = dict(record)
             payload["dossier"] = dossier_summary(card_id)
             payload["review_readiness"] = readiness_record(card_id)
+            payload["theory_review"] = evaluate_theory(record)
             self._send_json(payload, head_only)
             return
         if route.rstrip("/") == "/api/card/chain":
