@@ -111,7 +111,7 @@ cost_delta 23
 ## 接管包验证
 
 `	ext
-包：kdiy-portable-20261129-merged-k
+包：kdiy-portable-20261129-merged-l
 1338 文件 / 50.8 MB
 first_run data_missing = []
 包内 selftest 54/54
@@ -152,3 +152,14 @@ destroy_by_filter 41
 `
 
 队列只读，不修改占模；用于按模板分批处理，避免 91/1069 张逐张盲看。
+
+## legacy_named_card_prior 审计
+
+	heory_audit 现在单独输出：
+
+`json
+"legacy_assumed_count": 25,
+"legacy_assumed": [...]
+`
+
+这 25 张是 death_grant_* / devdeck_* 的 1.5 点兜底假设，需要优先人工复核。

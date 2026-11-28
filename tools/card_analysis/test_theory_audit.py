@@ -70,6 +70,8 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
             self.assertNotIn(card_id, partial_ids)
             self.assertIn(card_id, assumed)
             self.assertTrue(assumed[card_id]["effect_tags"])
+        self.assertGreater(self.result["legacy_assumed_count"], 0)
+        self.assertEqual(self.result["legacy_assumed_count"], len(self.result["legacy_assumed"]))
 
     def test_fight_enemy_unit_is_priced_as_assumption(self):
         partial_ids = {card["id"] for card in self.result["partial"]}

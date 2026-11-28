@@ -74,6 +74,12 @@ def build_audit():
             })
     structural = audit_cards(cards)
     problems = structural.get("structural_problems") or []
+    legacy_assumed = [
+        {"id": card["id"], "name": card.get("name"),
+         "templates": card.get("assumed_templates") or []}
+        for card in assumed
+        if "assumption:legacy_named_card_prior" in (card.get("effect_tags") or [])
+    ]
     return {
         "schema": "kdiy.theory-takeover-audit/1",
         "source_sha256": structural.get("source_sha256"),
@@ -88,6 +94,8 @@ def build_audit():
         "assumed_count": len(assumed),
         "assumed_missing_tag": missing_tags,
         "assumed_templates": dict(assumed_templates.most_common()),
+        "legacy_assumed_count": len(legacy_assumed),
+        "legacy_assumed": legacy_assumed,
         "assumed": assumed,
         "review_queue_top10": (structural.get("review_queue_top30") or [])[:10],
         "ok": not problems and not missing_reasons and not missing_tags,
@@ -103,10 +111,11 @@ def main(argv=None):
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
-        print("THEORY_TAKEOVER ok=%s total=%s partial=%s assumed=%s structural=%s missing_reason=%s missing_tag=%s" % (
+        print("THEORY_TAKEOVER ok=%s total=%s partial=%s assumed=%s structural=%s missing_reason=%s missing_tag=%s legacy=%s" % (
             result["ok"], result["cards_total"], result["partial_count"],
             result["assumed_count"], result["structural_problem_count"],
-            len(result["partial_missing_reason"]), len(result["assumed_missing_tag"])))
+            len(result["partial_missing_reason"]), len(result["assumed_missing_tag"]),
+            result["legacy_assumed_count"]))
     return 0 if result["ok"] else 2
 
 
