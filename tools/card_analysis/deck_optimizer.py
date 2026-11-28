@@ -12,6 +12,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from desktop.theory_review import evaluate as evaluate_theory
 
 from . import common, deck_review
 
@@ -89,10 +90,13 @@ def _weather_flags(catalog, card_id):
 def _quality(record, replaceability=0.0):
     if not record:
         return 0.0
+    theory = evaluate_theory(record)
+    if theory["status"] == "partial":
+        return 0.0
     deck = record.get("deck") or {}
     value = float(deck.get("deck_value") if deck.get("deck_value") is not None
                   else record.get("total_points") or 0)
-    conf = {"high": 1.0, "medium": 0.8, "low": 0.55}.get(record.get("confidence"), 0.55)
+    conf = {"high": 1.0, "medium": 0.8, "low": 0.55}.get(theory["confidence"], 0.55)
     unique = (1.0 - float(replaceability or 0.0)) * 0.4
     tax = float(record.get("access_tax") or 0) * 0.08
     return (value + float(deck.get("consistency") or 0) * 0.3
@@ -125,7 +129,7 @@ def _stats(catalog, deck, occ, replaceability):
         count = counts[card_id]
         quality = _quality(record, replaceability.get(card_id, 0.0))
         qualities += quality * count
-        low += count if record.get("confidence") == "low" else 0
+        low += count if record and evaluate_theory(record)["confidence"] == "low" else 0
         consistency += float((record.get("deck") or {}).get("consistency") or 0) * count
         slots += float((record.get("deck") or {}).get("slots_saved") or 0) * count
         replace += float(replaceability.get(card_id, 0.0)) * count
@@ -208,8 +212,12 @@ def _moves(catalog, deck, mode, constraints, occ, replaceability, style, locked)
     for remove_id in sorted(counts):
         if remove_id in locked or counts.get(remove_id, 0) < 1:
             continue
+        if occ.get(remove_id) and evaluate_theory(occ[remove_id])["status"] == "partial":
+            continue
         for card in candidates:
             add_id = card["card_id"]
+            if not occ.get(add_id) or evaluate_theory(occ[add_id])["status"] == "partial":
+                continue
             if add_id == remove_id:
                 continue
             if counts.get(add_id, 0) >= catalog.profile["rules"]["copy_limits"].get(card["rarity"], 4):

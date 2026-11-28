@@ -22,6 +22,7 @@ import argparse
 import json
 import sys
 from collections import Counter
+from desktop.theory_review import evaluate as evaluate_theory
 
 from . import common, deck_archetype, deck_packages, deck_probability, deck_service, deck_threats
 
@@ -258,6 +259,7 @@ def review(payload):
     bands = Counter()
     unknown_cards = []
     unknown_total = 0
+    partial_total = 0
     low = 0
     known_total = 0
     evidence_weight = 0.0
@@ -279,7 +281,11 @@ def review(payload):
         roles = sorted(profile)
         primary = _primary_role(profile)
         count = int(card.get("count") or 1)
-        confidence = "unknown" if unknown else (record.get("confidence") or "low")
+        theory = evaluate_theory(record) if not unknown else None
+        confidence = "unknown" if unknown else theory["confidence"]
+        partial = bool(theory and theory["status"] == "partial")
+        if partial:
+            partial_total += count
         type_counts[card.get("type") or "unknown"] += count
         for role in roles:
             role_counts[role] += count
@@ -293,7 +299,7 @@ def review(payload):
         bands[band] += count
         if confidence == "low":
             low += count
-        if deck.get("deck_value") is not None:
+        if not partial and deck.get("deck_value") is not None:
             deck_values.append(float(deck["deck_value"]))
         if deck.get("consistency") is not None:
             consistencies.append(float(deck["consistency"]))
@@ -314,8 +320,9 @@ def review(payload):
             "type": card.get("type"), "nation": card.get("nation"),
             "band": band, "confidence": confidence,
             "unknown": unknown,
-            "total_points": record.get("total_points"),
-            "deck_value": deck.get("deck_value"),
+            "theory_status": theory["status"] if theory else "unknown",
+            "total_points": None if partial else record.get("total_points"),
+            "deck_value": None if partial else deck.get("deck_value"),
             "consistency": deck.get("consistency"),
             "chain_role": record.get("chain_role") or "normal",
             "roles": roles,
@@ -362,6 +369,9 @@ def review(payload):
                 unknown_total, "、".join("%s×%d" % (item["name"], item["count"]) for item in unknown_cards[:5])),
             "evidence": {"cards": unknown_cards},
         })
+    if partial_total:
+        findings.append({"code": "PARTIAL_THEORY", "severity": "warn",
+                         "message": "%d 张卡只有部分理论估值；不计算完整卡组平均价值" % partial_total})
 
     coverage = (evidence_weight / total) if total else 0.0
     if total and not (base.get("validation") or {}).get("valid"):
@@ -579,8 +589,10 @@ def review(payload):
             "low_confidence": low,
             "known": known_total,
             "unknown": unknown_total,
+            "partial_theory": partial_total,
             "evidence_coverage": round(coverage, 3),
-            "avg_deck_value": round(sum(deck_values) / len(deck_values), 3) if deck_values else None,
+            "avg_deck_value": (round(sum(deck_values) / len(deck_values), 3)
+                               if deck_values and not partial_total and not unknown_total else None),
             "avg_consistency": round(sum(consistencies) / len(consistencies), 3) if consistencies else None,
             "slot_total": round(slots, 3),
             "weather": {"forecast": weather_forecast, "payoff": weather_payoff},

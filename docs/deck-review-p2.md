@@ -1,5 +1,11 @@
 # DeckReview P2（威胁覆盖矩阵）
 
+## 2026-11-29 单卡理论口径接入复核
+
+卡组评审现从单卡 `theory_review.evaluate` 取得展示置信度；部分估值卡明确计数、隐藏完整 `deck_value`，有部分估值或未收录卡时不再显示完整卡组平均价值。优化器对部分估值卡不使用旧的完整数值排序，也不把它列作换入或换出候选。示例 39 张卡组的证据覆盖由 62% 降为 49%、结论由中置信降为低置信，1 张部分估值卡的完整卡组均值显示为空。结构评级仍是未校准启发式，不等于胜率或人工准确率。
+
+核验：`python -B -X utf8 -m unittest tools.card_analysis.test_deck_review_p0 tools.card_analysis.test_theory_audit tools.card_analysis.test_theory_overlap tools.card_analysis.test_theory_consistency -q` 为 34/34；桌面自测 54/54；`theory_audit` 为 1646 卡、91 部分、1069 含假设、结构问题 0；真实 `/api/deck/review` 返回低置信/覆盖 0.492/部分估值 1/均值 null，浏览器探针 `artifacts/kdiy-ui/deck-theory-contract/` 为 `ok=true`、控制台错误 0。本次未重跑 571 套件的模拟器全量门禁；修改范围仅为卡组评审与换卡展示口径。
+
 分支：`lead/card-review-v2`  
 状态：启发式框架，已接入右栏；不是规则保证。
 

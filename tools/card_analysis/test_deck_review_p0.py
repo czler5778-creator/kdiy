@@ -87,6 +87,10 @@ class DeckReviewP0Tests(unittest.TestCase):
         for alt in result["alternatives"]:
             self.assertIn("after_code", alt)
             self.assertIn("grade", alt)
+        for suggestion in result["suggestions"]:
+            for change in suggestion["changes"]:
+                self.assertNotEqual(change["remove"]["card_id"], "the_great_expanse")
+                self.assertNotEqual(change["add"]["card_id"], "the_great_expanse")
 
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})
@@ -105,6 +109,15 @@ class DeckReviewP0Tests(unittest.TestCase):
                             for change in result["top_changes"]))
         self.assertIn("opening_probability", result)
         self.assertEqual(len(result["opening_probability"]["by_turn"]), 6)
+        self.assertEqual(result["confidence"]["level"], "low")
+        self.assertGreater(result["summary"]["partial_theory"], 0)
+        self.assertIsNone(result["summary"]["avg_deck_value"])
+        self.assertIn("PARTIAL_THEORY", {item["code"] for item in result["findings"]})
+        by_id = {card["card_id"]: card for card in result["cards"]}
+        self.assertEqual(by_id["expansion"]["confidence"], "low")
+        self.assertEqual(by_id["the_great_expanse"]["theory_status"], "partial")
+        self.assertIsNone(by_id["the_great_expanse"]["deck_value"])
+        self.assertEqual(deck_optimizer._quality(deck_review._occ()["the_great_expanse"]), 0.0)
 
     def test_unknown_card_is_explicit(self):
         with patch.object(deck_review, "_occ", return_value={}):

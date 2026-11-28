@@ -408,6 +408,7 @@
       + '<div class="rv-grid"><div>平均费 <b>' + (stats.avg === null ? "?" : stats.avg) + "</b></div>"
       + '<div>卡种 <b>' + stats.distinct + "</b></div>"
       + '<div>低置信 <b>' + (summary.low_confidence || 0) + "</b></div>"
+      + '<div>部分估值 <b>' + (summary.partial_theory || 0) + "</b></div>"
       + '<div>平均卡组值 <b>' + (summary.avg_deck_value === null ? "?" : summary.avg_deck_value) + "</b></div>"
       + '<div>平均稳定性 <b>' + (summary.avg_consistency === null ? "?" : summary.avg_consistency) + "</b></div>"
       + '<div>卡位压缩 <b>' + (summary.slot_total || 0) + "</b></div></div>"
