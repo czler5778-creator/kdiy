@@ -145,6 +145,9 @@ TEMPLATE_RULES = [
     ("choice", "flex"),
     ("static_rule", "static"),
     ("set_weather_sunny", "static"),
+    ("set_weather_storm", "static"),
+    ("enemy_hand_discard_by_unit_filter", "disruption"),
+    ("if_friendly_tank_retreat_enemy", "disruption"),
 ]
 NEGATIVE_PREFIXES = ("lose_cp", "damage_own_hq", "self_damage", "discard", "cost_increase", "fatigue", "destroy_self")
 
@@ -280,16 +283,26 @@ def effect_points(template_details, keywords, attack, defense, text=""):
         if name == "deal_damage_target":
             pass
         if name in ("order_damage_overflow_hq", "frontline_damage_then_draw",
-                    "order_damage_overflow_resistance"):
+                    "order_damage_overflow_resistance", "frontline_damage_then_add_named",
+                    "order_damage_overflow_random", "carrier_battle_compile"):
             if name == "order_damage_overflow_hq":
                 points, assumption = 4.0, "overflow_to_hq_unpriced"
                 note = "按 4 点单体伤害；溢出到总部的部分未定价"
             elif name == "frontline_damage_then_draw":
                 points, assumption = 2.0, "conditional_draw_unpriced"
                 note = "按 2 点前排伤害；击杀后抽牌未定价"
-            else:
+            elif name == "order_damage_overflow_resistance":
                 points, assumption = 5.0, "overflow_resistance_unpriced"
                 note = "按 5 点单体伤害；溢出加入抵抗未定价"
+            elif name == "frontline_damage_then_add_named":
+                points, assumption = 3.0, "added_named_card_unpriced"
+                note = "按 3 点前排伤害；加入手牌未定价"
+            elif name == "order_damage_overflow_random":
+                points, assumption = 5.0, "overflow_random_unpriced"
+                note = "按 5 点单体伤害；随机溢出分配未定价"
+            else:
+                points, assumption = 3.0, "self_copy_to_enemy_hand_unpriced"
+                note = "按 3 点伤害；塞入敌方手牌/数值 +1 未定价"
             total += points
             detail.append({"template": name, "class": "damage_single",
                            "points": points, "confidence": "low",

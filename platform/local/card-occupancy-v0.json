@@ -21,12 +21,12 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 482,
-   "明显高于同组": 249,
-   "明显低于同组": 141,
-   "略高": 162,
+   "同组正常": 478,
+   "明显高于同组": 250,
+   "明显低于同组": 156,
+   "略高": 164,
    "数据不足": 413,
-   "略低": 189,
+   "略低": 175,
    "阶段卡": 10
   },
   "confidence": {
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 138,
+  "unknown_cards": 132,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -42,8 +42,8 @@
    "one_roof",
    "stand_fast",
    "5th_rangers",
-   "ijn_akagi",
    "honor",
+   "ijn_akagi",
    "saar_offensive",
    "sincerely_yours",
    "116th_infantry_regiment",
@@ -51,8 +51,8 @@
    "island_defense",
    "289th_gatchina",
    "prolonged_siege",
-   "calm_before_the_storm",
    "blood_red_sky",
+   "calm_before_the_storm",
    "reckless_assault",
    "scrap_metal",
    "z_special_unit",
@@ -62,11 +62,11 @@
    "sykes_regulars",
    "surprise_engagement",
    "2nd_michigan",
-   "attack_in_the_colonies",
    "infantry_regiment_61",
-   "shore_bombardment",
-   "spring_offensive",
-   "little_cobra"
+   "little_cobra",
+   "attack_in_the_colonies",
+   "infantry_regiment_56",
+   "maginot_line"
   ],
   "under": [
    "meteor",
@@ -95,10 +95,10 @@
    "15th_engineers",
    "dawn_operations",
    "fieseler_fi_156",
-   "ki44_tojo",
    "tsuruga_regiment",
    "3rd_maizuru_snlf",
-   "80th_pasubio"
+   "80th_pasubio",
+   "bf_110_c_zerstrer"
   ]
  },
  "cards": [
@@ -36716,9 +36716,9 @@
    "templates": [
     "draw_filtered"
    ],
-   "budget": 1.9,
-   "residual": 0.9,
-   "ratio": 1.474,
+   "budget": 2.0,
+   "residual": 0.8,
+   "ratio": 1.4,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -37017,9 +37017,9 @@
    "templates": [
     "order_damage_overflow_resistance"
    ],
-   "budget": 1.9,
-   "residual": 3.1,
-   "ratio": 2.632,
+   "budget": 2.0,
+   "residual": 3.0,
+   "ratio": 2.5,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -37488,9 +37488,9 @@
     "damage_any_unit",
     "hq_defense"
    ],
-   "budget": 1.9,
-   "residual": 5.1,
-   "ratio": 3.684,
+   "budget": 2.0,
+   "residual": 5.0,
+   "ratio": 3.5,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -39709,9 +39709,9 @@
    "templates": [
     "order_damage_overflow_hq"
    ],
-   "budget": 1.9,
-   "residual": 2.1,
-   "ratio": 2.105,
+   "budget": 2.0,
+   "residual": 2.0,
+   "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -42246,9 +42246,9 @@
    "templates": [
     "set_cost_zero"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -42318,10 +42318,10 @@
    "templates": [
     "devdeck_bomber_mafia"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -42464,9 +42464,9 @@
    "templates": [
     "damage_target_and_adjacent_by_value"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "medium",
    "sample_size": 82
@@ -43814,9 +43814,9 @@
    "templates": [
     "draw_counted_value"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -44178,9 +44178,9 @@
    "templates": [
     "choice"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -44323,9 +44323,9 @@
    "templates": [
     "aoe_buff_friendly"
    ],
-   "budget": 1.9,
-   "residual": 6.1,
-   "ratio": 4.211,
+   "budget": 2.0,
+   "residual": 6.0,
+   "ratio": 4.0,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -44480,9 +44480,9 @@
    "templates": [
     "heal_or_repair"
    ],
-   "budget": 1.9,
-   "residual": -1.1,
-   "ratio": 0.421,
+   "budget": 2.0,
+   "residual": -1.2,
+   "ratio": 0.4,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 82
@@ -44869,17 +44869,17 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "carrier_battle_compile",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "damage_single",
+     "points": 3.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "self_copy_to_enemy_hand_unpriced",
+     "note": "按 3 点伤害；塞入敌方手牌/数值 +1 未定价"
     }
    ],
    "choice_value": 0.0,
@@ -44902,22 +44902,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": -1.31
+    "deck_value": 1.69
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "carrier_battle_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "carrier_battle_compile"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 89
   },
@@ -47433,9 +47431,9 @@
    "templates": [
     "choice"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -47936,10 +47934,10 @@
    "templates": [
     "corps_command_edge_hand_grant"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -48679,9 +48677,9 @@
    "templates": [
     "destroy_by_filter"
    ],
-   "budget": 1.9,
-   "residual": -0.1,
-   "ratio": 0.947,
+   "budget": 2.0,
+   "residual": -0.2,
+   "ratio": 0.9,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -49743,10 +49741,10 @@
    "templates": [
     "static_exile_cost_damage_bridge"
    ],
-   "budget": 1.9,
-   "residual": -0.9,
-   "ratio": 0.526,
-   "band": "同组正常",
+   "budget": 2.0,
+   "residual": -1.0,
+   "ratio": 0.5,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 82
   },
@@ -50002,9 +50000,9 @@
     "damage_any_unit",
     "lose_cp_slot"
    ],
-   "budget": 1.9,
-   "residual": -1.4,
-   "ratio": 0.263,
+   "budget": 2.0,
+   "residual": -1.5,
+   "ratio": 0.25,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 82
@@ -50198,9 +50196,9 @@
     "random_destroy_multi",
     "destroy_random_filtered"
    ],
-   "budget": 1.9,
-   "residual": 1.88,
-   "ratio": 1.989,
+   "budget": 2.0,
+   "residual": 1.78,
+   "ratio": 1.89,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -50935,9 +50933,9 @@
    "templates": [
     "bounce_to_hand"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -51608,9 +51606,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -54345,9 +54343,9 @@
    "templates": [
     "damage_any_unit"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -54814,9 +54812,9 @@
    "templates": [
     "draw_until_hand_size"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -55441,9 +55439,9 @@
    "templates": [
     "suppress"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -57585,9 +57583,9 @@
     "draw",
     "heal_group_filtered"
    ],
-   "budget": 1.9,
-   "residual": 0.66,
-   "ratio": 1.347,
+   "budget": 2.0,
+   "residual": 0.56,
+   "ratio": 1.28,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -58193,17 +58191,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 5.0,
+   "total_points": 5.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "order_damage_overflow_random",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "damage_single",
+     "points": 5.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "overflow_random_unpriced",
+     "note": "按 5 点单体伤害；随机溢出分配未定价"
     }
    ],
    "choice_value": 0.0,
@@ -58227,13 +58225,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.41
+    "deck_value": 4.59
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "order_damage_overflow_random"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -58241,10 +58237,10 @@
    "templates": [
     "order_damage_overflow_random"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
-   "ratio": 0.0,
-   "band": "略低",
+   "budget": 2.0,
+   "residual": 3.0,
+   "ratio": 2.5,
+   "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -58862,9 +58858,9 @@
    "templates": [
     "remove_unit_copy_two_onto_owner_deck_top"
    ],
-   "budget": 1.9,
-   "residual": -0.1,
-   "ratio": 0.947,
+   "budget": 2.0,
+   "residual": -0.2,
+   "ratio": 0.9,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -59650,9 +59646,9 @@
    "templates": [
     "choice"
    ],
-   "budget": 1.9,
-   "residual": 3.1,
-   "ratio": 2.632,
+   "budget": 2.0,
+   "residual": 3.0,
+   "ratio": 2.5,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -60030,9 +60026,9 @@
     "draw",
     "aoe_damage_all"
    ],
-   "budget": 1.9,
-   "residual": 4.1,
-   "ratio": 3.158,
+   "budget": 2.0,
+   "residual": 4.0,
+   "ratio": 3.0,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -60606,10 +60602,10 @@
    "templates": [
     "devdeck_odd_cost_german_discount"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -60950,9 +60946,9 @@
    "templates": [
     "grant_keyword"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -61759,16 +61755,17 @@
    "printed_cost": 0,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 0.5,
+   "total_points": 0.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "set_weather_storm",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "static",
+     "value": 1.0,
+     "points": 0.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "静态规则",
      "default": true
     }
    ],
@@ -61792,7 +61789,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 0.5
    },
    "weather": {
     "schema": "kdiy.weather/1",
@@ -61808,17 +61805,15 @@
    },
    "chain_role": "normal",
    "access_tax": 0,
-   "unknown_templates": [
-    "set_weather_storm"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "set_weather_storm"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
+   "residual": -1.5,
+   "ratio": 0.25,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 11
@@ -62719,10 +62714,10 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "high",
    "sample_size": 82
   },
@@ -63323,17 +63318,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "frontline_damage_then_add_named",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "damage_single",
+     "points": 3.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "added_named_card_unpriced",
+     "note": "按 3 点前排伤害；加入手牌未定价"
     }
    ],
    "choice_value": 0.0,
@@ -63357,13 +63352,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.12
+    "deck_value": 2.88
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "frontline_damage_then_add_named"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -63371,10 +63364,10 @@
    "templates": [
     "frontline_damage_then_add_named"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
-   "ratio": 0.0,
-   "band": "略低",
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 82
   },
@@ -63821,9 +63814,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -64040,9 +64033,9 @@
    "templates": [
     "select_from_opponent_hand"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -64817,9 +64810,9 @@
    "templates": [
     "action_cost_delta"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "medium",
    "sample_size": 82
@@ -65692,9 +65685,9 @@
    "templates": [
     "put_on_deck_top"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -65763,10 +65756,10 @@
    "templates": [
     "set_attack_equal_defense"
    ],
-   "budget": 1.9,
-   "residual": -0.9,
-   "ratio": 0.526,
-   "band": "同组正常",
+   "budget": 2.0,
+   "residual": -1.0,
+   "ratio": 0.5,
+   "band": "略低",
    "confidence": "medium",
    "sample_size": 82
   },
@@ -67061,16 +67054,17 @@
    "printed_cost": 5,
    "stat_points": 5.2,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 5.2,
+   "effect_points": 1.5,
+   "total_points": 6.7,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "if_friendly_tank_retreat_enemy",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -67094,21 +67088,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": 4.73
+    "deck_value": 6.23
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "if_friendly_tank_retreat_enemy"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "if_friendly_tank_retreat_enemy"
    ],
    "budget": 7.35,
-   "residual": -2.15,
-   "ratio": 0.707,
+   "residual": -0.65,
+   "ratio": 0.912,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 8
@@ -67719,9 +67711,9 @@
     "draw",
     "cost_delta"
    ],
-   "budget": 1.9,
-   "residual": 7.1,
-   "ratio": 4.737,
+   "budget": 2.0,
+   "residual": 7.0,
+   "ratio": 4.5,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -68755,9 +68747,9 @@
    "templates": [
     "grant_cp_slot"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "medium",
    "sample_size": 82
@@ -70504,9 +70496,9 @@
     "draw",
     "hq_defense"
    ],
-   "budget": 1.9,
-   "residual": 6.5,
-   "ratio": 4.421,
+   "budget": 2.0,
+   "residual": 6.4,
+   "ratio": 4.2,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -71828,10 +71820,10 @@
    "templates": [
     "temp_all_attack_then_suppress_unattacked"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -71902,10 +71894,10 @@
    "templates": [
     "death_grant_jungle_warfare"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -73645,8 +73637,8 @@
    "printed_cost": 4,
    "stat_points": 5.2,
    "keyword_points": 1.2,
-   "effect_points": 0.0,
-   "total_points": 6.4,
+   "effect_points": 1.5,
+   "total_points": 7.9,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -73662,10 +73654,11 @@
    "effects_detail": [
     {
      "template": "enemy_hand_discard_by_unit_filter",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -73689,13 +73682,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 5.99
+    "deck_value": 7.49
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "enemy_hand_discard_by_unit_filter"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "denial"
@@ -73704,9 +73695,9 @@
     "enemy_hand_discard_by_unit_filter"
    ],
    "budget": 9.4,
-   "residual": -3.0,
-   "ratio": 0.681,
-   "band": "明显低于同组",
+   "residual": -1.5,
+   "ratio": 0.84,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 27
   },
@@ -78150,9 +78141,9 @@
    "templates": [
     "destroy_by_filter"
    ],
-   "budget": 1.9,
-   "residual": -0.1,
-   "ratio": 0.947,
+   "budget": 2.0,
+   "residual": -0.2,
+   "ratio": 0.9,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -78623,9 +78614,9 @@
    "templates": [
     "hq_defense_scaled"
    ],
-   "budget": 1.9,
-   "residual": -0.84,
-   "ratio": 0.558,
+   "budget": 2.0,
+   "residual": -0.94,
+   "ratio": 0.53,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -82528,10 +82519,10 @@
    "templates": [
     "damage_counted_value"
    ],
-   "budget": 1.9,
-   "residual": -0.9,
-   "ratio": 0.526,
-   "band": "同组正常",
+   "budget": 2.0,
+   "residual": -1.0,
+   "ratio": 0.5,
+   "band": "略低",
    "confidence": "medium",
    "sample_size": 82
   },
@@ -83383,9 +83374,9 @@
    "templates": [
     "select_from_hand"
    ],
-   "budget": 1.9,
-   "residual": -1.4,
-   "ratio": 0.263,
+   "budget": 2.0,
+   "residual": -1.5,
+   "ratio": 0.25,
    "band": "略低",
    "confidence": "low",
    "sample_size": 82
@@ -85164,10 +85155,10 @@
    "templates": [
     "momentum_add_named_to_frontline"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -85784,9 +85775,9 @@
    "templates": [
     "copy_dead_this_turn_to_hand"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -86824,9 +86815,9 @@
     "cost_delta",
     "bounce_to_hand"
    ],
-   "budget": 1.9,
-   "residual": 2.6,
-   "ratio": 2.368,
+   "budget": 2.0,
+   "residual": 2.5,
+   "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -87829,9 +87820,9 @@
    "templates": [
     "add_named_to_support"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -89060,9 +89051,9 @@
     "draw",
     "grant_cp"
    ],
-   "budget": 1.9,
-   "residual": 8.1,
-   "ratio": 5.263,
+   "budget": 2.0,
+   "residual": 8.0,
+   "ratio": 5.0,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -91892,10 +91883,10 @@
    "templates": [
     "pact_of_steel_compile"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -94502,9 +94493,9 @@
    "templates": [
     "grant_keyword"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -97259,9 +97250,9 @@
    "templates": [
     "inhibit_then_if_cheap_destroy"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -97417,9 +97408,9 @@
    "templates": [
     "retreat_one"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -97490,9 +97481,9 @@
    "templates": [
     "damage_own_hq"
    ],
-   "budget": 1.9,
-   "residual": -4.0,
-   "ratio": -1.105,
+   "budget": 2.0,
+   "residual": -4.1,
+   "ratio": -1.05,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -100002,9 +99993,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 1.9,
-   "residual": 4.1,
-   "ratio": 3.158,
+   "budget": 2.0,
+   "residual": 4.0,
+   "ratio": 3.0,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -100089,10 +100080,10 @@
    "templates": [
     "shuffle_hand_into_deck_draw"
    ],
-   "budget": 1.9,
-   "residual": -0.9,
-   "ratio": 0.526,
-   "band": "同组正常",
+   "budget": 2.0,
+   "residual": -1.0,
+   "ratio": 0.5,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 82
   },
@@ -100713,9 +100704,9 @@
    "templates": [
     "retreat_all_enemies_then_maybe_end_turn"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -101263,9 +101254,9 @@
    "templates": [
     "aoe_buff_then_enemy_hq_defense"
    ],
-   "budget": 1.9,
-   "residual": 4.1,
-   "ratio": 3.158,
+   "budget": 2.0,
+   "residual": 4.0,
+   "ratio": 3.0,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -102408,9 +102399,9 @@
    "templates": [
     "damage_any_unit"
    ],
-   "budget": 1.9,
-   "residual": 2.1,
-   "ratio": 2.105,
+   "budget": 2.0,
+   "residual": 2.0,
+   "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -102711,10 +102702,10 @@
    "templates": [
     "signed_dual_stat"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -103653,9 +103644,9 @@
     "self_buff",
     "grant_cp"
    ],
-   "budget": 1.9,
-   "residual": 1.6,
-   "ratio": 1.842,
+   "budget": 2.0,
+   "residual": 1.5,
+   "ratio": 1.75,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -105797,10 +105788,10 @@
    "templates": [
     "order_damage_then_cost_per_friendly_air"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -106320,9 +106311,9 @@
    "templates": [
     "draw_filtered"
    ],
-   "budget": 1.9,
-   "residual": 0.9,
-   "ratio": 1.474,
+   "budget": 2.0,
+   "residual": 0.8,
+   "ratio": 1.4,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -106394,10 +106385,10 @@
    "templates": [
     "death_grant_second_front"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -106600,10 +106591,10 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "high",
    "sample_size": 82
   },
@@ -107938,9 +107929,9 @@
    "templates": [
     "choice"
    ],
-   "budget": 1.9,
-   "residual": 5.1,
-   "ratio": 3.684,
+   "budget": 2.0,
+   "residual": 5.0,
+   "ratio": 3.5,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -108200,9 +108191,9 @@
     "draw",
     "hq_defense"
    ],
-   "budget": 1.9,
-   "residual": 6.9,
-   "ratio": 4.632,
+   "budget": 2.0,
+   "residual": 6.8,
+   "ratio": 4.4,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -108569,9 +108560,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 82
@@ -109344,10 +109335,10 @@
     "grant_cp_slot",
     "lose_cp_slot"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 82
   },
@@ -110482,9 +110473,9 @@
     "draw",
     "grant_cp"
    ],
-   "budget": 1.9,
-   "residual": 5.1,
-   "ratio": 3.684,
+   "budget": 2.0,
+   "residual": 5.0,
+   "ratio": 3.5,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 82
@@ -111962,9 +111953,9 @@
    "templates": [
     "grant_keyword"
    ],
-   "budget": 1.9,
-   "residual": 0.9,
-   "ratio": 1.474,
+   "budget": 2.0,
+   "residual": 0.8,
+   "ratio": 1.4,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -114083,9 +114074,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -116522,9 +116513,9 @@
    "templates": [
     "take_liberty_shuffle_both_draw4"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -118089,9 +118080,9 @@
    "templates": [
     "aoe_scaled_by_friendly_count"
    ],
-   "budget": 1.9,
-   "residual": -0.5,
-   "ratio": 0.737,
+   "budget": 2.0,
+   "residual": -0.6,
+   "ratio": 0.7,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -118253,9 +118244,9 @@
    "templates": [
     "great_expanse_slot_equalize_buff"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -119270,10 +119261,10 @@
    "templates": [
     "devdeck_enemy_then_own_deck"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -119791,9 +119782,9 @@
     "grant_keyword",
     "inhibit_all_typed"
    ],
-   "budget": 1.9,
-   "residual": 2.6,
-   "ratio": 2.368,
+   "budget": 2.0,
+   "residual": 2.5,
+   "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
@@ -120714,9 +120705,9 @@
    "templates": [
     "destroy_by_filter"
    ],
-   "budget": 1.9,
-   "residual": 1.4,
-   "ratio": 1.737,
+   "budget": 2.0,
+   "residual": 1.3,
+   "ratio": 1.65,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
@@ -121076,9 +121067,9 @@
    "templates": [
     "hq_defense"
    ],
-   "budget": 1.9,
-   "residual": 0.5,
-   "ratio": 1.263,
+   "budget": 2.0,
+   "residual": 0.4,
+   "ratio": 1.2,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 82
@@ -121642,10 +121633,10 @@
    "templates": [
     "tropical_storm_shuffle_both_draw_max"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -124058,10 +124049,10 @@
    "templates": [
     "duplicate_random_hand_unit"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -124214,9 +124205,9 @@
    "templates": [
     "add_named_to_support"
    ],
-   "budget": 1.9,
-   "residual": 0.6,
-   "ratio": 1.316,
+   "budget": 2.0,
+   "residual": 0.5,
+   "ratio": 1.25,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
@@ -125041,10 +125032,10 @@
    "templates": [
     "set_action_cost_and_destroy_adjacent_hurt"
    ],
-   "budget": 1.9,
-   "residual": -1.9,
+   "budget": 2.0,
+   "residual": -2.0,
    "ratio": 0.0,
-   "band": "略低",
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -128624,9 +128615,9 @@
     "enemy_discard",
     "bounce_to_hand"
    ],
-   "budget": 1.9,
-   "residual": 1.1,
-   "ratio": 1.579,
+   "budget": 2.0,
+   "residual": 1.0,
+   "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
    "sample_size": 82
