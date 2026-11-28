@@ -21,9 +21,9 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 483,
+   "同组正常": 484,
    "明显高于同组": 249,
-   "明显低于同组": 128,
+   "明显低于同组": 127,
    "略高": 164,
    "数据不足": 413,
    "略低": 199,
@@ -34,7 +34,7 @@
    "low": 1147,
    "high": 94
   },
-  "unknown_cards": 151,
+  "unknown_cards": 149,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -76,7 +76,6 @@
    "144th_infantry_regiment",
    "push",
    "40th_cavalry_regiment",
-   "113_schtzen",
    "no_9_commando",
    "sendai_regiment",
    "332nd_engineer_regiment",
@@ -98,7 +97,8 @@
    "fieseler_fi_156",
    "tsuruga_regiment",
    "3rd_maizuru_snlf",
-   "80th_pasubio"
+   "80th_pasubio",
+   "71st_zhytomyr"
   ]
  },
  "cards": [
@@ -2274,17 +2274,18 @@
    "printed_cost": 4,
    "stat_points": 7.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 7.6,
+   "effect_points": 3.2,
+   "total_points": 10.8,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "fight_enemy_unit",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "fight",
+     "value": 4.0,
+     "points": 3.2,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "fight_uses_attack_no_combat_loss",
+     "note": "按己方攻击力×0.8 的先验；未建模己方战损/目标防御"
     }
    ],
    "choice_value": 0.0,
@@ -2298,22 +2299,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 7.48
+    "deck_value": 10.68
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "fight_enemy_unit"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "fight_enemy_unit"
    ],
    "budget": 11.3,
-   "residual": -3.7,
-   "ratio": 0.673,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.956,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 80
   },
@@ -40027,9 +40026,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 9.85,
-   "residual": 2.35,
-   "ratio": 1.239,
+   "budget": 10.1,
+   "residual": 2.1,
+   "ratio": 1.208,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -43024,9 +43023,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 9.85,
-   "residual": -6.25,
-   "ratio": 0.365,
+   "budget": 10.1,
+   "residual": -6.5,
+   "ratio": 0.356,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -48005,9 +48004,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.85,
-   "residual": -0.65,
-   "ratio": 0.934,
+   "budget": 10.1,
+   "residual": -0.9,
+   "ratio": 0.911,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -61446,9 +61445,9 @@
    "templates": [
     "bounce_typed_to_hand"
    ],
-   "budget": 9.85,
-   "residual": -0.15,
-   "ratio": 0.985,
+   "budget": 10.1,
+   "residual": -0.4,
+   "ratio": 0.96,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -64559,17 +64558,18 @@
    "printed_cost": 5,
    "stat_points": 9.2,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 9.2,
+   "effect_points": 4.0,
+   "total_points": 13.2,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "fight_enemy_unit",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "fight",
+     "value": 5.0,
+     "points": 4.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "fight_uses_attack_no_combat_loss",
+     "note": "按己方攻击力×0.8 的先验；未建模己方战损/目标防御"
     }
    ],
    "choice_value": 0.0,
@@ -64583,21 +64583,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": 8.73
+    "deck_value": 12.73
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "fight_enemy_unit"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "fight_enemy_unit"
    ],
-   "budget": 9.85,
-   "residual": -0.65,
-   "ratio": 0.934,
+   "budget": 10.1,
+   "residual": 3.1,
+   "ratio": 1.307,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -65054,9 +65052,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 9.85,
-   "residual": 0.35,
-   "ratio": 1.036,
+   "budget": 10.1,
+   "residual": 0.1,
+   "ratio": 1.01,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -70896,9 +70894,9 @@
    "templates": [
     "damage_bonus_vs"
    ],
-   "budget": 9.85,
-   "residual": -3.65,
-   "ratio": 0.629,
+   "budget": 10.1,
+   "residual": -3.9,
+   "ratio": 0.614,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -71691,9 +71689,9 @@
    "templates": [
     "copy_killed_to_hand"
    ],
-   "budget": 9.85,
-   "residual": 0.85,
-   "ratio": 1.086,
+   "budget": 10.1,
+   "residual": 0.6,
+   "ratio": 1.059,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -73269,9 +73267,9 @@
    "templates": [
     "immunity"
    ],
-   "budget": 9.85,
-   "residual": 0.15,
-   "ratio": 1.015,
+   "budget": 10.1,
+   "residual": -0.1,
+   "ratio": 0.99,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -74139,9 +74137,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.85,
-   "residual": 0.45,
-   "ratio": 1.046,
+   "budget": 10.1,
+   "residual": 0.2,
+   "ratio": 1.02,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -74568,9 +74566,9 @@
    "templates": [
     "cannot_attack_hq"
    ],
-   "budget": 9.85,
-   "residual": 4.7,
-   "ratio": 1.477,
+   "budget": 10.1,
+   "residual": 4.45,
+   "ratio": 1.441,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -86398,9 +86396,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.85,
-   "residual": 2.55,
-   "ratio": 1.259,
+   "budget": 10.1,
+   "residual": 2.3,
+   "ratio": 1.228,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -91011,9 +91009,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 9.85,
-   "residual": 3.55,
-   "ratio": 1.36,
+   "budget": 10.1,
+   "residual": 3.3,
+   "ratio": 1.327,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -91611,9 +91609,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 9.85,
-   "residual": 1.35,
-   "ratio": 1.137,
+   "budget": 10.1,
+   "residual": 1.1,
+   "ratio": 1.109,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -91845,9 +91843,9 @@
    "templates": [
     "immunity"
    ],
-   "budget": 9.85,
-   "residual": -0.85,
-   "ratio": 0.914,
+   "budget": 10.1,
+   "residual": -1.1,
+   "ratio": 0.891,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -98276,9 +98274,9 @@
    "templates": [
     "retreat_target_filtered"
    ],
-   "budget": 9.85,
-   "residual": -1.6,
-   "ratio": 0.838,
+   "budget": 10.1,
+   "residual": -1.85,
+   "ratio": 0.817,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -102523,9 +102521,9 @@
     "damage_hq",
     "hq_defense"
    ],
-   "budget": 9.85,
-   "residual": -2.15,
-   "ratio": 0.782,
+   "budget": 10.1,
+   "residual": -2.4,
+   "ratio": 0.762,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -110041,9 +110039,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 9.85,
-   "residual": -0.65,
-   "ratio": 0.934,
+   "budget": 10.1,
+   "residual": -0.9,
+   "ratio": 0.911,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18
@@ -129145,9 +129143,9 @@
    "templates": [
     "draw_filtered"
    ],
-   "budget": 9.85,
-   "residual": -0.25,
-   "ratio": 0.975,
+   "budget": 10.1,
+   "residual": -0.5,
+   "ratio": 0.95,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18

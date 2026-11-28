@@ -31,6 +31,15 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
         self.assertEqual(counts.get("partial"), self.result["partial_count"])
         self.assertEqual(counts.get("assumed"), self.result["assumed_count"])
 
+    def test_fight_enemy_unit_is_priced_as_assumption(self):
+        partial_ids = {card["id"] for card in self.result["partial"]}
+        self.assertNotIn("113_schtzen", partial_ids)
+        self.assertNotIn("heinkel_he_219", partial_ids)
+        assumed = {card["id"]: card for card in self.result["assumed"]}
+        for card_id in ("113_schtzen", "heinkel_he_219"):
+            self.assertIn(card_id, assumed)
+            self.assertTrue(assumed[card_id]["effect_tags"])
+
 
 if __name__ == "__main__":
     unittest.main()

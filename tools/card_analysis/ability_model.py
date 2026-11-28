@@ -85,6 +85,7 @@ EFFECT_CLASSES = {
     "damage_hq":     {"value": 0.7, "mult": 1.0, "conf": "medium", "note": "每点总部伤害"},
     "damage_aoe":    {"value": 1.0, "mult": 2.0, "conf": "low", "note": "每点 AoE × 2 目标"},
     "removal":       {"value": 3.0, "mult": 0.6, "conf": "low", "note": "消灭/移除，按平均单位价值 × 命中率"},
+    "fight":         {"value": 1.0, "mult": 0.8, "conf": "low", "note": "与敌方单位战斗，暂按己方攻击力×0.8；不建模战损"},
     "buff":          {"value": 1.0, "mult": 1.0, "conf": "medium", "note": "每点攻防增益"},
     "buff_aoe":      {"value": 1.0, "mult": 2.0, "conf": "low", "note": "群体增益 × 2 目标"},
     "keyword_grant": {"value": 2.0, "mult": 1.0, "conf": "low", "note": "授予关键词，按关键词占模"},
@@ -108,6 +109,7 @@ TEMPLATE_RULES = [
     ("damage_any_unit", "damage_single"),
     ("damage_typed", "damage_single"),
     ("damage_multiplier", "damage_single"),
+    ("fight_enemy_unit", "fight"),
     ("damage_hq", "damage_hq"),
     ("draw", "draw"),
     ("select_from_hand", "draw"),
@@ -273,6 +275,15 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             unknown.append(name)
             detail.append({"template": name, "class": "state_dependent", "points": 0.0,
                            "confidence": "low", "note": "设为固定防御值；价值依原防御而变，不能按增益计价"})
+            continue
+        if name == "fight_enemy_unit":
+            fight_value = max(1.0, float(attack or 1))
+            points = round(fight_value * 0.8, 2)
+            total += points
+            detail.append({"template": name, "class": "fight", "value": fight_value,
+                           "points": points, "confidence": "low",
+                           "assumption": "fight_uses_attack_no_combat_loss",
+                           "note": "按己方攻击力×0.8 的先验；未建模己方战损/目标防御"})
             continue
         cls = classify_template(name)
         spec = EFFECT_CLASSES[cls]
