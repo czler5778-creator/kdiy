@@ -44,7 +44,8 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
     def test_simple_aliases_are_resolved(self):
         partial_ids = {card["id"] for card in self.result["partial"]}
         for card_id in ("182_landwehr_vet", "37mm_m1_aa_gun", "593rd_jasco",
-                        "deluge", "blue_sky"):
+                        "deluge", "blue_sky", "battery", "awoken_giant",
+                        "arming_the_resistance", "elusive_force", "embargo"):
             self.assertNotIn(card_id, partial_ids)
 
     def test_fight_enemy_unit_is_priced_as_assumption(self):

@@ -277,6 +277,38 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "confidence": "low", "overlap_of": overlaps[name],
                            "note": "同一句效果已由更具体模板计价"})
             continue
+        if name == "deal_damage_target":
+            pass
+        if name in ("order_damage_overflow_hq", "frontline_damage_then_draw",
+                    "order_damage_overflow_resistance"):
+            if name == "order_damage_overflow_hq":
+                points, assumption = 4.0, "overflow_to_hq_unpriced"
+                note = "按 4 点单体伤害；溢出到总部的部分未定价"
+            elif name == "frontline_damage_then_draw":
+                points, assumption = 2.0, "conditional_draw_unpriced"
+                note = "按 2 点前排伤害；击杀后抽牌未定价"
+            else:
+                points, assumption = 5.0, "overflow_resistance_unpriced"
+                note = "按 5 点单体伤害；溢出加入抵抗未定价"
+            total += points
+            detail.append({"template": name, "class": "damage_single",
+                           "points": points, "confidence": "low",
+                           "assumption": assumption, "note": note})
+            continue
+        if name == "timed_no_orders":
+            total += 2.0
+            detail.append({"template": name, "class": "disruption",
+                           "points": 2.0, "confidence": "low",
+                           "assumption": "order_lock_one_turn",
+                           "note": "敌方下回合无法使用指令；按 2 点先验"})
+            continue
+        if name == "timed_enemy_cp_loss_next_turn":
+            total += 3.0
+            detail.append({"template": name, "class": "resource",
+                           "points": 3.0, "confidence": "low",
+                           "assumption": "enemy_cp_loss_two_next_turn",
+                           "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
+            continue
         if name == "defense_set":
             unknown.append(name)
             detail.append({"template": name, "class": "state_dependent", "points": 0.0,
