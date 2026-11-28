@@ -55,6 +55,10 @@ def audit_cards(cards: list[dict]) -> dict:
         if "double_damage_vs_type" in names and "damage_multiplier_vs" in names:
             problems.append({"id": card_id, "rule": "duplicate_multiplier_meta"})
         details = card.get("effects_detail") or []
+        if any(row.get("template") == "choice_premium" for row in details) and any(
+                row.get("template") == "choice" and (row.get("points") or 0) != 0
+                for row in details):
+            problems.append({"id": card_id, "rule": "duplicate_choice_premium"})
         source_templates = [{"name": row.get("template"), "value": row.get("value")}
                             for row in details]
         for row in details:

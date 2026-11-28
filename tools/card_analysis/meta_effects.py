@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, keyword_grant_evidence, temporary_buff_overlap
 
 # 动词 → 基础价值函数（单位：身材点）
 VERBS = {
@@ -27,6 +27,8 @@ VERBS = {
     "forecast": lambda n: 0.0,  # 预报不是固定强度
     "weather_cost_discount": lambda n: 0.0,  # 依赖天气使用机会
     "conditional_cost_discount": lambda n: 0.0,  # 依赖当回合天气条件
+    "hand_join_cost_discount": lambda n: 0.0,  # 单位加入手牌时的持续减费，频率未校准
+    "grant_death_trigger": lambda n: 0.0,  # 授予亡计触发器，触发收益未校准
     "mitigate": lambda n: 0.0,  # 持续减伤有识别，价值未校准
     "select_from_hand": lambda n: 0.5 * n,  # 选择已有手牌的低置信灵活性先验，不是抽牌
     "set_defense": lambda n: 0.0,  # 设为固定值，收益取决于旧防御力
@@ -55,6 +57,14 @@ def meta_from_template(template, card):
     name = str(template.get("name") or "")
     value = template.get("value")
     text = str(card.get("effect") or "")
+    if name == "promote" and "友方单位升为老兵时" in text and "使其升为老兵" not in text:
+        return None
+    if name == "devdeck_german_join_hand_cost_floor":
+        return {"verb": "hand_join_cost_discount", "quantity": 1.0,
+                "target": "german_unit_joining_hand", "uncalibrated": True}
+    if name == "death_grant_persian_corridor":
+        return {"verb": "grant_death_trigger", "quantity": 1.0,
+                "target": "friendly_british_or_us_unit", "uncalibrated": True}
     if name == "select_from_hand":
         return {"verb": "select_from_hand", "quantity": 1.0,
                 "target": "own_hand", "uncalibrated": True}
@@ -78,6 +88,8 @@ def meta_from_template(template, card):
     if name.startswith(("summon", "create", "add_named", "shuffle_named", "select_", "copy_", "spawn_")):
         return {"verb": "summon", "quantity": 1.0}
     if name.startswith("grant_keyword"):
+        if not keyword_grant_evidence(text):
+            return None
         keyword = str(value or "")
         return {"verb": "grant_keyword", "quantity": 1.0, "keyword": keyword}
     if name.startswith(("discard", "enemy_discard")):
@@ -481,7 +493,13 @@ def meta_from_template_v2(template, card):
     """Return a versioned semantic record without changing live v0 pricing."""
     name = str(template.get("name") or "")
     exact_override = _v2_card_specific_override(template, card) or _v2_cost_override(template, card)
-    if exact_override is not None:
+    if name == "grant_keyword" and not keyword_grant_evidence(card.get("effect")):
+        record = {"verb": "false_positive_template", "quantity": 0,
+                  "quantity_source": "text_guard", "target": None,
+                  "timing": None, "condition": "keyword_only_in_condition",
+                  "classification_source": "explicit", "confidence": "medium"}
+        review_status = "candidate"
+    elif exact_override is not None:
         record = exact_override
         review_status = "candidate"
         if record["quantity"] is None:

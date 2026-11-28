@@ -6,6 +6,8 @@
 """
 from __future__ import annotations
 
+import re
+
 THREATS = {
     "ground": {"label": "地面单位", "tokens": ()},
     "air": {"label": "空军/轰炸", "tokens": ("空军", "战斗机", "轰炸机", "飞机")},
@@ -22,9 +24,26 @@ def _names(cards):
             for card in cards]
 
 
+def _unit_answer(text):
+    """Require an explicit hostile/targetable unit effect, not a role label alone."""
+    clauses = re.split(r"[。；;]", str(text or ""))
+    for clause in clauses:
+        if not any(word in clause for word in ("伤害", "消灭", "压制", "撤退", "返回手牌")):
+            continue
+        if "友方单位" in clause and "敌方" not in clause:
+            continue
+        if re.search(r"(?:敌方|目标|所有)?\s*(?:单位|陆军|步兵|坦克|空军|目标)", clause) and \
+                not ("将其消灭" in clause and "友方" in clause):
+            if "敌方总部" in clause and not re.search(r"敌方(?:单位|目标)", clause):
+                continue
+            return True
+    return False
+
+
 def build(cards):
     cards = list(cards or [])
-    removal = [card for card in cards if card.get("primary_role") == "removal"]
+    removal = [card for card in cards if card.get("primary_role") == "removal"
+               and _unit_answer(card.get("effect"))]
     answers = {key: [] for key in THREATS}
     for card in removal:
         text = str(card.get("effect") or "")
@@ -45,9 +64,7 @@ def build(cards):
     matrix = []
     for key, meta in THREATS.items():
         rows = answers[key]
-        if key == "ground" and rows:
-            status = "通用去除"
-        elif rows:
+        if rows:
             status = "有候选答案"
         else:
             status = "未识别"
@@ -61,5 +78,5 @@ def build(cards):
     return {
         "matrix": matrix,
         "confidence": "low",
-        "note": "按卡文关键词匹配；未识别不等于无法回答，需人工确认目标规则",
+        "note": "按明确单位/敌方目标动作筛候选；未做完整规则与局面合法性验证，未识别不等于无解",
     }

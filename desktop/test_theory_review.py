@@ -24,6 +24,17 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["confidence"], "low")
         self.assertEqual(result["theoretical_points"], 8.0)
 
+    def test_unresolved_legacy_prior_abstains_from_full_score(self):
+        card = {"total_points": 8.0, "band": "明显高于同组", "confidence": "low",
+                "unknown_templates": [], "effects_detail": [
+                    {"template": "devdeck_example", "points": 1.5,
+                     "assumption": "legacy_named_card_prior"}]}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "partial")
+        self.assertIsNone(result["theoretical_points"])
+        self.assertEqual(result["unpriced_templates"], ["devdeck_example"])
+        self.assertEqual(result["included_points"], 8.0)
+
     def test_conditional_effect_does_not_look_certain(self):
         card = {"effect": "部署：若友方总部防御力不大于 10，获得 +6+6。",
                 "effect_points": 12, "total_points": 17.6, "band": "明显高于同组",
@@ -49,8 +60,11 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["cards_total"], 1646)
         self.assertEqual(sum(result["status_counts"].values()), 1646)
         self.assertEqual(result["uncalibrated"], 1646)
-        self.assertEqual(len(result["partial_cards"]),
-                         sum(bool(card["unknown_templates"]) for card in cards))
+        self.assertEqual(len(result["partial_cards"]), sum(
+            bool(card["unknown_templates"]) or any(
+                item.get("assumption") == "legacy_named_card_prior"
+                for item in card.get("effects_detail") or [])
+            for card in cards))
 
 
 if __name__ == "__main__":

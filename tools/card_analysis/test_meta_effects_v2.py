@@ -29,6 +29,14 @@ class MetaEffectV2Test(unittest.TestCase):
         self.assertNotIn("unknown", kinds)
         self.assertIn("fallback", kinds)  # Still needs semantic review.
 
+    def test_keyword_condition_is_a_false_positive_template(self):
+        for card_id in ("1st_airborne", "2e_brigade"):
+            with self.subTest(card_id=card_id):
+                effect = self.effect(card_id, "grant_keyword")
+                self.assertEqual(effect["verb"], "false_positive_template")
+                self.assertEqual(effect["quantity"], 0)
+                self.assertEqual(effect["points"], None)
+
     def test_retired_false_bridge_is_accounted_for_without_pricing(self):
         report = audit_meta.audit()
         self.assertEqual(report["baseline_templates_total"], 471)

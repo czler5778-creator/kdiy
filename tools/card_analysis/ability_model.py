@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 
 from . import deck_axes
 from . import meta_effects as meta_lib
-from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, keyword_grant_evidence, temporary_buff_overlap
 from . import weather_eval
 from pathlib import Path
 
@@ -269,6 +269,23 @@ def effect_points(template_details, keywords, attack, defense, text=""):
         overlaps["damage_multiplier_vs"] = "double_damage_vs_type"
     for item in template_details or []:
         name = str(item.get("name") or "")
+        if name == "promote" and "友方单位升为老兵时" in str(text or "") and \
+                "使其升为老兵" not in str(text or ""):
+            detail.append({"template": name, "class": "unsupported_match", "points": 0.0,
+                           "confidence": "low", "assumption": "promotion_observer_not_grant",
+                           "note": "仅观察友方晋升事件，本卡不执行晋升"})
+            continue
+        if name == "grant_keyword" and not keyword_grant_evidence(text):
+            detail.append({"template": name, "class": "unsupported_match", "points": 0.0,
+                           "confidence": "low", "assumption": "keyword_condition_misread_as_grant",
+                           "note": "卡文只有关键词条件，没有可确认的授予动作；模板不计价"})
+            continue
+        if name == "choice":
+            detail.append({"template": name, "class": "overlap", "points": 0.0,
+                           "confidence": "low", "overlap_of": "choice_premium",
+                           "assumption": "choice_branches_not_fully_priced",
+                           "note": "抉择灵活性由 choice_premium 统一计价；各分支效果仍需单独复核"})
+            continue
         if name == "temporary_buff":
             overlap = temporary_buff_overlap(item, template_details, str(text or ""))
             if overlap:
@@ -666,7 +683,8 @@ def build(db_path=None):
             ep, edetail, unknown = effect_points(facts["templates"], card["keywords"],
                                                  card.get("attack"), card.get("defense"),
                                                  card.get("effect"))
-            if unknown or any(item.get("default") for item in edetail):
+            if unknown or any(item.get("default") for item in edetail) or any(
+                    item.get("name") == "choice" for item in facts["templates"]):
                 bonus, notes = text_points(card, edetail)
                 if bonus:
                     ep = round(ep + bonus, 2)
@@ -800,7 +818,7 @@ def main(argv=None):
             "excluded_forms": excluded, "summary": summary(cards), "cards": cards}
     if args.write:
         out = ROOT / "platform/local/card-occupancy-v0.json"
-        out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        out.write_bytes((json.dumps(data, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
         print("WROTE", out)
     print(json.dumps(data["summary"], ensure_ascii=False, indent=1))
     evaluable = [card for card in cards

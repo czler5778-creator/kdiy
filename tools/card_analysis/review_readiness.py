@@ -99,7 +99,7 @@ def main() -> int:
     args = parser.parse_args()
     current = build()
     if args.write:
-        OUTPUT.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        OUTPUT.write_bytes((json.dumps(current, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
     if args.check:
         try:
             saved = json.loads(OUTPUT.read_text(encoding="utf-8"))

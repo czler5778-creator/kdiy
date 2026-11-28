@@ -18,7 +18,10 @@ OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 
 
 def evaluate(record: dict) -> dict:
-    unknown = list(record.get("unknown_templates") or [])
+    legacy_unpriced = [str(item.get("template") or "") for item in
+                       record.get("effects_detail") or []
+                       if item.get("assumption") == "legacy_named_card_prior"]
+    unknown = sorted(set(record.get("unknown_templates") or []) | set(legacy_unpriced))
     assumed = sorted({str(item.get("template") or "") for item in
                       record.get("effects_detail") or []
                       if item.get("default") or item.get("assumption")})
@@ -37,6 +40,8 @@ def evaluate(record: dict) -> dict:
     if unknown or record.get("no_l1"):
         status = "partial"
         reasons = ["存在未量化效果；已计入分数不是完整卡牌总价值"]
+        if legacy_unpriced:
+            reasons.append("旧版命名效果仅按通用 1.5 点占位，完整效果未定价")
     elif assumed or flags:
         status = "assumed"
         reasons = []

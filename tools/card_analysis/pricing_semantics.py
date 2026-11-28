@@ -13,6 +13,19 @@ COST_DELTA_TEMPLATES = frozenset({
     "cost_delta", "action_cost_delta", "hand_cost_delta", "in_hand_cost_delta",
 })
 
+_GRANTED_KEYWORDS = r"闪击|守护|烟幕|伏击|狂热|冲击|动员|收缴"
+
+
+def keyword_grant_evidence(text: str) -> bool:
+    """A keyword after '若具有' or '不具有' is a condition, not a grant."""
+    source = str(text or "")
+    for match in re.finditer(r"(?:使其具有|获得|具有)\s*(?:" + _GRANTED_KEYWORDS + r")", source):
+        before = source[:match.start()].rstrip()
+        if before.endswith(("若", "不")):
+            continue
+        return True
+    return False
+
 
 def _buff_value(item: dict, text: str) -> float | None:
     value = item.get("value")

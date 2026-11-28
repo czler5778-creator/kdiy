@@ -74,6 +74,22 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(by_key["wide"]["status"], "未识别")
         self.assertEqual(graph["confidence"], "low")
 
+    def test_hq_damage_and_own_unit_death_are_not_ground_answers(self):
+        graph = deck_threats.build([
+            {"card_id": "hq", "count": 2, "primary_role": "removal",
+             "effect": "亡计：对敌方总部造成 3 点伤害。"},
+            {"card_id": "own", "count": 1, "primary_role": "removal",
+             "effect": "将 1 个友方单位加入阵线。回合结束时，将其消灭。"},
+            {"card_id": "friendly", "count": 1, "primary_role": "removal",
+             "effect": "对 1 个友方单位造成 2 点伤害。"},
+            {"card_id": "real", "count": 1, "primary_role": "removal",
+             "effect": "对 1 个敌方单位造成 3 点伤害。"},
+        ])
+        ground = next(row for row in graph["matrix"] if row["threat"] == "ground")
+        self.assertEqual(ground["status"], "有候选答案")
+        self.assertEqual(ground["count"], 1)
+        self.assertEqual([row["card_id"] for row in ground["answers"]], ["real"])
+
     def test_optimizer_exposes_grade_objective(self):
         result = deck_optimizer.optimize({
             "code": SAMPLE, "mode": "standard", "goal": "控制慢速", "max_changes": 1,

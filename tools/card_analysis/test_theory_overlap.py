@@ -56,6 +56,49 @@ class TheoryOverlapTests(unittest.TestCase):
                                             {"effect": "选择 1 张手牌。"})["verb"],
                          "select_from_hand")
 
+    def test_choice_template_defers_to_single_premium(self):
+        points, detail, unknown = effect_points([{"name": "choice"}], [], 0, 0,
+                                               "抉择：抽牌 或 增益。")
+        self.assertEqual((points, unknown), (0.0, []))
+        self.assertEqual(detail[0]["overlap_of"], "choice_premium")
+
+    def test_keyword_condition_is_not_a_keyword_grant(self):
+        templates = [{"name": "grant_keyword"}, {"name": "action_cost_delta", "value": -1}]
+        effect = "友方回合开始时，若具有动员，获得 -1 行动花费。"
+        points, detail, _ = effect_points(templates, [], 0, 0, effect)
+        self.assertEqual(points, 1.5)
+        self.assertEqual(detail[0]["points"], 0)
+        self.assertEqual([m["verb"] for m in meta_effects(templates, {"effect": effect})],
+                         ["grant_cp"])
+        self.assertIsNone(meta_from_template(templates[0], {"effect": effect}))
+
+    def test_condition_followed_by_real_keyword_grant(self):
+        effect = "若具有动员，使其获得闪击。"
+        points, detail, _ = effect_points([{"name": "grant_keyword"}], [], 0, 0, effect)
+        self.assertEqual(points, 2.0)
+        self.assertEqual(detail[0]["class"], "keyword_grant")
+
+    def test_legacy_mechanism_is_not_mislabelled_as_cp_or_summon(self):
+        cases = (
+            ("devdeck_german_join_hand_cost_floor", "德国单位加入手牌时，使其获得 -1 花费，至少为 1。",
+             "hand_join_cost_discount"),
+            ("death_grant_persian_corridor", "使 1 个友方英国或美国单位获得亡计：触发友方苏联单位的亡计。",
+             "grant_death_trigger"),
+        )
+        for template, effect, verb in cases:
+            with self.subTest(template=template):
+                meta = meta_effects([{"name": template}], {"effect": effect})
+                self.assertEqual(meta[0]["verb"], verb)
+                self.assertEqual(meta[0]["points"], 0.0)
+
+    def test_promotion_observer_is_not_priced_as_promotion(self):
+        effect = "一回合一次，友方单位升为老兵时，抽 1 张牌，获得 1 个指挥点。"
+        template = {"name": "promote"}
+        points, detail, _ = effect_points([template], [], 0, 0, effect)
+        self.assertEqual(points, 0.0)
+        self.assertEqual(detail[0]["assumption"], "promotion_observer_not_grant")
+        self.assertIsNone(meta_from_template(template, {"effect": effect}))
+
     def test_text_fallback_does_not_repeat_priced_buff(self):
         card = {"effect": "若可能，将目标单位升为老兵，使其获得 +2+4。"}
         self.assertEqual(text_points(card, [{"class": "buff", "points": 6.0}])[0], 0.0)
