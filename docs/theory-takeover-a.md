@@ -118,3 +118,37 @@ first_run data_missing = []
 包内 UI 探针 18/18
 P2 威胁矩阵已包含
 `
+
+## 接管队列
+
+`powershell
+python -m tools.card_analysis.theory_queue
+`
+
+当前：
+
+`	ext
+partial_templates: 147（按模板去重；149 张卡）
+assumed_templates: 257（按模板/flag 去重；1013 张卡）
+`
+
+partial 的前几组：
+
+`	ext
+defense_set                           3  伟大的卫国战争、季风侵袭、第 9 突击队
+123s_compile                          1  第 123 步兵团
+action_cp_refund                      1  第 182 国土防卫团
+...
+`
+
+assumed 的高频模板：
+
+`	ext
+grant_keyword 58
+choice        47
+promote       47
+add_named_to_support 43
+destroy_by_filter 41
+`
+
+队列只读，不修改占模；用于按模板分批处理，避免 149/1013 张逐张盲看。
