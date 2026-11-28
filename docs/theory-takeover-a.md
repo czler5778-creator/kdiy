@@ -111,9 +111,10 @@ cost_delta 23
 ## 接管包验证
 
 `	ext
-包：kdiy-portable-20261128-takeover-b
+包：kdiy-portable-20261128-takeover-c
 1336 文件 / 50.9 MB
 first_run data_missing = []
 包内 selftest 54/54
 包内 UI 探针 18/18
+P2 威胁矩阵已包含
 `
