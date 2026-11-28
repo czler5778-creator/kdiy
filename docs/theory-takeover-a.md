@@ -111,7 +111,7 @@ cost_delta 23
 ## 接管包验证
 
 `	ext
-包：kdiy-portable-20261129-merged-g
+包：kdiy-portable-20261129-merged-h
 1338 文件 / 50.8 MB
 first_run data_missing = []
 包内 selftest 54/54

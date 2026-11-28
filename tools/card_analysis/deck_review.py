@@ -199,7 +199,7 @@ def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total
 
 
 def _top_changes(findings, primary_counts, early, high_cost, total, target_pace, pace,
-                 confidence_level, weather_forecast, weather_payoff):
+                 confidence_level, weather_forecast, weather_payoff, threat_coverage=None):
     changes = []
 
     def add(priority, action, reason, severity="warn"):
@@ -230,6 +230,11 @@ def _top_changes(findings, primary_counts, early, high_cost, total, target_pace,
         add(58, "补天气预报或去掉天气组件", "只有收益，没有预报")
     if confidence_level == "low":
         add(52, "复核低置信/未收录卡", "当前结论置信低，先补证据")
+    if threat_coverage:
+        for row in threat_coverage.get("matrix") or []:
+            if row.get("threat") in ("air", "order", "wide") and row.get("status") == "未识别":
+                add(45, "补%s答案或确认规则" % row.get("label"),
+                    "威胁矩阵未识别候选；未识别不等于无法回答")
     if not changes:
         add(10, "结构没有硬缺口", "下一步用优化器做单卡质量替换", "info")
     changes.sort(key=lambda item: -item["priority"])
@@ -528,7 +533,7 @@ def review(payload):
             item.get("confidence"), 0.35)), reverse=True)[:5]
     top_changes = _top_changes(
         findings, role_primary_counts, early, high_cost, total, target_pace, pace,
-        confidence_level, weather_forecast, weather_payoff,
+        confidence_level, weather_forecast, weather_payoff, threat_coverage,
     )
 
     return {
