@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 
 from . import deck_axes
 from . import meta_effects as meta_lib
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
 from . import weather_eval
 from pathlib import Path
 
@@ -250,6 +251,13 @@ def effect_points(template_details, keywords, attack, defense, text=""):
         overlaps["damage_multiplier_vs"] = "double_damage_vs_type"
     for item in template_details or []:
         name = str(item.get("name") or "")
+        if name == "temporary_buff":
+            overlap = temporary_buff_overlap(item, template_details, str(text or ""))
+            if overlap:
+                detail.append({"template": name, "class": "overlap", "points": 0.0,
+                               "confidence": "low", "overlap_of": overlap,
+                               "note": "同一句临时增益已由另一模板计价"})
+                continue
         if name == "select_from_hand":
             total += 0.5
             detail.append({"template": name, "class": "selection", "points": 0.5,
@@ -288,17 +296,25 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             detail.append({"template": name, "class": "unknown", "points": 0.0,
                            "confidence": "low", "note": "未量化模板", "default": True})
             continue
+        cost_scope = None
+        if name in COST_DELTA_TEMPLATES:
+            direction = cost_benefit(value, str(text or ""))
+            if direction is not None:
+                benefit, cost_scope = direction
+                points = benefit * spec["value"] * spec["mult"]
         if name.startswith(NEGATIVE_PREFIXES):
             points = -abs(points)
-        if cls == "resource" and "cost" in name and value < 0:
+        if cls == "resource" and "cost" in name and value < 0 and cost_scope is None:
             points = abs(points)
         if name.startswith("damage_bonus_vs") and value < 0:
             points = abs(value) * 2.0
         total += points
         detail.append({"template": name, "class": cls, "value": value,
                        "points": round(points, 2), "confidence": spec["conf"],
-                       "note": spec["note"],
-                       "default": (not explicit and inferred is None)})
+                       "note": ("敌方涨费是收益；友方或自身涨费是代价，幅度未校准"
+                                if cost_scope and value > 0 else spec["note"]),
+                       "default": (not explicit and inferred is None),
+                       **({"assumption": "cost_scope_frequency_unpriced"} if cost_scope else {})})
     if "随机触发一项" in str(text or "") and len([row for row in detail if row.get("points", 0) > 0]) > 1:
         options = [row for row in detail if row.get("points", 0) > 0]
         for row in options:

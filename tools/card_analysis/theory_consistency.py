@@ -12,6 +12,7 @@ import json
 from collections import Counter
 
 from desktop.theory_review import OCCUPANCY, evaluate
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
 
 
 def audit_cards(cards: list[dict]) -> dict:
@@ -53,6 +54,29 @@ def audit_cards(cards: list[dict]) -> dict:
             problems.append({"id": card_id, "rule": "duplicate_damage_meta"})
         if "double_damage_vs_type" in names and "damage_multiplier_vs" in names:
             problems.append({"id": card_id, "rule": "duplicate_multiplier_meta"})
+        details = card.get("effects_detail") or []
+        source_templates = [{"name": row.get("template"), "value": row.get("value")}
+                            for row in details]
+        for row in details:
+            name = row.get("template")
+            if name == "temporary_buff" and (row.get("points") or 0) > 0 and \
+                    temporary_buff_overlap({"name": name, "value": row.get("value")},
+                                           source_templates, str(card.get("effect") or "")):
+                problems.append({"id": card_id, "rule": "duplicate_temporary_buff"})
+            if name in COST_DELTA_TEMPLATES and isinstance(row.get("value"), (int, float)):
+                direction = cost_benefit(row["value"], str(card.get("effect") or ""))
+                if direction is None:
+                    continue
+                expected = round(direction[0] * 1.5, 2)
+                if abs((row.get("points") or 0) - expected) > 0.021:
+                    problems.append({"id": card_id, "rule": "cost_direction",
+                                     "expected": expected, "actual": row.get("points")})
+                if row.get("assumption") != "cost_scope_frequency_unpriced":
+                    problems.append({"id": card_id, "rule": "cost_scope_must_be_assumed"})
+                for meta in card.get("meta_effects") or []:
+                    if meta.get("source_template") == name and meta.get("verb") == "grant_cp" and \
+                            abs((meta.get("quantity") or 0) - direction[0]) > 0.021:
+                        problems.append({"id": card_id, "rule": "meta_cost_direction"})
         if card.get("form") == "base" and (card.get("sample_size") or 0) >= 20:
             review_queue.append({
                 "id": card_id, "name": card.get("name"),

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import re
 
+from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, temporary_buff_overlap
+
 # 动词 → 基础价值函数（单位：身材点）
 VERBS = {
     "draw": lambda n: 1.8 * n - 0.2 * n * (n - 1),
@@ -113,6 +115,11 @@ def meta_from_template(template, card):
             term in text for term in ("晴天牌", "降雨牌", "风暴牌")):
         return {"verb": "conditional_cost_discount", "quantity": abs(_number(value)),
                 "uncalibrated": True}
+    if name in COST_DELTA_TEMPLATES:
+        benefit = cost_benefit(_number(value), text)
+        if benefit is not None:
+            return {"verb": "grant_cp", "quantity": benefit[0],
+                    "target": benefit[1], "uncalibrated": True}
     # 宽泛回退：先求覆盖，再标 fallback；未知仍然返回 None
     low = name.lower()
     if "damage" in low:
@@ -156,6 +163,8 @@ def meta_effects(template_details, card):
     names = {str(item.get("name") or "") for item in template_details or []}
     for template in template_details or []:
         name = str(template.get("name") or "")
+        if temporary_buff_overlap(template, template_details, str(card.get("effect") or "")):
+            continue
         if (name in ("damage_any_unit", "damage_typed") and "damage_enemy_unit" in names):
             continue
         if name == "damage_multiplier_vs" and "double_damage_vs_type" in names:
