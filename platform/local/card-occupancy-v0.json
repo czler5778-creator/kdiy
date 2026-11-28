@@ -23,8 +23,8 @@
   "bands": {
    "同组正常": 484,
    "明显高于同组": 250,
-   "明显低于同组": 152,
-   "略高": 164,
+   "明显低于同组": 150,
+   "略高": 166,
    "数据不足": 413,
    "略低": 173,
    "阶段卡": 10
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 118,
+  "unknown_cards": 115,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -47882,17 +47882,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "corps_command_edge_hand_grant",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 3.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "edge_hand_grant_destroy_prior",
+     "note": "两张边缘手牌获得随机消灭；按 3 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -47915,13 +47915,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.41
+    "deck_value": 2.59
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "corps_command_edge_hand_grant"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -47930,9 +47928,9 @@
     "corps_command_edge_hand_grant"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 82
   },
@@ -78004,17 +78002,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "add_two_named_one_frontline",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 3.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "two_named_units_prior",
+     "note": "2 张轻步兵加入战场；按 2 张召唤先验 3 点"
     }
    ],
    "choice_value": 0.0,
@@ -78037,22 +78035,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 3.0
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "add_two_named_one_frontline"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "add_two_named_one_frontline"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 144
   },
@@ -123129,17 +123125,17 @@
    "printed_cost": 2,
    "stat_points": 3.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 3.6,
+   "effect_points": 1.5,
+   "total_points": 5.1,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "bilateral_order_hq_damage",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "static",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "bilateral_order_hq_damage_prior",
+     "note": "双方使用指令时对各自总部造成 1 点伤害；按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -123163,13 +123159,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 3.6
+    "deck_value": 5.1
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "bilateral_order_hq_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -123178,8 +123172,8 @@
     "bilateral_order_hq_damage"
    ],
    "budget": 6.1,
-   "residual": -2.5,
-   "ratio": 0.59,
+   "residual": -1.0,
+   "ratio": 0.836,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 18

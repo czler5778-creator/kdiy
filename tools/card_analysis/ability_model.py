@@ -329,6 +329,24 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        if name == "add_two_named_one_frontline":
+            total += 3.0
+            detail.append({"template": name, "class": "summon", "points": 3.0,
+                           "confidence": "low", "assumption": "two_named_units_prior",
+                           "note": "2 张轻步兵加入战场；按 2 张召唤先验 3 点"})
+            continue
+        if name == "corps_command_edge_hand_grant":
+            total += 3.0
+            detail.append({"template": name, "class": "summon", "points": 3.0,
+                           "confidence": "low", "assumption": "edge_hand_grant_destroy_prior",
+                           "note": "两张边缘手牌获得随机消灭；按 3 点先验"})
+            continue
+        if name == "bilateral_order_hq_damage":
+            total += 1.5
+            detail.append({"template": name, "class": "static", "points": 1.5,
+                           "confidence": "low", "assumption": "bilateral_order_hq_damage_prior",
+                           "note": "双方使用指令时对各自总部造成 1 点伤害；按 1.5 点先验"})
+            continue
         if name == "alpine_buff_then_draw_alpine":
             total += 2.0
             detail.append({"template": name, "class": "draw", "points": 2.0,
