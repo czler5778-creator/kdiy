@@ -49,7 +49,8 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
                         "gale", "ki44_tojo", "hummel", "gunboat_raid", "firebomb",
                         "carrier_battle", "imperial_decree", "creeping_barrage",
                         "evasive_action", "fieseler_fi_156", "monsoon_rain",
-                        "gambit", "cobelligerents"):
+                        "gambit", "cobelligerents", "colonial_dreams",
+                        "pams", "betasom"):
             self.assertNotIn(card_id, partial_ids)
 
     def test_defense_set_is_zero_prior_assumption(self):

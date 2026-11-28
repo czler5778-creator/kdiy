@@ -329,6 +329,18 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        if name == "chinese_draw_by_unit_count":
+            total += 2.0
+            detail.append({"template": name, "class": "draw", "points": 2.0,
+                           "confidence": "low", "assumption": "symmetric_conditional_draw",
+                           "note": "双方按手牌单位数条件抽 2；条件与对称性未校准，按 2 点先验"})
+            continue
+        if name in ("devdeck_pams", "betasom_compile"):
+            total += 1.5
+            detail.append({"template": name, "class": "summon", "points": 1.5,
+                           "confidence": "low", "assumption": "devdeck_one_card_prior",
+                           "note": "开发/加牌按 1.5 点先验；具体卡池与费用修正未定价"})
+            continue
         if name == "defense_set":
             detail.append({"template": name, "class": "state_dependent", "points": 0.0,
                            "confidence": "low",

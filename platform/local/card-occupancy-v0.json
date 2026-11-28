@@ -21,9 +21,9 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 481,
+   "同组正常": 484,
    "明显高于同组": 250,
-   "明显低于同组": 155,
+   "明显低于同组": 152,
    "略高": 164,
    "数据不足": 413,
    "略低": 173,
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 122,
+  "unknown_cards": 119,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -40207,17 +40207,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "betasom_compile",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "devdeck_one_card_prior",
+     "note": "开发/加牌按 1.5 点先验；具体卡池与费用修正未定价"
     }
    ],
    "choice_value": 0.0,
@@ -40240,22 +40240,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.29
+    "deck_value": 1.21
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "betasom_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "betasom_compile"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -46684,17 +46682,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 2.0,
+   "total_points": 2.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "chinese_draw_by_unit_count",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "draw",
+     "points": 2.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "symmetric_conditional_draw",
+     "note": "双方按手牌单位数条件抽 2；条件与对称性未校准，按 2 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -46717,13 +46715,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 2.0
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "chinese_draw_by_unit_count"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw"
@@ -46732,9 +46728,9 @@
     "chinese_draw_by_unit_count"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": 0.0,
+   "ratio": 1.0,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
   },
@@ -92252,17 +92248,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_pams",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "devdeck_one_card_prior",
+     "note": "开发/加牌按 1.5 点先验；具体卡池与费用修正未定价"
     }
    ],
    "choice_value": 0.0,
@@ -92285,22 +92281,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.29
+    "deck_value": 1.21
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_pams"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_pams"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
   },
