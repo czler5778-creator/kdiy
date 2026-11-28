@@ -23,18 +23,18 @@
   "bands": {
    "同组正常": 487,
    "明显高于同组": 247,
-   "明显低于同组": 127,
-   "略高": 163,
+   "明显低于同组": 126,
+   "略高": 164,
    "数据不足": 413,
    "略低": 199,
    "阶段卡": 10
   },
   "confidence": {
-   "medium": 408,
-   "low": 1144,
+   "medium": 409,
+   "low": 1143,
    "high": 94
   },
-  "unknown_cards": 145,
+  "unknown_cards": 143,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -41979,16 +41979,17 @@
    "printed_cost": 0,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 0.5,
+   "total_points": 0.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "set_weather_sunny",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "static",
+     "value": 1.0,
+     "points": 0.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "静态规则",
      "default": true
     }
    ],
@@ -42012,7 +42013,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 0.5
    },
    "weather": {
     "schema": "kdiy.weather/1",
@@ -42028,17 +42029,15 @@
    },
    "chain_role": "normal",
    "access_tax": 0,
-   "unknown_templates": [
-    "set_weather_sunny"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "set_weather_sunny"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
+   "residual": -1.5,
+   "ratio": 0.25,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 11
@@ -50827,17 +50826,18 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 3.36,
+   "total_points": 3.36,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "defense_distribute_random",
-     "class": "unknown",
-     "points": 0.0,
-     "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "class": "protection",
+     "value": 6.0,
+     "points": 3.36,
+     "confidence": "medium",
+     "note": "每点治疗/总部防御",
+     "default": false
     }
    ],
    "choice_value": 0.0,
@@ -50860,23 +50860,21 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 3.36
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "defense_distribute_random"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "defense_distribute_random"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
-   "confidence": "low",
+   "residual": 1.36,
+   "ratio": 1.68,
+   "band": "略高",
+   "confidence": "medium",
    "sample_size": 144
   },
   {

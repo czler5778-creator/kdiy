@@ -139,10 +139,12 @@ TEMPLATE_RULES = [
     ("promote", "promote"),
     ("heal_or_repair", "protection"),
     ("hq_damage_reduction", "protection"),
+    ("defense_distribute_random", "protection"),
     ("hq_defense", "protection"),
     ("repair", "protection"),
     ("choice", "flex"),
     ("static_rule", "static"),
+    ("set_weather_sunny", "static"),
 ]
 NEGATIVE_PREFIXES = ("lose_cp", "damage_own_hq", "self_damage", "discard", "cost_increase", "fatigue", "destroy_self")
 
