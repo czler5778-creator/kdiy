@@ -1,5 +1,8 @@
 # KDIY — KARDS 单卡与卡组工作台
 
+> 仓库：<https://github.com/czler5778-creator/kdiy>
+> Demo 下载：<https://github.com/czler5778-creator/kdiy/releases/tag/v0.1-demo>
+
 > 本地优先、确定性、可解释的 KARDS 分析与组卡工具。
 > 从「看一张卡」到「评一套牌、改一套牌、按目标组一套牌」。
 
@@ -72,7 +75,7 @@ launch.bat --check
 ### 从源码运行（Windows）
 
 ```powershell
-git clone <this-repo>
+git clone https://github.com/czler5778-creator/kdiy.git
 cd kdiy
 pip install -r requirements.txt
 python tools\portable\first_run.py --check
