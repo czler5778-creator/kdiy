@@ -90,6 +90,23 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(ground["count"], 1)
         self.assertEqual([row["card_id"] for row in ground["answers"]], ["real"])
 
+    def test_passive_damage_and_combat_multiplier_are_not_answers(self):
+        graph = deck_threats.build([
+            {"card_id": "self", "primary_role": "removal",
+             "effect": "友方回合结束时，对本单位造成 1 点伤害。"},
+            {"card_id": "taken", "primary_role": "removal",
+             "effect": "本单位受到的对战伤害翻倍。"},
+            {"card_id": "double", "primary_role": "removal",
+             "effect": "对坦克造成双倍伤害。"},
+            {"card_id": "condition", "primary_role": "removal",
+             "effect": "本单位消灭 1 个敌方单位后，抽 1 张牌。"},
+            {"card_id": "target", "primary_role": "removal",
+             "effect": "对 1 个敌方坦克造成 3 点伤害。"},
+        ])
+        ground = next(row for row in graph["matrix"] if row["threat"] == "ground")
+        self.assertEqual(ground["count"], 1)
+        self.assertEqual(ground["answers"][0]["card_id"], "target")
+
     def test_optimizer_exposes_grade_objective(self):
         result = deck_optimizer.optimize({
             "code": SAMPLE, "mode": "standard", "goal": "控制慢速", "max_changes": 1,

@@ -24,20 +24,43 @@ def _names(cards):
             for card in cards]
 
 
-def _unit_answer(text):
-    """Require an explicit hostile/targetable unit effect, not a role label alone."""
-    clauses = re.split(r"[。；;]", str(text or ""))
-    for clause in clauses:
-        if not any(word in clause for word in ("伤害", "消灭", "压制", "撤退", "返回手牌")):
-            continue
-        if "友方单位" in clause and "敌方" not in clause:
-            continue
-        if re.search(r"(?:敌方|目标|所有)?\s*(?:单位|陆军|步兵|坦克|空军|目标)", clause) and \
-                not ("将其消灭" in clause and "友方" in clause):
-            if "敌方总部" in clause and not re.search(r"敌方(?:单位|目标)", clause):
+_UNIT = r"(?:单位|目标|陆军|步兵|坦克|空军)"
+_DAMAGE = re.compile(r"对(?P<target>[^，,。；;]{0,36}?" + _UNIT +
+                     r")[^，,。；;]{0,10}?造成(?P<amount>[^，,。；;]{0,36}?)伤害")
+_CONTROL = re.compile(r"(?P<verb>消灭|压制|使|将)(?P<target>[^，,。；;]{0,36}?" + _UNIT +
+                      r")(?P<tail>[^，,。；;]{0,16})")
+
+
+def _unit_answer_clauses(text):
+    """Find actual unit actions; a role or a combat modifier is insufficient."""
+    out = []
+    for clause in re.split(r"[。；;]", str(text or "")):
+        for match in _DAMAGE.finditer(clause):
+            target = match.group("target")
+            amount = match.group("amount")
+            if ("友方" in target or "本单位" in target) and "敌方" not in target:
                 continue
-            return True
-    return False
+            if "双倍" in amount or "翻倍" in amount or "至多" in amount:
+                continue
+            out.append(clause)
+            break
+        else:
+            for match in _CONTROL.finditer(clause):
+                target, verb, tail = match.group("target", "verb", "tail")
+                if ("友方" in target or "本单位" in target) and "敌方" not in target:
+                    continue
+                if verb in ("使", "将") and not any(
+                        action in tail for action in ("撤退", "返回手牌", "消灭", "压制")):
+                    continue
+                if verb in ("消灭", "压制") and tail.lstrip().startswith(("后", "时")):
+                    continue
+                out.append(clause)
+                break
+    return out
+
+
+def _unit_answer(text):
+    return bool(_unit_answer_clauses(text))
 
 
 def build(cards):
@@ -46,7 +69,7 @@ def build(cards):
                and _unit_answer(card.get("effect"))]
     answers = {key: [] for key in THREATS}
     for card in removal:
-        text = str(card.get("effect") or "")
+        text = "。".join(_unit_answer_clauses(card.get("effect")))
         answers["ground"].append(card)
         for key, meta in THREATS.items():
             if key == "ground":
