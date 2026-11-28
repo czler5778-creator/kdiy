@@ -107,3 +107,13 @@ cost_delta 23
 ```
 
 校准和定值仍需要逐模板/逐卡验收。
+
+## 接管包验证
+
+`	ext
+包：kdiy-portable-20261128-takeover-a
+1335 文件 / 50.9 MB
+first_run data_missing = []
+包内 selftest 54/54
+包内 UI 探针 18/18
+`
