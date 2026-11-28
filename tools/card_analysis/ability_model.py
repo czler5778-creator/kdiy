@@ -24,6 +24,7 @@ import sys
 from collections import Counter, defaultdict
 
 from . import deck_axes
+from . import derivative_model
 from . import meta_effects as meta_lib
 from .pricing_semantics import COST_DELTA_TEMPLATES, cost_benefit, keyword_grant_evidence, temporary_buff_overlap
 from . import weather_eval
@@ -577,18 +578,8 @@ def load_usage():
 
 
 def build_sources(cards, usage):
-    """从“抉择/开发/加入手牌”的卡文里抽“目标卡名”，建立 衍生卡 → 来源卡 边。"""
-    name_to_id = {str(c["name"]): c["id"] for c in cards}
-    edges = {}
-    for card in cards:
-        effect = str(card.get("effect") or "")
-        if not any(token in effect for token in ("抉择", "开发", "加入手牌", "加入手中", "加入支援阵线")):
-            continue
-        for name in re.findall(r"[“\"「]([^”\"」]+)[”\"」]", effect):
-            target = name_to_id.get(name)
-            if target and target != card["id"] and not usage.get(target, {}).get("collectible", True):
-                edges.setdefault(target, []).append(card["id"])
-    return edges
+    """Resolve named generation paths; ambiguous counted develops have no edge."""
+    return derivative_model.source_edges(cards, usage)
 
 
 def effective_cost(card_id, by_id, usage, edges, stack=()):
@@ -662,7 +653,7 @@ def build(db_path=None):
         card["reserved"] = bool(meta.get("reserved", False))
     edges = build_sources(cards, usage)
     by_id = {card["id"]: card for card in cards}
-    by_name = {str(card["name"]): card for card in cards}
+    indexed = derivative_model.name_index(cards)
     primary = [card for card in cards if card.get("collectible")]
     excluded = len(cards) - len(primary)
     out = []
@@ -674,6 +665,8 @@ def build(db_path=None):
         card["effective_cost"], card["source_chain"] = effective_cost(
             card["id"], by_id, usage, edges)
         card["printed_cost"] = card.get("cost") or 0
+        if not card["collectible"] and not card["source_chain"]:
+            card["access_unpriced"] = True
         cid = card["id"]
         stat = stat_points(card)
         kp, kdetail = keyword_points(card["keywords"], card.get("attack"), card.get("defense"))
@@ -737,6 +730,8 @@ def build(db_path=None):
         deck = deck_axes.deck_value(total, card.get("rarity"), metas, choice_value,
                                     card.get("effective_cost") or card.get("cost") or 0)
         weather = weather_eval.classify_card(card)
+        derivatives = derivative_model.describe(
+            {**card, "templates": raw_templates}, indexed, weather)
         out.append({
             **card,
             "stat_points": stat, "keyword_points": kp, "effect_points": ep,
@@ -745,7 +740,7 @@ def build(db_path=None):
             "choice_value": choice_value, "choice_spread": choice_spread,
             "meta_effects": metas, "meta_points": meta_lib.meta_points(metas),
             "deck": deck,
-            **({"weather": weather} if weather else {}),
+            **({"derivatives": derivatives} if derivatives else {}),
             "chain_role": chain_role, "access_tax": access_tax,
             "unknown_templates": unknown, "no_l1": no_l1,
             "roles": roles,

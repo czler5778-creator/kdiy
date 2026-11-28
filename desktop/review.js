@@ -66,7 +66,7 @@
       ? record.cost : record.effective_cost;
     var kind = record.type === "order" || record.type === "countermeasure" ? "指令/反制" : "单位";
     var roleText = roles.join("、");
-    return "这是一张 " + num(cost, 0) + "K 的" + nation + type + "（" + kind + "），"
+    return "这是一张 " + num(cost, 0) + (record.access_unpriced ? "K 牌面花费、取得成本待定的" : "K 的") + nation + type + "（" + kind + "），"
       + "主要承担「" + roleText + "」。"
       + (record.choice_value ? "它带抉择，适合按对局需要选分支。" : "")
       + (record.chain_role === "research_base" ? "它是研发链的根卡，适合作为后续产物的入口。" : "")
@@ -108,30 +108,47 @@
     }).join("、");
   }
 
-  function weatherHtml(weather) {
-    if (!weather) return "";
-    var roles = weather.roles || [];
+  function derivativesHtml(derivatives) {
+    if (!derivatives) return "";
     var lines = [];
-    if (roles.indexOf("direction_entry") >= 0) {
-      var label = ({ blue_sky: "蓝天", mist: "薄雾", gale: "狂风" })[weather.direction] || weather.direction;
+    if (derivatives.direction_entry) {
+      var label = ({ blue_sky: "蓝天", mist: "薄雾", gale: "狂风" })[derivatives.direction] || derivatives.direction;
       lines.push("<p>" + esc(label) + "：预报方向入口；不能打出，也不占卡组卡位。</p>");
     }
-    if (roles.indexOf("forecast_source") >= 0) {
-      var trigger = ({ on_deploy: "部署时", on_attack_hq: "攻击敌方总部后",
-        on_move_frontline: "移至前线时", optional_choice: "抉择选预报时",
-        on_play: "使用时", conditional: "条件触发时" })[weather.forecast_trigger] || "条件触发时";
-      lines.push("<p>预报触发：" + esc(trigger) + "；先选蓝天／薄雾／狂风方向，2／4／6K 各随机展示 1 张，再三选一。</p>");
-      lines.push("<p>所选天气在下个友方回合抽牌后入手；一方一回合最多使用 1 张天气。生成牌不占构筑卡位。</p>");
-    }
-    if (roles.indexOf("forecast_observer") >= 0) lines.push("<p>友方预报时触发附加效果；频率取决于实际预报次数。</p>");
-    if (roles.indexOf("weather_cost_modifier") >= 0) lines.push("<p>天气牌费用修正仅作用于生成的天气牌。</p>");
-    if (roles.indexOf("weather_payoff") >= 0) {
+    (derivatives.events || []).forEach(function (event) {
+      if (event.kind === "forecast") {
+        var trigger = ({ on_deploy: "部署时", on_attack_hq: "攻击敌方总部后",
+          on_move_frontline: "移至前线时", optional_choice: "抉择选预报时",
+          on_play: "使用时", conditional: "条件触发时" })[event.trigger] || "条件触发时";
+        lines.push("<p>预报天气：" + esc(trigger) + "；先选方向，2／4／6K 各随机展示 1 张，再三选一；下个友方回合抽牌后入手。共 "
+          + esc(event.candidate_count) + " 个候选变体，一方一回合最多使用 1 张；不占构筑卡位。</p>");
+        return;
+      }
+      var kind = ({ develop_counted: "开发具名牌", granted_develop: "授予开发能力",
+        add_named: "生成具名牌", shuffle_or_add_deck: "加入卡组", transform: "转化",
+        unresolved_generation: "生成候选池待列举", copy_self: "复制本卡" })[event.kind] || event.kind;
+      var destination = ({ hand: "手牌", board: "战场", deck: "卡组", unknown: "位置待核" })[event.destination] || event.destination;
+      var resolution = event.resolution === "ambiguous_refused"
+        ? "；同名 " + (event.candidate_ids || []).length + " 张，模拟器拒绝该具名开发，不能视为确定产物"
+        : event.resolution === "missing" ? "；当前卡池无同名目标"
+        : event.resolution === "simulator_assumption" ? "；基础版是模拟器假设，官方未核"
+        : event.resolution === "pool_or_target_not_enumerated" ? "；候选池/目标未列举"
+        : event.resolved_id ? "；按本项目取牌规则映射至 " + event.resolved_id : "";
+      lines.push("<p>" + esc(kind) + "：" + esc(event.output_name || "未指定") + " → "
+        + esc(destination) + esc(resolution)
+        + (event.output_play_cost !== null && event.output_play_cost !== undefined && event.destination === "hand"
+          ? "；产物牌面花费 " + num(event.output_play_cost, 0) + "K" : "") + "。</p>");
+    });
+    var modifiers = derivatives.modifiers || [];
+    if (modifiers.indexOf("forecast_observer") >= 0) lines.push("<p>友方预报时触发附加效果；频率取决于预报次数。</p>");
+    if (modifiers.indexOf("weather_cost_modifier") >= 0) lines.push("<p>生成的天气牌可受费用修正影响。</p>");
+    if (modifiers.indexOf("weather_payoff") >= 0) {
       var names = { sunny: "晴天", rain: "降雨", storm: "风暴" };
-      lines.push("<p>天气条件：" + esc((weather.payoff_directions || []).map(function (d) { return names[d] || d; }).join("／"))
-        + (weather.payoff_this_turn ? "（限本回合）" : "") + "。</p>");
+      lines.push("<p>天气条件：" + esc((derivatives.payoff_directions || []).map(function (d) { return names[d] || d; }).join("／"))
+        + (derivatives.payoff_this_turn ? "（限本回合）" : "") + "。</p>");
     }
-    lines.push('<p class="muted">天气包价值未校准：需局面效用、触发频率、下一回合手牌空间与天气使用机会；此处不把入口或变体折成固定单卡点数。</p>');
-    return '<section class="rv-block"><h3>天气机制评估</h3>' + lines.join("") + "</section>";
+    lines.push('<p class="muted">衍生贡献未校准：须考虑候选池与选择、触发频率、入手时机、手牌/战场空间、产物使用费用及协同；这里不把产物整卡分数直接加到来源卡上。现有特效点数仍是粗先验。</p>');
+    return '<section class="rv-block"><h3>衍生物与关联机制</h3>' + lines.join("") + "</section>";
   }
 
   function roleLabel(role) {
@@ -217,11 +234,11 @@
     var templates = (record.templates || []).slice(0, 8);
     var probe = (record.dossier || {}).probe;
     var deck = record.deck || {};
-    var weather = record.weather || null;
+    var derivatives = record.derivatives || null;
     var readiness = record.review_readiness || null;
     var theory = record.theory_review || {};
     var partial = theory.status === "partial";
-    var weatherEntry = weather && (weather.roles || []).indexOf("direction_entry") >= 0;
+    var weatherEntry = derivatives && derivatives.direction_entry;
     var confidence = theory.confidence || record.confidence || "low";
     var band = theory.band || record.band || "数据不足";
     var isUnit = record.type !== "order" && record.type !== "countermeasure";
@@ -233,7 +250,7 @@
       : "非单位卡";
     var html = '<div id="review-panel" class="review-panel">'
       + '<header class="rv-head"><div class="rv-title">' + esc(record.name) + "</div>"
-      + '<div class="rv-meta">' + num(record.effective_cost, 0) + "K · "
+      + '<div class="rv-meta">' + (record.access_unpriced ? "牌面 " : "") + num(record.effective_cost, 0) + "K · "
       + esc(i18nLabel("nations", record.nation)) + " · " + esc(i18nLabel("types", record.type))
       + " · " + esc(i18nLabel("rarities", record.rarity))
       + (record.chain_role && record.chain_role !== "normal"
@@ -261,7 +278,7 @@
         ? '<p class="muted">实际费用 ' + num(record.effective_cost, 0) + "K（额外获取 "
           + num(record.access_tax, 0) + "K）</p>" : "")
       + '<p class="muted">展示置信度 ' + esc(confidence) + "；先验占模参数未校准；这是同组效率筛查，不是实战强度结论。</p></section>")
-      + (weatherEntry ? '<section class="rv-block"><h3>卡组维度</h3><p>方向入口不进卡组；副本、抽到率和卡组价值不适用。</p></section>'
+      + (!record.collectible ? '<section class="rv-block"><h3>卡组维度</h3><p>非构筑卡不独立占卡位；副本、抽到率和卡组价值不适用。</p></section>'
         : '<section class="rv-block"><h3>卡组维度</h3>'
       + '<div class="rv-grid">'
       + '<div>副本上限 <b>' + num(deck.copy_limit, 0) + '</b></div>'
@@ -282,7 +299,7 @@
       + (chainRoles.length
         ? '<p>整条链还能提供：' + esc(chainRoles.join("、")) + "</p>" : "")
       + '<p class="muted">适合方向：' + esc(directionText(mergedRoles)) + "</p></section>")
-      + weatherHtml(weather)
+      + derivativesHtml(derivatives)
       + '<section class="rv-block"><h3>机制与实测</h3>'
       + '<p>关键词：' + (keywords.length ? esc(keywords.join("、")) : "无") + "</p>"
       + '<p>模板：' + (templates.length ? esc(templates.join("、")) : "未匹配") + "</p>"

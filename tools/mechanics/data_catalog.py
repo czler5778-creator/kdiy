@@ -163,7 +163,7 @@ CATALOG = [
      'keywords': ['卡牌', '费用', '攻击', '防御', '卡池', '卡表', '1646', '卡牌属性'],
      'answer_if': '问某张卡的费用/攻防/国家/稀有度/卡池归属'},
     {'id': 'weather-evaluation', 'kind': 'facts', 'authority': 'derived',
-     'what': '天气机制评估 v1：27 张虚拟变体、21 张关联卡及未校准情景期望入口',
+     'what': '统一衍生物评审的预报子模型：27 张虚拟变体、21 张关联卡及未校准情景期望入口；前端不单列天气评分',
      'paths': ['platform/local/weather-evaluation-v1.json'],
      'read': 'python -B -X utf8 -m tools.card_analysis.weather_eval',
      'regenerate': 'python -B -X utf8 -m tools.card_analysis.weather_eval --write',
@@ -650,10 +650,10 @@ def main(argv=None):
         return 0 if hits else 2
     if args.write:
         payload = build_catalog()
-        CATALOG_JSON.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
-        CATALOG_DOC.write_text(render_doc(payload), encoding='utf-8')
+        CATALOG_JSON.write_bytes((json.dumps(payload, ensure_ascii=False, indent=1) + '\n').encode('utf-8'))
+        CATALOG_DOC.write_bytes(render_doc(payload).encode('utf-8'))
         kinds_rows, kinds_problems = kinds_registry()
-        KINDS_DOC.write_text(render_kinds_doc(kinds_rows), encoding='utf-8')
+        KINDS_DOC.write_bytes(render_kinds_doc(kinds_rows).encode('utf-8'))
         print(json.dumps({'written': True, 'entries': len(payload['entries']),
                           'kinds': len(kinds_rows),
                           'problems': payload['problems'] + kinds_problems}, ensure_ascii=False, indent=1))

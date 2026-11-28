@@ -70,7 +70,7 @@
 - 关键词：卡牌、费用、攻击、防御、卡池、卡表、1646、卡牌属性
 
 ### `weather-evaluation`（facts / derived）
-- 是什么：天气机制评估 v1：27 张虚拟变体、21 张关联卡及未校准情景期望入口
+- 是什么：统一衍生物评审的预报子模型：27 张虚拟变体、21 张关联卡及未校准情景期望入口；前端不单列天气评分
 - 路径：`platform/local/weather-evaluation-v1.json`
 - 读取：`python -B -X utf8 -m tools.card_analysis.weather_eval`
 - 再生成：`python -B -X utf8 -m tools.card_analysis.weather_eval --write`

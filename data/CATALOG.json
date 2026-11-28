@@ -61,7 +61,7 @@
    "id": "weather-evaluation",
    "kind": "facts",
    "authority": "derived",
-   "what": "天气机制评估 v1：27 张虚拟变体、21 张关联卡及未校准情景期望入口",
+   "what": "统一衍生物评审的预报子模型：27 张虚拟变体、21 张关联卡及未校准情景期望入口；前端不单列天气评分",
    "paths": [
     "platform/local/weather-evaluation-v1.json"
    ],

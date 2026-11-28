@@ -1,7 +1,7 @@
 {
  "schema": "kdiy.roots/1",
- "generated_at": "2026-11-28T00:11:01+08:00",
- "total": 1588,
+ "generated_at": "2026-11-29T03:16:22+08:00",
+ "total": 1646,
  "items": {
   "1005th_rifles": {
    "root": "1005th_rifles",
@@ -19,8 +19,16 @@
    "root": "101st_bezhitsa",
    "chain": []
   },
+  "102_grenadier": {
+   "root": "102_grenadier",
+   "chain": []
+  },
   "102_grenadier_vet": {
    "root": "102_grenadier_vet",
+   "chain": []
+  },
+  "102nd_rifles": {
+   "root": "102nd_rifles",
    "chain": []
   },
   "102nd_rifles_vet": {
@@ -119,6 +127,10 @@
    "root": "118th_mixed_regiment",
    "chain": []
   },
+  "119_grenadier": {
+   "root": "119_grenadier",
+   "chain": []
+  },
   "119_grenadier_vet": {
    "root": "119_grenadier_vet",
    "chain": []
@@ -157,6 +169,10 @@
   },
   "128th_rifles": {
    "root": "128th_rifles",
+   "chain": []
+  },
+  "12th_guards_mechanised": {
+   "root": "12th_guards_mechanised",
    "chain": []
   },
   "12th_guards_mechanised_vet": {
@@ -223,12 +239,20 @@
    "root": "146th_infantry_regiment",
    "chain": []
   },
+  "14_panzergrenadier": {
+   "root": "14_panzergrenadier",
+   "chain": []
+  },
   "14_panzergrenadier_vet": {
    "root": "14_panzergrenadier_vet",
    "chain": []
   },
   "14th_brigade_nz": {
    "root": "14th_brigade_nz",
+   "chain": []
+  },
+  "14th_guard_rifles": {
+   "root": "14th_guard_rifles",
    "chain": []
   },
   "14th_guard_rifles_vet": {
@@ -303,6 +327,10 @@
    "root": "169_grenadiers",
    "chain": []
   },
+  "16th_infantry_brigade": {
+   "root": "16th_infantry_brigade",
+   "chain": []
+  },
   "16th_infantry_brigade_vet": {
    "root": "16th_infantry_brigade_vet",
    "chain": []
@@ -339,6 +367,10 @@
    "root": "178th_guard_rifles",
    "chain": []
   },
+  "179th_tomahawks": {
+   "root": "179th_tomahawks",
+   "chain": []
+  },
   "179th_tomahawks_vet": {
    "root": "179th_tomahawks_vet",
    "chain": []
@@ -357,6 +389,10 @@
   },
   "17th_rifle_regiment": {
    "root": "17th_rifle_regiment",
+   "chain": []
+  },
+  "182_landwehr": {
+   "root": "182_landwehr",
    "chain": []
   },
   "182_landwehr_vet": {
@@ -388,7 +424,13 @@
    "chain": []
   },
   "18th_bersaglieri": {
-   "root": "18th_bersaglieri",
+   "root": "5th_bersaglieri",
+   "chain": [
+    "5th_bersaglieri"
+   ]
+  },
+  "190th_guard_rifles": {
+   "root": "190th_guard_rifles",
    "chain": []
   },
   "190th_guard_rifles_vet": {
@@ -503,6 +545,10 @@
    "root": "214th_amur",
    "chain": []
   },
+  "216th_guards": {
+   "root": "216th_guards",
+   "chain": []
+  },
   "216th_guards_vet": {
    "root": "216th_guards_vet",
    "chain": []
@@ -519,8 +565,16 @@
    "root": "22_infantry_regiment",
    "chain": []
   },
+  "22nd_guards_brigade": {
+   "root": "22nd_guards_brigade",
+   "chain": []
+  },
   "22nd_guards_brigade_vet": {
    "root": "22nd_guards_brigade_vet",
+   "chain": []
+  },
+  "22nd_marines": {
+   "root": "22nd_marines",
    "chain": []
   },
   "22nd_marines_vet": {
@@ -541,6 +595,10 @@
   },
   "24th_uan": {
    "root": "24th_uan",
+   "chain": []
+  },
+  "252nd_rifles": {
+   "root": "252nd_rifles",
    "chain": []
   },
   "252nd_rifles_vet": {
@@ -567,8 +625,16 @@
    "root": "25th_infantry_regiment",
    "chain": []
   },
+  "266th_guard_rifles": {
+   "root": "266th_guard_rifles",
+   "chain": []
+  },
   "266th_guard_rifles_vet": {
    "root": "266th_guard_rifles_vet",
+   "chain": []
+  },
+  "269th_rifles": {
+   "root": "269th_rifles",
    "chain": []
   },
   "269th_rifles_vet": {
@@ -664,8 +730,10 @@
    "chain": []
   },
   "2nd_parachute": {
-   "root": "2nd_parachute",
-   "chain": []
+   "root": "airdrop",
+   "chain": [
+    "airdrop"
+   ]
   },
   "2nd_raiding_brigade": {
    "root": "2nd_raiding_brigade",
@@ -705,6 +773,10 @@
   },
   "321st_rifle_regiment": {
    "root": "321st_rifle_regiment",
+   "chain": []
+  },
+  "327th_pathfinders": {
+   "root": "327th_pathfinders",
    "chain": []
   },
   "327th_pathfinders_vet": {
@@ -753,6 +825,10 @@
   },
   "34th_infantry_regiment": {
    "root": "34th_infantry_regiment",
+   "chain": []
+  },
+  "35_grenadier": {
+   "root": "35_grenadier",
    "chain": []
   },
   "35_grenadier_vet": {
@@ -805,6 +881,10 @@
   },
   "38th_independent": {
    "root": "38th_independent",
+   "chain": []
+  },
+  "392nd_rifles": {
+   "root": "392nd_rifles",
    "chain": []
   },
   "392nd_rifles_vet": {
@@ -904,8 +984,10 @@
    "chain": []
   },
   "414th_rifles": {
-   "root": "414th_rifles",
-   "chain": []
+   "root": "97th_rifles",
+   "chain": [
+    "97th_rifles"
+   ]
   },
   "41st_bicycle_regiment": {
    "root": "41st_bicycle_regiment",
@@ -957,6 +1039,10 @@
   },
   "46th_indian_brigade": {
    "root": "46th_indian_brigade",
+   "chain": []
+  },
+  "47th_infantry_regiment": {
+   "root": "47th_infantry_regiment",
    "chain": []
   },
   "47th_infantry_regiment_vet": {
@@ -1031,12 +1117,20 @@
    "root": "507th_pir",
    "chain": []
   },
+  "50_infantry_regiment": {
+   "root": "50_infantry_regiment",
+   "chain": []
+  },
   "50_infantry_regiment_vet": {
    "root": "50_infantry_regiment_vet",
    "chain": []
   },
   "511th_airborne": {
    "root": "511th_airborne",
+   "chain": []
+  },
+  "511th_regiment": {
+   "root": "511th_regiment",
    "chain": []
   },
   "511th_regiment_vet": {
@@ -1175,8 +1269,16 @@
    "root": "62nd_armored_infantry",
    "chain": []
   },
+  "641st_rifles": {
+   "root": "641st_rifles",
+   "chain": []
+  },
   "641st_rifles_vet": {
    "root": "641st_rifles_vet",
+   "chain": []
+  },
+  "64_panzergrenadier": {
+   "root": "64_panzergrenadier",
    "chain": []
   },
   "64_panzergrenadier_vet": {
@@ -1213,6 +1315,10 @@
   },
   "6th_alpini_regiment": {
    "root": "6th_alpini_regiment",
+   "chain": []
+  },
+  "6th_brigade_nz": {
+   "root": "6th_brigade_nz",
    "chain": []
   },
   "6th_brigade_nz_vet": {
@@ -1331,12 +1437,20 @@
    "root": "79th_infantry_regiment",
    "chain": []
   },
+  "7_schtzen": {
+   "root": "7_schtzen",
+   "chain": []
+  },
   "7_schtzen_vet": {
    "root": "7_schtzen_vet",
    "chain": []
   },
   "7th_alpini_regiment": {
    "root": "7th_alpini_regiment",
+   "chain": []
+  },
+  "7th_brigade": {
+   "root": "7th_brigade",
    "chain": []
   },
   "7th_brigade_vet": {
@@ -1533,6 +1647,10 @@
   },
   "aa_barrage": {
    "root": "aa_barrage",
+   "chain": []
+  },
+  "ace_of_spades": {
+   "root": "ace_of_spades",
    "chain": []
   },
   "ace_of_spades_vet": {
@@ -2054,9 +2172,9 @@
    "chain": []
   },
   "brewster_f2a": {
-   "root": "pb2y_coronado",
+   "root": "air_cover",
    "chain": [
-    "pb2y_coronado"
+    "air_cover"
    ]
   },
   "brute_force": {
@@ -2069,6 +2187,10 @@
   },
   "bt7": {
    "root": "bt7",
+   "chain": []
+  },
+  "bt7_1937": {
+   "root": "bt7_1937",
    "chain": []
   },
   "bt7_1937_vet": {
@@ -2169,6 +2291,10 @@
   },
   "case_yellow": {
    "root": "case_yellow",
+   "chain": []
+  },
+  "cedar_division": {
+   "root": "cedar_division",
    "chain": []
   },
   "cedar_division_vet": {
@@ -2379,6 +2505,14 @@
   },
   "cup_of_tea": {
    "root": "cup_of_tea",
+   "chain": []
+  },
+  "cyclone": {
+   "root": "cyclone",
+   "chain": []
+  },
+  "cyclone_division": {
+   "root": "cyclone_division",
    "chain": []
   },
   "cyclone_division_vet": {
@@ -2648,8 +2782,10 @@
    "chain": []
   },
   "engage_up_close": {
-   "root": "engage_up_close",
-   "chain": []
+   "root": "engage_at_range",
+   "chain": [
+    "engage_at_range"
+   ]
   },
   "enigma": {
    "root": "enigma",
@@ -3019,6 +3155,10 @@
    "root": "fw_200_condor",
    "chain": []
   },
+  "fw_ta_152": {
+   "root": "fw_ta_152",
+   "chain": []
+  },
   "fw_ta_152_vet": {
    "root": "fw_ta_152_vet",
    "chain": []
@@ -3332,6 +3472,10 @@
    "root": "hurricane_mk_iia",
    "chain": []
   },
+  "hurricane_mk_iic_trop": {
+   "root": "hurricane_mk_iic_trop",
+   "chain": []
+  },
   "hurricane_mk_iic_trop_vet": {
    "root": "hurricane_mk_iic_trop_vet",
    "chain": []
@@ -3581,8 +3725,10 @@
    "chain": []
   },
   "kamikaze": {
-   "root": "kamikaze",
-   "chain": []
+   "root": "kikka",
+   "chain": [
+    "kikka"
+   ]
   },
   "kanazawa_regiment": {
    "root": "kanazawa_regiment",
@@ -3654,6 +3800,10 @@
   },
   "ki44_tojo": {
    "root": "ki44_tojo",
+   "chain": []
+  },
+  "ki45_dragon_slayer": {
+   "root": "ki45_dragon_slayer",
    "chain": []
   },
   "ki45_dragon_slayer_vet": {
@@ -4133,6 +4283,10 @@
    "root": "matilda_mk_ii",
    "chain": []
   },
+  "matilda_mk_iv": {
+   "root": "matilda_mk_iv",
+   "chain": []
+  },
   "matilda_mk_iv_vet": {
    "root": "matilda_mk_iv_vet",
    "chain": []
@@ -4266,8 +4420,10 @@
    "chain": []
   },
   "mosquito_f_mk_ii": {
-   "root": "mosquito_f_mk_ii",
-   "chain": []
+   "root": "mosquito_b_mk_iv",
+   "chain": [
+    "mosquito_b_mk_iv"
+   ]
   },
   "mosquito_fb_mk_vi": {
    "root": "mosquito_fb_mk_vi",
@@ -4643,6 +4799,10 @@
    "root": "panzer_ia",
    "chain": []
   },
+  "panzer_ib": {
+   "root": "panzer_ib",
+   "chain": []
+  },
   "panzer_ib_vet": {
    "root": "panzer_ib_vet",
    "chain": []
@@ -4675,6 +4835,10 @@
    "root": "panzer_iiij",
    "chain": []
   },
+  "panzer_iiij_late": {
+   "root": "panzer_iiij_late",
+   "chain": []
+  },
   "panzer_iiij_late_vet": {
    "root": "panzer_iiij_late_vet",
    "chain": []
@@ -4689,6 +4853,10 @@
   },
   "panzer_ivg": {
    "root": "panzer_ivg",
+   "chain": []
+  },
+  "panzer_ivh": {
+   "root": "panzer_ivh",
    "chain": []
   },
   "panzer_ivh_vet": {
@@ -4776,9 +4944,9 @@
    "chain": []
   },
   "plan": {
-   "root": "bpf",
+   "root": "happy_time",
    "chain": [
-    "bpf"
+    "happy_time"
    ]
   },
   "plan_d": {
@@ -4914,6 +5082,10 @@
   },
   "raaf_lightning_f4": {
    "root": "raaf_lightning_f4",
+   "chain": []
+  },
+  "raaf_walrus": {
+   "root": "raaf_walrus",
    "chain": []
   },
   "raaf_walrus_vet": {
@@ -5070,12 +5242,55 @@
    "root": "retaliation",
    "chain": []
   },
-  "retribution_l": {
-   "root": "121st_infantry_regiment",
+  "retribution": {
+   "root": "yank",
    "chain": [
-    "outrage",
-    "121st_infantry_regiment"
+    "yank"
    ]
+  },
+  "retribution_b": {
+   "root": "retribution_b",
+   "chain": []
+  },
+  "retribution_c": {
+   "root": "retribution_c",
+   "chain": []
+  },
+  "retribution_d": {
+   "root": "retribution_d",
+   "chain": []
+  },
+  "retribution_e": {
+   "root": "retribution_e",
+   "chain": []
+  },
+  "retribution_f": {
+   "root": "retribution_f",
+   "chain": []
+  },
+  "retribution_g": {
+   "root": "retribution_g",
+   "chain": []
+  },
+  "retribution_h": {
+   "root": "retribution_h",
+   "chain": []
+  },
+  "retribution_i": {
+   "root": "retribution_i",
+   "chain": []
+  },
+  "retribution_j": {
+   "root": "retribution_j",
+   "chain": []
+  },
+  "retribution_k": {
+   "root": "retribution_k",
+   "chain": []
+  },
+  "retribution_l": {
+   "root": "retribution_l",
+   "chain": []
   },
   "ride_of_the_valkyries": {
    "root": "ride_of_the_valkyries",
@@ -5110,9 +5325,9 @@
    "chain": []
   },
   "routed_troops": {
-   "root": "rally_caledonia",
+   "root": "108_panzergrenadier",
    "chain": [
-    "rally_caledonia"
+    "108_panzergrenadier"
    ]
   },
   "royal_fusiliers": {
@@ -5616,6 +5831,10 @@
    "root": "stug_iv",
    "chain": []
   },
+  "stuka_87g": {
+   "root": "stuka_87g",
+   "chain": []
+  },
   "stuka_87g_vet": {
    "root": "stuka_87g_vet",
    "chain": []
@@ -5774,11 +5993,13 @@
    "root": "t3485_1945",
    "chain": []
   },
+  "t34_1942": {
+   "root": "t34_1942",
+   "chain": []
+  },
   "t34_1942_b": {
-   "root": "38th_guard_rifles",
-   "chain": [
-    "38th_guard_rifles"
-   ]
+   "root": "t34_1942_b",
+   "chain": []
   },
   "t34_76_pl": {
    "root": "t34_76_pl",
@@ -5792,11 +6013,13 @@
    "root": "t60",
    "chain": []
   },
+  "t70": {
+   "root": "t70",
+   "chain": []
+  },
   "t70_b": {
-   "root": "654th_rifles",
-   "chain": [
-    "654th_rifles"
-   ]
+   "root": "t70_b",
+   "chain": []
   },
   "t80": {
    "root": "t80",
@@ -5952,12 +6175,20 @@
    "root": "the_rangers",
    "chain": []
   },
+  "the_regulars": {
+   "root": "the_regulars",
+   "chain": []
+  },
   "the_regulars_vet": {
    "root": "the_regulars_vet",
    "chain": []
   },
   "the_rock_of_gibraltar": {
    "root": "the_rock_of_gibraltar",
+   "chain": []
+  },
+  "the_silent_seventh": {
+   "root": "the_silent_seventh",
    "chain": []
   },
   "the_silent_seventh_vet": {
@@ -6058,6 +6289,10 @@
   },
   "trento_division": {
    "root": "trento_division",
+   "chain": []
+  },
+  "tropic_lightning": {
+   "root": "tropic_lightning",
    "chain": []
   },
   "tropic_lightning_vet": {
@@ -6420,6 +6655,10 @@
   },
   "wirbelwind": {
    "root": "wirbelwind",
+   "chain": []
+  },
+  "wolfhounds": {
+   "root": "wolfhounds",
    "chain": []
   },
   "wolfhounds_vet": {

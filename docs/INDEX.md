@@ -1,6 +1,6 @@
 - 项目现状一页纸（摘要）：[项目现状一页纸.md](项目现状一页纸.md)
 - 核心数据依赖与变更影响：[DATA-FLOW.md](DATA-FLOW.md)；改版前现状页：[history/项目现状一页纸-改版前-20261126.md](history/项目现状一页纸-改版前-20261126.md)
-- 单卡天气机制评估 v1（R53：27 变体/21 关联卡；默认未校准）：`tools/card_analysis/weather_eval.py`、`platform/local/weather-evaluation-v1.json`；数据目录 `weather-evaluation`；实测与边界见 [STATE.md](STATE.md) 首段。
+- 单卡衍生物统一评审（含预报天气、具名加牌、洗入、转化和开发）：[2026-11-29-衍生物统一评审.md](tasks/2026-11-29-衍生物统一评审.md)。天气精确枚举保留为内部子模型 `tools/card_analysis/weather_eval.py`，前端不单列天气评分。
 - 单卡评价体系 v2（进行中）：`tools/card_analysis/meta_effects.py` 隔离语义候选、`audit_meta.py` 只读门禁、`meta-review-v2.json` 哈希核验记录；数据目录 `meta-review-v2`；当前未切主模型，见 [STATE.md](STATE.md) 首段。
 - 理论评审最新短循环：抉择计价去重、卡组威胁候选纠错、全池差异与验证见 [review-cycle-20261129.md](review-cycle-20261129.md)。
 - 数据版本与反馈闭环实施（分阶段发布、单一激活指针、进程快照与运行中服务切版演练）：[tasks/2026-11-26-数据版本与反馈闭环优化.md](tasks/2026-11-26-数据版本与反馈闭环优化.md)

@@ -43,6 +43,8 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
 
     def test_simple_aliases_are_resolved(self):
         partial_ids = {card["id"] for card in self.result["partial"]}
+        cards = {card["id"]: card for card in json.loads(
+            OCCUPANCY.read_text(encoding="utf-8"))["cards"]}
         for card_id in ("182_landwehr_vet", "37mm_m1_aa_gun", "593rd_jasco",
                         "deluge", "blue_sky", "battery", "awoken_giant",
                         "arming_the_resistance", "elusive_force", "embargo",
@@ -52,7 +54,9 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
                         "gambit", "cobelligerents", "colonial_dreams",
                         "betasom", "eastern_front_bound",
                         "line_of_engagement", "corps_command", "type_95_hago"):
-            self.assertNotIn(card_id, partial_ids)
+            self.assertEqual(cards[card_id]["unknown_templates"], [], card_id)
+            if card_id in partial_ids:
+                self.assertTrue(cards[card_id].get("access_unpriced"), card_id)
 
     def test_defense_set_is_zero_prior_assumption(self):
         partial_ids = {card["id"] for card in self.result["partial"]}

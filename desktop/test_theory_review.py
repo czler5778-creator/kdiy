@@ -54,6 +54,18 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["status"], "assumed")
         self.assertIn("assumed_affected_targets", result["assumption_flags"])
 
+    def test_unresolved_derivative_abstains_and_resolved_one_is_assumed(self):
+        base = {"total_points": 8, "band": "同组正常", "confidence": "high",
+                "effects_detail": [], "unknown_templates": []}
+        missing = {**base, "derivatives": {"events": [{"kind": "develop_counted",
+                    "resolution": "ambiguous_refused"}]}}
+        self.assertEqual(evaluate(missing)["status"], "partial")
+        self.assertIsNone(evaluate(missing)["theoretical_points"])
+        resolved = {**base, "derivatives": {"events": [{"kind": "add_named",
+                     "resolution": "unique"}]}}
+        self.assertEqual(evaluate(resolved)["status"], "assumed")
+        self.assertEqual(evaluate(resolved)["confidence"], "low")
+
     def test_full_pool_is_accounted_without_claiming_calibration(self):
         cards = json.loads(OCCUPANCY.read_text(encoding="utf-8"))["cards"]
         result = report(cards)
@@ -61,10 +73,7 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(sum(result["status_counts"].values()), 1646)
         self.assertEqual(result["uncalibrated"], 1646)
         self.assertEqual(len(result["partial_cards"]), sum(
-            bool(card["unknown_templates"]) or any(
-                item.get("assumption") == "legacy_named_card_prior"
-                for item in card.get("effects_detail") or [])
-            for card in cards))
+            evaluate(card)["status"] == "partial" for card in cards))
 
 
 if __name__ == "__main__":

@@ -206,7 +206,7 @@ def main(argv=None):
         scenario = json.loads(Path(args.scenario).read_text(encoding="utf-8"))
         report["scenario"] = evaluate_direction(**scenario)
     if args.write:
-        OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        OUTPUT.write_bytes((json.dumps(report, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
         print("WROTE", OUTPUT)
     print(json.dumps(report["summary"], ensure_ascii=False))
     if args.scenario:

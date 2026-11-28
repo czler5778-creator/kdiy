@@ -243,7 +243,7 @@
   "platform/local/card-occupancy-v0.json"
  ],
  "source_sha256": "9e1749b22cf477cd84f1fa8d342f7a7adc9db1091786c5e2405ff71bbcb08b27",
- "occupancy_sha256": "fa552620ae7437146df6d3611bd87514d657d02ce051de147865d42aea0f056b",
+ "occupancy_sha256": "7c0db57d8259d61d90a24eb20107d13c34c9906ebb07f496e2bab42f137359f9",
  "linked_cards": {
   "162nd_regiment": {
    "schema": "kdiy.weather/1",
