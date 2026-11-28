@@ -23,7 +23,7 @@ import json
 import sys
 from collections import Counter
 
-from . import common, deck_archetype, deck_packages, deck_probability, deck_service
+from . import common, deck_archetype, deck_packages, deck_probability, deck_service, deck_threats
 
 ROLE_BY_VERB = {
     "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
@@ -332,6 +332,7 @@ def review(payload):
     high_cost = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 6)
     opening_probability = deck_probability.opening_report(cards)
     package_graph = deck_packages.build(cards)
+    threat_coverage = deck_threats.build(cards)
     findings.extend(quick_findings(total, early, role_counts, low, high_cost))
     for package in package_graph:
         if package["status"] == "不完整" and package["axis"] != "weather":
@@ -546,6 +547,7 @@ def review(payload):
         "type_counts": dict(type_counts),
         "packages": packages,
         "package_graph": package_graph,
+        "threat_coverage": threat_coverage,
         "strengths": strengths,
         "weaknesses": weaknesses,
         "verdict": verdict,

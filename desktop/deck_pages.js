@@ -378,6 +378,7 @@
     var openingProb = payload.opening_probability || {};
     var archetype = payload.archetype || {};
     var packageGraph = payload.package_graph || [];
+    var threatCoverage = payload.threat_coverage || {};
     var dimLabels = {
       legality: "合法性", structure: "结构", synergy: "协同",
       consistency: "一致性", direction: "方向"
@@ -476,6 +477,16 @@
             + enablers + " → " + payoffs + "</td></tr>";
         }).join("") + "</tbody></table>"
         + '<p class="muted">包协同是启发式：开牌/收益都要有，才叫完整；不是胜率。</p></section>' : "")
+      + (threatCoverage.matrix ? '<section class="rv-block"><h3>威胁覆盖</h3>'
+        + '<table class="review-table"><thead><tr><th>威胁</th><th>状态</th><th>候选答案</th></tr></thead><tbody>'
+        + threatCoverage.matrix.map(function (item) {
+          var names = (item.answers || []).slice(0, 3).map(function (card) {
+            return esc(card.name) + "×" + card.count;
+          }).join("、") || "—";
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.status) + "</td><td>"
+            + names + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">' + esc(threatCoverage.note || "启发式，不是规则保证。") + "</p></section>" : "")
       + '<section class="rv-block"><h3>使用方向</h3>'
       + '<p><b>' + esc((payload.direction && payload.direction.pace) || "未知") + "</b></p>"
       + '<p>' + esc((payload.direction && payload.direction.plan) || "") + "</p></section>"

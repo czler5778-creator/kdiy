@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from . import deck_archetype, deck_packages, deck_probability, deck_review
+from . import deck_archetype, deck_packages, deck_probability, deck_review, deck_threats
 
 SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
 
@@ -63,6 +63,16 @@ class DeckReviewP0Tests(unittest.TestCase):
         buff = [item for item in graph if item["axis"] == "buff_wide"][0]
         self.assertEqual(weather["status"], "完整")
         self.assertEqual(buff["status"], "不完整")
+
+    def test_threat_matrix_marks_unseen_as_unknown(self):
+        graph = deck_threats.build([
+            {"card_id": "a", "name": "对空", "count": 2, "effect": "对空军造成 3 点伤害", "primary_role": "removal"},
+            {"card_id": "b", "name": "普解", "count": 1, "effect": "消灭一个单位", "primary_role": "removal"},
+        ])
+        by_key = {item["threat"]: item for item in graph["matrix"]}
+        self.assertEqual(by_key["air"]["status"], "有候选答案")
+        self.assertEqual(by_key["wide"]["status"], "未识别")
+        self.assertEqual(graph["confidence"], "low")
 
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})
