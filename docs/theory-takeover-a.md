@@ -111,8 +111,8 @@ cost_delta 23
 ## 接管包验证
 
 `	ext
-包：kdiy-portable-20261128-takeover-d
-1336 文件 / 50.9 MB
+包：kdiy-portable-20261128-takeover-f
+1336 文件 / 50.8 MB
 first_run data_missing = []
 包内 selftest 54/54
 包内 UI 探针 18/18
