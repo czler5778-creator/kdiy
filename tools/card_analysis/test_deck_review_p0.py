@@ -82,6 +82,7 @@ class DeckReviewP0Tests(unittest.TestCase):
         grade = result["deck_review"].get("grade")
         self.assertIn("letter", grade)
         self.assertIn("dimensions", grade)
+        self.assertEqual(result["style"], "control")
 
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})

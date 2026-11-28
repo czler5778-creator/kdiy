@@ -243,6 +243,11 @@ def optimize(payload):
     code = str(payload.get("code") or "").strip()
     goal = str(payload.get("goal") or "")
     style = payload.get("style") or "balanced"
+    if style == "balanced":
+        if any(token in goal for token in ("控制", "慢速", "防守", "后期")):
+            style = "control"
+        elif any(token in goal for token in ("快攻", "进攻", "节奏", "抢血")):
+            style = "aggro"
     constraints = payload.get("constraints") or {}
     if not code:
         raise ValueError("缺少卡组代码")
