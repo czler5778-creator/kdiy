@@ -329,6 +329,15 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        if name.startswith(("death_grant_", "devdeck_")):
+            has_text_value = any(str(item.get("name") or "") == "text_heuristic"
+                                 for item in template_details or [])
+            points = 0.0 if has_text_value else 1.5
+            total += points
+            detail.append({"template": name, "class": "summon", "points": points,
+                           "confidence": "low", "assumption": "legacy_named_card_prior",
+                           "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"})
+            continue
         if name == "add_two_named_one_frontline":
             total += 3.0
             detail.append({"template": name, "class": "summon", "points": 3.0,

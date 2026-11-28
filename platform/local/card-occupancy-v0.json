@@ -21,12 +21,12 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 484,
+   "同组正常": 497,
    "明显高于同组": 250,
-   "明显低于同组": 150,
-   "略高": 166,
+   "明显低于同组": 135,
+   "略高": 167,
    "数据不足": 413,
-   "略低": 173,
+   "略低": 174,
    "阶段卡": 10
   },
   "confidence": {
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 115,
+  "unknown_cards": 91,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -65,8 +65,8 @@
    "infantry_regiment_61",
    "little_cobra",
    "attack_in_the_colonies",
-   "infantry_regiment_56",
-   "maginot_line"
+   "maginot_line",
+   "shore_bombardment"
   ],
   "under": [
    "meteor",
@@ -80,7 +80,6 @@
    "sendai_regiment",
    "332nd_engineer_regiment",
    "76th_napoli",
-   "air_land_sea",
    "commandos_kieffer",
    "m16_halftrack",
    "shinyo_motorboats",
@@ -91,14 +90,15 @@
    "no_3_commando",
    "13th_rifle_regiment",
    "panzer_iiih",
-   "c47_skytrain",
    "15th_engineers",
+   "c47_skytrain",
    "dawn_operations",
    "tsuruga_regiment",
    "3rd_maizuru_snlf",
+   "71st_zhytomyr",
    "80th_pasubio",
    "bf_110_c_zerstrer",
-   "71st_zhytomyr"
+   "95th_rifle_regiment"
   ]
  },
  "cards": [
@@ -2001,9 +2001,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 12.1,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 12.2,
+   "residual": -0.1,
+   "ratio": 0.992,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 48
@@ -2569,9 +2569,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 12.1,
-   "residual": 6.7,
-   "ratio": 1.554,
+   "budget": 12.2,
+   "residual": 6.6,
+   "ratio": 1.541,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -3068,9 +3068,9 @@
    "templates": [
     "add_named_to_hand"
    ],
-   "budget": 12.1,
-   "residual": 0.5,
-   "ratio": 1.041,
+   "budget": 12.2,
+   "residual": 0.4,
+   "ratio": 1.033,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -3468,9 +3468,9 @@
    "templates": [
     "add_named_to_hand"
    ],
-   "budget": 12.1,
-   "residual": -1.0,
-   "ratio": 0.917,
+   "budget": 12.2,
+   "residual": -1.1,
+   "ratio": 0.91,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -4104,9 +4104,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 12.1,
-   "residual": -0.5,
-   "ratio": 0.959,
+   "budget": 12.2,
+   "residual": -0.6,
+   "ratio": 0.951,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 48
@@ -5783,9 +5783,9 @@
    "templates": [
     "repaired_amount_random_enemy_damage"
    ],
-   "budget": 12.1,
-   "residual": -2.34,
-   "ratio": 0.807,
+   "budget": 12.2,
+   "residual": -2.44,
+   "ratio": 0.8,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -6070,9 +6070,9 @@
    "templates": [
     "cp_slot_and_attack_by_frontline_count"
    ],
-   "budget": 12.1,
-   "residual": -3.0,
-   "ratio": 0.752,
+   "budget": 12.2,
+   "residual": -3.1,
+   "ratio": 0.746,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
@@ -6309,9 +6309,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 12.1,
-   "residual": -0.5,
-   "ratio": 0.959,
+   "budget": 12.2,
+   "residual": -0.6,
+   "ratio": 0.951,
    "band": "同组正常",
    "confidence": "high",
    "sample_size": 48
@@ -6553,9 +6553,9 @@
    "templates": [
     "enemy_discard_after_enemy_order"
    ],
-   "budget": 12.1,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 12.2,
+   "residual": -0.1,
+   "ratio": 0.992,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -7006,9 +7006,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 12.1,
-   "residual": 3.4,
-   "ratio": 1.281,
+   "budget": 12.2,
+   "residual": 3.3,
+   "ratio": 1.27,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -9287,9 +9287,9 @@
    "templates": [
     "choice"
    ],
-   "budget": 12.1,
-   "residual": 1.7,
-   "ratio": 1.14,
+   "budget": 12.2,
+   "residual": 1.6,
+   "ratio": 1.131,
    "band": "略高",
    "confidence": "low",
    "sample_size": 48
@@ -9360,9 +9360,9 @@
    "templates": [
     "damage_scaled"
    ],
-   "budget": 12.1,
-   "residual": -1.8,
-   "ratio": 0.851,
+   "budget": 12.2,
+   "residual": -1.9,
+   "ratio": 0.844,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 48
@@ -9834,9 +9834,9 @@
    "templates": [
     "deathrattle_random_friendly_scaled_buff"
    ],
-   "budget": 12.1,
-   "residual": -0.5,
-   "ratio": 0.959,
+   "budget": 12.2,
+   "residual": -0.6,
+   "ratio": 0.951,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -10602,10 +10602,10 @@
    "templates": [
     "damage_hq"
    ],
-   "budget": 12.1,
-   "residual": -0.95,
-   "ratio": 0.921,
-   "band": "同组正常",
+   "budget": 12.2,
+   "residual": -1.05,
+   "ratio": 0.914,
+   "band": "略低",
    "confidence": "medium",
    "sample_size": 48
   },
@@ -10954,9 +10954,9 @@
    "templates": [
     "add_named_to_hand"
    ],
-   "budget": 12.1,
-   "residual": -2.1,
-   "ratio": 0.826,
+   "budget": 12.2,
+   "residual": -2.2,
+   "ratio": 0.82,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
@@ -13422,8 +13422,8 @@
    "printed_cost": 2,
    "stat_points": 5.6,
    "keyword_points": 1.8,
-   "effect_points": 0.0,
-   "total_points": 7.4,
+   "effect_points": 1.5,
+   "total_points": 8.9,
    "keywords_detail": [
     {
      "keyword": "shock",
@@ -13449,11 +13449,11 @@
    "effects_detail": [
     {
      "template": "devdeck_german_join_hand_cost_floor",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -13476,13 +13476,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 7.11
+    "deck_value": 8.61
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_german_join_hand_cost_floor"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -13491,9 +13489,9 @@
     "devdeck_german_join_hand_cost_floor"
    ],
    "budget": 7.1,
-   "residual": 0.3,
-   "ratio": 1.042,
-   "band": "同组正常",
+   "residual": 1.8,
+   "ratio": 1.254,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 95
   },
@@ -14390,9 +14388,9 @@
    "templates": [
     "grant_keyword"
    ],
-   "budget": 12.1,
-   "residual": 2.1,
-   "ratio": 1.174,
+   "budget": 12.2,
+   "residual": 2.0,
+   "ratio": 1.164,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -14483,9 +14481,9 @@
    "templates": [
     "turn_start_group_buff_non_french"
    ],
-   "budget": 12.1,
-   "residual": 1.1,
-   "ratio": 1.091,
+   "budget": 12.2,
+   "residual": 1.0,
+   "ratio": 1.082,
    "band": "略高",
    "confidence": "low",
    "sample_size": 48
@@ -14740,9 +14738,9 @@
    "templates": [
     "unit_combat_damage_cap"
    ],
-   "budget": 12.1,
-   "residual": -1.5,
-   "ratio": 0.876,
+   "budget": 12.2,
+   "residual": -1.6,
+   "ratio": 0.869,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -17940,9 +17938,9 @@
    "templates": [
     "draw_opponent"
    ],
-   "budget": 12.1,
-   "residual": 2.7,
-   "ratio": 1.223,
+   "budget": 12.2,
+   "residual": 2.6,
+   "ratio": 1.213,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -18602,9 +18600,9 @@
    "templates": [
     "control_unit"
    ],
-   "budget": 12.1,
-   "residual": -1.0,
-   "ratio": 0.917,
+   "budget": 12.2,
+   "residual": -1.1,
+   "ratio": 0.91,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -19989,17 +19987,17 @@
    "printed_cost": 2,
    "stat_points": 4.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 4.6,
+   "effect_points": 1.5,
+   "total_points": 6.1,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_royal_marine",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -20022,13 +20020,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 4.31
+    "deck_value": 5.81
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_royal_marine"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -20037,9 +20033,9 @@
     "death_grant_royal_marine"
    ],
    "budget": 7.1,
-   "residual": -2.5,
-   "ratio": 0.648,
-   "band": "明显低于同组",
+   "residual": -1.0,
+   "ratio": 0.859,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 95
   },
@@ -21119,9 +21115,9 @@
    "templates": [
     "hq_defense_from_event"
    ],
-   "budget": 12.1,
-   "residual": -2.5,
-   "ratio": 0.793,
+   "budget": 12.2,
+   "residual": -2.6,
+   "ratio": 0.787,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -24548,9 +24544,9 @@
    "templates": [
     "move_target_to_frontline"
    ],
-   "budget": 12.1,
-   "residual": 1.5,
-   "ratio": 1.124,
+   "budget": 12.2,
+   "residual": 1.4,
+   "ratio": 1.115,
    "band": "略高",
    "confidence": "low",
    "sample_size": 48
@@ -26408,9 +26404,9 @@
    "templates": [
     "destroy_adjacent_to_units"
    ],
-   "budget": 12.1,
-   "residual": 2.3,
-   "ratio": 1.19,
+   "budget": 12.2,
+   "residual": 2.2,
+   "ratio": 1.18,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -27716,9 +27712,9 @@
    "templates": [
     "passive_group_combat_multiplier"
    ],
-   "budget": 12.1,
-   "residual": -2.8,
-   "ratio": 0.769,
+   "budget": 12.2,
+   "residual": -2.9,
+   "ratio": 0.762,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
@@ -28044,9 +28040,9 @@
    "templates": [
     "develop_named"
    ],
-   "budget": 12.1,
-   "residual": 0.2,
-   "ratio": 1.017,
+   "budget": 12.2,
+   "residual": 0.1,
+   "ratio": 1.008,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -28568,9 +28564,9 @@
    "templates": [
     "set_cost_zero"
    ],
-   "budget": 12.1,
-   "residual": -1.4,
-   "ratio": 0.884,
+   "budget": 12.2,
+   "residual": -1.5,
+   "ratio": 0.877,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 48
@@ -28597,8 +28593,8 @@
    "printed_cost": 6,
    "stat_points": 12.2,
    "keyword_points": 2.9,
-   "effect_points": 0.0,
-   "total_points": 15.1,
+   "effect_points": 1.5,
+   "total_points": 16.6,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -28614,11 +28610,11 @@
    "effects_detail": [
     {
      "template": "death_grant_75th_rifle_regiment",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -28641,13 +28637,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.24,
-    "deck_value": 13.61
+    "deck_value": 15.11
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_75th_rifle_regiment"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -28656,8 +28650,8 @@
     "death_grant_75th_rifle_regiment"
    ],
    "budget": 14.7,
-   "residual": 0.4,
-   "ratio": 1.027,
+   "residual": 1.9,
+   "ratio": 1.129,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 17
@@ -28788,9 +28782,9 @@
    "templates": [
     "attack_delta"
    ],
-   "budget": 12.1,
-   "residual": -3.5,
-   "ratio": 0.711,
+   "budget": 12.2,
+   "residual": -3.6,
+   "ratio": 0.705,
    "band": "明显低于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -31168,9 +31162,9 @@
    "templates": [
     "group_aura_modifier"
    ],
-   "budget": 12.1,
-   "residual": 4.1,
-   "ratio": 1.339,
+   "budget": 12.2,
+   "residual": 4.0,
+   "ratio": 1.328,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -31326,9 +31320,9 @@
    "templates": [
     "develop_named"
    ],
-   "budget": 12.1,
-   "residual": -2.2,
-   "ratio": 0.818,
+   "budget": 12.2,
+   "residual": -2.3,
+   "ratio": 0.811,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
@@ -35241,24 +35235,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": -1.5,
-   "total_points": -1.5,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_air_land_sea",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": -1.5,
-     "confidence": "low",
-     "note": "失去指挥点槽"
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -35281,22 +35268,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -1.79
+    "deck_value": 1.21
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_air_land_sea"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_air_land_sea"
    ],
    "budget": 2.0,
-   "residual": -3.5,
-   "ratio": -0.75,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
   },
@@ -35918,9 +35903,9 @@
    "templates": [
     "damage_then_suppress_target"
    ],
-   "budget": 4.6,
-   "residual": -1.0,
-   "ratio": 0.783,
+   "budget": 4.7,
+   "residual": -1.1,
+   "ratio": 0.766,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -39088,9 +39073,9 @@
    "templates": [
     "cannot_attack_hq"
    ],
-   "budget": 4.6,
-   "residual": 0.1,
-   "ratio": 1.022,
+   "budget": 4.7,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -39115,17 +39100,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_baker_develop_then_commando_order",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -39148,13 +39133,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.7
+    "deck_value": 0.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_baker_develop_then_commando_order"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "generation"
@@ -39163,9 +39146,9 @@
     "devdeck_baker_develop_then_commando_order"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
   },
@@ -39781,9 +39764,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 4.6,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 4.7,
+   "residual": -0.1,
+   "ratio": 0.979,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -40701,9 +40684,9 @@
    "templates": [
     "cost_delta"
    ],
-   "budget": 12.1,
-   "residual": 2.6,
-   "ratio": 1.215,
+   "budget": 12.2,
+   "residual": 2.5,
+   "ratio": 1.205,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -41230,17 +41213,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_blitz",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -41263,22 +41246,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.7
+    "deck_value": 0.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_blitz"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_blitz"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -42271,17 +42252,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_bomber_mafia",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -42304,22 +42285,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.82
+    "deck_value": 0.68
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_bomber_mafia"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_bomber_mafia"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
   },
@@ -42583,17 +42562,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_named_then_british_naval",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -42616,22 +42595,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -1.25
+    "deck_value": 0.25
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_named_then_british_naval"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_named_then_british_naval"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -46754,17 +46731,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_enemy_order_copies_into_friendly_deck",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -46787,22 +46764,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.7
+    "deck_value": 0.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_enemy_order_copies_into_friendly_deck"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_enemy_order_copies_into_friendly_deck"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
   },
@@ -56405,9 +56380,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 4.6,
-   "residual": -1.4,
-   "ratio": 0.696,
+   "budget": 4.7,
+   "residual": -1.5,
+   "ratio": 0.681,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -56778,9 +56753,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 4.6,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 4.7,
+   "residual": -0.1,
+   "ratio": 0.979,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -58637,17 +58612,17 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_remove_top_air_damage_split",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -58671,13 +58646,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": -0.76
+    "deck_value": 0.74
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_remove_top_air_damage_split"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal",
@@ -58687,9 +58660,9 @@
     "devdeck_remove_top_air_damage_split"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 89
   },
@@ -60536,17 +60509,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_odd_cost_german_discount",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -60569,13 +60542,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -1.37
+    "deck_value": 0.13
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_odd_cost_german_discount"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -60584,9 +60555,9 @@
     "devdeck_odd_cost_german_discount"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
   },
@@ -61662,17 +61633,17 @@
    "printed_cost": 2,
    "stat_points": 3.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 3.6,
+   "effect_points": 1.5,
+   "total_points": 5.1,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_g4m1_betty",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -61695,13 +61666,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 3.6
+    "deck_value": 5.1
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_g4m1_betty"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -61709,9 +61678,9 @@
    "templates": [
     "death_grant_g4m1_betty"
    ],
-   "budget": 4.6,
-   "residual": -1.0,
-   "ratio": 0.783,
+   "budget": 4.7,
+   "residual": 0.4,
+   "ratio": 1.085,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -64480,9 +64449,9 @@
    "templates": [
     "add_named_to_hand"
    ],
-   "budget": 4.6,
-   "residual": 0.8,
-   "ratio": 1.174,
+   "budget": 4.7,
+   "residual": 0.7,
+   "ratio": 1.149,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -64643,9 +64612,9 @@
     "promote",
     "grant_cp"
    ],
-   "budget": 4.6,
-   "residual": 5.0,
-   "ratio": 2.087,
+   "budget": 4.7,
+   "residual": 4.9,
+   "ratio": 2.043,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -64852,9 +64821,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 4.6,
-   "residual": 0.15,
-   "ratio": 1.033,
+   "budget": 4.7,
+   "residual": 0.05,
+   "ratio": 1.011,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -66126,17 +66095,17 @@
    "printed_cost": 8,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_hq_low_add_named_pair",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -66159,21 +66128,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.36,
-    "deck_value": -1.61
+    "deck_value": -0.11
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_hq_low_add_named_pair"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_hq_low_add_named_pair"
    ],
    "budget": 1.9,
-   "residual": -1.9,
-   "ratio": 0.0,
+   "residual": -0.4,
+   "ratio": 0.789,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -67968,17 +67935,17 @@
    "printed_cost": 10,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_japan_deathrattle_hq_damage",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -68002,13 +67969,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.48,
-    "deck_value": -1.73
+    "deck_value": -0.23
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_japan_deathrattle_hq_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -68017,8 +67982,8 @@
     "devdeck_japan_deathrattle_hq_damage"
    ],
    "budget": 1.5,
-   "residual": -1.5,
-   "ratio": 0.0,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -69024,9 +68989,9 @@
    "templates": [
     "self_buff_scaled"
    ],
-   "budget": 12.1,
-   "residual": -1.8,
-   "ratio": 0.851,
+   "budget": 12.2,
+   "residual": -1.9,
+   "ratio": 0.844,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -69098,9 +69063,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 12.1,
-   "residual": 0.9,
-   "ratio": 1.074,
+   "budget": 12.2,
+   "residual": 0.8,
+   "ratio": 1.066,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -69389,9 +69354,9 @@
    "templates": [
     "add_named_to_support"
    ],
-   "budget": 12.1,
-   "residual": 5.0,
-   "ratio": 1.413,
+   "budget": 12.2,
+   "residual": 4.9,
+   "ratio": 1.402,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -69708,9 +69673,9 @@
    "templates": [
     "damage_any_unit"
    ],
-   "budget": 12.1,
-   "residual": 0.5,
-   "ratio": 1.041,
+   "budget": 12.2,
+   "residual": 0.4,
+   "ratio": 1.033,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 48
@@ -70060,9 +70025,9 @@
     "draw",
     "destroy_self"
    ],
-   "budget": 12.1,
-   "residual": 2.3,
-   "ratio": 1.19,
+   "budget": 12.2,
+   "residual": 2.2,
+   "ratio": 1.18,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -71014,9 +70979,9 @@
     "self_buff",
     "grant_keyword"
    ],
-   "budget": 12.1,
-   "residual": 5.7,
-   "ratio": 1.471,
+   "budget": 12.2,
+   "residual": 5.6,
+   "ratio": 1.459,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -71825,17 +71790,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_jungle_warfare",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -71858,13 +71823,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.12
+    "deck_value": 1.38
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_jungle_warfare"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -71873,9 +71836,9 @@
     "death_grant_jungle_warfare"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
   },
@@ -72250,9 +72213,9 @@
     "damage_hq",
     "hq_defense"
    ],
-   "budget": 12.1,
-   "residual": 0.5,
-   "ratio": 1.041,
+   "budget": 12.2,
+   "residual": 0.4,
+   "ratio": 1.033,
    "band": "同组正常",
    "confidence": "medium",
    "sample_size": 48
@@ -72419,9 +72382,9 @@
    "templates": [
     "self_buff"
    ],
-   "budget": 4.6,
-   "residual": 4.3,
-   "ratio": 1.935,
+   "budget": 4.7,
+   "residual": 4.2,
+   "ratio": 1.894,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -75269,17 +75232,17 @@
    "printed_cost": 5,
    "stat_points": 11.2,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 11.2,
+   "effect_points": 1.5,
+   "total_points": 12.7,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_kokuras_sword",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -75302,13 +75265,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": 9.77
+    "deck_value": 11.27
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_kokuras_sword"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -75316,9 +75277,9 @@
    "templates": [
     "death_grant_kokuras_sword"
    ],
-   "budget": 12.1,
-   "residual": -0.9,
-   "ratio": 0.926,
+   "budget": 12.2,
+   "residual": 0.5,
+   "ratio": 1.041,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 48
@@ -78189,9 +78150,9 @@
    "templates": [
     "if_frontline_retreat_enemy"
    ],
-   "budget": 12.1,
-   "residual": -1.5,
-   "ratio": 0.876,
+   "budget": 12.2,
+   "residual": -1.6,
+   "ratio": 0.869,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -88203,9 +88164,9 @@
    "templates": [
     "damage_any_unit"
    ],
-   "budget": 12.1,
-   "residual": -1.85,
-   "ratio": 0.847,
+   "budget": 12.2,
+   "residual": -1.95,
+   "ratio": 0.84,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 48
@@ -89556,9 +89517,9 @@
    "no_l1": false,
    "roles": [],
    "templates": [],
-   "budget": 12.1,
-   "residual": 1.4,
-   "ratio": 1.116,
+   "budget": 12.2,
+   "residual": 1.3,
+   "ratio": 1.107,
    "band": "略高",
    "confidence": "medium",
    "sample_size": 48
@@ -90549,9 +90510,9 @@
     "damage_any_unit",
     "damage_typed"
    ],
-   "budget": 12.1,
-   "residual": -2.7,
-   "ratio": 0.777,
+   "budget": 12.2,
+   "residual": -2.8,
+   "ratio": 0.77,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
@@ -92244,8 +92205,8 @@
      "class": "summon",
      "points": 1.5,
      "confidence": "low",
-     "assumption": "devdeck_one_card_prior",
-     "note": "开发/加牌按 1.5 点先验；具体卡池与费用修正未定价"
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -95388,17 +95349,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_persian_corridor",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -95421,13 +95382,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.7
+    "deck_value": 0.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_persian_corridor"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -95436,9 +95395,9 @@
     "death_grant_persian_corridor"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -95655,17 +95614,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_main_faction_air_with_cost_mods",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -95688,13 +95647,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.29
+    "deck_value": 1.21
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_main_faction_air_with_cost_mods"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -95703,9 +95660,9 @@
     "devdeck_main_faction_air_with_cost_mods"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -103102,9 +103059,9 @@
    "templates": [
     "royal_sussex_compile"
    ],
-   "budget": 12.1,
-   "residual": -1.5,
-   "ratio": 0.876,
+   "budget": 12.2,
+   "residual": -1.6,
+   "ratio": 0.869,
    "band": "略低",
    "confidence": "low",
    "sample_size": 48
@@ -104733,9 +104690,9 @@
    "templates": [
     "copy_self_to_hand"
    ],
-   "budget": 4.6,
-   "residual": 3.1,
-   "ratio": 1.674,
+   "budget": 4.7,
+   "residual": 3.0,
+   "ratio": 1.638,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -105631,24 +105588,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 2.0,
-   "total_points": 2.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_sea_embargo",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "+1+1"
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -105671,21 +105621,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 2.0
+    "deck_value": 1.5
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_sea_embargo"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_sea_embargo"
    ],
    "budget": 2.0,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
@@ -106309,17 +106257,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_second_front",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -106342,13 +106290,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -0.12
+    "deck_value": 1.38
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_second_front"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -106357,9 +106303,9 @@
     "death_grant_second_front"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
   },
@@ -107056,9 +107002,9 @@
    "templates": [
     "damage_by_counted_source"
    ],
-   "budget": 4.6,
-   "residual": -1.0,
-   "ratio": 0.783,
+   "budget": 4.7,
+   "residual": -1.1,
+   "ratio": 0.766,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -108625,9 +108571,9 @@
    "templates": [
     "add_named_to_support"
    ],
-   "budget": 12.1,
-   "residual": 2.4,
-   "ratio": 1.198,
+   "budget": 12.2,
+   "residual": 2.3,
+   "ratio": 1.189,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -114656,9 +114602,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 12.1,
-   "residual": 5.5,
-   "ratio": 1.455,
+   "budget": 12.2,
+   "residual": 5.4,
+   "ratio": 1.443,
    "band": "明显高于同组",
    "confidence": "high",
    "sample_size": 48
@@ -115081,8 +115027,8 @@
    "printed_cost": 4,
    "stat_points": 7.2,
    "keyword_points": 1.2,
-   "effect_points": 0.0,
-   "total_points": 8.4,
+   "effect_points": 1.5,
+   "total_points": 9.9,
    "keywords_detail": [
     {
      "keyword": "heavyArmor1",
@@ -115098,11 +115044,11 @@
    "effects_detail": [
     {
      "template": "death_grant_t3476d",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -115125,13 +115071,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 8.28
+    "deck_value": 9.78
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_t3476d"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -115140,9 +115084,9 @@
     "death_grant_t3476d"
    ],
    "budget": 10.25,
-   "residual": -1.85,
-   "ratio": 0.82,
-   "band": "略低",
+   "residual": -0.35,
+   "ratio": 0.966,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 20
   },
@@ -118134,9 +118078,9 @@
    "templates": [
     "hq_defense"
    ],
-   "budget": 12.1,
-   "residual": 2.3,
-   "ratio": 1.19,
+   "budget": 12.2,
+   "residual": 2.2,
+   "ratio": 1.18,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -119187,17 +119131,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_enemy_then_own_deck",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -119220,22 +119164,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": -1.37
+    "deck_value": 0.13
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "devdeck_enemy_then_own_deck"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "devdeck_enemy_then_own_deck"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 82
   },
@@ -119318,9 +119260,9 @@
     "draw",
     "promote"
    ],
-   "budget": 12.1,
-   "residual": 3.0,
-   "ratio": 1.248,
+   "budget": 12.2,
+   "residual": 2.9,
+   "ratio": 1.238,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -119418,9 +119360,9 @@
    "templates": [
     "cost_delta"
    ],
-   "budget": 12.1,
-   "residual": 13.3,
-   "ratio": 2.099,
+   "budget": 12.2,
+   "residual": 13.2,
+   "ratio": 2.082,
    "band": "明显高于同组",
    "confidence": "medium",
    "sample_size": 48
@@ -121455,9 +121397,9 @@
     "promote",
     "aoe_buff_friendly"
    ],
-   "budget": 12.1,
-   "residual": 11.0,
-   "ratio": 1.909,
+   "budget": 12.2,
+   "residual": 10.9,
+   "ratio": 1.893,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -121530,9 +121472,9 @@
    "templates": [
     "develop_named"
    ],
-   "budget": 12.1,
-   "residual": 5.0,
-   "ratio": 1.413,
+   "budget": 12.2,
+   "residual": 4.9,
+   "ratio": 1.402,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
@@ -125835,9 +125777,9 @@
    "templates": [
     "damage_enemy_hq_on_enemy_order"
    ],
-   "budget": 12.1,
-   "residual": -1.1,
-   "ratio": 0.909,
+   "budget": 12.2,
+   "residual": -1.2,
+   "ratio": 0.902,
    "band": "略低",
    "confidence": "medium",
    "sample_size": 48
@@ -126488,24 +126430,17 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 2.0,
-   "total_points": 2.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_victory_garden",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "+1+1"
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -126528,13 +126463,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 0.69
+    "deck_value": 0.19
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_victory_garden"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -126543,8 +126476,8 @@
     "death_grant_victory_garden"
    ],
    "budget": 2.0,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "residual": -0.5,
+   "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 89
@@ -126685,9 +126618,9 @@
    "templates": [
     "damage_hq"
    ],
-   "budget": 4.6,
-   "residual": -0.6,
-   "ratio": 0.87,
+   "budget": 4.7,
+   "residual": -0.7,
+   "ratio": 0.851,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 13
@@ -127251,17 +127184,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "death_grant_way_of_subjects",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "assumption": "legacy_named_card_prior",
+     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -127284,13 +127217,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -1.25
+    "deck_value": 0.25
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "death_grant_way_of_subjects"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -127299,9 +127230,9 @@
     "death_grant_way_of_subjects"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -128016,9 +127947,9 @@
    "templates": [
     "reset_action_quota_on_kill"
    ],
-   "budget": 12.1,
-   "residual": 3.0,
-   "ratio": 1.248,
+   "budget": 12.2,
+   "residual": 2.9,
+   "ratio": 1.238,
    "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 48
