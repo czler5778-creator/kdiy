@@ -21,12 +21,12 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 479,
+   "同组正常": 481,
    "明显高于同组": 250,
    "明显低于同组": 155,
    "略高": 164,
    "数据不足": 413,
-   "略低": 175,
+   "略低": 173,
    "阶段卡": 10
   },
   "confidence": {
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 128,
+  "unknown_cards": 125,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -46399,16 +46399,17 @@
    "printed_cost": 7,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.8,
+   "total_points": 1.8,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "steal_target_into_deck",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "removal",
+     "value": 1.0,
+     "points": 1.8,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "消灭/移除，按平均单位价值 × 命中率",
      "default": true
     }
    ],
@@ -46423,21 +46424,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.3,
-    "deck_value": -1.55
+    "deck_value": 0.25
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "steal_target_into_deck"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "steal_target_into_deck"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
+   "residual": -0.2,
+   "ratio": 0.9,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 16
@@ -61835,16 +61834,17 @@
    "printed_cost": 5,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "hand_best_cost_to_support",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "summon",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "加牌/召唤/洗入",
      "default": true
     }
    ],
@@ -61868,13 +61868,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": -1.43
+    "deck_value": 0.07
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hand_best_cost_to_support"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -61883,9 +61881,9 @@
     "hand_best_cost_to_support"
    ],
    "budget": 1.8,
-   "residual": -1.8,
-   "ratio": 0.0,
-   "band": "略低",
+   "residual": -0.3,
+   "ratio": 0.833,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 42
   },
@@ -85250,16 +85248,17 @@
    "printed_cost": 6,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "both_remove_two_most_expensive",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -85283,13 +85282,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.24,
-    "deck_value": -0.24
+    "deck_value": 1.26
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "both_remove_two_most_expensive"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal",
@@ -85299,9 +85296,9 @@
     "both_remove_two_most_expensive"
    ],
    "budget": 1.5,
-   "residual": -1.5,
-   "ratio": 0.0,
-   "band": "略低",
+   "residual": 0.0,
+   "ratio": 1.0,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 23
   },

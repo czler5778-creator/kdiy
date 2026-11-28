@@ -48,7 +48,8 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
                         "arming_the_resistance", "elusive_force", "embargo",
                         "gale", "ki44_tojo", "hummel", "gunboat_raid", "firebomb",
                         "carrier_battle", "imperial_decree", "creeping_barrage",
-                        "evasive_action", "fieseler_fi_156"):
+                        "evasive_action", "fieseler_fi_156", "monsoon_rain",
+                        "gambit", "cobelligerents"):
             self.assertNotIn(card_id, partial_ids)
 
     def test_fight_enemy_unit_is_priced_as_assumption(self):
