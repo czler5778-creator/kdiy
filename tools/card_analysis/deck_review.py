@@ -23,7 +23,7 @@ import json
 import sys
 from collections import Counter
 
-from . import common, deck_service
+from . import common, deck_archetype, deck_probability, deck_service
 
 ROLE_BY_VERB = {
     "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
@@ -328,7 +328,18 @@ def review(payload):
     total = sum(c.get("count") or 0 for c in cards)
     early = (base.get("curve") or {}).get("early_le2") or 0
     high_cost = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 6)
+    opening_probability = deck_probability.opening_report(cards)
     findings.extend(quick_findings(total, early, role_counts, low, high_cost))
+    if opening_probability["p_no_early"] >= 35:
+        findings.append({
+            "code": "OPENING_RISK", "severity": "warn",
+            "message": "起手无≤2费动作概率 %.1f%%（按 4 张起手估算）" % opening_probability["p_no_early"],
+        })
+    if opening_probability["p_high_clump"] >= 30:
+        findings.append({
+            "code": "HIGH_COST_CLUMP", "severity": "warn",
+            "message": "起手≥3张6费+概率 %.1f%%；高费卡可能卡手" % opening_probability["p_high_clump"],
+        })
     if unknown_total:
         findings.insert(0, {
             "code": "OUT_OF_SNAPSHOT", "severity": "warn",
@@ -421,6 +432,25 @@ def review(payload):
         findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
                          "message": "天气包不完整：有收益，无预报"})
 
+    archetype_key, archetype_source = deck_archetype.detect(pace, goal, avg_cost)
+    archetype = deck_archetype.fit(archetype_key, role_primary_counts, early)
+    archetype["source"] = archetype_source
+    gaps = [item for item in archetype["checks"] if item["status"] == "低于目标"]
+    if gaps:
+        findings.append({
+            "code": "ARCHETYPE_GAP", "severity": "warn",
+            "message": "%s原型低于目标：%s" % (
+                archetype["label"], "、".join("%s %d（目标 %d–%d）" % (
+                    item["label"], item["count"], item["target"][0], item["target"][1])
+                    for item in gaps)),
+        })
+    if archetype["early_status"] == "不足":
+        findings.append({
+            "code": "ARCHETYPE_EARLY_GAP", "severity": "warn",
+            "message": "%s原型前期动作不足：%d 张（目标 ≥%d）" % (
+                archetype["label"], archetype["early"], archetype["early_min"]),
+        })
+
     strengths = []
     weaknesses = []
     if target_pace and target_pace != pace:
@@ -510,6 +540,7 @@ def review(payload):
         "weaknesses": weaknesses,
         "verdict": verdict,
         "grade": grade,
+        "archetype": archetype,
         "confidence": confidence,
         "top_changes": top_changes,
         "unknown_cards": unknown_cards,
@@ -521,6 +552,7 @@ def review(payload):
                 "看资源与关键卡兑现" if role_primary_counts.get("draw", 0) else "补牌不足，兑现不稳定"),
         },
         "opening": opening,
+        "opening_probability": opening_probability,
         "key_cards": key_cards,
         "cards": cards,
         "summary": {

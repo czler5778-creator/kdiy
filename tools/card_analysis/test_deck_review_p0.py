@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from . import deck_review
+from . import deck_archetype, deck_probability, deck_review
 
 SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
 
@@ -29,6 +29,30 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(deck_review._letter(68), "B+")
         self.assertEqual(deck_review._letter(0), "D")
 
+    def test_opening_probability_is_bounded_and_has_turns(self):
+        self.assertAlmostEqual(deck_probability.at_least_one(39, 0, 4), 0.0)
+        self.assertAlmostEqual(deck_probability.at_least_one(39, 39, 4), 1.0)
+        p = deck_probability.at_least_one(39, 8, 4)
+        self.assertGreater(p, 0.0)
+        self.assertLess(p, 1.0)
+        report = deck_probability.opening_report([
+            {"count": 8, "cost": 1, "primary_role": "removal"},
+            {"count": 8, "cost": 3, "primary_role": "draw"},
+            {"count": 8, "cost": 6, "primary_role": "ramp"},
+        ])
+        self.assertEqual(len(report["by_turn"]), 6)
+        self.assertIn("p_no_early", report)
+        self.assertIn("role_access", report)
+
+    def test_archetype_goal_wins_and_fit_has_targets(self):
+        key, source = deck_archetype.detect("快攻/节奏", "控制慢速", 2.1)
+        self.assertEqual(key, "control")
+        self.assertEqual(source, "目标关键词")
+        fit = deck_archetype.fit(key, {"removal": 7, "draw": 12, "ramp": 4}, 23)
+        self.assertEqual(fit["label"], "控制")
+        self.assertEqual(fit["early_status"], "达标")
+        self.assertEqual(len(fit["checks"]), 3)
+
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})
         self.assertEqual(result["status"], "ok")
@@ -42,6 +66,8 @@ class DeckReviewP0Tests(unittest.TestCase):
             self.assertIn(key, package)
         self.assertGreaterEqual(len(result["top_changes"]), 1)
         self.assertTrue(result["top_changes"][0]["action"])
+        self.assertIn("opening_probability", result)
+        self.assertEqual(len(result["opening_probability"]["by_turn"]), 6)
 
     def test_unknown_card_is_explicit(self):
         with patch.object(deck_review, "_occ", return_value={}):

@@ -375,6 +375,8 @@
     var confidence = payload.confidence || {};
     var unknown = payload.unknown_cards || [];
     var topChanges = payload.top_changes || [];
+    var openingProb = payload.opening_probability || {};
+    var archetype = payload.archetype || {};
     var dimLabels = {
       legality: "合法性", structure: "结构", synergy: "协同",
       consistency: "一致性", direction: "方向"
@@ -419,6 +421,24 @@
         return esc(card.name) + "×" + card.count;
       }).join("、") + (unknown.length > 5 ? " 等" : "") + "</p>" : "")
       + "</section>"
+      + (openingProb.by_turn ? '<section class="rv-block"><h3>起手概率</h3>'
+        + '<div class="rv-grid"><div>无≤2费起手 <b>' + esc(openingProb.p_no_early) + "%</b></div>"
+        + '<div>≥3张6费+ <b>' + esc(openingProb.p_high_clump) + "%</b></div>"
+        + '<div>手牌假设 <b>' + esc((openingProb.assumptions && openingProb.assumptions.hand) || 4) + " 张</b></div></div>"
+        + '<p>' + openingProb.by_turn.map(function (turn) {
+          return "T" + turn.turn + " " + turn.p_playable + "%";
+        }).join(" · ") + "</p>"
+        + '<p class="muted">无放回静态概率；未计换牌/对手互动，不是胜率。</p></section>' : "")
+      + (archetype.checks ? '<section class="rv-block"><h3>原型 / 目标区间</h3>'
+        + '<p><b>' + esc(archetype.label || archetype.key || "未知") + "</b> · "
+        + esc(archetype.source || "") + " · 前期 " + esc(archetype.early) + " 张（目标 ≥"
+        + esc(archetype.early_min) + "，" + esc(archetype.early_status) + "）</p>"
+        + '<table class="review-table"><thead><tr><th>轴</th><th>当前</th><th>目标</th><th>状态</th></tr></thead><tbody>'
+        + archetype.checks.map(function (item) {
+          return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.count) + "</td><td>"
+            + esc(item.target[0] + "–" + item.target[1]) + "</td><td>" + esc(item.status) + "</td></tr>";
+        }).join("") + "</tbody></table>"
+        + '<p class="muted">' + esc(archetype.note || "启发式目标区间，不是胜率。") + "</p></section>" : "")
       + (grade.letter ? '<section class="rv-block"><h3>结构评级</h3>'
         + '<div class="rv-dims">' + dimsHtml() + "</div>"
         + '<p class="muted">五维结构评级，不是胜率；低置信/未收录会降低结论置信。</p></section>' : "")
