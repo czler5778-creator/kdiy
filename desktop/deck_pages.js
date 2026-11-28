@@ -370,13 +370,33 @@
     var keyCards = payload.key_cards || [];
     var types = payload.type_counts || {};
     var curve = (payload.curve && payload.curve.hist) || {};
-    function chips(obj, suffix) {
-      return Object.keys(obj).map(function (key) {
-        return '<span class="rv-chip">' + esc(key) + " " + obj[key] + (suffix || "") + "</span>";
+    var grade = payload.grade || {};
+    var gradeDims = grade.dimensions || {};
+    var confidence = payload.confidence || {};
+    var unknown = payload.unknown_cards || [];
+    var topChanges = payload.top_changes || [];
+    var dimLabels = {
+      legality: "合法性", structure: "结构", synergy: "协同",
+      consistency: "一致性", direction: "方向"
+    };
+    function dimsHtml() {
+      return Object.keys(dimLabels).map(function (key) {
+        var item = gradeDims[key];
+        if (!item) return "";
+        return '<div class="rv-dim"><span>' + esc(dimLabels[key]) + "</span>"
+          + '<b>' + esc(item.letter) + "</b>"
+          + '<div class="rv-dim-bar"><i style="width:' + Math.max(2, Number(item.score) || 0) + '%"></i></div></div>';
       }).join("");
     }
     host.innerHTML = '<section class="review-panel">'
       + '<div class="rv-head"><div class="rv-title">卡组评审</div>'
+      + '<div class="rv-grade-line">'
+      + (grade.letter ? '<b class="rv-grade-letter">' + esc(grade.letter) + "</b>" : "")
+      + '<span>结构评级</span>'
+      + '<span>置信' + esc(confidence.label || "?") + "</span>"
+      + (confidence.evidence_coverage !== undefined
+        ? '<span>证据覆盖 ' + Math.round((Number(confidence.evidence_coverage) || 0) * 100) + "%</span>" : "")
+      + "</div>"
       + '<div class="rv-meta">' + stats.total + " 张 · " + esc(label("nations", payload.deck.main))
       + (payload.deck.ally ? " + " + esc(label("nations", payload.deck.ally)) : "")
       + " · " + (stats.validation.valid ? "校验通过" : "校验失败") + "</div></div>"
@@ -394,7 +414,14 @@
       + '<p>曲线：' + (Object.keys(curve).length
         ? Object.keys(curve).map(function (key) {
           return '<span class="rv-chip">' + key + "费 " + curve[key] + "</span>";
-        }).join("") : "未知") + "</p></section>"
+        }).join("") : "未知") + "</p>"
+      + (unknown.length ? '<p class="rv-warn">未收录：' + unknown.slice(0, 5).map(function (card) {
+        return esc(card.name) + "×" + card.count;
+      }).join("、") + (unknown.length > 5 ? " 等" : "") + "</p>" : "")
+      + "</section>"
+      + (grade.letter ? '<section class="rv-block"><h3>结构评级</h3>'
+        + '<div class="rv-dims">' + dimsHtml() + "</div>"
+        + '<p class="muted">五维结构评级，不是胜率；低置信/未收录会降低结论置信。</p></section>' : "")
       + '<section class="rv-block"><h3>结构判断</h3>'
       + '<p class="rv-text">' + esc(payload.verdict || "暂无判断") + "</p></section>"
       + '<section class="rv-block"><h3>优势</h3>'
@@ -403,10 +430,17 @@
       + '<section class="rv-block"><h3>短板</h3>'
       + (weaknesses.length ? "<ul>" + weaknesses.map(function (item) { return "<li>" + esc(item) + "</li>"; }).join("") + "</ul>"
         : '<p class="muted">未识别明显结构短板。</p>') + "</section>"
+      + '<section class="rv-block"><h3>优先修改</h3>'
+      + (topChanges.length ? '<ol class="rv-changes">' + topChanges.map(function (item) {
+        return "<li><b>" + esc(item.action) + "</b><span>" + esc(item.reason) + "</span></li>";
+      }).join("") + "</ol>" : '<p class="muted">暂无建议。</p>') + "</section>"
       + '<section class="rv-block"><h3>轴 / 包</h3><table class="review-table"><thead><tr>'
-      + "<th>轴</th><th>数量</th><th>状态</th></tr></thead><tbody>"
+      + "<th>轴</th><th>主角色</th><th>唯一</th><th>状态</th></tr></thead><tbody>"
       + packages.map(function (item) {
-        return "<tr><td>" + esc(item.label) + "</td><td>" + item.count + "</td><td>" + esc(item.status) + "</td></tr>";
+        return "<tr><td>" + esc(item.label) + "</td><td>" + esc(item.count)
+          + (item.raw_count !== undefined ? ' <span class="muted">/ ' + esc(item.raw_count) + " 全角色</span>" : "")
+          + "</td><td>" + esc(item.unique === undefined ? "-" : item.unique) + "</td><td>"
+          + esc(item.status) + "</td></tr>";
       }).join("") + "</tbody></table></section>"
       + '<section class="rv-block"><h3>使用方向</h3>'
       + '<p><b>' + esc((payload.direction && payload.direction.pace) || "未知") + "</b></p>"
