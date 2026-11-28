@@ -329,6 +329,12 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        if name == "alpine_buff_then_draw_alpine":
+            total += 2.0
+            detail.append({"template": name, "class": "draw", "points": 2.0,
+                           "confidence": "low", "assumption": "alpine_draw_conditional",
+                           "note": "已由 text_heuristic 计 +1+1；这里只补抽 1 张山地，按 2 点先验"})
+            continue
         if name == "chinese_draw_by_unit_count":
             total += 2.0
             detail.append({"template": name, "class": "draw", "points": 2.0,

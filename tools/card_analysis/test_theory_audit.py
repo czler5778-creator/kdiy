@@ -50,7 +50,7 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
                         "carrier_battle", "imperial_decree", "creeping_barrage",
                         "evasive_action", "fieseler_fi_156", "monsoon_rain",
                         "gambit", "cobelligerents", "colonial_dreams",
-                        "pams", "betasom"):
+                        "pams", "betasom", "eastern_front_bound"):
             self.assertNotIn(card_id, partial_ids)
 
     def test_defense_set_is_zero_prior_assumption(self):

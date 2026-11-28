@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 119,
+  "unknown_cards": 118,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -53706,18 +53706,11 @@
    "effects_detail": [
     {
      "template": "alpine_buff_then_draw_alpine",
-     "class": "unknown",
-     "points": 0.0,
-     "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
+     "class": "draw",
      "points": 2.0,
      "confidence": "low",
-     "note": "+1+1"
+     "assumption": "alpine_draw_conditional",
+     "note": "已由 text_heuristic 计 +1+1；这里只补抽 1 张山地，按 2 点先验"
     }
    ],
    "choice_value": 0.0,
@@ -53744,9 +53737,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "alpine_buff_then_draw_alpine"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw",
