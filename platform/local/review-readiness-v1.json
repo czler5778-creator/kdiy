@@ -7,12 +7,12 @@
   },
   "inputs_sha256": {
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-    "platform/local/card-occupancy-v0.json": "377de7a9a262a282aa5b70e91c6eb28a27392adc19921af5baadc71d95143266",
+    "platform/local/card-occupancy-v0.json": "812515373c036335cf59432082eb3c16770a17d03c5d743a8f5d6ab6e0541f26",
     "platform/local/card-dossiers.json": "07c60e57c27f653a7eb516273e51c4df1a571df812a48fb2012f5a40c382d4a2",
     "tools/card_analysis/meta-review-v2.json": "620f9a65dcc409cf8126a8733386a7b5bb84f4ef8963402b40efa77dc4d2bd20",
     "tools/card_analysis/meta_effects.py": "205d550a53eda821fbbc389f4f8affe3253775cbd3584dddb2f2411a11db7e13",
     "tools/card_analysis/review_readiness.py": "6156691d70b60484c484b408c7f6ca14c9e23ec3350ba21fea5d4d558535f9d1",
-    "tools/card_analysis/ability_model.py": "08138d83a0210d7ded89d5a147adf01af4bd89c768aca8d1fe8f94d1058f3fce",
+    "tools/card_analysis/ability_model.py": "abcea1b3e897532d97136497d78318b698519ac4b9ca37a4d80310617219ae35",
     "tools/sim/effect_lang.py": "982f9309a1290b690afd4487af2b26e3c2151ff4fb5ccda76405cf5c3be398de"
   },
   "cards": {
@@ -11739,7 +11739,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -13590,7 +13589,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -14237,7 +14235,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -16984,7 +16981,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"

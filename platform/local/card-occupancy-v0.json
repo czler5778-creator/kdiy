@@ -21,9 +21,9 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 478,
+   "同组正常": 479,
    "明显高于同组": 250,
-   "明显低于同组": 156,
+   "明显低于同组": 155,
    "略高": 164,
    "数据不足": 413,
    "略低": 175,
@@ -34,7 +34,7 @@
    "low": 1143,
    "high": 94
   },
-  "unknown_cards": 132,
+  "unknown_cards": 128,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -94,11 +94,11 @@
    "c47_skytrain",
    "15th_engineers",
    "dawn_operations",
-   "fieseler_fi_156",
    "tsuruga_regiment",
    "3rd_maizuru_snlf",
    "80th_pasubio",
-   "bf_110_c_zerstrer"
+   "bf_110_c_zerstrer",
+   "71st_zhytomyr"
   ]
  },
  "cards": [
@@ -48487,16 +48487,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "pin_then_retreat_on_unpin",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -48520,22 +48521,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": -0.7
+    "deck_value": 0.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "pin_then_retreat_on_unpin"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "pin_then_retreat_on_unpin"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
-   "band": "明显低于同组",
+   "residual": -0.5,
+   "ratio": 0.75,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
   },
@@ -55323,16 +55322,17 @@
    "printed_cost": 0,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 1.5,
+   "total_points": 1.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "cancel_deploy_effect_counter",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "disruption",
+     "value": 1.0,
+     "points": 1.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "弃牌/弹回/压制",
      "default": true
     }
    ],
@@ -55356,21 +55356,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 1.5
    },
    "chain_role": "normal",
    "access_tax": 0,
-   "unknown_templates": [
-    "cancel_deploy_effect_counter"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "cancel_deploy_effect_counter"
    ],
    "budget": 2.5,
-   "residual": -2.5,
-   "ratio": 0.0,
+   "residual": -1.0,
+   "ratio": 0.6,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 6
@@ -57791,16 +57789,17 @@
    "printed_cost": 3,
    "stat_points": 3.6,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 3.6,
+   "effect_points": 0.35,
+   "total_points": 3.95,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "activate_random_hand_counter",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "static",
+     "value": 1.0,
+     "points": 0.35,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "静态规则",
      "default": true
     }
    ],
@@ -57824,21 +57823,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 2.84
+    "deck_value": 3.19
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "activate_random_hand_counter"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "activate_random_hand_counter"
    ],
    "budget": 6.6,
-   "residual": -3.0,
-   "ratio": 0.545,
+   "residual": -2.65,
+   "ratio": 0.598,
    "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 32
@@ -68300,16 +68297,17 @@
    "printed_cost": 0,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 0.0,
-   "total_points": 0.0,
+   "effect_points": 0.5,
+   "total_points": 0.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "next_damage_order_bonus",
-     "class": "unknown",
-     "points": 0.0,
+     "class": "static",
+     "value": 1.0,
+     "points": 0.5,
      "confidence": "low",
-     "note": "未量化模板",
+     "note": "静态规则",
      "default": true
     }
    ],
@@ -68334,13 +68332,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.0
+    "deck_value": 0.5
    },
    "chain_role": "normal",
    "access_tax": 0,
-   "unknown_templates": [
-    "next_damage_order_bonus"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -68349,8 +68345,8 @@
     "next_damage_order_bonus"
    ],
    "budget": 2.0,
-   "residual": -2.0,
-   "ratio": 0.0,
+   "residual": -1.5,
+   "ratio": 0.25,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 11

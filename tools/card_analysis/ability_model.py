@@ -122,6 +122,8 @@ TEMPLATE_RULES = [
     ("random_destroy", "removal"),
     ("bounce_to_hand", "disruption"),
     ("reset_attack_power", "disruption"),
+    ("pin_then_retreat_on_unpin", "disruption"),
+    ("cancel_deploy_effect_counter", "disruption"),
     ("suppress_target", "disruption"),
     ("enemy_discard", "disruption"),
     ("self_buff", "buff"),
@@ -146,6 +148,8 @@ TEMPLATE_RULES = [
     ("static_rule", "static"),
     ("set_weather_sunny", "static"),
     ("set_weather_storm", "static"),
+    ("next_damage_order_bonus", "static"),
+    ("activate_random_hand_counter", "static"),
     ("enemy_hand_discard_by_unit_filter", "disruption"),
     ("if_friendly_tank_retreat_enemy", "disruption"),
 ]
