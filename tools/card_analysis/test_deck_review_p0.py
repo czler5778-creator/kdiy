@@ -125,6 +125,23 @@ class DeckReviewP0Tests(unittest.TestCase):
                 self.assertNotEqual(change["remove"]["card_id"], "the_great_expanse")
                 self.assertNotEqual(change["add"]["card_id"], "the_great_expanse")
 
+    def test_rebuild_and_build_do_not_rank_partial_cards(self):
+        occ = deck_review._occ()
+        rebuilt = deck_optimizer.rebuild({
+            "code": SAMPLE, "mode": "standard", "goal": "控制慢速",
+            "target_axis": "draw", "max_changes": 1,
+        })
+        self.assertEqual(rebuilt["status"], "ok")
+        for variant in rebuilt["variants"]:
+            for row in variant["removed"] + variant["added"]:
+                self.assertTrue(deck_optimizer._rankable(occ[row["card_id"]]))
+        built = deck_optimizer.build({"main": "Japan", "ally": "Poland", "mode": "standard"})
+        self.assertEqual(built["status"], "ok")
+        self.assertEqual(sum(row["count"] for row in built["cards"]), 39)
+        self.assertTrue(built["validation"]["valid"])
+        self.assertTrue(all(deck_optimizer._rankable(occ[row["card_id"]])
+                            for row in built["cards"]))
+
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})
         self.assertEqual(result["status"], "ok")

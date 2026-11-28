@@ -35,6 +35,7 @@ ANALYSIS = {
         "研发链 access_tax（阶段/产物税）",
     ],
     "legality": "官方 validator + Catalog.candidates（只做合法性与候选池）",
+    "valuation_gate": "部分估值/缺占模记录的卡不参与自动删除或加入；用户指定的核心卡可保留",
 }
 
 
@@ -101,6 +102,11 @@ def _quality(record, replaceability=0.0):
     tax = float(record.get("access_tax") or 0) * 0.08
     return (value + float(deck.get("consistency") or 0) * 0.3
             + float(deck.get("slots_saved") or 0) * 0.2 + unique - tax) * conf
+
+
+def _rankable(record):
+    """Only complete priors may be ranked as automatic additions/removals."""
+    return bool(record) and evaluate_theory(record)["status"] != "partial"
 
 
 def _validate(catalog, deck, mode, constraints):
@@ -212,11 +218,11 @@ def _moves(catalog, deck, mode, constraints, occ, replaceability, style, locked)
     for remove_id in sorted(counts):
         if remove_id in locked or counts.get(remove_id, 0) < 1:
             continue
-        if occ.get(remove_id) and evaluate_theory(occ[remove_id])["status"] == "partial":
+        if not _rankable(occ.get(remove_id)):
             continue
         for card in candidates:
             add_id = card["card_id"]
-            if not occ.get(add_id) or evaluate_theory(occ[add_id])["status"] == "partial":
+            if not _rankable(occ.get(add_id)):
                 continue
             if add_id == remove_id:
                 continue
@@ -411,7 +417,8 @@ def _card_axis(catalog, card_id, record):
 def _fill_to_39(catalog, main, ally, counts, mode, constraints, style, target_axis, hq, occ, replaceability):
     deck = _deck(catalog, main, ally, counts, hq)
     while sum(counts.values()) < 39:
-        candidates = catalog.candidates(deck, mode, constraints)
+        candidates = [card for card in catalog.candidates(deck, mode, constraints)
+                      if _rankable(occ.get(card["card_id"]))]
         stats = _stats(catalog, deck, occ, replaceability)
         target = STYLE_TARGET.get(style or "balanced", 4.0)
         ally_ids = {cid for cid, count in counts.items() if count and
@@ -524,6 +531,8 @@ def rebuild(payload):
             if card_id in locked:
                 continue
             record = occ.get(card_id) or {}
+            if not _rankable(record):
+                continue
             card_axes = _card_axis(catalog, card_id, record)
             if axis in card_axes:
                 continue
@@ -639,7 +648,8 @@ def build(payload):
     hq = (catalog.profile.get("nations", {}).get(main) or {}).get("hq")
     deck = _deck(catalog, main, ally, counts, hq)
     while sum(counts.values()) < 39:
-        candidates = catalog.candidates(deck, mode, constraints)
+        candidates = [card for card in catalog.candidates(deck, mode, constraints)
+                      if _rankable(occ.get(card["card_id"]))]
         stats = _stats(catalog, deck, occ, replaceability)
         target = STYLE_TARGET.get(style, 4.0)
         roles = stats["roles"]
