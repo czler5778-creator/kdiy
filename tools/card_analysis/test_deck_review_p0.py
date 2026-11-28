@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from . import deck_archetype, deck_packages, deck_probability, deck_review, deck_threats
+from . import deck_archetype, deck_optimizer, deck_packages, deck_probability, deck_review, deck_threats
 
 SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
 
@@ -73,6 +73,15 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(by_key["air"]["status"], "有候选答案")
         self.assertEqual(by_key["wide"]["status"], "未识别")
         self.assertEqual(graph["confidence"], "low")
+
+    def test_optimizer_exposes_grade_objective(self):
+        result = deck_optimizer.optimize({
+            "code": SAMPLE, "mode": "standard", "goal": "控制慢速", "max_changes": 1,
+        })
+        self.assertEqual(result["status"], "ok")
+        grade = result["deck_review"].get("grade")
+        self.assertIn("letter", grade)
+        self.assertIn("dimensions", grade)
 
     def test_review_has_grade_confidence_and_dedup_roles(self):
         result = deck_review.review({"code": SAMPLE, "mode": "standard", "goal": "控制慢速"})

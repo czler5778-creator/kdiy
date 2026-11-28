@@ -71,3 +71,25 @@ UI probe: 18/18
 - 用规则目标字段替换卡文关键词；
 - 加入实际目标合法性校验；
 - 与对局日志/人类评审校准。
+
+## 多目标可见性
+
+优化建议现在同时返回：
+
+`json
+"deck_review": {
+  "grade_before": {"letter": "B+"},
+  "grade_after": {"letter": "A-"},
+  "confidence_before": {"level": "medium"},
+  "confidence_after": {"level": "medium"}
+}
+`
+
+会话按钮显示：
+
+`	ext
+建议 1 · 2 处 · Δ1.2 · 评级 A-
+`
+
+这是 P2 的第一步：把“评分变化”和“结构评级变化”同时暴露给用户；
+还不是完整的 Pareto/多目标搜索。
