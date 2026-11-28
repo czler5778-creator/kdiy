@@ -340,6 +340,13 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             "devdeck_named_then_british_naval": 3.0,
             "devdeck_enemy_then_own_deck": 4.0,
             "devdeck_odd_cost_german_discount": 3.0,
+            "devdeck_remove_top_air_damage_split": 3.5,
+            "death_grant_jungle_warfare": 3.5,
+            "devdeck_main_faction_air_with_cost_mods": 3.0,
+            "death_grant_second_front": 4.0,
+            "death_grant_victory_garden": 3.0,
+            "death_grant_way_of_subjects": 3.0,
+            "death_grant_t3476d": 3.0,
         }
         if name in legacy_specific:
             points = legacy_specific[name]
