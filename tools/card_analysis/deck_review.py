@@ -1,10 +1,20 @@
 # -*- coding: utf-8 -*-
-"""卡组评审 v0：卡组级结构 + 每张卡的评审摘要。
+"""卡组评审 v1：卡组级结构 + 每张卡的评审摘要 + 置信度/评级骨架。
 
 边界：
 - 卡牌评审是 CardReview（单卡内容/强度/使用方向/研发链/拼凑）；
 - 卡组评审是 DeckReview（组合、曲线、角色、资源、稳定性、缺口）；
 - DeckReview **包含**每张卡的摘要，但不复制完整 CardReview，点击卡片再取完整版。
+
+v1 新增（P0）：
+- 未收录卡显式 finding；
+- 低置信卡不直接算入“优势”；
+- 结论置信度（证据覆盖）；
+- 主角色/副角色去重；
+- 五维结构评级；
+- 优先修改建议。
+
+评分仍是结构评级，不是胜率；低置信/未收录会明确降低结论置信。
 """
 from __future__ import annotations
 
@@ -13,7 +23,7 @@ import json
 import sys
 from collections import Counter
 
-from . import common, deck_service
+from . import common, deck_archetype, deck_probability, deck_service
 
 ROLE_BY_VERB = {
     "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
@@ -25,6 +35,12 @@ ROLE_LABELS = {
     "buff": "增益/站场", "generation": "铺场/生成", "defense": "防守/恢复",
     "denial": "断水/干扰", "weather": "天气/预报", "research": "研发/产物",
 }
+ROLE_PRIORITY = {
+    "removal": 0, "draw": 1, "ramp": 2, "generation": 3,
+    "buff": 4, "defense": 5, "denial": 6, "flex": 7,
+}
+CONF_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.35, "unknown": 0.0}
+CONF_LABEL = {"high": "高", "medium": "中", "low": "低", "unknown": "未知"}
 
 
 def _occ():
@@ -32,13 +48,62 @@ def _occ():
     return {item.get("id"): item for item in data.get("cards", [])}
 
 
-def _roles(record):
-    roles = set()
+def _role_profile(record):
+    """按 meta_effects 的 points 归并角色，返回 role -> {points,label}。"""
+    scores = Counter()
     for meta in (record or {}).get("meta_effects") or []:
         role = ROLE_BY_VERB.get(meta.get("verb"))
-        if role:
-            roles.add(role)
-    return sorted(roles)
+        if not role:
+            continue
+        try:
+            points = float(meta.get("points") or meta.get("quantity") or 0)
+        except (TypeError, ValueError):
+            points = 0.0
+        scores[role] += abs(points)
+    for role in (record or {}).get("roles") or []:
+        if role in ROLE_LABELS:
+            scores.setdefault(role, 0.0)
+    return {
+        role: {"role": role, "label": ROLE_LABELS.get(role, role), "points": round(points, 2)}
+        for role, points in scores.items()
+    }
+
+
+def _primary_role(profile):
+    if not profile:
+        return ""
+    return sorted(
+        profile,
+        key=lambda role: (-profile[role]["points"], ROLE_PRIORITY.get(role, 99)),
+    )[0]
+
+
+def _letter(score):
+    if score >= 90:
+        return "S"
+    if score >= 85:
+        return "A+"
+    if score >= 80:
+        return "A"
+    if score >= 74:
+        return "A-"
+    if score >= 68:
+        return "B+"
+    if score >= 62:
+        return "B"
+    if score >= 55:
+        return "B-"
+    if score >= 48:
+        return "C+"
+    if score >= 42:
+        return "C"
+    if score >= 35:
+        return "C-"
+    return "D"
+
+
+def _clamp(value):
+    return max(0, min(100, int(round(value))))
 
 
 def quick_findings(total, early, role_counts, low, high_cost):
@@ -60,6 +125,117 @@ def quick_findings(total, early, role_counts, low, high_cost):
     return findings
 
 
+def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total,
+           avg_consistency, target_pace, pace, valid, confidence_level):
+    structure = 100.0
+    if not valid:
+        structure = 0.0
+    else:
+        if early == 0:
+            structure -= 15
+        if total and high_cost / total > 0.45:
+            structure -= 10
+        for role in ("removal", "draw", "ramp"):
+            count = primary_counts.get(role, 0)
+            if count == 0:
+                structure -= 12
+            elif count <= 2:
+                structure -= 6
+        if total and low / total > 0.3:
+            structure -= 8
+        if unknown_total:
+            structure -= 10
+    structure = _clamp(structure)
+
+    synergy = 55.0
+    weather = primary_counts.get("weather", 0)
+    if weather and primary_counts.get("weather_payoff", 0):
+        synergy += 15
+    if primary_counts.get("buff", 0) >= 3 and primary_counts.get("generation", 0) >= 3:
+        synergy += 10
+    if primary_counts.get("ramp", 0) >= 3 and high_cost >= 3:
+        synergy += 10
+    if primary_counts.get("removal", 0) >= 5 and primary_counts.get("draw", 0) >= 5:
+        synergy += 5
+    if weather and not primary_counts.get("weather_payoff", 0):
+        synergy -= 10
+    synergy = _clamp(synergy)
+
+    consistency = 50.0 if avg_consistency is None else float(avg_consistency) * 100
+    if total:
+        consistency -= (low / total) * 20
+        consistency -= (unknown_total / total) * 30
+    consistency = _clamp(consistency)
+
+    direction = 65.0
+    if not target_pace:
+        direction = 65.0
+    elif target_pace == pace:
+        direction = 100.0
+    else:
+        direction = 55.0
+
+    legality = 100.0 if valid else 0.0
+    overall = _clamp(
+        legality * 0.15 + structure * 0.30 + synergy * 0.20
+        + consistency * 0.20 + direction * 0.15
+    )
+    if not valid:
+        overall = 0
+    dimensions = {
+        "legality": {"score": _clamp(legality), "letter": "通过" if valid else "失败"},
+        "structure": {"score": structure, "letter": _letter(structure)},
+        "synergy": {"score": synergy, "letter": _letter(synergy)},
+        "consistency": {"score": consistency, "letter": _letter(consistency)},
+        "direction": {"score": direction, "letter": _letter(direction)},
+    }
+    return {
+        "letter": _letter(overall),
+        "score": overall,
+        "dimensions": dimensions,
+        "confidence": confidence_level,
+        "note": "结构评级，不是胜率；低置信/未收录会降低结论置信",
+    }
+
+
+def _top_changes(findings, primary_counts, early, high_cost, total, target_pace, pace,
+                 confidence_level, weather_forecast, weather_payoff):
+    changes = []
+
+    def add(priority, action, reason, severity="warn"):
+        changes.append({"priority": priority, "action": action,
+                        "reason": reason, "severity": severity})
+
+    codes = {finding.get("code") for finding in findings or []}
+    if "DECK_INVALID" in codes:
+        add(100, "先修复合法性", "非法卡组不进入结构评级", "error")
+    if "OUT_OF_SNAPSHOT" in codes:
+        add(96, "先确认未收录卡", "未收录卡会让占模/角色/评级不完整")
+    if not early:
+        add(90, "补 1–2 张≤2 费动作", "没有前期动作，容易空过")
+    for role in ("removal", "draw", "ramp", "buff", "generation"):
+        count = primary_counts.get(role, 0)
+        label = ROLE_LABELS[role]
+        if count == 0:
+            add(78, "补%s" % label, "主角色缺失")
+        elif count <= 2:
+            add(68, "%s补到 3+" % label, "主角色偏薄（当前 %d）" % count)
+    if target_pace and target_pace != pace:
+        add(72, "按目标调整曲线", "目标%s，当前%s" % (target_pace, pace))
+    if total and high_cost / total > 0.45:
+        add(60, "降 1–2 张 6 费+", "6 费以上 %d/%d，费用偏高" % (high_cost, total))
+    if weather_forecast and not weather_payoff:
+        add(58, "补天气收益或去掉天气组件", "只有预报，没有收益")
+    if weather_payoff and not weather_forecast:
+        add(58, "补天气预报或去掉天气组件", "只有收益，没有预报")
+    if confidence_level == "low":
+        add(52, "复核低置信/未收录卡", "当前结论置信低，先补证据")
+    if not changes:
+        add(10, "结构没有硬缺口", "下一步用优化器做单卡质量替换", "info")
+    changes.sort(key=lambda item: -item["priority"])
+    return changes[:3]
+
+
 def review(payload):
     code = str(payload.get("code") or "").strip()
     mode = payload.get("mode") or "standard"
@@ -69,26 +245,48 @@ def review(payload):
     occ = _occ()
     cards = []
     role_counts = Counter()
+    role_unique = Counter()
+    role_primary_counts = Counter()
+    role_primary_unique = Counter()
+    role_primary_weighted = Counter()
     type_counts = Counter()
     bands = Counter()
+    unknown_cards = []
+    unknown_total = 0
     low = 0
+    known_total = 0
+    evidence_weight = 0.0
     deck_values = []
     consistencies = []
     slots = 0
     weather_forecast = 0
     weather_payoff = 0
     research_tax = 0.0
+
     for card in base.get("cards") or []:
         record = occ.get(card.get("card_id")) or {}
-        deck = record.get("deck") or {}
-        roles = _roles(record)
+        unknown = not bool(record)
+        if unknown:
+            unknown_total += int(card.get("count") or 1)
+        else:
+            known_total += int(card.get("count") or 1)
+        profile = _role_profile(record)
+        roles = sorted(profile)
+        primary = _primary_role(profile)
         count = int(card.get("count") or 1)
+        confidence = "unknown" if unknown else (record.get("confidence") or "low")
         type_counts[card.get("type") or "unknown"] += count
         for role in roles:
             role_counts[role] += count
-        band = record.get("band") or "数据不足"
+            role_unique[role] += 1
+        if primary:
+            role_primary_counts[primary] += count
+            role_primary_unique[primary] += 1
+            role_primary_weighted[primary] += count * CONF_WEIGHT.get(confidence, 0.35)
+        deck = record.get("deck") or {}
+        band = "未收录" if unknown else (record.get("band") or "数据不足")
         bands[band] += count
-        if record.get("confidence") == "low":
+        if confidence == "low":
             low += count
         if deck.get("deck_value") is not None:
             deck_values.append(float(deck["deck_value"]))
@@ -101,32 +299,78 @@ def review(payload):
         if any(token in text for token in ("天气牌", "晴天", "降雨", "风暴")):
             weather_payoff += count
         research_tax += float(record.get("access_tax") or 0) * count
+        evidence_weight += count * CONF_WEIGHT.get(confidence, 0)
+        if unknown:
+            unknown_cards.append({"card_id": card.get("card_id"), "name": card.get("name"),
+                                  "count": count, "cost": card.get("cost")})
         cards.append({
             "card_id": card.get("card_id"), "count": count,
             "name": card.get("name"), "cost": card.get("cost"),
             "type": card.get("type"), "nation": card.get("nation"),
-            "band": band, "confidence": record.get("confidence") or "low",
+            "band": band, "confidence": confidence,
+            "unknown": unknown,
             "total_points": record.get("total_points"),
             "deck_value": deck.get("deck_value"),
             "consistency": deck.get("consistency"),
             "chain_role": record.get("chain_role") or "normal",
             "roles": roles,
+            "role_detail": list(profile.values()),
+            "primary_role": primary,
         })
 
     findings = []
     for issue in base.get("issues") or []:
         findings.append({
-            "code": issue.get("code"), "severity": "error" if issue.get("code") == "DECK_INVALID" else "warn",
+            "code": issue.get("code"),
+            "severity": "error" if issue.get("code") == "DECK_INVALID" else "warn",
             "message": issue.get("message"), "evidence": issue.get("evidence"),
         })
     total = sum(c.get("count") or 0 for c in cards)
     early = (base.get("curve") or {}).get("early_le2") or 0
     high_cost = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 6)
+    opening_probability = deck_probability.opening_report(cards)
     findings.extend(quick_findings(total, early, role_counts, low, high_cost))
+    if opening_probability["p_no_early"] >= 35:
+        findings.append({
+            "code": "OPENING_RISK", "severity": "warn",
+            "message": "起手无≤2费动作概率 %.1f%%（按 4 张起手估算）" % opening_probability["p_no_early"],
+        })
+    if opening_probability["p_high_clump"] >= 30:
+        findings.append({
+            "code": "HIGH_COST_CLUMP", "severity": "warn",
+            "message": "起手≥3张6费+概率 %.1f%%；高费卡可能卡手" % opening_probability["p_high_clump"],
+        })
+    if unknown_total:
+        findings.insert(0, {
+            "code": "OUT_OF_SNAPSHOT", "severity": "warn",
+            "message": "有 %d 张卡未收录于当前占模：%s；相关结论需降置信" % (
+                unknown_total, "、".join("%s×%d" % (item["name"], item["count"]) for item in unknown_cards[:5])),
+            "evidence": {"cards": unknown_cards},
+        })
 
-    def status(count):
+    coverage = (evidence_weight / total) if total else 0.0
+    if total and not (base.get("validation") or {}).get("valid"):
+        confidence_level = "low"
+    elif unknown_total == 0 and coverage >= 0.85 and low / max(total, 1) <= 0.15:
+        confidence_level = "high"
+    elif coverage >= 0.6 and unknown_total <= max(1, total * 0.15):
+        confidence_level = "medium"
+    else:
+        confidence_level = "low"
+    confidence = {
+        "level": confidence_level,
+        "label": CONF_LABEL[confidence_level],
+        "evidence_coverage": round(coverage, 3),
+        "known": known_total,
+        "unknown": unknown_total,
+        "low_confidence": low,
+        "reason": "证据覆盖 %.0f%%；未收录 %d 张；低置信 %d 张" % (
+            coverage * 100, unknown_total, low),
+    }
+
+    def status(count, raw_count=0):
         if count <= 0:
-            return "缺失"
+            return "仅副角色" if raw_count else "缺失"
         if count <= 2:
             return "薄弱"
         if count <= 5:
@@ -135,25 +379,80 @@ def review(payload):
 
     packages = []
     for role in ("removal", "draw", "ramp", "buff", "generation"):
-        packages.append({"axis": role, "label": ROLE_LABELS[role],
-                         "count": role_counts.get(role, 0),
-                         "status": status(role_counts.get(role, 0))})
-    packages.append({"axis": "weather", "label": ROLE_LABELS["weather"],
-                     "count": weather_forecast + weather_payoff,
-                     "status": status(weather_forecast + weather_payoff)})
+        packages.append({
+            "axis": role, "label": ROLE_LABELS[role],
+            "count": role_primary_counts.get(role, 0),
+            "unique": role_primary_unique.get(role, 0),
+            "raw_count": role_counts.get(role, 0),
+            "raw_unique": role_unique.get(role, 0),
+            "quality": round(role_primary_weighted.get(role, 0), 1),
+            "status": status(role_primary_counts.get(role, 0), role_counts.get(role, 0)),
+        })
+    packages.append({
+        "axis": "weather", "label": ROLE_LABELS["weather"],
+        "count": weather_forecast + weather_payoff,
+        "unique": 0, "raw_count": weather_forecast + weather_payoff,
+        "raw_unique": 0,
+        "quality": weather_forecast + weather_payoff,
+        "status": status(weather_forecast + weather_payoff),
+    })
     if research_tax:
-        packages.append({"axis": "research", "label": ROLE_LABELS["research"],
-                         "count": round(research_tax, 2), "status": "有额外获取成本"})
+        packages.append({
+            "axis": "research", "label": ROLE_LABELS["research"],
+            "count": round(research_tax, 2), "unique": 0,
+            "raw_count": round(research_tax, 2), "raw_unique": 0,
+            "quality": round(research_tax, 2), "status": "有额外获取成本",
+        })
+
     avg_cost = (base.get("curve") or {}).get("mean_cost")
     pace = "快攻/节奏" if avg_cost is not None and avg_cost <= 2.5 else (
         "中速" if avg_cost is not None and avg_cost <= 4.5 else "控制/后期")
-    strengths = []
-    weaknesses = []
     target_pace = None
     if any(token in goal for token in ("控制", "慢速", "防守", "后期")):
         target_pace = "控制/慢速"
     elif any(token in goal for token in ("快攻", "进攻", "节奏", "抢血")):
         target_pace = "快攻/节奏"
+    if target_pace and target_pace != pace:
+        findings.append({
+            "code": "DIRECTION_MISMATCH", "severity": "warn",
+            "message": "目标偏%s，当前曲线偏%s" % (target_pace, pace),
+        })
+    if confidence_level != "high" and not any(
+        item.get("code") in ("LOW_CONFIDENCE", "OUT_OF_SNAPSHOT") for item in findings
+    ):
+        findings.append({
+            "code": "EVIDENCE_GAP", "severity": "warn",
+            "message": "结论置信%s：证据覆盖 %d%%，低置信 %d 张；结论只用于筛查" % (
+                confidence["label"], round(coverage * 100), low),
+        })
+    if weather_forecast and not weather_payoff:
+        findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
+                         "message": "天气包不完整：有预报，无天气收益"})
+    elif weather_payoff and not weather_forecast:
+        findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
+                         "message": "天气包不完整：有收益，无预报"})
+
+    archetype_key, archetype_source = deck_archetype.detect(pace, goal, avg_cost)
+    archetype = deck_archetype.fit(archetype_key, role_primary_counts, early)
+    archetype["source"] = archetype_source
+    gaps = [item for item in archetype["checks"] if item["status"] == "低于目标"]
+    if gaps:
+        findings.append({
+            "code": "ARCHETYPE_GAP", "severity": "warn",
+            "message": "%s原型低于目标：%s" % (
+                archetype["label"], "、".join("%s %d（目标 %d–%d）" % (
+                    item["label"], item["count"], item["target"][0], item["target"][1])
+                    for item in gaps)),
+        })
+    if archetype["early_status"] == "不足":
+        findings.append({
+            "code": "ARCHETYPE_EARLY_GAP", "severity": "warn",
+            "message": "%s原型前期动作不足：%d 张（目标 ≥%d）" % (
+                archetype["label"], archetype["early"], archetype["early_min"]),
+        })
+
+    strengths = []
+    weaknesses = []
     if target_pace and target_pace != pace:
         weaknesses.append("目标偏%s，但当前平均费 %s 偏%s" % (
             target_pace, avg_cost if avg_cost is not None else "?", pace))
@@ -164,26 +463,42 @@ def review(payload):
     else:
         weaknesses.append("前期动作不足：没有≤2 费卡")
     for role in ("removal", "draw", "ramp", "buff", "generation"):
-        count = role_counts.get(role, 0)
-        if count >= 3:
-            strengths.append("%s：%d 张" % (ROLE_LABELS[role], count))
+        count = role_primary_counts.get(role, 0)
+        credible = role_primary_weighted.get(role, 0)
+        if count >= 3 and credible >= 2:
+            strengths.append("%s：主角色 %d 张" % (ROLE_LABELS[role], count))
         elif count == 0:
             weaknesses.append("缺少%s" % ROLE_LABELS[role])
         elif count <= 2:
-            weaknesses.append("%s偏薄：%d 张" % (ROLE_LABELS[role], count))
+            weaknesses.append("%s偏薄：主角色 %d 张" % (ROLE_LABELS[role], count))
+        else:
+            weaknesses.append("%s主要靠低置信卡：主角色 %d 张，可信覆盖 %.1f" % (
+                ROLE_LABELS[role], count, credible))
     if weather_forecast and weather_payoff:
         strengths.append("天气包：预报 %d / 收益 %d，有组合基础" % (weather_forecast, weather_payoff))
     elif weather_forecast or weather_payoff:
         weaknesses.append("天气包不完整：预报 %d / 收益 %d" % (weather_forecast, weather_payoff))
     if research_tax:
         weaknesses.append("研发链额外获取成本 %.1fK" % research_tax)
-    if total and low / total > 0.5:
-        weaknesses.append("低置信 %d/%d，结论只适合筛查" % (low, total))
+    if low:
+        weaknesses.append("低置信 %d/%d；低置信卡不计入优势" % (low, total))
+    if unknown_total:
+        weaknesses.append("未收录 %d 张，结论置信下降" % unknown_total)
     if not findings:
         findings.append({"code": "NO_STRUCTURAL_FLAG", "severity": "info",
                          "message": "没有触发预设结构问题；不代表策略或实战已通过"})
 
+    grade = _grade(
+        role_primary_counts | {"weather": weather_forecast + weather_payoff,
+                               "weather_payoff": weather_payoff},
+        role_primary_weighted, early, high_cost, total, low, unknown_total,
+        (sum(consistencies) / len(consistencies)) if consistencies else None,
+        target_pace, pace, bool((base.get("validation") or {}).get("valid")),
+        confidence_level,
+    )
+
     verdict = "整体是%s结构。" % pace
+    verdict += "结构评级 %s（置信%s）。" % (grade["letter"], confidence["label"])
     if strengths:
         verdict += "优势：%s。" % "；".join(strengths[:4])
     if weaknesses:
@@ -200,7 +515,11 @@ def review(payload):
             break
     key_cards = sorted(cards, key=lambda item: (
         float(item.get("deck_value") or 0) * {"high": 1.0, "medium": 0.8, "low": 0.55}.get(
-            item.get("confidence"), 0.55)), reverse=True)[:5]
+            item.get("confidence"), 0.35)), reverse=True)[:5]
+    top_changes = _top_changes(
+        findings, role_primary_counts, early, high_cost, total, target_pace, pace,
+        confidence_level, weather_forecast, weather_payoff,
+    )
 
     return {
         "status": "ok",
@@ -211,19 +530,29 @@ def review(payload):
         "coverage": base.get("coverage"),
         "roles": base.get("roles"),
         "role_counts": dict(role_counts),
+        "role_unique": dict(role_unique),
+        "role_primary_counts": dict(role_primary_counts),
+        "role_primary_unique": dict(role_primary_unique),
+        "role_primary_weighted": {key: round(value, 1) for key, value in role_primary_weighted.items()},
         "type_counts": dict(type_counts),
         "packages": packages,
         "strengths": strengths,
         "weaknesses": weaknesses,
         "verdict": verdict,
+        "grade": grade,
+        "archetype": archetype,
+        "confidence": confidence,
+        "top_changes": top_changes,
+        "unknown_cards": unknown_cards,
         "direction": {
             "pace": pace,
             "target_pace": target_pace,
             "plan": "前期：%s；中期：按主轴与角色覆盖展开；后期：%s" % (
                 "低费动作" if early else "缺少低费动作",
-                "看资源与关键卡兑现" if role_counts.get("draw", 0) else "补牌不足，兑现不稳定"),
+                "看资源与关键卡兑现" if role_primary_counts.get("draw", 0) else "补牌不足，兑现不稳定"),
         },
         "opening": opening,
+        "opening_probability": opening_probability,
         "key_cards": key_cards,
         "cards": cards,
         "summary": {
@@ -231,6 +560,9 @@ def review(payload):
             "distinct": len(cards),
             "bands": dict(bands),
             "low_confidence": low,
+            "known": known_total,
+            "unknown": unknown_total,
+            "evidence_coverage": round(coverage, 3),
             "avg_deck_value": round(sum(deck_values) / len(deck_values), 3) if deck_values else None,
             "avg_consistency": round(sum(consistencies) / len(consistencies), 3) if consistencies else None,
             "slot_total": round(slots, 3),
@@ -239,10 +571,11 @@ def review(payload):
         },
         "findings": findings,
         "analysis": {
-            "engine": "kdiy-deck-review-v0",
+            "engine": "kdiy-deck-review-v1",
             "card_review": "每张卡只带摘要；完整 CardReview 由 /api/card/review 提供",
             "sources": ["deck_service（合法性/曲线/模板）", "card-occupancy-v0（新单卡评审摘要）",
-                        "meta_effects（角色）"],
+                        "meta_effects（角色/主角色）"],
+            "grade": "五维结构评级，不是胜率；低置信/未收录会降低置信",
         },
         "scope": "卡组级结构审查；包含每张卡的评审摘要，不复制完整 CardReview，不推导胜率",
     }
