@@ -164,7 +164,7 @@
   function theoryHtml(theory) {
     var state = theory || {};
     var label = state.status === "partial" ? "部分估值" :
-      state.status === "assumed" ? "含默认假设的估值" : "已拆解的先验估值";
+      state.status === "assumed" ? "含假设的估值" : "已拆解的先验估值";
     return '<section class="rv-block"><h3>理论测评口径</h3><p><b>' + label
       + '</b>；仅用于同组设计筛查，未用实战结果校准。</p>'
       + (state.reasons || []).map(function (reason) { return '<p class="muted">' + esc(reason) + '</p>'; }).join('')

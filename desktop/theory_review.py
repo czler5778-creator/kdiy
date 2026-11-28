@@ -25,12 +25,27 @@ def evaluate(record: dict) -> dict:
     inferred = sorted({str(item.get("template") or "") for item in
                        record.get("effects_detail") or []
                        if item.get("template") == "text_heuristic"})
+    effect = str(record.get("effect") or "")
+    priced = any((item.get("points") or 0) != 0 for item in
+                 record.get("effects_detail") or [])
+    flags = []
+    if priced and any(marker in effect for marker in ("若", "如果", "每有", "除非", "随机")):
+        flags.append("conditional_or_variable_trigger")
+    if any("× 2 目标" in str(item.get("note") or "") for item in
+           record.get("effects_detail") or []):
+        flags.append("assumed_affected_targets")
     if unknown or record.get("no_l1"):
         status = "partial"
         reasons = ["存在未量化效果；已计入分数不是完整卡牌总价值"]
-    elif assumed:
+    elif assumed or flags:
         status = "assumed"
-        reasons = ["部分效果采用默认数量或先验值"]
+        reasons = []
+        if assumed:
+            reasons.append("部分效果采用默认数量或先验值")
+        if "conditional_or_variable_trigger" in flags:
+            reasons.append("条件、累计次数或随机触发的实际发生率未校准")
+        if "assumed_affected_targets" in flags:
+            reasons.append("群体效果按 2 个受影响目标估算，实际目标数未校准")
     else:
         status = "decomposed"
         reasons = []
@@ -49,6 +64,7 @@ def evaluate(record: dict) -> dict:
         "confidence": confidence,
         "unpriced_templates": unknown,
         "assumed_templates": assumed,
+        "assumption_flags": flags,
         "reasons": reasons,
         "calibrated": False,
     }

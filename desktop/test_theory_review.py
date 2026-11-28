@@ -24,6 +24,25 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["confidence"], "low")
         self.assertEqual(result["theoretical_points"], 8.0)
 
+    def test_conditional_effect_does_not_look_certain(self):
+        card = {"effect": "部署：若友方总部防御力不大于 10，获得 +6+6。",
+                "effect_points": 12, "total_points": 17.6, "band": "明显高于同组",
+                "confidence": "high", "effects_detail": [
+                    {"template": "self_buff", "points": 12, "default": False}]}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "assumed")
+        self.assertEqual(result["confidence"], "low")
+        self.assertIn("conditional_or_variable_trigger", result["assumption_flags"])
+
+    def test_group_target_count_is_declared_as_assumption(self):
+        card = {"effect": "使所有友方单位获得 +1+1。", "total_points": 10,
+                "confidence": "medium", "effects_detail": [
+                    {"template": "aoe_buff_friendly", "points": 10,
+                     "note": "群体增益 × 2 目标", "default": False}]}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "assumed")
+        self.assertIn("assumed_affected_targets", result["assumption_flags"])
+
     def test_full_pool_is_accounted_without_claiming_calibration(self):
         cards = json.loads(OCCUPANCY.read_text(encoding="utf-8"))["cards"]
         result = report(cards)
