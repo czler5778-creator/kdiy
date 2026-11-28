@@ -1,0 +1,37 @@
+import json
+import unittest
+
+from desktop.theory_review import OCCUPANCY, evaluate, report
+
+
+class TheoryReviewTests(unittest.TestCase):
+    def test_unknown_effect_never_gets_complete_score_or_band(self):
+        card = {"total_points": 8.0, "band": "明显高于", "confidence": "high",
+                "unknown_templates": ["unpriced_effect"], "effects_detail": []}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "partial")
+        self.assertIsNone(result["theoretical_points"])
+        self.assertEqual(result["included_points"], 8.0)
+        self.assertEqual(result["band"], "数据不足")
+        self.assertEqual(result["confidence"], "low")
+
+    def test_default_quantity_caps_display_confidence(self):
+        card = {"total_points": 8.0, "band": "同组正常", "confidence": "high",
+                "unknown_templates": [], "effects_detail": [
+                    {"template": "draw", "default": True}]}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "assumed")
+        self.assertEqual(result["confidence"], "low")
+        self.assertEqual(result["theoretical_points"], 8.0)
+
+    def test_full_pool_is_accounted_without_claiming_calibration(self):
+        cards = json.loads(OCCUPANCY.read_text(encoding="utf-8"))["cards"]
+        result = report(cards)
+        self.assertEqual(result["cards_total"], 1646)
+        self.assertEqual(sum(result["status_counts"].values()), 1646)
+        self.assertEqual(result["uncalibrated"], 1646)
+        self.assertEqual(len(result["partial_cards"]), 148)
+
+
+if __name__ == "__main__":
+    unittest.main()

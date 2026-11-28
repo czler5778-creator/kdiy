@@ -303,6 +303,15 @@ def build(out_root: Path, name: str, do_zip: bool, skip_check: bool) -> Path:
             raise SystemExit("包内评审索引失效：%s %s" % (
                 check["review_readiness"], readiness.stderr.decode("utf-8", "replace")[:300]))
         print("  SELF-CHECK %s" % check["review_readiness"])
+        theory = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-m", "desktop.theory_review"],
+            cwd=str(package), capture_output=True, timeout=120,
+        )
+        check["theory_review"] = theory.stdout.decode("utf-8", "replace").strip()
+        if theory.returncode != 0 or "THEORY_REVIEW_OK total=1646" not in check["theory_review"]:
+            raise SystemExit("包内理论测评检查失败：%s %s" % (
+                check["theory_review"], theory.stderr.decode("utf-8", "replace")[:300]))
+        print("  SELF-CHECK %s" % check["theory_review"])
         proc = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.deck_service",
              "--code", DEFAULT_SAMPLE],

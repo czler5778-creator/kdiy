@@ -159,6 +159,21 @@
       + '</section>';
   }
 
+  function theoryHtml(theory) {
+    var state = theory || {};
+    var label = state.status === "partial" ? "部分估值" :
+      state.status === "assumed" ? "含默认假设的估值" : "已拆解的先验估值";
+    return '<section class="rv-block"><h3>理论测评口径</h3><p><b>' + label
+      + '</b>；仅用于同组设计筛查，未用实战结果校准。</p>'
+      + (state.reasons || []).map(function (reason) { return '<p class="muted">' + esc(reason) + '</p>'; }).join('')
+      + (state.unpriced_templates && state.unpriced_templates.length
+        ? '<p>未量化：' + esc(state.unpriced_templates.join('、')) + '</p>' : '')
+      + (state.assumed_templates && state.assumed_templates.length
+        ? '<details><summary>默认假设（' + state.assumed_templates.length + '）</summary><p>'
+          + esc(state.assumed_templates.join('、')) + '</p></details>' : '')
+      + '</section>';
+  }
+
   function substitutesHtml(subs) {
     var combos = (subs && subs.substitutes) || [];
     if (!combos.length) return "";
@@ -202,9 +217,11 @@
     var deck = record.deck || {};
     var weather = record.weather || null;
     var readiness = record.review_readiness || null;
+    var theory = record.theory_review || {};
+    var partial = theory.status === "partial";
     var weatherEntry = weather && (weather.roles || []).indexOf("direction_entry") >= 0;
-    var confidence = record.confidence || "low";
-    var band = record.band || "数据不足";
+    var confidence = theory.confidence || record.confidence || "low";
+    var band = theory.band || record.band || "数据不足";
     var isUnit = record.type !== "order" && record.type !== "countermeasure";
     var chainHtml = chainTable(chain && chain.cards);
     var statLine = isUnit
@@ -224,6 +241,7 @@
       + (record.effect ? '<p class="rv-text">' + esc(record.effect) + "</p>" : "")
       + "</header>"
       + readinessHtml(readiness)
+      + theoryHtml(theory)
       + (weatherEntry ? '<section class="rv-block"><h3>强度解析</h3><p>天气方向入口不可打出；单卡占模、预算和残差不适用。</p></section>'
         : '<section class="rv-block"><h3>强度解析（未校准筛查）</h3>'
       + '<div class="rv-band rv-band-' + esc(String(band).replace(/\s+/g, "-")) + '">'
@@ -233,14 +251,14 @@
       + "<div>关键词 <b>" + num(record.keyword_points) + "</b></div>"
       + "<div>特效 <b>" + num(record.effect_points) + "</b>"
       + (record.choice_value ? "（抉择 " + num(record.choice_value) + "）" : "") + "</div>"
-      + "<div>总占模 <b>" + num(record.total_points) + "</b></div>"
+      + "<div>" + (partial ? "已计入部分" : "总占模") + " <b>" + num(record.total_points) + "</b></div>"
       + "<div>同组预算 <b>" + num(record.budget) + "</b></div>"
-      + "<div>残差 <b>" + (record.residual >= 0 ? "+" : "") + num(record.residual) + "</b></div>"
+      + "<div>残差 <b>" + (partial ? "?" : (record.residual >= 0 ? "+" : "") + num(record.residual)) + "</b></div>"
       + "</div>"
       + (record.access_tax
         ? '<p class="muted">实际费用 ' + num(record.effective_cost, 0) + "K（额外获取 "
           + num(record.access_tax, 0) + "K）</p>" : "")
-      + '<p class="muted">v0 内部置信度 ' + esc(confidence) + "；先验占模参数未校准；这是同组效率筛查，不是实战强度结论。</p></section>")
+      + '<p class="muted">展示置信度 ' + esc(confidence) + "；先验占模参数未校准；这是同组效率筛查，不是实战强度结论。</p></section>")
       + (weatherEntry ? '<section class="rv-block"><h3>卡组维度</h3><p>方向入口不进卡组；副本、抽到率和卡组价值不适用。</p></section>'
         : '<section class="rv-block"><h3>卡组维度</h3>'
       + '<div class="rv-grid">'
@@ -249,7 +267,7 @@
       + '<div>稳定性 <b>' + Math.round((deck.consistency || 0) * 100) + '%</b></div>'
       + '<div>卡位压缩（未校准） <b>' + num(deck.slots_saved) + '</b></div>'
       + '<div>卡位价值（未校准） <b>' + num(deck.slot_value) + '</b></div>'
-      + '<div>卡组价值（未校准） <b>' + num(deck.deck_value) + '</b></div>'
+      + '<div>卡组价值（未校准） <b>' + (partial ? '?' : num(deck.deck_value)) + '</b></div>'
       + '</div>'
       + '<p class="muted">副本上限来自稀有度；抽到率按 39 张卡组、起手 4 张、每回合抽 1 张估算；卡位压缩、卡位价值、时机惩罚与卡组价值均未校准。</p>'
       + '</section>')
