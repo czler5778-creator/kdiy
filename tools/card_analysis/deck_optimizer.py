@@ -264,11 +264,15 @@ def optimize(payload):
 
     current = original
     base = _score(catalog, original, mode, constraints, occ, replaceability, style)
+    original_stats = base["stats"]
     changes = []
+    first_moves = None
     for _ in range(max_changes):
         moves = _moves(catalog, current, mode, constraints, occ, replaceability, style, locked)
         if not moves:
             break
+        if first_moves is None:
+            first_moves = list(moves[:3])
         best = moves[0]
         changes.append({
             "remove": best["remove"], "add": best["add"], "delta": best["delta"],
@@ -286,6 +290,7 @@ def optimize(payload):
                              "grade": base_review.get("grade"),
                              "confidence": base_review.get("confidence")},
             "suggestions": [],
+            "alternatives": [],
             "analysis": ANALYSIS,
             "scope": "没有找到正向多卡换卡；不等于无解",
         }
@@ -293,6 +298,17 @@ def optimize(payload):
     final_score = _score(catalog, final, mode, constraints, occ, replaceability, style)
     final_verdict = _validate(catalog, final, mode, constraints)
     final_review = deck_review.review({"code": catalog.export(final), "mode": mode, "goal": goal})
+    alternatives = []
+    for move in (first_moves or [])[1:]:
+        alt_code = catalog.export(move["_deck"])
+        alt_review = deck_review.review({"code": alt_code, "mode": mode, "goal": goal})
+        alternatives.append({
+            "remove": move["remove"], "add": move["add"], "delta": move["delta"],
+            "after_code": alt_code,
+            "grade": alt_review.get("grade"),
+            "confidence": alt_review.get("confidence"),
+            "reason": _reason(original_stats, move["_scored"]["stats"]),
+        })
     suggestion = {
         "changes": changes,
         "remove": changes[0]["remove"], "add": changes[0]["add"],
@@ -321,6 +337,7 @@ def optimize(payload):
                         "grade": base_review.get("grade"),
                         "confidence": base_review.get("confidence")},
         "suggestions": [suggestion],
+        "alternatives": alternatives,
         "analysis": ANALYSIS,
         "scope": "确定性多卡结构建议（默认最多2张，步进贪心）；不推导胜率",
     }

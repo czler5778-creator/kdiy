@@ -644,6 +644,12 @@
             st.suggestions
           );
         }
+        if (payload.alternatives && payload.alternatives.length && KDIY.Chat && KDIY.Chat.pushBot) {
+          KDIY.Chat.pushBot("备选首换：" + payload.alternatives.map(function (alt) {
+            return alt.remove.name + " → " + alt.add.name
+              + (alt.grade && alt.grade.letter ? "（" + alt.grade.letter + "）" : "");
+          }).join("；"));
+        }
       }
     }).catch(function (err) {
       st.busy = false;
