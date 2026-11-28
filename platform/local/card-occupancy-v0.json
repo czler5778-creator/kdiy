@@ -21,10 +21,10 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 495,
-   "明显高于同组": 252,
+   "同组正常": 491,
+   "明显高于同组": 253,
    "明显低于同组": 135,
-   "略高": 167,
+   "略高": 170,
    "数据不足": 413,
    "略低": 174,
    "阶段卡": 10
@@ -39100,17 +39100,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_baker_develop_then_commando_order",
      "class": "summon",
-     "points": 1.5,
+     "points": 3.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -39133,7 +39133,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.8
+    "deck_value": 2.3
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -39146,9 +39146,9 @@
     "devdeck_baker_develop_then_commando_order"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 134
   },
@@ -41213,17 +41213,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 2.5,
+   "total_points": 2.5,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_blitz",
      "class": "summon",
-     "points": 1.5,
+     "points": 2.5,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -41246,7 +41246,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.8
+    "deck_value": 1.8
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -41257,8 +41257,8 @@
     "devdeck_blitz"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
+   "residual": 0.5,
+   "ratio": 1.25,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 144
@@ -42562,17 +42562,17 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_named_then_british_naval",
      "class": "summon",
-     "points": 1.5,
+     "points": 3.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -42595,7 +42595,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.25
+    "deck_value": 1.75
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -42606,9 +42606,9 @@
     "devdeck_named_then_british_naval"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 144
   },
@@ -60509,17 +60509,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 3.0,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_odd_cost_german_discount",
      "class": "summon",
-     "points": 1.5,
+     "points": 3.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -60542,7 +60542,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 0.13
+    "deck_value": 1.63
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -60555,9 +60555,9 @@
     "devdeck_odd_cost_german_discount"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 1.0,
+   "ratio": 1.5,
+   "band": "略高",
    "confidence": "low",
    "sample_size": 82
   },
@@ -119131,17 +119131,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 4.0,
+   "total_points": 4.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_enemy_then_own_deck",
      "class": "summon",
-     "points": 1.5,
+     "points": 4.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -119164,7 +119164,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 0.13
+    "deck_value": 2.63
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -119175,9 +119175,9 @@
     "devdeck_enemy_then_own_deck"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 2.0,
+   "ratio": 2.0,
+   "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
   },

@@ -335,6 +335,11 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             "devdeck_enemy_order_copies_into_friendly_deck": 4.0,
             "devdeck_bomber_mafia": 4.0,
             "death_grant_75th_rifle_regiment": 3.0,
+            "devdeck_baker_develop_then_commando_order": 3.0,
+            "devdeck_blitz": 2.5,
+            "devdeck_named_then_british_naval": 3.0,
+            "devdeck_enemy_then_own_deck": 4.0,
+            "devdeck_odd_cost_german_discount": 3.0,
         }
         if name in legacy_specific:
             points = legacy_specific[name]
