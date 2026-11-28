@@ -329,6 +329,20 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        legacy_specific = {
+            "devdeck_hq_low_add_named_pair": 5.0,
+            "devdeck_japan_deathrattle_hq_damage": 8.0,
+            "devdeck_enemy_order_copies_into_friendly_deck": 4.0,
+            "devdeck_bomber_mafia": 4.0,
+            "death_grant_75th_rifle_regiment": 3.0,
+        }
+        if name in legacy_specific:
+            points = legacy_specific[name]
+            total += points
+            detail.append({"template": name, "class": "summon", "points": points,
+                           "confidence": "low", "assumption": "legacy_specific_prior",
+                           "note": "旧版命名卡逐张先验；仍需人工复核"})
+            continue
         if name.startswith(("death_grant_", "devdeck_")):
             has_text_value = any(str(item.get("name") or "") == "text_heuristic"
                                  for item in template_details or [])

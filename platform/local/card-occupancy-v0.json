@@ -21,8 +21,8 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 497,
-   "明显高于同组": 250,
+   "同组正常": 495,
+   "明显高于同组": 252,
    "明显低于同组": 135,
    "略高": 167,
    "数据不足": 413,
@@ -28593,8 +28593,8 @@
    "printed_cost": 6,
    "stat_points": 12.2,
    "keyword_points": 2.9,
-   "effect_points": 1.5,
-   "total_points": 16.6,
+   "effect_points": 3.0,
+   "total_points": 18.1,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -28611,10 +28611,10 @@
     {
      "template": "death_grant_75th_rifle_regiment",
      "class": "summon",
-     "points": 1.5,
+     "points": 3.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -28637,7 +28637,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.24,
-    "deck_value": 15.11
+    "deck_value": 16.61
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -28650,8 +28650,8 @@
     "death_grant_75th_rifle_regiment"
    ],
    "budget": 14.7,
-   "residual": 1.9,
-   "ratio": 1.129,
+   "residual": 3.4,
+   "ratio": 1.231,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 17
@@ -42252,17 +42252,17 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 4.0,
+   "total_points": 4.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_bomber_mafia",
      "class": "summon",
-     "points": 1.5,
+     "points": 4.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -42285,7 +42285,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 0.68
+    "deck_value": 3.18
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -42296,9 +42296,9 @@
     "devdeck_bomber_mafia"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 2.0,
+   "ratio": 2.0,
+   "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -46731,17 +46731,17 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 4.0,
+   "total_points": 4.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_enemy_order_copies_into_friendly_deck",
      "class": "summon",
-     "points": 1.5,
+     "points": 4.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -46764,7 +46764,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.8
+    "deck_value": 3.3
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -46775,9 +46775,9 @@
     "devdeck_enemy_order_copies_into_friendly_deck"
    ],
    "budget": 2.0,
-   "residual": -0.5,
-   "ratio": 0.75,
-   "band": "同组正常",
+   "residual": 2.0,
+   "ratio": 2.0,
+   "band": "明显高于同组",
    "confidence": "low",
    "sample_size": 134
   },
@@ -47324,9 +47324,9 @@
     "self_buff",
     "temporary_buff"
    ],
-   "budget": 1.5,
-   "residual": 4.5,
-   "ratio": 4.0,
+   "budget": 2.5,
+   "residual": 3.5,
+   "ratio": 2.4,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -61994,9 +61994,9 @@
    "templates": [
     "draw_filtered_multi"
    ],
-   "budget": 1.9,
-   "residual": -0.5,
-   "ratio": 0.737,
+   "budget": 2.8,
+   "residual": -1.4,
+   "ratio": 0.5,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -65210,9 +65210,9 @@
    "templates": [
     "random_destroy_multi"
    ],
-   "budget": 1.9,
-   "residual": -0.64,
-   "ratio": 0.663,
+   "budget": 2.8,
+   "residual": -1.54,
+   "ratio": 0.45,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -66095,17 +66095,17 @@
    "printed_cost": 8,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 5.0,
+   "total_points": 5.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_hq_low_add_named_pair",
      "class": "summon",
-     "points": 1.5,
+     "points": 5.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -66128,7 +66128,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.36,
-    "deck_value": -0.11
+    "deck_value": 3.39
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -66138,9 +66138,9 @@
    "templates": [
     "devdeck_hq_low_add_named_pair"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.8,
+   "residual": 2.2,
+   "ratio": 1.786,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -67935,17 +67935,17 @@
    "printed_cost": 10,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.5,
-   "total_points": 1.5,
+   "effect_points": 8.0,
+   "total_points": 8.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "devdeck_japan_deathrattle_hq_damage",
      "class": "summon",
-     "points": 1.5,
+     "points": 8.0,
      "confidence": "low",
-     "assumption": "legacy_named_card_prior",
-     "note": "旧版亡计/开发卡：有卡文启发式时只标假设不重复加点；否则按 1.5 点先验"
+     "assumption": "legacy_specific_prior",
+     "note": "旧版命名卡逐张先验；仍需人工复核"
     }
    ],
    "choice_value": 0.0,
@@ -67969,7 +67969,7 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.48,
-    "deck_value": -0.23
+    "deck_value": 6.27
    },
    "chain_role": "normal",
    "access_tax": 0.0,
@@ -67981,9 +67981,9 @@
    "templates": [
     "devdeck_japan_deathrattle_hq_damage"
    ],
-   "budget": 1.5,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 2.5,
+   "residual": 5.5,
+   "ratio": 3.2,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -75059,9 +75059,9 @@
    "templates": [
     "damage_any_hq"
    ],
-   "budget": 1.5,
-   "residual": 4.1,
-   "ratio": 3.733,
+   "budget": 2.5,
+   "residual": 3.1,
+   "ratio": 2.24,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -77031,9 +77031,9 @@
     "destroy_all_filtered",
     "lose_cp_slot"
    ],
-   "budget": 1.5,
-   "residual": -7.74,
-   "ratio": -4.16,
+   "budget": 2.5,
+   "residual": -8.74,
+   "ratio": -2.496,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -81639,9 +81639,9 @@
    "templates": [
     "damage_all_word_filtered"
    ],
-   "budget": 1.9,
-   "residual": 3.7,
-   "ratio": 2.947,
+   "budget": 2.8,
+   "residual": 2.8,
+   "ratio": 2.0,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -82529,9 +82529,9 @@
    "templates": [
     "random_add_units_by_total_cost"
    ],
-   "budget": 1.5,
-   "residual": -1.15,
-   "ratio": 0.233,
+   "budget": 2.5,
+   "residual": -2.15,
+   "ratio": 0.14,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -84472,9 +84472,9 @@
    "templates": [
     "control_unit"
    ],
-   "budget": 1.5,
-   "residual": 0.0,
-   "ratio": 1.0,
+   "budget": 2.5,
+   "residual": -1.0,
+   "ratio": 0.6,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -85164,9 +85164,9 @@
    "templates": [
     "destroy_units_by_combat_keyword_count"
    ],
-   "budget": 1.9,
-   "residual": -0.1,
-   "ratio": 0.947,
+   "budget": 2.8,
+   "residual": -1.0,
+   "ratio": 0.643,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -85901,9 +85901,9 @@
     "destroy_target",
     "destroy_by_filter"
    ],
-   "budget": 1.9,
-   "residual": 1.7,
-   "ratio": 1.895,
+   "budget": 2.8,
+   "residual": 0.8,
+   "ratio": 1.286,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -89367,9 +89367,9 @@
    "templates": [
     "convert_unit_and_adjacent_to_named"
    ],
-   "budget": 1.9,
-   "residual": 0.1,
-   "ratio": 1.053,
+   "budget": 2.8,
+   "residual": -0.8,
+   "ratio": 0.714,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -96961,9 +96961,9 @@
    "templates": [
     "draw"
    ],
-   "budget": 1.5,
-   "residual": 6.5,
-   "ratio": 5.333,
+   "budget": 2.5,
+   "residual": 5.5,
+   "ratio": 3.2,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -103412,9 +103412,9 @@
    "templates": [
     "aoe_defense_friendly"
    ],
-   "budget": 1.9,
-   "residual": 2.1,
-   "ratio": 2.105,
+   "budget": 2.8,
+   "residual": 1.2,
+   "ratio": 1.429,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -105848,9 +105848,9 @@
    "templates": [
     "retreat_frontline_then_add_units_by_total_attack"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.8,
+   "residual": -1.3,
+   "ratio": 0.536,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -108734,9 +108734,9 @@
     "destroy_target",
     "destroy_by_filter"
    ],
-   "budget": 1.9,
-   "residual": 1.7,
-   "ratio": 1.895,
+   "budget": 2.8,
+   "residual": 0.8,
+   "ratio": 1.286,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -111573,9 +111573,9 @@
    "templates": [
     "panel_double"
    ],
-   "budget": 1.5,
-   "residual": 1.0,
-   "ratio": 1.667,
+   "budget": 2.5,
+   "residual": 0.0,
+   "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -117246,9 +117246,9 @@
     "aoe_damage_all",
     "grant_cp_slot"
    ],
-   "budget": 1.9,
-   "residual": 9.1,
-   "ratio": 5.789,
+   "budget": 2.8,
+   "residual": 8.2,
+   "ratio": 3.929,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
@@ -120764,9 +120764,9 @@
    "templates": [
     "destroy_all_filtered"
    ],
-   "budget": 1.5,
-   "residual": -0.24,
-   "ratio": 0.84,
+   "budget": 2.5,
+   "residual": -1.24,
+   "ratio": 0.504,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 9
@@ -121208,9 +121208,9 @@
    "templates": [
     "add_named_to_support"
    ],
-   "budget": 1.9,
-   "residual": -0.4,
-   "ratio": 0.789,
+   "budget": 2.8,
+   "residual": -1.3,
+   "ratio": 0.536,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 12
