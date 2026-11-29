@@ -51,6 +51,29 @@ RAAF 海象：derivative_contribution 3.622222；combined_value 9.722222
 这些数值只代表“在默认理论假设下的条件值”，不是经验校准。  
 旧 occupancy 的 248 个 null 未写回；AI 只读 `derivative_context`，不得把它当生产分值。
 
+## 续轮 3：卡组工具暴露衍生账
+
+`review_deck` 的每张卡现在带：
+
+```json
+{
+  "derivative_value": 3.622222,
+  "derivative_combined_value": 9.722222,
+  "derivative_events": 1,
+  "derivative_unpriced_reason": null
+}
+```
+
+示例德澳大跳：
+
+```text
+RAAF 海象：derivative_value 3.622222；combined 9.722222
+第 44 特混舰队：derivative_value 3.622222；combined 5.622222
+957 国民掷弹兵团：derivative_value 1.5；combined 6.1
+```
+
+这是把衍生收益接回卡组证据层的第一步；仍未写入旧 occupancy，也未用未校准值替代生产评分。
+
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行，但天气 27 变体和部分递归候选仍无可自动计算的理论效用。

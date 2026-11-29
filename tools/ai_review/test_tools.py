@@ -40,6 +40,13 @@ class ToolsTest(unittest.TestCase):
         valid = registry.call("validate_deck", {"code": SAMPLE})
         self.assertTrue(valid["ok"])
         self.assertTrue(valid["data"]["valid"])
+        weather_deck = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        weather = registry.call("review_deck", {"code": weather_deck, "goal": "控制慢速"})
+        self.assertTrue(weather["ok"])
+        raaf = [card for card in weather["data"]["cards"]
+                if card["card_id"] == "raaf_walrus"][0]
+        self.assertGreater(raaf["derivative_value"], 0)
+        self.assertEqual(raaf["derivative_events"], 1)
 
     def test_optimizer_returns_valid_candidates(self):
         result = registry.call("optimize_deck", {"code": SAMPLE, "max_changes": 1})

@@ -205,6 +205,25 @@ def review_deck(code, mode="standard", goal=""):
     records, generated = context_value.load()
     axes = context_value.deck_context(result.get("cards") or [],
                                       records=records, generated=generated)
+    deck_cards = []
+    for card in result.get("cards") or []:
+        card_id = card.get("card_id")
+        entry = {"card_id": card_id, "name": card.get("name"),
+                 "count": card.get("count"), "cost": card.get("cost"),
+                 "type": card.get("type"), "rarity": card.get("rarity"),
+                 "copy_limit": (_catalog().profile.get("rules", {}).get("copy_limits", {})
+                                .get(card.get("rarity"), 4)),
+                 "primary_role": card.get("primary_role"),
+                 "band": card.get("band"), "confidence": card.get("confidence")}
+        record = records.get(card_id) or {}
+        if (record.get("derivatives") or {}).get("events"):
+            ledger = context_value.source_value(card_id, records=records,
+                                                generated=generated, theoretical=True)
+            entry["derivative_value"] = ledger.get("derivative_contribution")
+            entry["derivative_combined_value"] = ledger.get("combined_value")
+            entry["derivative_unpriced_reason"] = ledger.get("combined_unpriced_reason")
+            entry["derivative_events"] = len(ledger.get("events") or [])
+        deck_cards.append(entry)
     return _ok({
         "summary": result.get("summary"),
         "grade": result.get("grade"),
@@ -218,14 +237,7 @@ def review_deck(code, mode="standard", goal=""):
         "validation": result.get("validation"),
         "archetype": result.get("archetype"),
         "context_state": axes,
-        "cards": [{"card_id": card.get("card_id"), "name": card.get("name"),
-                   "count": card.get("count"), "cost": card.get("cost"),
-                   "type": card.get("type"), "rarity": card.get("rarity"),
-                   "copy_limit": (_catalog().profile.get("rules", {}).get("copy_limits", {})
-                                  .get(card.get("rarity"), 4)),
-                   "primary_role": card.get("primary_role"),
-                   "band": card.get("band"), "confidence": card.get("confidence")}
-                  for card in result.get("cards") or []],
+        "cards": deck_cards,
     })
 
 
