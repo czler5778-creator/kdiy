@@ -8,21 +8,29 @@
 
 ```text
 total: 30
-passed: 28
-failed: 2（AI_SCHEMA_INVALID）
+first pass: 28/30
+retry 14,20: 2/2
+after retry: 30/30
 evidence: 3–14 条/次
 平均耗时: 约 22s
 一条问题产出过 1 个合法换卡
 ```
 
-两条失败：
+两条首次失败：
 
 ```text
 14 起手留牌优先什么 -> AI_SCHEMA_INVALID
 20 研发/衍生链是否有效 -> AI_SCHEMA_INVALID
 ```
 
-已加入一次 schema 修复重试；失败样本尚未重跑。
+加入一次 schema 修复重试后，两条均通过：
+
+```text
+14 -> ok，8 条证据
+20 -> ok，8 条证据
+```
+
+注意：这是“首次 28 + 重试 2”，不是 30 条一次性全过。
 
 ## 覆盖
 

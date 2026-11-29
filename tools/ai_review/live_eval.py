@@ -48,9 +48,12 @@ QUESTIONS = [
 REPORT = Path("artifacts/ai-review/live-eval.json")
 
 
-def run(limit=5):
+def run(limit=5, indices=None):
     rows = []
-    for index, question in enumerate(QUESTIONS[:limit], 1):
+    selected = [(index, question) for index, question in enumerate(QUESTIONS, 1)
+                if indices is None or index in indices]
+    selected = selected[:limit]
+    for index, question in selected:
         started = time.perf_counter()
         result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
                                    "question": question}, use_cache=False)
@@ -76,13 +79,18 @@ def run(limit=5):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--only", default="")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = run(max(1, min(30, args.limit)))
+    indices = None
+    if args.only:
+        indices = {int(item.strip()) for item in args.only.split(",") if item.strip()}
+    report = run(max(1, min(30, args.limit)), indices)
     if args.write:
-        REPORT.parent.mkdir(parents=True, exist_ok=True)
-        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
-                          encoding="utf-8")
+        out = REPORT if indices is None else REPORT.with_name("live-eval-retry.json")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
+                       encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("total", "passed", "scope")},
                      ensure_ascii=False, indent=1))
     for row in report["rows"]:
