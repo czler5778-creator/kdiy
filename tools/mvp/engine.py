@@ -43,7 +43,8 @@ class Catalog:
         self._release_cards = release['cards']
         if release['game_version'] != self.profile['game_version']:
             raise InputError('卡牌快照与规则/推荐版本不一致，须先完成兼容迁移')
-        with sqlite3.connect(f"file:{(layout.layer_root()/report['database']).as_posix()}?mode=ro", uri=True) as db:
+        database = str(report['database']).replace('\\', '/')
+        with sqlite3.connect(f"file:{(layout.layer_root()/database).as_posix()}?mode=ro", uri=True) as db:
             self.cards = {}
             self.imports = {}
             for row in db.execute('SELECT raw_json FROM cards'):
