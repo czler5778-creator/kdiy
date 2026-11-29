@@ -89,6 +89,7 @@
 - [`ai-review/tool-eval.md`](docs/ai-review/tool-eval.md)
 - [`ai-review/live-eval.md`](docs/ai-review/live-eval.md)
 - [`ai-review/card-eval.md`](docs/ai-review/card-eval.md)
+- [`ai-review/real-deck-eval-30.md`](docs/ai-review/real-deck-eval-30.md)
 - [`ai-review/followup.md`](docs/ai-review/followup.md)
 - [`2026-11-29-ai-review-v1.md`](docs/tasks/2026-11-29-ai-review-v1.md)
 <!-- DOCS-ORPHAN-INDEX:END -->

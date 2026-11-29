@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "source": "用户 2026-11-29 提供的参考卡组",
+ "decks": [
+  {"id": "de-au-ramp", "name": "德澳大跳(随星所遇)", "tier": "t0.5", "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"},
+  {"id": "su-au-aggro", "name": "苏澳进攻(腾腾mtt)", "tier": "t0.5", "code": "%%4a|8C9bppqTt3tmvewqyXz5;8NDJE0jZwmz1zx;zC;xXy9z0"},
+  {"id": "de-jp-removal", "name": "德日前家移除(腾腾mtt)", "tier": "t1", "code": "%%13|3N4zE1eYgUmaoKvgwCwNxr;3f3Xq9vhwAwJzd;x8xo;7awM"},
+  {"id": "uk-au-meteor", "name": "英澳流星(基准线)", "tier": "t1", "code": "%%2a|0d0m0n19DSgvoosQsRsTtXw2w8y7yJyO;1VDLeFqYyc;wbyHyd;y9"},
+  {"id": "jp-su-otk", "name": "日苏拼死otk(失其本心八幡)", "tier": "t1", "code": "%%34|6yE7m6wmwXx1zq;666C7HE0tFyUyZ;5B5Z6x7lE9zC;"},
+  {"id": "uk-de-control", "name": "英德控铺(腾腾mtt)", "tier": "t1.5", "code": "%%21|0m0n19gvlKooq0q9qYsQsRu1w7wJyE;3f3XDQeFvhw8zd;1Vwb;yH"},
+  {"id": "jp-su-aggro", "name": "日苏快攻(失其本心八幡)", "tier": "t1.5", "code": "%%34|5C5Z6B6yfrhHm6markznzv;7lE0E7Eax1x3z1;tKzC;7az0"},
+  {"id": "jp-au-aggro", "name": "日澳快攻(卡牌的力量)", "tier": "t1.5", "code": "%%3a|5C6B6yDJE7EahHm6qDrkx3zv;5ZtFy2zx;6x7a7ltKy9;xX"},
+  {"id": "su-us-aggro", "name": "苏美快攻(失其本心八幡)", "tier": "t1.5", "code": "%%45|8Cfrpapxt3v7vewmxkxmyX;bqE0EbxAz1;t9zC;8NvSz0"},
+  {"id": "su-fr-control", "name": "苏法控制(失其本心八幡)", "tier": "t1.5", "code": "%%46|8C9bDZfrh3jWpkppqLqTrjt3tmvewqyXz5;2h2l2n8UE0wowwxj;2ixm;"},
+  {"id": "us-su-aggro", "name": "美苏快攻(失其本心八幡)", "tier": "t1.5", "code": "%%54|bEblDBohsHv6vYyt;bqE0Ebpau8v7xA;xcz0zC;8NvS"},
+  {"id": "de-fi-cars", "name": "德芬车(腾腾mtt)", "tier": "t2", "code": "%%19|2S303NE1gSgUviwCxr;2Z3f3X4vrKxpzd;E4nlxoza;ux"},
+  {"id": "uk-pl-mill", "name": "英波断水(常见构筑)", "tier": "t2", "code": "%%28|0d0m19DRgvhDoosQsRw2yEyJ;0leFjophqYs0tyw8;1V;u5yH"},
+  {"id": "jp-us-death-otk", "name": "日美亡计otk(米基哈)", "tier": "t2", "code": "%%35|5C63E8jjjQm8tCznzp;6wp4pe;5BbPp1p6;bKggma"},
+  {"id": "jp-fr-resist", "name": "日法抵抗(三好薪王灰烬)", "tier": "t2", "code": "%%36|5C5F636BhHjjqDrkvcwXx3znzv;2h2lE7zm;7etK;2p7ag3"},
+  {"id": "jp-pl-bomb", "name": "日波炸槽(常见构筑)", "tier": "t2", "code": "%%38|5C6whHjQm8p2tCzq;5B5Z6xE5petFzw;p1p6zp;pczi"},
+  {"id": "de-it-burn", "name": "德意直伤(不太想电离的CH3COOH)", "tier": "t3", "code": "%%17|2Q34eWgUialKlUu0vgwJ;2Z3XjMuD;fUq8tq;3f5is5"},
+  {"id": "de-fr-miracle", "name": "德法奇迹(SOB-liu)", "tier": "t3", "code": "%%16|2Q2Z343NgUq9rVu0viwCwNxr;2l3XoUq8vcvhwAwJxo;3feWwM;"},
+  {"id": "de-pl-walk", "name": "德波走路(Oooo粉)", "tier": "t3", "code": "%%18|2Z3NgSvh;2S3ftczd;4pE5uxxoxq;5xpzi"},
+  {"id": "us-au-empty", "name": "美澳没牌(皇东来)", "tier": "t3", "code": "%%5a|bBcrvSvYya;bIbqDHjyohqZ;xcyw;bODGdvxX"},
+  {"id": "su-pl-mid", "name": "苏波中速(煎饼1)", "tier": "t3", "code": "%%48|8CfrjWppqTrjt3tathtmu4vewqwyyXz5zi;888Ns0t5tyww;E5zC;u5"}
+ ]
+}

@@ -9,10 +9,12 @@ import time
 from pathlib import Path
 
 from desktop import ai_review
+from tools.card_analysis import common
 
 DECKS = Path("data/quality/owner-reference-decks-2026-10-02.json")
-LEARNING = Path("platform/local/deck-learning.json")
-CALIBRATION = Path("platform/local/deck-review-calibration-v2.json")
+CASES = Path("data/quality/knowledge-cases")
+DECK11 = Path("data/quality/owner-reference-deck-11-2026-10-02.json")
+USER_DECKS = Path("data/quality/owner-reference-decks-2026-11-29.json")
 REPORT = Path("artifacts/ai-review/multi-deck-live-eval.json")
 QUESTIONS = [
     "这套牌的主轴和最大短板是什么？",
@@ -21,53 +23,71 @@ QUESTIONS = [
 ]
 
 
-def _collect_codes(value, out):
-    if isinstance(value, dict):
-        code = value.get("code")
-        if isinstance(code, str) and code.startswith("%%"):
-            out.append(code)
-        for child in value.values():
-            _collect_codes(child, out)
-    elif isinstance(value, list):
-        for child in value:
-            _collect_codes(child, out)
-
-
 def load_decks(limit=12):
-    data = json.loads(DECKS.read_text(encoding="utf-8"))
-    decks = list(data.get("decks") or [])
+    decks = []
     codes = set()
-    for deck in decks:
-        codes.add(deck.get("code"))
-    if LEARNING.exists() and len(decks) < limit:
-        extra = []
-        _collect_codes(json.loads(LEARNING.read_text(encoding="utf-8")), extra)
-        for index, code in enumerate(dict.fromkeys(extra), 1):
-            if code in codes:
+    if USER_DECKS.exists():
+        data = json.loads(USER_DECKS.read_text(encoding="utf-8"))
+        catalog = common.load_catalog()
+        for deck in data.get("decks") or []:
+            code = deck.get("code")
+            if not isinstance(code, str) or code in codes:
                 continue
-            decks.append({"id": "learning-%d" % index, "name": "参考变体 %d" % index,
+            try:
+                catalog.parse(code)
+            except Exception:  # noqa: BLE001 - skip malformed owner copy
+                continue
+            decks.append({"id": deck.get("id"), "name": deck.get("name"),
+                          "tier": deck.get("tier"), "code": code})
+            codes.add(code)
+    if CASES.exists():
+        for path in sorted(CASES.glob("*.json")):
+            if path.name == "package.json":
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            code = data.get("code")
+            if not isinstance(code, str) or not code.startswith("%%") or code in codes:
+                continue
+            decks.append({"id": path.stem, "name": data.get("name") or path.stem,
                           "code": code})
             codes.add(code)
-            if len(decks) >= limit:
-                break
-    if len(decks) < limit and CALIBRATION.exists():
-        extra = []
-        _collect_codes(json.loads(CALIBRATION.read_text(encoding="utf-8")), extra)
-        for index, code in enumerate(dict.fromkeys(extra), 1):
-            if code in codes:
+    if DECKS.exists():
+        data = json.loads(DECKS.read_text(encoding="utf-8"))
+        for deck in data.get("decks") or []:
+            code = deck.get("code")
+            if not isinstance(code, str) or code in codes:
                 continue
-            decks.append({"id": "calibration-%d" % index, "name": "校准变体 %d" % index,
-                          "code": code})
+            decks.append({"id": deck.get("id"), "name": deck.get("name"), "code": code})
             codes.add(code)
-            if len(decks) >= limit:
-                break
+    if DECK11.exists():
+        data = json.loads(DECK11.read_text(encoding="utf-8"))
+        for deck in data.get("decks") or []:
+            code = deck.get("code")
+            if not isinstance(code, str) or code in codes:
+                continue
+            decks.append({"id": deck.get("id"), "name": deck.get("name"), "code": code})
+            codes.add(code)
     return decks[:limit]
+
+
+def goal_for(name):
+    name = str(name or "")
+    if any(word in name for word in ("快攻", "进攻", "炸槽", "拼死", "直伤")):
+        return "快攻"
+    if any(word in name for word in ("控制", "控铺", "大跳", "跳费", "断水", "抵抗")):
+        return "控制慢速"
+    if any(word in name for word in ("中速", "走路", "奇迹", "没牌", "移除", "铺场")):
+        return "中速"
+    return "中速"
 
 
 def _worker(deck, question, queue):
     started = time.perf_counter()
     try:
-        result = ai_review.review({"code": deck.get("code"), "goal": "控制慢速",
+        result = ai_review.review({"code": deck.get("code"), "goal": goal_for(deck.get("name")),
                                    "question": question}, use_cache=False)
         review = result.get("review") or {}
         row = {"index": 0, "id": deck.get("id"), "name": deck.get("name"),
