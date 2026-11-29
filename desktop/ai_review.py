@@ -460,6 +460,12 @@ def _guardrails(review, code, mode, goal):
                 change["validation_scope"] = "deck_legality_only"
                 change["effect_applicability"] = "not_checked"
             review["after_code"] = after_code
+            # The server validated the exported deck even when the model did not.
+            # Do not display the model's stale "not validated" caveat as current state.
+            review["unverified"] = [item for item in unverified
+                                    if not (isinstance(item, str)
+                                            and "未执行改动后的 validate_deck" in item)]
+            review["validation_note"] = "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。"
         except AIConfigError as exc:
             unverified.append("组合换卡被过滤：%s" % exc)
             valid_changes = []

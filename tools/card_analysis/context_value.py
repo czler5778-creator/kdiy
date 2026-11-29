@@ -47,21 +47,25 @@ def weather_utility(card, context=None):
     This is a point-scale heuristic from the simulator's effect components. It
     is *not* empirical calibration and must not be presented as such.
     """
+    state_required = {
+        "stats_by_type_temp",  # card text says all land/air; simulator currently touches friendly units
+        "all_units_attack_temp_pin_unattacked", "both_shuffle_hands_draw",
+        "all_units_retreat", "remove_two_expensive_both",
+        "all_units_stats_and_op_2", "draw_then_hq_damage_by_hand",
+        "hand_cost_swap",
+    }
+    components = (card.get("effects") or {}).get("components") or []
+    if any(component.get("kind") in state_required for component in components):
+        return {"card_id": card.get("card_id"), "value": None,
+                "unpriced_reason": "opposing_or_hand_state_required",
+                "required_inputs": ["friendly_and_enemy_board", "both_hands", "effect_timing"],
+                "calibration": "未校准"}
     targets = _targets(context)
     total = 0.0
     notes = []
-    for component in (card.get("effects") or {}).get("components") or []:
+    for component in components:
         kind = component.get("kind")
-        if kind == "stats_by_type_temp":
-            ground = component.get("buff", {}).get("ground", [0, 0])
-            air = component.get("buff", {}).get("air", [0, 0])
-            value = (ground[0] * targets["ground"] * 0.8
-                     + ground[1] * targets["ground"] * 0.4
-                     + air[0] * targets["air"] * 0.8
-                     + air[1] * targets["air"] * 0.4)
-            total += value
-            notes.append("ground/air attack buff")
-        elif kind == "friendly_stats_and_op_temp":
+        if kind == "friendly_stats_and_op_temp":
             value = (component.get("attack", 0) * targets["units"] * 0.8
                      - component.get("op_cost", 0) * targets["units"] * 0.5)
             total += value
@@ -69,9 +73,6 @@ def weather_utility(card, context=None):
         elif kind == "deploy_random_damage":
             total += targets["deployments"] * 3 * 0.8
             notes.append("deploy damage")
-        elif kind == "all_units_attack_temp_pin_unattacked":
-            total += targets["units"] * 3 * 0.8 - 1.0
-            notes.append("all-unit attack, pin risk")
         elif kind == "deploy_rule_blitz_stats":
             total += targets["deployments"] * (component.get("attack", 0) * 0.8 + 1.5)
             notes.append("deploy blitz/stats")
@@ -91,9 +92,6 @@ def weather_utility(card, context=None):
         elif kind == "damage_distribute_enemies":
             total += min(component.get("amount", 0), targets["enemy_units"] + 1) * 1.0
             notes.append("distributed damage")
-        elif kind == "hand_cost_swap":
-            total += 1.0
-            notes.append("hand cost swap")
         elif kind == "random_enemy_unit_damage":
             total += min(component.get("amount", 0), 5) * 1.0
             notes.append("random unit damage")
@@ -109,27 +107,12 @@ def weather_utility(card, context=None):
         elif kind == "damage_then_repeat_random_enemies":
             total += component.get("target", 3) + 2 * 1.0
             notes.append("target + repeat damage")
-        elif kind == "both_shuffle_hands_draw":
-            total += 1.5
-            notes.append("hand shuffle/draw")
         elif kind == "retreat_then_destroy_random_enemy":
             total += 2.0 + 4.0
             notes.append("retreat + destroy")
-        elif kind == "draw_then_hq_damage_by_hand":
-            total += 3 * 1.5 - 1.0
-            notes.append("draw with HQ cost")
-        elif kind == "all_units_retreat":
-            total += 2.0
-            notes.append("mass retreat")
         elif kind == "damage_target_and_adjacent":
             total += component.get("amount", 0) + 2 * component.get("adjacent", 0)
             notes.append("target + adjacent damage")
-        elif kind == "remove_two_expensive_both":
-            total += 4.0
-            notes.append("remove expensive")
-        elif kind == "all_units_stats_and_op_2":
-            total += targets["units"] * 1.0
-            notes.append("normalize units")
         elif kind == "friendly_infantry_extra_action":
             total += min(targets["ground"], 2) * 3.0
             notes.append("infantry extra action")
@@ -143,6 +126,10 @@ def weather_utility(card, context=None):
             total += (targets["ground"] * component.get("other", 0) * 0.4
                       + component.get("hq", 0) * 0.4)
             notes.append("defense by type")
+        else:
+            return {"card_id": card.get("card_id"), "value": None,
+                    "unpriced_reason": "unsupported_weather_effect_kind",
+                    "effect_kind": kind, "calibration": "未校准"}
     return {"card_id": card.get("card_id"), "value": round(total, 6),
             "scope": "theoretical_weather_utility", "confidence": "low",
             "calibration": "未校准", "assumptions": targets, "notes": notes,
@@ -252,6 +239,8 @@ def card_value(card_id, *, records, generated, context=None, theoretical=False,
                 "calibration": "未校准", "source": supplied["evidence"]}
     if record is None and candidate is not None and candidate.get("source", {}).get("kind") == "weather_variant":
         base = weather_utility(candidate, context)
+        if base["value"] is None:
+            return base
         marginal = marginal_edges(card_id, context) if context else 0
         base["value"] = round(base["value"] + marginal, 6)
         base["context_delta"] = marginal

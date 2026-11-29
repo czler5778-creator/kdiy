@@ -230,7 +230,10 @@ def review_deck(code, mode="standard", goal=""):
     derivative_summary = {
         "cards_with_events": len(derivative_cards),
         "priced_cards": sum(1 for entry in derivative_cards
-                            if entry.get("derivative_value") is not None),
+                            if entry.get("derivative_combined_value") is not None),
+        "partial_cards": sum(1 for entry in derivative_cards
+                             if entry.get("derivative_value") is not None
+                             and entry.get("derivative_combined_value") is None),
         "unpriced_cards": sum(1 for entry in derivative_cards
                               if entry.get("derivative_value") is None),
         "scope": "theoretical_uncalibrated",

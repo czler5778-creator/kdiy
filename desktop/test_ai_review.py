@@ -178,6 +178,28 @@ class AIReviewTest(unittest.TestCase):
         self.assertTrue(any("文字否定换卡" in item
                             for item in result["review"]["unverified"]))
 
+    def test_validated_swap_reconciles_model_stale_caveat(self):
+        from tools.card_analysis import common
+        catalog = common.load_catalog()
+        deck = catalog.parse(SAMPLE)
+        present = next(entry["card_id"] for entry in deck["cards"]
+                       if entry["count"] > 0)
+        other = next(card_id for card_id, card in catalog.cards.items()
+                     if card_id not in {entry["card_id"] for entry in deck["cards"]}
+                     and card.get("faction") == deck["main"]
+                     and card.get("collectible") is True
+                     and card.get("reserved") is not True
+                     and card.get("type") != "hq")
+        review = final_review()
+        review["proposed_changes"] = [{"remove": present, "add": other,
+                                       "reason": "测试换卡", "validated": False}]
+        review["unverified"] = ["未执行改动后的 validate_deck，无法确认是否合法。"]
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertTrue(result["proposed_changes"][0]["validated"])
+        self.assertNotIn("未执行改动后的 validate_deck，无法确认是否合法。",
+                         result["unverified"])
+        self.assertIn("已由程序执行 validate_deck", result["validation_note"])
+
     def test_text_only_fourth_copy_is_flagged(self):
         bad = final_review()
         bad["proposed_changes"] = []

@@ -21,7 +21,7 @@ class ContextValueTest(unittest.TestCase):
         self.assertIsNotNone(result["value"])
 
     def test_weather_uses_same_context_path(self):
-        weather = "wx_blue_sky_2a"
+        weather = "wx_blue_sky_2b"
         base = context_value.card_value(weather, records=self.records,
                                         generated=self.generated)
         self.assertEqual(base["scope"], "theoretical_weather_utility")
@@ -35,6 +35,20 @@ class ContextValueTest(unittest.TestCase):
         self.assertEqual(value["value"], 5.0)
         context["deck_counts"][weather] = 1
         self.assertEqual(context_value.marginal_edges("79th_infantry_regiment", context), 0)
+
+    def test_symmetric_weather_refuses_without_both_sides_state(self):
+        for weather in ("wx_blue_sky_2a", "wx_blue_sky_4a", "wx_gale_4a",
+                        "wx_gale_6a", "wx_gale_6b", "wx_mist_6a", "wx_mist_6b"):
+            with self.subTest(weather=weather):
+                result = context_value.card_value(weather, records=self.records,
+                                                   generated=self.generated)
+                self.assertIsNone(result["value"])
+                self.assertEqual(result["unpriced_reason"],
+                                 "opposing_or_hand_state_required")
+        unknown = context_value.weather_utility({
+            "card_id": "synthetic", "effects": {"components": [{"kind": "new_effect"}]}})
+        self.assertIsNone(unknown["value"])
+        self.assertEqual(unknown["unpriced_reason"], "unsupported_weather_effect_kind")
 
     def test_theoretical_coverage_has_no_silent_null(self):
         result = context_value.coverage(records=self.records, generated=self.generated,

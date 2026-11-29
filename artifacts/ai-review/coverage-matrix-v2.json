@@ -72,13 +72,19 @@
   },
   "occupancy_modified": false
  },
+ "four_decision_task_evidence": {
+  "path": "artifacts/ai-review/p3-real-v5b.json",
+  "sha256": "fc2e5b439258b026006d8f5a5c95aa6e638baf190e0de4ea7ed10500b01c473d",
+  "runs": 4,
+  "quality_verdict": "owner_review_pending"
+ },
  "gaps": {
   "archetypes": [],
   "derivative_types": [
    "random"
   ],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "not_run"
+  "four_decision_tasks": "owner_review_pending"
  },
  "rows": [
   {

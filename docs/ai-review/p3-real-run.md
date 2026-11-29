@@ -74,6 +74,8 @@ effect_applicability=not_checked
 
 原始结果：`artifacts/ai-review/p3-real-v5b.json`
 
+后续独立复核：第 4 问原始 `unverified` 声称“未执行改动后的 validate_deck”，但服务端守卫实际已构造换后牌表并执行校验。现行输出移除这条陈旧说明，并增加 `validation_note`，明确只证明构筑合法性，不证明换卡效果。原始 v5b 文件保持原样，所有者质量判定仍待填写。
+
 这组输出看起来已避开旧任务3/4的两个失败点；  
 但**仍需所有者重新判四项**，不能由程序自评通过。
 

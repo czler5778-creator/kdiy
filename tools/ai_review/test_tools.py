@@ -45,7 +45,8 @@ class ToolsTest(unittest.TestCase):
         self.assertTrue(weather["ok"])
         raaf = [card for card in weather["data"]["cards"]
                 if card["card_id"] == "raaf_walrus"][0]
-        self.assertGreater(raaf["derivative_value"], 0)
+        self.assertIsNone(raaf["derivative_value"])
+        self.assertEqual(raaf["derivative_unpriced_reason"], "event_unpriced")
         self.assertEqual(raaf["derivative_events"], 1)
         elite = [card for card in weather["data"]["cards"]
                  if card["card_id"] == "158_nachschub"][0]
@@ -53,8 +54,11 @@ class ToolsTest(unittest.TestCase):
         limited = [card for card in weather["data"]["cards"]
                    if card["card_id"] == "nzans"][0]
         self.assertEqual(limited["copy_limit"], 3)
-        self.assertGreaterEqual(weather["data"]["derivative_summary"]["cards_with_events"], 2)
-        self.assertGreaterEqual(weather["data"]["derivative_summary"]["priced_cards"], 1)
+        derivative = weather["data"]["derivative_summary"]
+        self.assertEqual(derivative["cards_with_events"],
+                         derivative["priced_cards"] + derivative["partial_cards"]
+                         + derivative["unpriced_cards"])
+        self.assertGreaterEqual(derivative["unpriced_cards"], 2)
 
     def test_optimizer_returns_valid_candidates(self):
         result = registry.call("optimize_deck", {"code": SAMPLE, "max_changes": 1})

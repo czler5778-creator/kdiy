@@ -14,6 +14,7 @@ from tools.card_analysis import context_value, deck_service
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts/ai-review/coverage-matrix-v2.json"
+P3_REPORT = ROOT / "artifacts/ai-review/p3-real-v5b.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -91,6 +92,9 @@ def build():
         for event in card_events:
             event_types[_kind(event)] += 1
     all_events = context_value.coverage(records=records, generated=generated)
+    p3_rows = json.loads(P3_REPORT.read_text(encoding="utf-8")) if P3_REPORT.is_file() else []
+    p3_run = isinstance(p3_rows, list) and len(p3_rows) == 4 and all(
+        isinstance(row, dict) and row.get("status") == "ok" for row in p3_rows)
     return {"schema": "kdiy.ai-review-coverage/2",
             "scope": "30 existing reference decks; name-based archetype classification; no quality score",
             "source_sha256": hashlib.sha256(context_value.OCCUPANCY.read_bytes()).hexdigest(),
@@ -101,10 +105,15 @@ def build():
             "card_complexity": dict(sorted(complexity.items())),
             "derivative_types_in_decks": dict(sorted(event_types.items())),
             "derivative_event_pool": all_events,
+            "four_decision_task_evidence": {
+                "path": "artifacts/ai-review/p3-real-v5b.json" if p3_run else None,
+                "sha256": hashlib.sha256(P3_REPORT.read_bytes()).hexdigest() if p3_run else None,
+                "runs": len(p3_rows) if isinstance(p3_rows, list) else 0,
+                "quality_verdict": "owner_review_pending" if p3_run else "not_run"},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types": sorted(KINDS - set(event_types)),
                      "owner_blind_review": "not_run",
-                     "four_decision_tasks": "not_run"},
+                     "four_decision_tasks": "owner_review_pending" if p3_run else "not_run"},
             "rows": rows}
 
 

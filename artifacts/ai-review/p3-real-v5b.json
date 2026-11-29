@@ -1,0 +1,221 @@
+[
+ {
+  "question": "这套牌最大短板是什么？",
+  "status": "ok",
+  "error": null,
+  "verdict": "最大短板是控制定位下的费用结构与节奏支撑不匹配：高费牌偏多，而跳费、站场增益支撑偏薄。",
+  "summary": "这套牌通过本地规则校验：non_hq_count 为 39、ally_count 为 12、issues 为 0，基础合法性没有问题。但曲线平均费用为 3.41，5 费以上有 10 张，其中 5 费 5 张、6 费 1 张、8 费 2 张、10 费 1 张、12 费 1 张，review_deck 将 HIGH_CURVE_5 标为 warn。方向维度为 55 分（B-），DIRECTION_MISMATCH 明确指出目标偏控制/慢速而当前曲线偏中速；同时 ramp 包 quality 为 0，buff/站场仅 2 张且状态为“薄弱”，与 top_changes 中“按目标调整曲线”“增益/站场补到 3+”一致。consistency 仅 42 分（C），且低置信卡 35/39、证据覆盖 38.6%，因此这属于结构性筛查结论，不是胜率判断。威胁覆盖中空军、指令、重甲、反制均“未识别”，但这不等于没有解法。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "findings.HIGH_CURVE_5",
+    "quote": "5 费以上 10 张；费用重心偏高"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "curve.hist",
+    "quote": "{\"1\": 8, \"2\": 11, \"3\": 6, \"4\": 4, \"5\": 5, \"6\": 1, \"8\": 2, \"10\": 1, \"12\": 1}"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "findings.DIRECTION_MISMATCH",
+    "quote": "目标偏控制/慢速，当前曲线偏中速"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "packages.ramp",
+    "quote": "{\"axis\":\"ramp\",\"count\":5,\"unique\":0,\"quality\":0,\"status\":\"可用\"}"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "packages.buff",
+    "quote": "{\"axis\":\"buff\",\"count\":2,\"unique\":1,\"quality\":0.7,\"status\":\"薄弱\"}"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "confidence.level",
+    "quote": "低"
+   }
+  ],
+  "proposed_changes": [],
+  "unverified": [
+   "未查询具体卡文与实测数据，单卡实际兑现能力及天气 payoff 未验证。",
+   "威胁覆盖中的“未识别”仅表示按明确目标动作未筛到候选，不等于没有解法。",
+   "未执行客户端导入、库存与万能卡校验。"
+  ]
+ },
+ {
+  "question": "为什么带第 158 补给营？",
+  "status": "ok",
+  "error": null,
+  "verdict": "第 158 补给营是 1 费资源引擎：用站场单位把友方回合的击杀转化为 2 点指挥点，契合本套高费、去除较多的控制结构，但当前只有理论适配与低置信证据，不能据此判断胜率。",
+  "summary": "卡文明确写着：一回合一次，友方回合中消灭敌方单位时，获得 2 个指挥点；它本身是 1 费、0 攻、4 防、带 smokescreen 的精英步兵，复制上限为 1，所以卡组只带 1 张。卡组结构显示去除包为 9 张（原始 12），跳费为 5，说明它更像是击杀后的指挥点补充，而不是独立的跳费核心。曲线方面，5 费以上有 10 张、平均费用 3.41，确实存在用额外指挥点提前打出高费牌的需求，这构成带它的主要结构理由。但评审证据覆盖仅 38.6%，35/39 张为低置信，且 158_nachschub 在未实测名单中；实际能触发多少次、触发后节奏收益多大，尚未验证。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "card",
+    "card_id": "158_nachschub",
+    "field": "text",
+    "quote": "一回合一次，友方回合中消灭敌方单位时，获得 2 个指挥点。"
+   },
+   {
+    "kind": "card",
+    "card_id": "158_nachschub",
+    "field": "cost/attack/defense/rarity/copy_limit",
+    "quote": "cost 1, attack 0, defense 4, rarity Elite, copy_limit 1"
+   },
+   {
+    "kind": "card",
+    "card_id": "158_nachschub",
+    "field": "theory",
+    "quote": "band 略高，confidence medium，points 6.6；meta grant_cp resource value 2.0"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "role_primary_counts",
+    "quote": "resource: 1, removal: 9, ramp: 5"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "curve",
+    "quote": "5 费以上 10 张；mean_cost 3.41"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "confidence",
+    "quote": "evidence_coverage 0.386；low_confidence 35/39；158_nachschub 在 NOT_SIMULATED 名单中"
+   }
+  ],
+  "proposed_changes": [],
+  "unverified": [
+   "158_nachschub 的实战击杀触发频率与平均每局获得指挥点数未实测。",
+   "获得 2 点指挥点后对高费牌登场节奏的实际提升未验证。",
+   "该卡对本卡组胜率的影响无法预测，现有评级仅为结构与理论筛查。"
+  ]
+ },
+ {
+  "question": "为什么把暂避锋芒换成虎式坦克 H 型？",
+  "status": "ok",
+  "error": null,
+  "verdict": "现有证据不支持把 1 费暂避锋芒换成 8 费虎式坦克 H 型；这会进一步抬高曲线重心，且虎式未被识别为跳费收益点。",
+  "summary": "暂避锋芒的卡文是“使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中”，属于 1 费回手并复制。虎式坦克 H 型是 8 费 8/8、重甲 2、无法被压制，但理论评级仅为“数据不足”，点数 18.1，区间 11.77–24.44，且依赖 restriction_standing_marker 假设。当前卡组平均费用 3.41，5 费以上已有 10 张，review_deck 明确报告 HIGH_CURVE_5；再换入 8 费会放大曲线问题。方向检查报告 DIRECTION_MISMATCH：目标偏控制/慢速，当前结构偏中速；同时跳费包 raw_unique 仅 1，虎式不在 ramp_high.payoffs 中，缺少可验证的提前打出收益。整体低置信卡 35/39、证据覆盖 39%，该换卡没有实测收益支撑，不能作为可执行建议。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "card",
+    "card_id": "tactical_retreat",
+    "field": "text",
+    "quote": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。"
+   },
+   {
+    "kind": "card",
+    "card_id": "tactical_retreat",
+    "field": "cost/copy_limit/theory",
+    "quote": "cost=1, copy_limit=4, band=同组正常, points=1.5, confidence=low"
+   },
+   {
+    "kind": "card",
+    "card_id": "tiger_ih",
+    "field": "cost/stats/keywords",
+    "quote": "cost=8, attack=8, defense=8, keywords=[heavyArmor2], text=无法被压制。"
+   },
+   {
+    "kind": "card",
+    "card_id": "tiger_ih",
+    "field": "theory",
+    "quote": "status=assumed, band=数据不足, confidence=low, points=18.1, interval=[11.77,24.44], assumed=[restriction_standing_marker]"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "findings",
+    "quote": "HIGH_CURVE_5: 5 费以上 10 张；费用重心偏高"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "findings/context_state",
+    "quote": "DIRECTION_MISMATCH: 目标偏控制/慢速，当前曲线偏中速；ramp_high.payoffs 未包含 tiger_ih，跳费包 raw_unique=1"
+   },
+   {
+    "kind": "tool",
+    "tool": "validate_deck",
+    "field": "validation",
+    "quote": "valid=true, status=valid, issues=[]"
+   }
+  ],
+  "proposed_changes": [],
+  "unverified": [
+   "本轮无法调用 optimize_deck，无法核验虎式坦克 H 型是否出现在候选列表及其排序。",
+   "未验证换卡后的卡组曲线、费用分布和 validator 结果。",
+   "虎式坦克 H 型的理论值为 assumed 模板估计，无实测或对局数据支撑。",
+   "暂避锋芒在具体对局中的回手/复制节奏收益尚未量化。"
+  ]
+ },
+ {
+  "question": "给我一个可执行换卡。",
+  "status": "ok",
+  "error": null,
+  "verdict": "建议做一张牌表内可执行的曲线修正：去掉 1 张鼠式坦克，补第 2 张交叉火力；改动后仍需实际校验。",
+  "summary": "本地规则校验通过（valid=true，非 HQ 单位 39 张、盟军 12 张），当前牌表结构合法。评审数据显示费用重心偏高（5 费以上 10 张，平均费用 3.41），并存在 HIGH_CURVE_5 与 DIRECTION_MISMATCH：目标偏控制/慢速，但曲线偏中速。鼠式坦克为 12 费单张，交叉火力当前 1 张且 copy_limit=2，因此可在不超上限的前提下内部加到 2 张。代价是放弃一个 12 费高费威胁/去除点，换取更早的 5 费去除，属于结构筛查建议，不是胜率判断。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "card",
+    "card_id": "maus",
+    "field": "cost/copy_limit",
+    "quote": "cost=12，copy_limit=1，count=1，band=数据不足，confidence=low"
+   },
+   {
+    "kind": "card",
+    "card_id": "crossfire",
+    "field": "cost/copy_limit/count",
+    "quote": "cost=5，copy_limit=2，count=1，primary_role=removal，band=同组正常"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "curve",
+    "quote": "mean_cost=3.41；5 费 5 张、6 费 1 张、8 费 2 张、10 费 1 张、12 费 1 张"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "findings",
+    "quote": "HIGH_CURVE_5：5 费以上 10 张；费用重心偏高；DIRECTION_MISMATCH：目标偏控制/慢速，当前曲线偏中速"
+   },
+   {
+    "kind": "tool",
+    "tool": "validate_deck",
+    "field": "validation.valid",
+    "quote": "valid=true，status=valid，issues=[]"
+   }
+  ],
+  "proposed_changes": [
+   {
+    "remove": "maus",
+    "add": "crossfire",
+    "reason": "当前 5 费以上 10 张且目标偏控制/慢速；鼠式坦克为 12 费单张，交叉火力已有 1 张且 copy_limit=2，可在现有牌表内补到第 2 张。",
+    "expected_effect": "费用曲线下降 7 点，增加一张中段去除；同时失去 12 费高费单位，可能降低后期威胁上限。",
+    "validated": true,
+    "validation_scope": "deck_legality_only",
+    "effect_applicability": "not_checked"
+   }
+  ],
+  "unverified": [
+   "未获得 optimize_deck 候选列表，因此不引入牌表外新卡，只做现有牌表内副本调整。",
+   "未执行改动后的 validate_deck，无法确认最终牌表仍合法。",
+   "未逐张核对卡文、完整规则交互与实战对局结果；该建议仅为低置信结构筛查。"
+  ]
+ }
+]
