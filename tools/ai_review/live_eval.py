@@ -48,7 +48,7 @@ QUESTIONS = [
 REPORT = Path("artifacts/ai-review/live-eval.json")
 
 
-def run(limit=5, indices=None):
+def run(limit=5, indices=None, schema_retry=True):
     rows = []
     selected = [(index, question) for index, question in enumerate(QUESTIONS, 1)
                 if indices is None or index in indices]
@@ -56,7 +56,8 @@ def run(limit=5, indices=None):
     for index, question in selected:
         started = time.perf_counter()
         result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
-                                   "question": question}, use_cache=False)
+                                   "question": question}, use_cache=False,
+                                  schema_retry=schema_retry)
         elapsed = round((time.perf_counter() - started) * 1000, 1)
         review = result.get("review") or {}
         rows.append({
@@ -80,12 +81,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--only", default="")
+    parser.add_argument("--no-retry", action="store_true")
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
     indices = None
     if args.only:
         indices = {int(item.strip()) for item in args.only.split(",") if item.strip()}
-    report = run(max(1, min(30, args.limit)), indices)
+    report = run(max(1, min(30, args.limit)), indices, not args.no_retry)
     if args.write:
         out = REPORT if indices is None else REPORT.with_name("live-eval-retry.json")
         out.parent.mkdir(parents=True, exist_ok=True)

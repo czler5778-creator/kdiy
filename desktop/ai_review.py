@@ -438,7 +438,7 @@ def _guardrails(review, code, mode, goal):
 
 
 def review(payload, chat: Callable | None = None, use_cache=True, cache_path=None,
-           queue_path=None, emit=None):
+           queue_path=None, emit=None, schema_retry=True):
     def notify(event):
         if emit:
             try:
@@ -496,7 +496,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
                 parsed["tool_calls"] = tool_calls
                 _guardrails(parsed, code, mode, goal)
             except AIConfigError as exc:
-                if retries < 1 and exc.code in ("AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID"):
+                if retries < 1 and schema_retry and exc.code in ("AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID"):
                     retries += 1
                     messages.append({"role": "user", "content":
                                      "上一次输出不符合 schema：%s。请只输出合法 JSON，"

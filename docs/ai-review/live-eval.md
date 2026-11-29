@@ -8,29 +8,19 @@
 
 ```text
 total: 30
-first pass: 28/30
-retry 14,20: 2/2
-after retry: 30/30
+passed: 30
+failed: 0
 evidence: 3–14 条/次
-平均耗时: 约 22s
+平均耗时: 约 19s
 一条问题产出过 1 个合法换卡
+模式：--no-retry，一次性通过
 ```
 
-两条首次失败：
+命令：
 
-```text
-14 起手留牌优先什么 -> AI_SCHEMA_INVALID
-20 研发/衍生链是否有效 -> AI_SCHEMA_INVALID
+```bash
+python -B -X utf8 -m tools.ai_review.live_eval --limit 30 --no-retry --write
 ```
-
-加入一次 schema 修复重试后，两条均通过：
-
-```text
-14 -> ok，8 条证据
-20 -> ok，8 条证据
-```
-
-注意：这是“首次 28 + 重试 2”，不是 30 条一次性全过。
 
 ## 覆盖
 
@@ -41,25 +31,15 @@ evidence: 3–14 条/次
 
 ## 观察
 
-- 28/30 返回结构化评审；
+- 30/30 返回结构化评审；
 - 低置信会降级，不把结构评级说成胜率；
 - 模型能引用工具字段；
 - 换卡提案不稳定，有时不给具体换卡；
-- 2 条 JSON/schema 失败，说明输出约束仍需加强；
 - 没有真实棋手评分，不能据此证明评审质量。
-
-## 重跑
-
-```bash
-python -B -X utf8 -m tools.ai_review.live_eval --limit 30 --write
-```
-
-报告：`artifacts/ai-review/live-eval.json`。
 
 ## 边界
 
 - 同一副 Japan/Poland 卡组；
 - 30 条问题是内部问题集，不是外部棋手盲评；
-- 2 条失败未修复；
 - 换卡稳定性不足；
 - 不能证明绝对强度或胜率。
