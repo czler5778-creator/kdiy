@@ -443,6 +443,8 @@ def _guardrails(review, code, mode, goal):
             after_code = _apply_changes(code, mode, goal, valid_changes)
             for change in valid_changes:
                 change["validated"] = True
+                change["validation_scope"] = "deck_legality_only"
+                change["effect_applicability"] = "not_checked"
             review["after_code"] = after_code
         except AIConfigError as exc:
             unverified.append("组合换卡被过滤：%s" % exc)

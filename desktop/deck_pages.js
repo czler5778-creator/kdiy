@@ -414,7 +414,8 @@
         return esc(item.remove || "?") + "→" + esc(item.add || "?");
       }).join("；") + (review.after_code ? "</p>"
         + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>'
-        + '<button type="button" id="ai-apply-rereview" class="btn-ghost">应用并复评</button>' : "</p>") : "")
+        + '<button type="button" id="ai-apply-rereview" class="btn-ghost">应用并复评</button>'
+        + '<span class="muted">仅卡组合法，效果适用性未校验</span>' : "</p>") : "")
       + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
         return esc(item.card_id || "?") + "=" + esc(item.status || "?");
       }).join("、") + "（未写回）</p>" : "")

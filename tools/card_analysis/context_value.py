@@ -187,6 +187,7 @@ def deck_context(cards, *, records, generated):
     forecasts = []
     payoff = []
     ramp = []
+    command_points = []
     high_cost = []
     unit_types = {"infantry", "tank", "artillery", "fighter", "bomber"}
     targets = Counter()
@@ -199,8 +200,12 @@ def deck_context(cards, *, records, generated):
             payoff.append({"card_id": card_id, "count": count,
                            "directions": record["derivatives"]["payoff_directions"]})
         if any(item.get("verb") == "grant_cp" and not item.get("fallback")
+               and item.get("source_template") == "grant_cp_slot"
                for item in record.get("meta_effects") or []):
             ramp.append({"card_id": card_id, "count": count})
+        elif any(item.get("verb") == "grant_cp" and not item.get("fallback")
+                 for item in record.get("meta_effects") or []):
+            command_points.append({"card_id": card_id, "count": count})
         if (record.get("printed_cost", record.get("cost")) or 0) >= 6:
             high_cost.append({"card_id": card_id, "count": count})
         if record.get("type") in unit_types:
@@ -215,6 +220,7 @@ def deck_context(cards, *, records, generated):
                             "saturation_rule": "at_most_one_weather_play_per_turn",
                             "value": None, "unpriced_reason": "variant_utility_and_game_state_missing"},
                 "ramp_high": {"direct_supply": ramp, "payoffs": high_cost,
+                              "command_points": command_points,
                               "value": None, "unpriced_reason": "timing_and_draw_state_missing"},
             },
             "pair_accounting": "one_edge_one_weight; axis/package are labels",

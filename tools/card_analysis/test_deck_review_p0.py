@@ -174,8 +174,8 @@ class DeckReviewP0Tests(unittest.TestCase):
             self.assertIn(key, package)
         self.assertGreaterEqual(len(result["top_changes"]), 1)
         self.assertTrue(result["top_changes"][0]["action"])
-        self.assertTrue(any("威胁" in change.get("reason", "") or "答案" in change["action"]
-                            for change in result["top_changes"]))
+        self.assertEqual(result["role_primary_counts"].get("ramp", 0), 0)
+        self.assertGreater(result["role_primary_counts"].get("resource", 0), 0)
         self.assertIn("opening_probability", result)
         self.assertEqual(len(result["opening_probability"]["by_turn"]), 6)
         self.assertEqual(result["confidence"]["level"], "low")

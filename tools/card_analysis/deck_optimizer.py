@@ -17,7 +17,7 @@ from desktop.theory_review import evaluate as evaluate_theory
 from . import common, deck_review
 
 ROLE_BY_VERB = {
-    "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
+    "draw": "draw", "grant_cp": "resource", "damage": "removal", "destroy": "removal",
     "buff": "buff", "heal": "defense", "summon": "generation",
     "grant_keyword": "buff", "discard": "denial", "choice": "flex",
 }
@@ -274,18 +274,33 @@ def optimize(payload):
     original_stats = base["stats"]
     changes = []
     first_moves = None
+    current_review = base_review
     for _ in range(max_changes):
         moves = _moves(catalog, current, mode, constraints, occ, replaceability, style, locked)
         if not moves:
             break
         if first_moves is None:
             first_moves = list(moves[:3])
-        best = moves[0]
+        best = None
+        best_review = None
+        for move in moves:
+            candidate_code = catalog.export(move["_deck"])
+            candidate_review = deck_review.review(
+                {"code": candidate_code, "mode": mode, "goal": goal})
+            before_score = (current_review.get("grade") or {}).get("score")
+            after_score = (candidate_review.get("grade") or {}).get("score")
+            if before_score is None or after_score is None or after_score >= before_score:
+                best = move
+                best_review = candidate_review
+                break
+        if best is None:
+            break
         changes.append({
             "remove": best["remove"], "add": best["add"], "delta": best["delta"],
             "reason": _reason(base["stats"], best["_scored"]["stats"]),
         })
         current = best["_deck"]
+        current_review = best_review or current_review
         base = best["_scored"]
     if not changes:
         return {

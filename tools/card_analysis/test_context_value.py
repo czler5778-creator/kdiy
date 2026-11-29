@@ -54,8 +54,10 @@ class ContextValueTest(unittest.TestCase):
         self.assertEqual(len(weather["generated_candidate_ids"]), 27)
         self.assertEqual(weather["payoffs"][0]["card_id"],
                          "79th_infantry_regiment")
+        self.assertNotIn("158_nachschub", [row["card_id"] for row in
+                                          context["axes"]["ramp_high"]["direct_supply"]])
         self.assertIn("158_nachschub", [row["card_id"] for row in
-                                       context["axes"]["ramp_high"]["direct_supply"]])
+                                       context["axes"]["ramp_high"]["command_points"]])
         self.assertIsNone(weather["value"])
 
     def test_forecast_uses_weather_candidates_when_scenario_supplies_utility(self):

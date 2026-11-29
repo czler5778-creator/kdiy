@@ -27,18 +27,19 @@ from desktop.theory_review import evaluate as evaluate_theory
 from . import common, deck_archetype, deck_packages, deck_probability, deck_service, deck_threats
 
 ROLE_BY_VERB = {
-    "draw": "draw", "grant_cp": "ramp", "damage": "removal", "destroy": "removal",
+    "draw": "draw", "grant_cp": "resource", "damage": "removal", "destroy": "removal",
     "buff": "buff", "heal": "defense", "summon": "generation",
     "grant_keyword": "buff", "discard": "denial", "choice": "flex",
 }
 ROLE_LABELS = {
     "removal": "解场/去除", "draw": "补牌/资源", "ramp": "跳费",
-    "buff": "增益/站场", "generation": "铺场/生成", "defense": "防守/恢复",
+    "resource": "指挥点/爆费", "buff": "增益/站场", "generation": "铺场/生成",
+    "defense": "防守/恢复",
     "denial": "断水/干扰", "weather": "天气/预报", "research": "研发/产物",
 }
 ROLE_PRIORITY = {
-    "removal": 0, "draw": 1, "ramp": 2, "generation": 3,
-    "buff": 4, "defense": 5, "denial": 6, "flex": 7,
+    "removal": 0, "draw": 1, "ramp": 2, "resource": 3, "generation": 4,
+    "buff": 5, "defense": 6, "denial": 7, "flex": 8,
 }
 CONF_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.35, "unknown": 0.0}
 CONF_LABEL = {"high": "高", "medium": "中", "low": "低", "unknown": "未知"}
@@ -322,6 +323,7 @@ def review(payload):
         roles = sorted(profile)
         primary = _primary_role(profile)
         if any(meta.get("verb") == "grant_cp" and not meta.get("fallback")
+               and meta.get("source_template") == "grant_cp_slot"
                for meta in (record.get("meta_effects") or [])):
             slot_ramp_count += int(card.get("count") or 1)
         count = int(card.get("count") or 1)
