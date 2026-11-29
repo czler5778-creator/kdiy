@@ -92,6 +92,8 @@ def build():
         for event in card_events:
             event_types[_kind(event)] += 1
     all_events = context_value.coverage(records=records, generated=generated)
+    theoretical_events = context_value.coverage(records=records, generated=generated,
+                                                theoretical=True)
     p3_rows = json.loads(P3_REPORT.read_text(encoding="utf-8")) if P3_REPORT.is_file() else []
     p3_run = isinstance(p3_rows, list) and len(p3_rows) == 4 and all(
         isinstance(row, dict) and row.get("status") == "ok" for row in p3_rows)
@@ -105,6 +107,7 @@ def build():
             "card_complexity": dict(sorted(complexity.items())),
             "derivative_types_in_decks": dict(sorted(event_types.items())),
             "derivative_event_pool": all_events,
+            "derivative_event_theory": theoretical_events,
             "four_decision_task_evidence": {
                 "path": "artifacts/ai-review/p3-real-v5b.json" if p3_run else None,
                 "sha256": hashlib.sha256(P3_REPORT.read_bytes()).hexdigest() if p3_run else None,

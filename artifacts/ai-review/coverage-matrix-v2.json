@@ -72,6 +72,21 @@
   },
   "occupancy_modified": false
  },
+ "derivative_event_theory": {
+  "schema": "kdiy.derivative-coverage/1",
+  "source_cards": 216,
+  "events": 248,
+  "priced": 204,
+  "unpriced_reasons": {
+   "candidate_partial_theory_prior": 19,
+   "unresolved_missing": 1,
+   "unresolved_state_required": 11,
+   "candidate_opposing_or_hand_state_required": 10,
+   "unresolved_ambiguous_refused": 2,
+   "unresolved_delivery_conflict": 1
+  },
+  "occupancy_modified": false
+ },
  "four_decision_task_evidence": {
   "path": "artifacts/ai-review/p3-real-v5b.json",
   "sha256": "fc2e5b439258b026006d8f5a5c95aa6e638baf190e0de4ea7ed10500b01c473d",

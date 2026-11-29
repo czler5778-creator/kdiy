@@ -13,6 +13,8 @@ python -B -X utf8 -m tools.ai_review.coverage_matrix --check
 
 `artifacts/ai-review/coverage-matrix-v2.json` 由 20 副用户参考卡组、10 副 knowledge case 生成：30 副，291 种不同卡，27 个主国/盟国组合，标准合法 25/非法 5。名称启发式分组覆盖快攻 5、中速 1、控制 6、OTK 3、跳费 2，另有 13 副未归类；这不是玩法真实性认证。30 副中有 49 种衍生来源卡，出现 add_named/copy/develop/forecast/shuffle/transform，缺 random 生成样本；全池 216 源卡/248 事件已逐项给出状态。
 
+矩阵分别记录 `derivative_event_pool`（不提供情景时 0 项定价、233 项需情景）与 `derivative_event_theory`（显式默认理论情景下 204 项有条件值、44 项拒绝）；两者是不同输入口径，后者不能当作生产默认估值。
+
 ## 固定案例抽查
 
 | 案例 | 当前可核对结果 | 仍缺什么 |
