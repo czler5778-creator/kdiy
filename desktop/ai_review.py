@@ -25,8 +25,8 @@ from tools.ai_review import registry, schema
 from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
-MAX_TOKENS = 4096
-PROMPT_VERSION = "ai-review/1"
+MAX_TOKENS = 8192
+PROMPT_VERSION = "ai-review/3"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 CACHE_TTL_SECONDS = 24 * 60 * 60
@@ -311,11 +311,26 @@ def _guardrails(review, code, mode, goal):
         if audit.get("status") in ("challenged", "supplemented") and not audit.get("evidence"):
             raise AIConfigError("AI_EVIDENCE_MISSING", "先验批判缺少证据")
     changes = review.get("proposed_changes") or []
-    if changes:
-        after_code = _apply_changes(code, mode, goal, changes)
-        for change in changes:
-            change["validated"] = True
-        review["after_code"] = after_code
+    valid_changes = []
+    unverified = review.setdefault("unverified", [])
+    for change in changes:
+        try:
+            _apply_changes(code, mode, goal, [change])
+            valid_changes.append(change)
+        except AIConfigError as exc:
+            unverified.append("换卡被过滤：%s（%s）" % (
+                str(change.get("remove") or "?") + "→" + str(change.get("add") or "?"),
+                str(exc)))
+    if valid_changes:
+        try:
+            after_code = _apply_changes(code, mode, goal, valid_changes)
+            for change in valid_changes:
+                change["validated"] = True
+            review["after_code"] = after_code
+        except AIConfigError as exc:
+            unverified.append("组合换卡被过滤：%s" % exc)
+            valid_changes = []
+    review["proposed_changes"] = valid_changes
     return review
 
 

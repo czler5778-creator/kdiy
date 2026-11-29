@@ -68,6 +68,8 @@ def _compact_card(card, record=None):
         "nation": card.get("faction") or card.get("nation"),
         "rarity": card.get("rarity"),
         "collectible": card.get("collectible"),
+        "copy_limit": (_catalog().profile.get("rules", {}).get("copy_limits", {})
+                       .get(card.get("rarity"), 4)),
         "attack": details.get("attack"),
         "defense": details.get("defense"),
         "operation_cost": details.get("operation_cost"),
@@ -196,6 +198,14 @@ def review_deck(code, mode="standard", goal=""):
         "curve": result.get("curve"),
         "validation": result.get("validation"),
         "archetype": result.get("archetype"),
+        "cards": [{"card_id": card.get("card_id"), "name": card.get("name"),
+                   "count": card.get("count"), "cost": card.get("cost"),
+                   "type": card.get("type"), "rarity": card.get("rarity"),
+                   "copy_limit": (_catalog().profile.get("rules", {}).get("copy_limits", {})
+                                  .get(card.get("rarity"), 4)),
+                   "primary_role": card.get("primary_role"),
+                   "band": card.get("band"), "confidence": card.get("confidence")}
+                  for card in result.get("cards") or []],
     })
 
 

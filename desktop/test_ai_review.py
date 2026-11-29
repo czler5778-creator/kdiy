@@ -73,8 +73,9 @@ class AIReviewTest(unittest.TestCase):
                                     "reason": "x", "validated": False}]
         fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
         result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
-        self.assertEqual(result["status"], "error")
-        self.assertEqual(result["error"]["code"], "AI_CHANGE_INVALID")
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["review"]["proposed_changes"], [])
+        self.assertTrue(any("换卡被过滤" in item for item in result["review"]["unverified"]))
 
     def test_cache_and_prior_queue(self):
         with tempfile.TemporaryDirectory() as tmp:
