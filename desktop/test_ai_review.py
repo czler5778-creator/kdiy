@@ -92,9 +92,12 @@ class AIReviewTest(unittest.TestCase):
             self.assertEqual(len(second.calls), 0)
 
     def test_no_config_is_explicit(self):
-        result = ai_review.review({"code": SAMPLE}, chat=None)
+        from unittest import mock
+        with mock.patch.object(ai_review, "_model_chat",
+                               side_effect=ai_review.AIConfigError("AI_DISABLED", "test")):
+            result = ai_review.review({"code": SAMPLE}, chat=None, use_cache=False)
         self.assertEqual(result["status"], "error")
-        self.assertIn(result["error"]["code"], ("AI_DISABLED", "AI_CALL_FAILED"))
+        self.assertEqual(result["error"]["code"], "AI_DISABLED")
 
 
 if __name__ == "__main__":

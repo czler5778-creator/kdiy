@@ -25,7 +25,7 @@ from tools.ai_review import registry, schema
 from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
-MAX_TOKENS = 1800
+MAX_TOKENS = 4096
 PROMPT_VERSION = "ai-review/1"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
@@ -73,11 +73,48 @@ class AIConfigError(Exception):
 def status():
     url = str(os.environ.get("KDIY_AI_URL") or "").strip()
     key = str(os.environ.get("KDIY_AI_KEY") or "").strip()
-    return {"ok": bool(url and key),
-            "configured": bool(url and key),
-            "model": str(os.environ.get("KDIY_AI_MODEL") or "deepseek-chat"),
-            "code": "" if (url and key) else "AI_DISABLED",
-            "message": "" if (url and key) else "未配置 KDIY_AI_URL / KDIY_AI_KEY"}
+    if url and key:
+        return {"ok": True, "configured": True, "mode": "direct",
+                "model": str(os.environ.get("KDIY_AI_MODEL") or "deepseek-chat"),
+                "code": "", "message": ""}
+    try:
+        from desktop import ai_bridge
+        out = ai_bridge.status(str(ROOT))
+        if out.get("ok"):
+            return {"ok": True, "configured": True, "mode": "dsh",
+                    "model": out.get("model"), "code": "", "message": ""}
+        return {"ok": False, "configured": False, "mode": "dsh",
+                "model": out.get("model"), "code": out.get("code") or "AI_DISABLED",
+                "message": out.get("message") or "DSH 未就绪"}
+    except Exception as exc:  # noqa: BLE001 - status boundary
+        return {"ok": False, "configured": False, "mode": "none",
+                "model": "", "code": "AI_DISABLED",
+                "message": "%s: %s" % (type(exc).__name__, str(exc)[:200])}
+
+
+def _dsh_chat(messages):
+    from desktop import ai_bridge
+    prompt = "\n\n".join("%s: %s" % (item.get("role"), item.get("content"))
+                         for item in messages if item.get("role") != "system")
+    final = None
+    for event in ai_bridge.stream(str(ROOT), prompt, "", {}, MAX_TOKENS,
+                                  system_prompt=SYSTEM_PROMPT):
+        if event.get("type") == "final":
+            final = event
+        elif event.get("type") == "error":
+            raise AIConfigError(event.get("code") or "AI_CALL_FAILED",
+                                event.get("message") or "DSH 调用失败")
+    if not final or not final.get("response"):
+        raise AIConfigError("AI_CALL_FAILED", "DSH 没有返回文本")
+    return str(final["response"])
+
+
+def _model_chat(messages):
+    url = str(os.environ.get("KDIY_AI_URL") or "").strip()
+    key = str(os.environ.get("KDIY_AI_KEY") or "").strip()
+    if url and key:
+        return _http_chat(messages)
+    return _dsh_chat(messages)
 
 
 def _http_chat(messages):
@@ -309,7 +346,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
     tool_calls = []
     try:
         for _ in range(MAX_STEPS):
-            raw = (chat or _http_chat)(messages)
+            raw = (chat or _model_chat)(messages)
             parsed = _parse_json(raw)
             if isinstance(parsed, dict) and parsed.get("action") == "tool":
                 ok, message = schema.validate_tool_request(parsed)

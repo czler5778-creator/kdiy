@@ -388,9 +388,11 @@
   function renderReviewRight() {
     var host = document.querySelector("#right-session");
     if (!host) return;
-    var payload = state.review.payload;
+    var st = state.review;
+    var payload = st.payload;
     if (!payload) {
-      host.innerHTML = '<p class="muted">导入卡组后显示卡组评审与结构。</p>';
+      host.innerHTML = '<p class="muted">导入卡组后显示卡组评审与结构。</p>'
+        + '<section class="rv-block"><h3>AI 深评</h3>' + aiReviewHtml(st.ai) + "</section>";
       return;
     }
     var stats = deckStats(payload);

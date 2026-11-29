@@ -353,7 +353,8 @@ def _system_prompt(context):
 
 
 # ---------------------------------------------------------------- DSH 会话
-def stream(project_root, message, session_id, filters=None, max_tokens=None):
+def stream(project_root, message, session_id, filters=None, max_tokens=None,
+           system_prompt=None):
     config = load_config()
     if not config.get("enabled"):
         yield {"type": "error", "code": "AI_DISABLED",
@@ -378,8 +379,11 @@ def stream(project_root, message, session_id, filters=None, max_tokens=None):
         block = card_context.prompt_block(message)
     except Exception:  # 档案缺失不影响回答
         block = ""
-    prompt = _system_prompt(context + ("\n\n" + block if block else "")) \
-        + "\n\n---\n用户问题：" + str(message or "").strip()
+    if system_prompt is None:
+        prompt = _system_prompt(context + ("\n\n" + block if block else "")) \
+            + "\n\n---\n用户问题：" + str(message or "").strip()
+    else:
+        prompt = str(system_prompt) + "\n\n---\n" + str(message or "").strip()
 
     try:
         from deepseek_harness import DeepSeekHarness  # 延迟导入；缺失时报错不崩
