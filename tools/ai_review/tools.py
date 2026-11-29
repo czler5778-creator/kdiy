@@ -1,0 +1,252 @@
+# -*- coding: utf-8 -*-
+"""Read-only tools exposed to the AI review orchestrator.
+
+Every tool returns a compact, JSON-serializable envelope:
+
+    {"ok": True, "data": {...}, "error": None}
+    {"ok": False, "data": None, "error": {"code": "...", "message": "..."}}
+
+No tool writes files, calls the network, or reads secrets.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+from tools.card_analysis import common, deck_optimizer, deck_review, deck_service
+from desktop.theory_review import evaluate as evaluate_theory
+
+OCCUPANCY = common.LOCAL / "card-occupancy-v0.json"
+MAX_TEXT = 500
+UNITS = {"infantry", "tank", "artillery", "fighter", "bomber"}
+
+
+class ToolError(Exception):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+def _ok(data):
+    return {"ok": True, "data": data, "error": None}
+
+
+def _fail(code, message):
+    return {"ok": False, "data": None, "error": {"code": code, "message": str(message)[:500]}}
+
+
+def _records():
+    return {str(card.get("id")): card for card in common.read_json(OCCUPANCY, {}).get("cards") or []}
+
+
+def _catalog():
+    return common.load_catalog()
+
+
+def _require_text(value, name, limit=20000):
+    text = str(value or "").strip()
+    if not text:
+        raise ToolError("INVALID_ARGUMENT", "缺少 %s" % name)
+    if len(text) > limit:
+        raise ToolError("INVALID_ARGUMENT", "%s 过长" % name)
+    return text
+
+
+def _compact_card(card, record=None):
+    card_id = card.get("card_id") or card.get("id")
+    try:
+        details = common.card_facts(_catalog(), card_id)
+    except Exception:  # noqa: BLE001 - facts are optional for non-unit cards
+        details = {}
+    text = str((record or {}).get("effect") or card.get("effect") or "")
+    out = {
+        "card_id": card_id,
+        "name": card.get("name"),
+        "cost": card.get("cost"),
+        "type": card.get("type"),
+        "nation": card.get("faction") or card.get("nation"),
+        "rarity": card.get("rarity"),
+        "collectible": card.get("collectible"),
+        "attack": details.get("attack"),
+        "defense": details.get("defense"),
+        "operation_cost": details.get("operation_cost"),
+        "keywords": list(details.get("attributes") or []),
+        "text": text[:MAX_TEXT],
+    }
+    if record:
+        theory = evaluate_theory(record)
+        out.update({
+            "theory": {
+                "status": theory.get("status"),
+                "band": theory.get("band"),
+                "confidence": theory.get("confidence"),
+                "points": theory.get("theoretical_points"),
+                "included_points": theory.get("included_points"),
+                "interval": theory.get("interval"),
+                "assumptions": theory.get("assumption_flags") or [],
+                "unpriced": theory.get("unpriced_templates") or [],
+                "assumed": theory.get("assumed_templates") or [],
+            },
+            "components": {
+                "stats": record.get("stat_points"),
+                "keywords": record.get("keyword_points"),
+                "effects": record.get("effect_points"),
+            },
+            "meta": record.get("effects_detail") or [],
+            "derivatives": record.get("derivatives") or {"events": []},
+        })
+    return out
+
+
+def get_card(card_id):
+    card_id = _require_text(card_id, "card_id", 120)
+    catalog = _catalog()
+    card = catalog.cards.get(card_id)
+    if not card:
+        raise ToolError("CARD_NOT_FOUND", "未知卡牌 ID：%s" % card_id)
+    return _ok(_compact_card(card, _records().get(card_id)))
+
+
+def search_cards(query="", nation="", type="", cost_min=None, cost_max=None, limit=20):
+    catalog = _catalog()
+    text = str(query or "").lower()
+    try:
+        limit = max(1, min(50, int(limit or 20)))
+    except (TypeError, ValueError):
+        limit = 20
+    out = []
+    for card in catalog.cards.values():
+        if not card.get("collectible"):
+            continue
+        if nation and str(card.get("faction") or "") != str(nation):
+            continue
+        if type and str(card.get("type") or "") != str(type):
+            continue
+        cost = card.get("cost")
+        if cost_min is not None and (not isinstance(cost, int) or cost < int(cost_min)):
+            continue
+        if cost_max is not None and (not isinstance(cost, int) or cost > int(cost_max)):
+            continue
+        haystack = " ".join([str(card.get("name") or ""), str(card.get("effect") or ""),
+                             str(card.get("card_id") or "")]).lower()
+        if text and text not in haystack:
+            continue
+        out.append({"card_id": card.get("card_id"), "name": card.get("name"),
+                    "cost": cost, "type": card.get("type"),
+                    "nation": card.get("faction"), "rarity": card.get("rarity")})
+        if len(out) >= limit:
+            break
+    return _ok({"items": out, "count": len(out)})
+
+
+def review_card(card_id):
+    card_id = _require_text(card_id, "card_id", 120)
+    catalog = _catalog()
+    card = catalog.cards.get(card_id)
+    if not card:
+        raise ToolError("CARD_NOT_FOUND", "未知卡牌 ID：%s" % card_id)
+    record = _records().get(card_id)
+    if not record:
+        raise ToolError("CARD_NOT_REVIEWED", "卡牌缺少评审记录：%s" % card_id)
+    return _ok(_compact_card(card, record))
+
+
+def get_effect_ast(card_id):
+    card_id = _require_text(card_id, "card_id", 120)
+    record = _records().get(card_id)
+    if not record:
+        raise ToolError("CARD_NOT_REVIEWED", "卡牌缺少评审记录：%s" % card_id)
+    return _ok({
+        "card_id": card_id,
+        "text": str(record.get("effect") or "")[:MAX_TEXT],
+        "functions": record.get("effects_detail") or [],
+        "derivatives": record.get("derivatives") or {"events": []},
+        "confidence": record.get("confidence"),
+        "unpriced": [item.get("template") for item in record.get("effects_detail") or []
+                     if item.get("unpriced")],
+    })
+
+
+def validate_deck(code, mode="standard", goal=""):
+    code = _require_text(code, "code")
+    try:
+        result = deck_service.analyze(code, mode, goal)
+    except Exception as exc:  # noqa: BLE001 - tool boundary
+        raise ToolError("DECK_INVALID", str(exc))
+    return _ok({"valid": bool((result.get("validation") or {}).get("valid")),
+                "validation": result.get("validation")})
+
+
+def review_deck(code, mode="standard", goal=""):
+    code = _require_text(code, "code")
+    try:
+        result = deck_review.review({"code": code, "mode": mode, "goal": goal})
+    except Exception as exc:  # noqa: BLE001 - tool boundary
+        raise ToolError("DECK_INVALID", str(exc))
+    return _ok({
+        "summary": result.get("summary"),
+        "grade": result.get("grade"),
+        "confidence": result.get("confidence"),
+        "findings": result.get("findings"),
+        "top_changes": result.get("top_changes"),
+        "role_primary_counts": result.get("role_primary_counts"),
+        "packages": result.get("packages"),
+        "threat_coverage": result.get("threat_coverage"),
+        "curve": result.get("curve"),
+        "validation": result.get("validation"),
+        "archetype": result.get("archetype"),
+    })
+
+
+def get_deck_signals(code, mode="standard", goal=""):
+    code = _require_text(code, "code")
+    try:
+        result = deck_review.review({"code": code, "mode": mode, "goal": goal})
+    except Exception as exc:  # noqa: BLE001 - tool boundary
+        raise ToolError("DECK_INVALID", str(exc))
+    return _ok({
+        "summary": result.get("summary"),
+        "role_primary_counts": result.get("role_primary_counts"),
+        "packages": result.get("packages"),
+        "threat_coverage": result.get("threat_coverage"),
+        "findings": [item.get("code") for item in result.get("findings") or []],
+        "confidence": result.get("confidence"),
+    })
+
+
+def optimize_deck(code, mode="standard", goal="", max_changes=2):
+    code = _require_text(code, "code")
+    try:
+        max_changes = max(1, min(3, int(max_changes or 2)))
+    except (TypeError, ValueError):
+        max_changes = 2
+    try:
+        result = deck_optimizer.optimize({"code": code, "mode": mode, "goal": goal,
+                                          "max_changes": max_changes})
+    except Exception as exc:  # noqa: BLE001 - tool boundary
+        raise ToolError("OPTIMIZE_FAILED", str(exc))
+    suggestions = []
+    for item in (result.get("suggestions") or [])[:3]:
+        suggestions.append({
+            "changes": item.get("changes"),
+            "after_code": item.get("after_code"),
+            "delta": item.get("delta"),
+            "validation": item.get("validation"),
+            "deck_review": item.get("deck_review"),
+        })
+    return _ok({"status": result.get("status"), "suggestions": suggestions,
+                "alternatives": result.get("alternatives") or [],
+                "scope": result.get("scope")})
+
+
+TOOLS = {
+    "get_card": get_card,
+    "search_cards": search_cards,
+    "review_card": review_card,
+    "review_deck": review_deck,
+    "optimize_deck": optimize_deck,
+    "validate_deck": validate_deck,
+    "get_deck_signals": get_deck_signals,
+    "get_effect_ast": get_effect_ast,
+}

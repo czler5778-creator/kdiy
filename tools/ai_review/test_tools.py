@@ -1,0 +1,58 @@
+import unittest
+
+from tools.ai_review import registry, schema
+
+SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
+
+
+class ToolsTest(unittest.TestCase):
+    def test_whitelist_and_card(self):
+        denied = registry.call("shell", {"cmd": "dir"})
+        self.assertFalse(denied["ok"])
+        self.assertEqual(denied["error"]["code"], "TOOL_DENIED")
+        card = registry.call("get_card", {"card_id": "bpf"})
+        self.assertTrue(card["ok"])
+        self.assertEqual(card["data"]["card_id"], "bpf")
+        self.assertIn("text", card["data"])
+
+    def test_search_and_effect(self):
+        result = registry.call("search_cards", {"query": "太平洋", "limit": 5})
+        self.assertTrue(result["ok"])
+        self.assertGreaterEqual(result["data"]["count"], 1)
+        ast = registry.call("get_effect_ast", {"card_id": "bpf"})
+        self.assertTrue(ast["ok"])
+        self.assertTrue(ast["data"]["functions"])
+
+    def test_deck_tools(self):
+        review = registry.call("review_deck", {"code": SAMPLE, "goal": "控制慢速"})
+        self.assertTrue(review["ok"])
+        self.assertIn("grade", review["data"])
+        signals = registry.call("get_deck_signals", {"code": SAMPLE})
+        self.assertTrue(signals["ok"])
+        valid = registry.call("validate_deck", {"code": SAMPLE})
+        self.assertTrue(valid["ok"])
+        self.assertTrue(valid["data"]["valid"])
+
+    def test_optimizer_returns_valid_candidates(self):
+        result = registry.call("optimize_deck", {"code": SAMPLE, "max_changes": 1})
+        self.assertTrue(result["ok"])
+        self.assertGreaterEqual(len(result["data"]["suggestions"]), 1)
+        for item in result["data"]["suggestions"]:
+            self.assertTrue(item["validation"]["valid"])
+
+    def test_schema(self):
+        final = {
+            "schema": "kdiy.ai-review/1", "status": "ok",
+            "verdict": "结构可用", "summary": "有证据的总结。", "confidence": "low",
+            "evidence": [{"kind": "card", "card_id": "bpf"}, {"kind": "tool", "tool": "review_deck"}],
+            "proposed_changes": [],
+            "prior_audit": [],
+        }
+        self.assertTrue(schema.validate_final(final)[0])
+        bad = dict(final)
+        bad["confidence"] = "certain"
+        self.assertFalse(schema.validate_final(bad)[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

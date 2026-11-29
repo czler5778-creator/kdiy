@@ -26,7 +26,8 @@ jobs:
             tools.card_analysis.test_theory_overlap \
             tools.card_analysis.test_review_contract \
             tools.card_analysis.test_optimizer_contract \
-            tools.card_analysis.test_review_robustness
+            tools.card_analysis.test_review_robustness \
+            tools.ai_review.test_tools
       - name: Review contract
         run: python -B -X utf8 -m tools.card_analysis.review_contract
       - name: Optimizer contract
