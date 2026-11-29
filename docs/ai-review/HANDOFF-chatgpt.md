@@ -1,15 +1,48 @@
 # KDIY AI 评审助手 — ChatGPT 交接包
 
-状态：2026-11-29  
+状态：2026-11-30  
 仓库：`D:\项目\kards DIY`  
 分支：`main`  
-最新提交：`ddbd6e9 Define AI review goal system v2 and acceptance layers`  
+最新提交：`0feab7a Add base-only fallback for recursive derivative candidates`  
 最新 Release：`v0.11.2-demo`
 
-> 进度更新（2026-11-29）：G1 候选卡表已建，见 `platform/local/derived-cards-v1.json` 与 `docs/tasks/2026-11-29-ai-review-v1.md`；下文 G1 待办与「当前真实状态」保留交接时快照。G2–G6 仍待执行，248 个事件尚未估值。
+> 进度更新（2026-11-29）：G1 候选卡表已建；G2–G4 已推进到 214/248 理论值，详见第 0 节。下文 G1 待办与「当前真实状态」保留交接时快照。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
-> 不要从 UI / 30/30 开始；先做 G1 衍生卡表。
+> 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
+
+## 0. 2026-11-30 继续进度
+
+G1 已完成；G2–G4 已从“全 null”推进到：
+
+```text
+248 个事件
+214 个理论值
+34 个明确拒绝
+0 个静默 null
+```
+
+拒绝原因：
+
+```text
+candidate_partial_theory_prior 19
+unresolved 15
+```
+
+新增：
+
+```text
+context_value.weather_utility()
+theoretical_scenario()
+base-only recursive fallback
+review_card.derivative_context
+```
+
+最新提交：`0feab7a`  
+预览包：`dist/portable/kdiy-portable-20261130-derivatives-preview.zip`
+
+仍未完成：G3 权重标定、G5 四任务/盲评、G6 正式 Release。  
+详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---
 
@@ -57,18 +90,17 @@ AI 评审 SSE 阶段流
 单卡真实评审 30/30
 ```
 
-### 未解决
+### 未解决（旧 occupancy 快照）
 
 ```text
 1646 张卡
 216 张卡带衍生事件
 248 个衍生事件
-248 个 value = null
+旧 occupancy 仍为 248 个 value = null
 ```
 
-也就是说：
-
-> 所有衍生物收益都没有算，也没有加回源卡。
+新接口 `context_value` 已给 214 个理论值、34 个明确拒绝；  
+但旧 occupancy 尚未写回，不能把旧文件当成已估值。
 
 天气只是最明显的错误样本，不是任务本身。
 
@@ -508,12 +540,12 @@ RAAF 海象
 5. docs/tasks/2026-11-29-ai-review-v1.md
 
 当前最大缺口：
-1646 张卡中有 216 张带衍生事件，248 个事件全部 value=null。
-衍生收益没有回写源卡。
+旧 occupancy 的 248 个 value=null 尚未写回；
+新接口虽已有 214 个理论值，但 34 个仍明确拒绝，
+且理论值未校准、没有生产默认权重。
 
-你的第一件事不是 UI，也不是 AI 评估，而是 G1：
-建立 platform/local/derived-cards-v1.json，
-包含 27 张天气牌和所有衍生候选，
+你的第一件事不是 UI，也不是 AI 评估，而是核对 G1：
+platform/local/derived-cards-v1.json 是否覆盖 27 张天气牌和所有衍生候选，
 每张有 card_id / cost / text / effects / source。
 
 然后按 G2-G6 做：
