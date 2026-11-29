@@ -206,13 +206,15 @@ def review_deck(code, mode="standard", goal=""):
     axes = context_value.deck_context(result.get("cards") or [],
                                       records=records, generated=generated)
     deck_cards = []
+    catalog = _catalog()
+    copy_limits = catalog.profile.get("rules", {}).get("copy_limits", {})
     for card in result.get("cards") or []:
         card_id = card.get("card_id")
+        rarity = (catalog.cards.get(card_id) or {}).get("rarity")
         entry = {"card_id": card_id, "name": card.get("name"),
                  "count": card.get("count"), "cost": card.get("cost"),
-                 "type": card.get("type"), "rarity": card.get("rarity"),
-                 "copy_limit": (_catalog().profile.get("rules", {}).get("copy_limits", {})
-                                .get(card.get("rarity"), 4)),
+                 "type": card.get("type"), "rarity": rarity,
+                 "copy_limit": copy_limits.get(rarity, 4),
                  "primary_role": card.get("primary_role"),
                  "band": card.get("band"), "confidence": card.get("confidence")}
         record = records.get(card_id) or {}

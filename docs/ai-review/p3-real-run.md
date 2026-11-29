@@ -12,18 +12,15 @@
 
 原始结果：`artifacts/ai-review/p3-real.json`
 
-## 所有者判定（2026-11-30）
+## 所有者判定（修复前，2026-11-30）
 
 ```text
 任务1 最大短板：通过（“高费终端偏多”事实成立）
 任务2 为什么带158：部分通过（作用理解成立，但“跳费”术语错误）
 任务3 暂避锋芒→虎式H：不通过
-  换卡本身是构筑合法的：删除战术撤退、加入虎式H；
-  但 AI 说没有证据、会加重曲线，却仍输出换卡，自相矛盾。
+  换卡构筑合法，但 AI 说没有证据、会加重曲线，却仍输出换卡，自相矛盾。
 任务4 可执行换卡：不通过
-  规则错误：建议加入第 4 张护理队，但护理队是 Limited，
-  副本上限 3；第 4 张不合法。
-  同时 proposed_changes 为空，UI 无法应用。
+  护理队 Limited，副本上限 3；建议第 4 张，规则错误。
 ```
 
 结论：**P3 不通过**。  
@@ -52,7 +49,33 @@
 
 结果：`artifacts/ai-review/p3-real-guarded.json`。
 
-这证明守卫能拦住本轮暴露的错误，但**不能替代修复后的真实模型复评**。
+这证明守卫能拦住本轮暴露的错误，但不能替代修复后的真实模型复评。
+
+## 修复后真实复评（v5b）
+
+2026-11-30，prompt v5 + copy_limit 修正后，重新跑四任务（4 次 DSH）：
+
+```text
+任务1：高费偏多、跳费/站场薄
+任务2：158 是 1 费资源引擎，转换为指挥点；未再称“跳费槽”
+任务3：明确不支持暂避锋芒→虎H，proposed_changes 为空
+任务4：maus→crossfire，结构化变更，crossfire 第 2 张（copy_limit 2）
+```
+
+任务4 新输出：
+
+```text
+remove maus
+add crossfire
+validated=true
+validation_scope=deck_legality_only
+effect_applicability=not_checked
+```
+
+原始结果：`artifacts/ai-review/p3-real-v5b.json`
+
+这组输出看起来已避开旧任务3/4的两个失败点；  
+但**仍需所有者重新判四项**，不能由程序自评通过。
 
 ---
 

@@ -47,6 +47,12 @@ class ToolsTest(unittest.TestCase):
                 if card["card_id"] == "raaf_walrus"][0]
         self.assertGreater(raaf["derivative_value"], 0)
         self.assertEqual(raaf["derivative_events"], 1)
+        elite = [card for card in weather["data"]["cards"]
+                 if card["card_id"] == "158_nachschub"][0]
+        self.assertEqual(elite["copy_limit"], 1)
+        limited = [card for card in weather["data"]["cards"]
+                   if card["card_id"] == "nzans"][0]
+        self.assertEqual(limited["copy_limit"], 3)
         self.assertGreaterEqual(weather["data"]["derivative_summary"]["cards_with_events"], 2)
         self.assertGreaterEqual(weather["data"]["derivative_summary"]["priced_cards"], 1)
 
