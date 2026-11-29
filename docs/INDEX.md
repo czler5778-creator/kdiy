@@ -82,4 +82,9 @@
 - [`derivative-boundaries-v1.md`](docs/derivative-boundaries-v1.md)
 - [`2026-11-29-p0-p3.md`](docs/tasks/2026-11-29-p0-p3.md)
 - [`review-validation-v1.md`](docs/review-validation-v1.md)
+- [`ai-review/README.md`](docs/ai-review/README.md)
+- [`ai-review/architecture.md`](docs/ai-review/architecture.md)
+- [`ai-review/schema.md`](docs/ai-review/schema.md)
+- [`ai-review/acceptance.md`](docs/ai-review/acceptance.md)
+- [`2026-11-29-ai-review-v1.md`](docs/tasks/2026-11-29-ai-review-v1.md)
 <!-- DOCS-ORPHAN-INDEX:END -->
