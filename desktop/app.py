@@ -941,6 +941,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
         if route.rstrip("/") == "/api/ai/prior-queue":
             self._send_json(ai_review_service.prior_queue(), head_only)
             return
+        if route.rstrip("/") == "/api/ai/prior-writeback-plan":
+            self._send_json(ai_review_service.prior_writeback_plan(), head_only)
+            return
         if route.rstrip("/") == "/api/diy/meta":
             try:
                 self._send_json(diy_reviewer().metadata(), head_only)

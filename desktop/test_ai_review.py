@@ -62,7 +62,8 @@ class AIReviewTest(unittest.TestCase):
     def test_missing_card_is_rejected(self):
         bad = final_review()
         bad["evidence"][0]["card_id"] = "not_a_card"
-        fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
+        fake = FakeChat([json.dumps(bad, ensure_ascii=False),
+                         json.dumps(bad, ensure_ascii=False)])
         result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
         self.assertEqual(result["status"], "error")
         self.assertEqual(result["error"]["code"], "AI_EVIDENCE_INVALID")

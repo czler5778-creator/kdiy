@@ -293,6 +293,25 @@ def decide_prior(audit_id, decision, reason="", path=QUEUE_PATH, reviewer="local
     return found
 
 
+def prior_writeback_plan(path=QUEUE_PATH):
+    """L3 gate preview: never mutates occupancy; lists what would be required."""
+    queue = prior_queue(path, status="accepted")
+    items = []
+    for item in queue.get("items") or []:
+        items.append({
+            "card_id": item.get("card_id"),
+            "status": item.get("status"),
+            "evidence": item.get("evidence"),
+            "proposed_changes": item.get("proposed_changes"),
+            "base_prior": item.get("base_prior"),
+            "ai_reading": item.get("ai_reading"),
+            "requirements": ["independent_review", "occupancy_version", "manual_apply"],
+        })
+    return {"schema": 1, "ready": False, "items": items,
+            "writeback": False,
+            "note": "L3 写回未启用；当前只生成审核计划，不修改占用数据"}
+
+
 def _apply_changes(code, mode, goal, changes):
     from tools.card_analysis import common
     catalog = common.load_catalog()
@@ -395,24 +414,35 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
          + "\n\n用户问题：" + str(payload.get("question") or "请评审这套卡组。")},
     ]
     tool_calls = []
+    retries = 0
     try:
         for _ in range(MAX_STEPS):
             raw = (chat or _model_chat)(messages)
-            parsed = _parse_json(raw)
-            if isinstance(parsed, dict) and parsed.get("action") == "tool":
-                ok, message = schema.validate_tool_request(parsed)
-                if not ok:
-                    raise AIConfigError("AI_SCHEMA_INVALID", message)
-                result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
-                tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
-                messages.append({"role": "assistant", "content": json.dumps(parsed, ensure_ascii=False)})
-                messages.append({"role": "user", "content": "工具结果：\n"
-                                 + json.dumps(result, ensure_ascii=False)[:16000]})
-                continue
-            if not isinstance(parsed, dict):
-                raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
-            parsed["tool_calls"] = tool_calls
-            _guardrails(parsed, code, mode, goal)
+            try:
+                parsed = _parse_json(raw)
+                if isinstance(parsed, dict) and parsed.get("action") == "tool":
+                    ok, message = schema.validate_tool_request(parsed)
+                    if not ok:
+                        raise AIConfigError("AI_SCHEMA_INVALID", message)
+                    result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
+                    tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
+                    messages.append({"role": "assistant", "content": json.dumps(parsed, ensure_ascii=False)})
+                    messages.append({"role": "user", "content": "工具结果：\n"
+                                     + json.dumps(result, ensure_ascii=False)[:16000]})
+                    continue
+                if not isinstance(parsed, dict):
+                    raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
+                parsed["tool_calls"] = tool_calls
+                _guardrails(parsed, code, mode, goal)
+            except AIConfigError as exc:
+                if retries < 1 and exc.code in ("AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID"):
+                    retries += 1
+                    messages.append({"role": "user", "content":
+                                     "上一次输出不符合 schema：%s。请只输出合法 JSON，"
+                                     "必须包含 schema/status/verdict/summary/confidence/evidence/proposed_changes/prior_audit。"
+                                     % exc})
+                    continue
+                raise
             result = {"status": "ok", "review": parsed, "tool_calls": tool_calls,
                       "evidence_packet": packet}
             _record_prior_audit(parsed, queue_path or QUEUE_PATH)

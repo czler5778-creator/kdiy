@@ -24,6 +24,26 @@ QUESTIONS = [
     "这套牌适合快攻吗？",
     "最该换掉哪一张？",
     "为什么置信度这么低？",
+    "对指令/反制有什么答案？",
+    "对重甲/高防有什么答案？",
+    "铺场/宽场如何应对？",
+    "起手留牌优先什么？",
+    "先手和后手的差异是什么？",
+    "4 费曲线是否合理？",
+    "1 费牌是否过多？",
+    "跳费包是否完整？",
+    "天气包是否值得保留？",
+    "研发/衍生链是否有效？",
+    "哪些卡是低置信？",
+    "哪些卡明显低于同组？",
+    "哪些卡明显高于同组？",
+    "如果目标改成快攻，评价如何？",
+    "如果目标是中速，评价如何？",
+    "最不该带的 3 张牌是什么？",
+    "最该补的 3 个功能是什么？",
+    "这套牌最大的协同是什么？",
+    "这套牌最大的反协同是什么？",
+    "用一句话给新手建议。",
 ]
 REPORT = Path("artifacts/ai-review/live-eval.json")
 
@@ -58,7 +78,7 @@ def main():
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = run(max(1, min(10, args.limit)))
+    report = run(max(1, min(30, args.limit)))
     if args.write:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
