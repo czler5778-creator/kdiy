@@ -998,3 +998,9 @@ body[data-active-mode="deck_build"] #deck-left { padding: 4px 6px 6px; }
 .ai-prior-item { display: flex; align-items: center; gap: 6px; font-size: 11px; margin: 3px 0; }
 .ai-prior-item span { flex: 1; }
 .ai-prior-btn { height: 22px; padding: 0 6px; font-size: 10px; }
+.ai-followup { margin-top: 8px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.ai-followup-row { display: flex; gap: 4px; margin-top: 4px; }
+.ai-followup-row input { flex: 1; min-width: 0; height: 26px; }
+.ai-followup-row button { height: 26px; padding: 0 8px; font-size: 11px; }
+.ai-followup-user { color: var(--text); margin: 4px 0; }
+.ai-followup-assistant { color: var(--muted); margin: 4px 0; }

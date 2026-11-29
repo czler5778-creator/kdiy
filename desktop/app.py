@@ -664,6 +664,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path.rstrip("/") == "/api/ai/review/followup":
+            self._ai_followup()
+            return
         if parsed.path.rstrip("/") == "/api/ai/card/review/stream":
             self._ai_card_review_stream()
             return
@@ -825,6 +828,22 @@ class KDIYHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": False, "code": "AI_STATUS_FAILED",
                              "message": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
             return
+
+    def _ai_followup(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 追问\n")
+            return
+        body = self._read_json_body(limit=256 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            self._send_json(ai_review_service.followup(body))
+        except Exception as exc:  # noqa: BLE001
+            self._send_json({"status": "error", "error": {
+                "code": "AI_FOLLOWUP_FAILED",
+                "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
 
     def _ai_card_review(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):

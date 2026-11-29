@@ -10,7 +10,7 @@
   var state = {
     review: { code: "", originalCode: "", optimizedCode: "",
               originalPayload: null, payload: null, cards: [], suggestions: [], variants: [],
-              ai: null, aiBusy: false, priorQueue: [],
+              ai: null, aiBusy: false, priorQueue: [], aiHistory: [],
               goal: "", style: "balanced", mode: "standard", busy: false },
     build: { payload: null, cards: [], busy: false,
               main: "Germany", ally: "", mode: "standard", style: "balanced",
@@ -424,7 +424,12 @@
                 ? '<button type="button" class="ai-prior-btn" data-apply-id="' + esc(item.dedupe)
                   + '">应用</button>' : "")
               + "</div>";
-          }).join("") + "</div>" : "");
+          }).join("") + "</div>" : "")
+      + (result.status === "ok" ? '<div class="ai-followup">'
+        + '<div id="ai-followup-history"></div>'
+        + '<div class="ai-followup-row"><input id="ai-followup-q" type="text" '
+        + 'placeholder="追问：例如哪张最该换？"><button type="button" id="ai-followup-run">追问</button></div>'
+        + "</div>" : "");
   }
 
   function renderReviewRight() {
@@ -623,6 +628,46 @@
           .catch(function (err) { setStatus("先验应用失败：" + err.message); });
       });
     });
+    var followBtn = host.querySelector("#ai-followup-run");
+    var followInput = host.querySelector("#ai-followup-q");
+    if (followBtn && followInput) {
+      followBtn.addEventListener("click", function () { runFollowup(followInput.value); });
+      followInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") runFollowup(followInput.value);
+      });
+    }
+  }
+
+  function runFollowup(question) {
+    var st = state.review;
+    question = String(question || "").trim();
+    if (!question || !st.ai || !st.ai.review) return;
+    st.aiHistory.push({ role: "user", text: question });
+    renderFollowupHistory();
+    var input = document.getElementById("ai-followup-q");
+    if (input) input.value = "";
+    post("/api/ai/review/followup", {
+      code: st.code, mode: st.mode, goal: st.goal,
+      review: st.ai.review, question: question, history: st.aiHistory
+    }).then(function (payload) {
+      var text = payload.status === "ok" && payload.followup
+        ? payload.followup.answer
+        : "AI 追问失败：" + ((payload.error && payload.error.code) || "ERROR");
+      st.aiHistory.push({ role: "assistant", text: text });
+      renderFollowupHistory();
+    }).catch(function (err) {
+      st.aiHistory.push({ role: "assistant", text: "AI 追问失败：" + err.message });
+      renderFollowupHistory();
+    });
+  }
+
+  function renderFollowupHistory() {
+    var host = document.getElementById("ai-followup-history");
+    if (!host) return;
+    host.innerHTML = (state.review.aiHistory || []).map(function (item) {
+      return '<p class="ai-followup-' + esc(item.role) + '">'
+        + esc(item.role === "user" ? "你：" : "AI：") + esc(item.text) + "</p>";
+    }).join("");
   }
 
   function renderBuildRight() {

@@ -33,6 +33,23 @@ def validate_card_final(payload):
     return True, ""
 
 
+def validate_followup(payload):
+    if not isinstance(payload, dict):
+        return False, "followup must be an object"
+    if payload.get("schema") != "kdiy.ai-followup/1":
+        return False, "wrong followup schema"
+    if payload.get("status") != "ok":
+        return False, "followup status must be ok"
+    for field in ("answer", "confidence"):
+        if not isinstance(payload.get(field), str) or not payload[field].strip():
+            return False, "missing %s" % field
+    if payload["confidence"] not in ("low", "medium", "high"):
+        return False, "invalid confidence"
+    if not isinstance(payload.get("evidence"), list):
+        return False, "evidence must be a list"
+    return True, ""
+
+
 def validate_final(payload):
     if not isinstance(payload, dict):
         return False, "review must be an object"

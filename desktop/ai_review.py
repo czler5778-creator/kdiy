@@ -720,3 +720,135 @@ def review_card(payload, chat: Callable | None = None, use_cache=True, cache_pat
               "tool_calls": tool_calls}
     notify({"type": "final", "result": result})
     return result
+
+
+FOLLOWUP_SYSTEM_PROMPT = """你是 KDIY 的 AI 评审助手。用户已经拿到一份卡组评审，现在追问。
+只输出 JSON，不要 Markdown 代码围栏。
+
+可以用工具核对证据，最多 4 步：
+{"action":"tool","tool":"get_card","args":{"card_id":"..."}}
+
+最终输出 kdiy.ai-followup/1：
+{
+ "schema":"kdiy.ai-followup/1",
+ "status":"ok",
+ "answer":"直接回答追问，2-6 句",
+ "evidence":[{"kind":"card|tool","card_id":"...","tool":"...","field":"...","quote":"..."}],
+ "confidence":"low|medium|high",
+ "unverified":[]
+}
+
+规则：
+- 不编造卡 ID/卡文/数值；
+- 不预测胜率；
+- 不自动改卡组；
+- 不确定写 unverified。
+"""
+
+
+def _followup_cache_key(payload):
+    material = json.dumps({
+        "code": payload.get("code"), "question": payload.get("question"),
+        "prior": (payload.get("review") or {}).get("verdict"),
+        "prompt": "ai-followup/1",
+    }, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _normalize_followup(payload):
+    if not isinstance(payload, dict) or payload.get("schema") == "kdiy.ai-followup/1":
+        return payload
+    answer = payload.get("answer") or payload.get("summary") or payload.get("verdict")
+    if not answer:
+        return payload
+    return {
+        "schema": "kdiy.ai-followup/1", "status": "ok",
+        "answer": str(answer),
+        "evidence": payload.get("evidence") or [],
+        "confidence": payload.get("confidence") or "low",
+        "unverified": payload.get("unverified") or [],
+    }
+
+
+def followup(payload, chat: Callable | None = None, use_cache=True, cache_path=None,
+             emit=None):
+    code = str(payload.get("code") or "").strip()
+    question = str(payload.get("question") or "").strip()
+    if not code or not question:
+        return {"status": "error", "error": {"code": "INVALID_ARGUMENT",
+                                             "message": "缺少 code/question"}}
+
+    def notify(event):
+        if emit:
+            try:
+                emit(event)
+            except Exception:  # noqa: BLE001
+                pass
+
+    notify({"type": "stage", "stage": "start"})
+    key = _followup_cache_key(payload)
+    cache_file = cache_path or CACHE_PATH
+    if use_cache:
+        cached = _cache_get(cache_file, key)
+        if cached:
+            cached["cached"] = True
+            notify({"type": "final", "result": cached})
+            return cached
+    try:
+        notify({"type": "stage", "stage": "evidence"})
+        packet = _evidence_packet({"code": code, "mode": payload.get("mode"),
+                                   "goal": payload.get("goal")})
+    except AIConfigError as exc:
+        return {"status": "error", "error": {"code": exc.code, "message": str(exc)}}
+    prior = payload.get("review") or {}
+    messages = [
+        {"role": "system", "content": FOLLOWUP_SYSTEM_PROMPT},
+        {"role": "user", "content": "卡组证据：\n"
+         + json.dumps(packet, ensure_ascii=False)[:16000]
+         + "\n\n上一次评审：\n" + json.dumps({
+             "verdict": prior.get("verdict"), "summary": prior.get("summary"),
+             "confidence": prior.get("confidence"),
+             "unverified": prior.get("unverified"),
+         }, ensure_ascii=False)[:5000]
+         + "\n\n用户追问：" + question},
+    ]
+    tool_calls = []
+    try:
+        for _ in range(MAX_STEPS):
+            notify({"type": "stage", "stage": "model"})
+            raw = (chat or _model_chat)(messages)
+            parsed = _parse_json(raw)
+            if isinstance(parsed, dict) and parsed.get("action") == "tool":
+                ok, message = schema.validate_tool_request(parsed)
+                if not ok:
+                    raise AIConfigError("AI_SCHEMA_INVALID", message)
+                result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
+                tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
+                notify({"type": "tool", "tool": parsed.get("tool"), "ok": result["ok"]})
+                messages.append({"role": "assistant",
+                                 "content": json.dumps(parsed, ensure_ascii=False)})
+                messages.append({"role": "user", "content": "工具结果：\n"
+                                 + json.dumps(result, ensure_ascii=False)[:16000]})
+                continue
+            if not isinstance(parsed, dict):
+                raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
+            parsed = _normalize_followup(parsed)
+            ok, message = schema.validate_followup(parsed)
+            if not ok:
+                raise AIConfigError("AI_SCHEMA_INVALID", message)
+            parsed["tool_calls"] = tool_calls
+            result = {"status": "ok", "followup": parsed, "tool_calls": tool_calls}
+            if use_cache:
+                _cache_put(cache_file, key, result)
+            notify({"type": "final", "result": result})
+            return result
+    except AIConfigError as exc:
+        result = {"status": "error", "error": {"code": exc.code, "message": str(exc)},
+                  "tool_calls": tool_calls}
+        notify({"type": "final", "result": result})
+        return result
+    result = {"status": "error", "error": {"code": "AI_MAX_STEPS",
+                                            "message": "模型在 %d 步内未给出追问回答" % MAX_STEPS},
+              "tool_calls": tool_calls}
+    notify({"type": "final", "result": result})
+    return result
