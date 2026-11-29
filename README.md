@@ -1,7 +1,7 @@
 # KDIY — KARDS 单卡与卡组工作台
 
 > 仓库：<https://github.com/czler5778-creator/kdiy>
-> Demo 下载：<https://github.com/czler5778-creator/kdiy/releases/tag/v0.5.0-demo>
+> Demo 下载：<https://github.com/czler5778-creator/kdiy/releases/latest>
 
 > 本地优先、确定性、可解释的 KARDS 分析与组卡工具。
 > 从「看一张卡」到「评一套牌、改一套牌、按目标组一套牌」。
