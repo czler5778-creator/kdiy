@@ -1,0 +1,75 @@
+# -*- coding: utf-8 -*-
+"""Optional live-model evaluation for the AI review assistant.
+
+Requires DSH/API. This is not part of CI.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from desktop import ai_review
+
+SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
+QUESTIONS = [
+    "这套牌的主轴和最大短板是什么？",
+    "为什么它是控制目标但曲线偏快？",
+    "补牌数量够不够？",
+    "解场数量和质量够不够？",
+    "给一个合法的具体换卡，并说明代价。",
+    "对空军有什么答案？",
+    "曲线最大的问题是什么？",
+    "这套牌适合快攻吗？",
+    "最该换掉哪一张？",
+    "为什么置信度这么低？",
+]
+REPORT = Path("artifacts/ai-review/live-eval.json")
+
+
+def run(limit=5):
+    rows = []
+    for index, question in enumerate(QUESTIONS[:limit], 1):
+        started = time.perf_counter()
+        result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
+                                   "question": question}, use_cache=False)
+        elapsed = round((time.perf_counter() - started) * 1000, 1)
+        review = result.get("review") or {}
+        rows.append({
+            "index": index,
+            "question": question,
+            "status": result.get("status"),
+            "error": (result.get("error") or {}).get("code"),
+            "verdict": review.get("verdict"),
+            "confidence": review.get("confidence"),
+            "evidence": len(review.get("evidence") or []),
+            "changes": len(review.get("proposed_changes") or []),
+            "validated": all(item.get("validated") for item in review.get("proposed_changes") or []),
+            "ms": elapsed,
+        })
+    passed = sum(1 for row in rows if row["status"] == "ok")
+    return {"schema": "kdiy.ai-live-eval/1", "total": len(rows), "passed": passed,
+            "rows": rows, "scope": "真实模型；非外部棋手/胜率评估"}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    report = run(max(1, min(10, args.limit)))
+    if args.write:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("total", "passed", "scope")},
+                     ensure_ascii=False, indent=1))
+    for row in report["rows"]:
+        print("%s. %s -> %s %s evidence=%s changes=%s %sms" % (
+            row["index"], row["question"], row["status"], row["error"],
+            row["evidence"], row["changes"], row["ms"]))
+
+
+if __name__ == "__main__":
+    main()
