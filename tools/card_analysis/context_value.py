@@ -308,8 +308,6 @@ def card_value(card_id, *, records, generated, context=None, theoretical=False, 
 
 def theoretical_scenario(event):
     """A full-chain theoretical assumption set, never empirical calibration."""
-    if event.get("kind") == "transform":
-        return None
     scenario = {
         "trigger_probability": 1.0, "space_probability": 1.0,
         "delivery_probability": 1.0, "use_probability": 1.0,
@@ -332,9 +330,13 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
         return {**ref, "value": None,
                 "unpriced_reason": "unresolved_" + event["resolution"]}
     if scenario is None and theoretical:
-        scenario = theoretical_scenario(event)
-        if scenario is not None:
-            scenario = dict(scenario)
+        scenario = dict(theoretical_scenario(event))
+        if event.get("kind") == "transform":
+            source_record = records.get(source_id) or {}
+            theory = evaluate_theory(source_record)
+            scenario["replaced_utility"] = float(
+                theory.get("included_points") or theory.get("theoretical_points") or 0.0)
+            scenario["replaced_utility_assumption"] = "theoretical_source_card_value"
     if scenario is None:
         return {**ref, "value": None,
                 "unpriced_reason": "scenario_required"}
