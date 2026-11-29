@@ -72,6 +72,13 @@ RAAF 海象：derivative_value 3.622222；combined 9.722222
 957 国民掷弹兵团：derivative_value 1.5；combined 6.1
 ```
 
+卡组返回同时带 `derivative_summary`：
+
+```json
+{"cards_with_events": 2, "priced_cards": 2, "unpriced_cards": 0,
+ "scope": "theoretical_uncalibrated"}
+```
+
 这是把衍生收益接回卡组证据层的第一步；仍未写入旧 occupancy，也未用未校准值替代生产评分。
 
 ## 仍不能通过的发布项

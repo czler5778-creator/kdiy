@@ -224,6 +224,15 @@ def review_deck(code, mode="standard", goal=""):
             entry["derivative_unpriced_reason"] = ledger.get("combined_unpriced_reason")
             entry["derivative_events"] = len(ledger.get("events") or [])
         deck_cards.append(entry)
+    derivative_cards = [entry for entry in deck_cards if entry.get("derivative_events")]
+    derivative_summary = {
+        "cards_with_events": len(derivative_cards),
+        "priced_cards": sum(1 for entry in derivative_cards
+                            if entry.get("derivative_value") is not None),
+        "unpriced_cards": sum(1 for entry in derivative_cards
+                              if entry.get("derivative_value") is None),
+        "scope": "theoretical_uncalibrated",
+    }
     return _ok({
         "summary": result.get("summary"),
         "grade": result.get("grade"),
@@ -237,6 +246,7 @@ def review_deck(code, mode="standard", goal=""):
         "validation": result.get("validation"),
         "archetype": result.get("archetype"),
         "context_state": axes,
+        "derivative_summary": derivative_summary,
         "cards": deck_cards,
     })
 

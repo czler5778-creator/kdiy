@@ -47,6 +47,8 @@ class ToolsTest(unittest.TestCase):
                 if card["card_id"] == "raaf_walrus"][0]
         self.assertGreater(raaf["derivative_value"], 0)
         self.assertEqual(raaf["derivative_events"], 1)
+        self.assertGreaterEqual(weather["data"]["derivative_summary"]["cards_with_events"], 2)
+        self.assertGreaterEqual(weather["data"]["derivative_summary"]["priced_cards"], 1)
 
     def test_optimizer_returns_valid_candidates(self):
         result = registry.call("optimize_deck", {"code": SAMPLE, "max_changes": 1})
