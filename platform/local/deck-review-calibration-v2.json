@@ -1,0 +1,1441 @@
+{
+ "schema": "kdiy.deck-review-calibration/2",
+ "base_code": "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+ "created": "2026-11-29",
+ "scope": "120 副结构 severity 卡组；用于内部排序/分离验证，不代表胜率。",
+ "bands": {
+  "A": "S/A+/A/A-/B+",
+  "B": "B/B-",
+  "C": "C+/C/C-/D"
+ },
+ "cases": [
+  {
+   "id": "base",
+   "kind": "base",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "A",
+   "human_issues": [
+    "none"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_1",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0tyzjzq;5Z6wpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_3",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqzs0tyzjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_5",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqzs0tywRxvzjzq;5Z6wpezw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_8",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_10",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_12",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_1",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5ChHp2s0x0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "A",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_3",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5ChHp2pcs0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_5",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_7",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_9",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_2",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0zjzq;5Z6wpezw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_4",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0xtzjzq;5Z6wpezw;5Bp1p6pczizpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_6",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0x5xtzjzq;5Z6wpezizw;5Bp1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_2",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5C6whHjQp2s0tCzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_4",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0tCxtzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_6",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5C6whHjQp2s0tCxtzjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_6",
+   "kind": "orderonly",
+   "goal": "控制慢速",
+   "code": "%%38|5C5t5u5x5y64hHijp2s0zjzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "unitonly_6",
+   "kind": "unitonly",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHiDjQp2s0tCx0x5xtzizjzq;5Z6wpetFzw;5Bp1pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "orders"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_4",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5C6w6xhHjQp2pcpes0tCtyx0x5xtzjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_8",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5t5u5w5x5y646w6xhHiDjQjjp2p6pcpes0tCtFtyx0x5xtzizjzqzs;5Zzw;p1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_12",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5Z5t5u5w5x5y646w6xhHiDijjQjjp1p2p4p5p6pcpepfqqs0tCtFtyx0x5xtzizjzmzpzqzszw;;;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_16",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5Z5t5u5w5x5y646w6xhHiDijjQjjp1p2p4p5p6pcpepfqqs0tCtFtyx0x5xtzizjzmzpzqzszw;;;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s1_r0",
+   "kind": "high",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C75hHjQp2qzs0wRzjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s1_r1",
+   "kind": "high",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5Cg3hHjQp2qzs0x8zjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s1_r2",
+   "kind": "high",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C75hHjQp2s0tyuyzjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s1_r3",
+   "kind": "high",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qys0wRxvzjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s2_r0",
+   "kind": "high",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C75g3hHjQp2qFqzs0wRxvzjzqzw;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s2_r1",
+   "kind": "high",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5Cg3hHjQp2qFqyqzs0x8xvzjzqzw;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s2_r2",
+   "kind": "high",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C75hHjQp2qFs0s1tyuyx8zjzqzw;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s2_r3",
+   "kind": "high",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqys0s1uywRxvzjzqzw;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s3_r0",
+   "kind": "high",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C75g3hHjQp2qFqzs0wRx9xvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s3_r1",
+   "kind": "high",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5Cg3hHjQp2qFqyqzs0x8x9xvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s3_r2",
+   "kind": "high",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C75hHjQp2qFs0s1tyuyx8xvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "high_s3_r3",
+   "kind": "high",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqys0s1uywRx8xvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s1_r0",
+   "kind": "low",
+   "severity": 1,
+   "goal": "快攻",
+   "code": "%%38|5C6LhHp2pcs0tDx0zjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s1_r1",
+   "kind": "low",
+   "severity": 1,
+   "goal": "快攻",
+   "code": "%%38|5C6LhHp2pcs0tDxtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s1_r2",
+   "kind": "low",
+   "severity": 1,
+   "goal": "快攻",
+   "code": "%%38|5C6yhHp2p9pcs0tDzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s1_r3",
+   "kind": "low",
+   "severity": 1,
+   "goal": "快攻",
+   "code": "%%38|5C6xhHjSp2pcs0zjzqzu;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s2_r0",
+   "kind": "low",
+   "severity": 2,
+   "goal": "快攻",
+   "code": "%%38|5C6LhHjSp2s0tDx0zjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s2_r1",
+   "kind": "low",
+   "severity": 2,
+   "goal": "快攻",
+   "code": "%%38|5C6LhHp2s0tDxtxzzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s2_r2",
+   "kind": "low",
+   "severity": 2,
+   "goal": "快攻",
+   "code": "%%38|5C6yhHjpp2p9s0tDzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "low_s2_r3",
+   "kind": "low",
+   "severity": 2,
+   "goal": "快攻",
+   "code": "%%38|5C6C6xhHjSp2s0zjzqzu;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s1_r0",
+   "kind": "nodraw",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5ChHjQnLp2s0zjzqzt;5Z6wpezw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s1_r1",
+   "kind": "nodraw",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5ChHiljQp2rZs0zjzqzu;5Z6wpezw;5Bp1p6pczizpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s1_r2",
+   "kind": "nodraw",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5ChHinjQp2qBs0xzzjzq;5Z6wpezw;5Bp1p6pczizpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s1_r3",
+   "kind": "nodraw",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5ChHjQjSp2s0tGu9zjzq;5Z6wpezw;5Bp1p6pczizpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s2_r0",
+   "kind": "nodraw",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5ChHiljQnLp2s0zjzqztzu;5Z6wpezizw;5Bp1p6pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s2_r1",
+   "kind": "nodraw",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5ChHiljQjqp2p9rZs0x4zjzqzu;5Z6wpezw;5Bp1p6pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s2_r2",
+   "kind": "nodraw",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5ChHiLinjQp2piqBs0tJxzzjzq;5Z6wpezw;5Bp1p6pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s2_r3",
+   "kind": "nodraw",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5ChHjQjSmkp2qvs0tGu9x5zjzq;5Z6wpezw;5Bp1p6pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s3_r0",
+   "kind": "nodraw",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5ChHiljQjqnLp2s0vnx4zjzqztzu;5B5Z6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s3_r1",
+   "kind": "nodraw",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5ChHiliojQjSjqp2p9qvrZs0x4zjzqzu;5Z6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s3_r2",
+   "kind": "nodraw",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C7ehHiDiLiMinjQp2piqBs0tJxzzjzq;5Z6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s3_r3",
+   "kind": "nodraw",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6HhHjQjSmkp2qvs0tEtGu9wQx5zjzq;5Z6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s4_r0",
+   "kind": "nodraw",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C5Z7lhHiliojQjSjqnLp2s0vnx4zjzqztzu;6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s4_r1",
+   "kind": "nodraw",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C6C6xiliojQjSjqp2p9qvrZs0tKx4zjzqzu;6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s4_r2",
+   "kind": "nodraw",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C5Z7eE5hHiLiMinizjQp2piqBs0tJxzzjzq;6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_s4_r3",
+   "kind": "nodraw",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C6H6LiJinjQjSmkp2qvs0tEtGu9wQx5zjzq;6wpezw;p1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s1_r0",
+   "kind": "noremoval",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C6ChHjQnLp2s0tCzjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s1_r1",
+   "kind": "noremoval",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHizjQp2s0u5zjzqzu;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s1_r2",
+   "kind": "noremoval",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6REahHjQp2s0zjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s1_r3",
+   "kind": "noremoval",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHiniojQp2pis0zjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s2_r0",
+   "kind": "noremoval",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5CE9hHjQjpnLp2s0tCtEzjzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s2_r1",
+   "kind": "noremoval",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6RhHizjQp2p9s0u5zjzqzu;5ZpetFzw;5Bp1p6pczizp;",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s2_r2",
+   "kind": "noremoval",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6REahHinjQjSp2pis0zjzq;5ZpetFzw;5Bp1p6pczizp;",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s2_r3",
+   "kind": "noremoval",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHiniojQjSp2piqvs0tCzjzq;5ZpetFzw;5Bp1p6pczizp;",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s3_r0",
+   "kind": "noremoval",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C6WE9hHjQjpnLp2s0tCxxzjzq;5ZpetFzw;5Bp1p6pczizp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s3_r1",
+   "kind": "noremoval",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6R7a7ihHizjQp2p9s0u5vmzjzqzu;5ZpetFzw;5Bp1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s3_r2",
+   "kind": "noremoval",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6R6wEahHinjQjSmkp2piqvs0zjzq;5ZpetFzw;5Bp1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s3_r3",
+   "kind": "noremoval",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C6DhHiniojQjSnLp2piqCqvs0tCzjzq;5ZpetFzw;5Bp1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s4_r0",
+   "kind": "noremoval",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C6W7dE9hHjQjpmenLp2s0tCx6xxzjzq;5ZpetFzw;5Bp1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s4_r1",
+   "kind": "noremoval",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C6K6R7a7i7og2hHizjQp2p9u5vmzjzqzu;5B5ZpetFzw;p1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s4_r2",
+   "kind": "noremoval",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C6B6K6REahHinjQjSmkp2piqvx5zjzq;5ZpetFzw;5Bp1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_s4_r3",
+   "kind": "noremoval",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C6DE9hHiJiniojQjSnLp2piqCqvtCzjzq;5B5ZpetFzw;p1p6pczp;",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s1_r0",
+   "kind": "orderonly",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C64hHp2p5qps0zjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s1_r1",
+   "kind": "orderonly",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C5QhHjmp2s0vlzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s1_r2",
+   "kind": "orderonly",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjnp2phs0tMzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s1_r3",
+   "kind": "orderonly",
+   "severity": 1,
+   "goal": "控制慢速",
+   "code": "%%38|5C64hHp2qqs0tLzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s2_r0",
+   "kind": "orderonly",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C5G5N64hHp2p5qps0zjznzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s2_r1",
+   "kind": "orderonly",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C5Q67hHihjmp2s0vlzjzozq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s2_r2",
+   "kind": "orderonly",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C5t62hHjnp2p4phs0tMzjzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s2_r3",
+   "kind": "orderonly",
+   "severity": 2,
+   "goal": "控制慢速",
+   "code": "%%38|5C64hHp2qqs0s2tLuEwWzjzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s3_r0",
+   "kind": "orderonly",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C5G5N64fbhHp2p5pgqps0s3zjznzq;5ZpctFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s3_r1",
+   "kind": "orderonly",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C5Q5u67hHihiwjmp2s0vlzjzmzozq;5ZpctFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s3_r2",
+   "kind": "orderonly",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C5Q5t62fYhHjnp2p4phqts0tMzjzq;5ZpctFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s3_r3",
+   "kind": "orderonly",
+   "severity": 3,
+   "goal": "控制慢速",
+   "code": "%%38|5C6164hHp2qqs0s2s3tLuEwWzjzozq;5ZpctFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s4_r0",
+   "kind": "orderonly",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C5G5N5y64fbhHjNp2p5pgqps0s3tFwYzjznzq;5Zzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s4_r1",
+   "kind": "orderonly",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C5Q5U5u67E7hHihiwjmp2s0tFtOvlzjzmzozq;5Zzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s4_r2",
+   "kind": "orderonly",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C5Q5t62fYhHjnp2p4phqrqts0tFtMwXwYzjzq;5Zzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_s4_r3",
+   "kind": "orderonly",
+   "severity": 4,
+   "goal": "控制慢速",
+   "code": "%%38|5C5H5t6164hHp2qqqus0s2s3tFtLuEwWzjzozq;5Zzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s1_r0",
+   "kind": "fragment",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5C6C6w6yhHjQp2s0tCzjzqzs;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s1_r1",
+   "kind": "fragment",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQmlp2qCqDs0zjzqzs;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s1_r2",
+   "kind": "fragment",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQp2p9s0s1x2zjzqzs;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s1_r3",
+   "kind": "fragment",
+   "severity": 1,
+   "goal": "中速",
+   "code": "%%38|5C6whHiojQp2s0x0x9zjzqzs;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s2_r0",
+   "kind": "fragment",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5C6C6w6yhHjQlkp2pcpeqBs0tCzjzqzszu;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s2_r1",
+   "kind": "fragment",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5C6w7175hHjQmlp2pcpeqCqDs0tHzjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s2_r2",
+   "kind": "fragment",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQp2p9pcpes0s1uyx2x5x6zjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s2_r3",
+   "kind": "fragment",
+   "severity": 2,
+   "goal": "中速",
+   "code": "%%38|5C6w6yhHioizjQmlp2pcpes0x0x9zjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s3_r0",
+   "kind": "fragment",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6C6w6yhHitjQlkp2p6pcpeqBqrs0tCtFx8zjzqzszu;5Zzw;5Bp1zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s3_r1",
+   "kind": "fragment",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C5u6w7175hHjQjSjomlp2p6pcpeqCqDs0tFtHzjzqzs;5Zzw;5Bp1zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s3_r2",
+   "kind": "fragment",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQp2p6p9pcperXs0s1tFuywPwVx2x5x6zjzqzs;5Zzw;5Bp1zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s3_r3",
+   "kind": "fragment",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6w6yhHioizjQm8mlp2p6pcpes0tFuzx0x2x9zjzqzs;5Zzw;5Bp1zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s4_r0",
+   "kind": "fragment",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C62646C6w6yhHitjQlkp2p5p6pcpeqBqrs0tCtFx8zizjzqzszu;5Zzw;5Bp1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s4_r1",
+   "kind": "fragment",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C5I5u6w7175hHjQjSjomlp2p6pcpeqCqDs0tFtHuEzizjzmzqzs;5Zzw;5Bp1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s4_r2",
+   "kind": "fragment",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C5P6whHjQjmjnp2p6p9pcperXs0s1tFuywPwVx2x5x6zizjzqzs;5Zzw;5Bp1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_s4_r3",
+   "kind": "fragment",
+   "severity": 4,
+   "goal": "中速",
+   "code": "%%38|5C6w6yhHioitiwizjQm8mlp2p6pcpes0tFtMuzx0x2x9zizjzqzs;5Zzw;5Bp1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部 severity 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_high_draw",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C75hHjQp2rXs0tFwRxtzjzq;5Z6wpezw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve",
+    "draw"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_low_units",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C646L6whHp2p5pcs0tDzjzq;5ZpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve",
+    "units"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_fragment_high",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQp2s0tyx9zjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency",
+    "curve"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_noremoval_high",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C75hHjQp2s0tyzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "C",
+   "human_issues": [
+    "removal",
+    "curve"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_draw_fragment",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6whHjQnLp2s0tCtFx1zjzq;5Zpezszw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "draw",
+    "consistency"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_high_noremoval",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6H75hHjQnLp2qzs0tCtDtFwRzjzq;5Zpezw;5Bp1p6pczizp;",
+   "human_band": "C",
+   "human_issues": [
+    "curve",
+    "removal"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_low_draw",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6LhHjSjpnLp2s0tDx0zjzqzt;5Z6wpezw;5Bp1p6zizpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "curve",
+    "draw"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_units_high",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C5G64hHp2p5qFqps0tyx8xvzjzq;5Zpezw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units",
+    "curve"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_fragment_low",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6C6R6w6yhHizlkp2pes0tCx0xtzjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "consistency",
+    "curve"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_draw_units",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C5G647shHp2p5qps0zjzqzt;5Zpezw;5Bp1p6pczizpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw",
+    "units"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_removal_low",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C6C7aE5E9hHnLp2s0tCtExtzjzqzs;5ZpetFzw;5Bp1p6zp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "removal",
+    "curve"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  },
+  {
+   "id": "multi_high_order",
+   "kind": "multi",
+   "severity": 3,
+   "goal": "中速",
+   "code": "%%38|5C5G6475hHp2p5qps0tFwRxvzjzq;5Zpezw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve",
+    "units"
+   ],
+   "label_note": "内部 multi-axis 构造标注；不是外部棋手盲评。"
+  }
+ ]
+}

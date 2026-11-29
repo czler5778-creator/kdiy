@@ -464,9 +464,10 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             if any(token in name for token in ("conditional", "scaled", "random", "filtered", "chance")):
                 points *= 0.7
         if cls == "unknown":
-            unknown.append(name)
-            detail.append({"template": name, "class": "unknown", "points": 0.0,
-                           "confidence": "low", "note": "未量化模板", "default": True})
+            detail.append({"template": name, "class": "unmodeled", "points": 0.0,
+                           "confidence": "low", "unpriced": True,
+                           "assumption": "effect_not_modeled",
+                           "note": "未建模效果；不当作 0 分，完整理论分数弃权"})
             continue
         cost_scope = None
         if name in COST_DELTA_TEMPLATES:

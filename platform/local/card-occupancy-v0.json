@@ -21,12 +21,12 @@
    "countermeasure": 50
   },
   "bands": {
-   "同组正常": 482,
-   "明显高于同组": 255,
-   "明显低于同组": 119,
-   "略高": 178,
+   "同组正常": 479,
+   "明显高于同组": 251,
+   "明显低于同组": 125,
+   "略高": 176,
    "数据不足": 412,
-   "略低": 190,
+   "略低": 193,
    "阶段卡": 10
   },
   "confidence": {
@@ -34,7 +34,7 @@
    "low": 1141,
    "high": 95
   },
-  "unknown_cards": 91,
+  "unknown_cards": 0,
   "no_l1": 0,
   "over": [
    "sunrise_division",
@@ -72,6 +72,7 @@
    "meteor",
    "5th_medical_battalion",
    "123s",
+   "1st_florida",
    "67th_baranovichi",
    "144th_infantry_regiment",
    "push",
@@ -97,8 +98,7 @@
    "3rd_maizuru_snlf",
    "71st_zhytomyr",
    "80th_pasubio",
-   "bf_110_c_zerstrer",
-   "95th_rifle_regiment"
+   "bf_110_c_zerstrer"
   ]
  },
  "cards": [
@@ -3307,11 +3307,12 @@
    "effects_detail": [
     {
      "template": "123s_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -3338,9 +3339,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "123s_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -5374,24 +5373,18 @@
    "printed_cost": 4,
    "stat_points": 10.6,
    "keyword_points": 0.0,
-   "effect_points": 3.0,
-   "total_points": 13.6,
+   "effect_points": 0.0,
+   "total_points": 10.6,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "deploy_leftmost_extra_cp_slot",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 3.0,
-     "confidence": "low",
-     "note": "获得指挥点槽 1"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -5414,22 +5407,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 13.48
+    "deck_value": 10.48
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_leftmost_extra_cp_slot"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "deploy_leftmost_extra_cp_slot"
    ],
    "budget": 11.3,
-   "residual": 2.3,
-   "ratio": 1.204,
-   "band": "明显高于同组",
+   "residual": -0.7,
+   "ratio": 0.938,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 80
   },
@@ -10362,24 +10353,18 @@
    "printed_cost": 5,
    "stat_points": 7.6,
    "keyword_points": 0.0,
-   "effect_points": 4.0,
-   "total_points": 11.6,
+   "effect_points": 0.0,
+   "total_points": 7.6,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "deathrattle_random_friendly_scaled_buff",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 4.0,
-     "confidence": "low",
-     "note": "按攻击力造成伤害"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -10402,13 +10387,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": 11.42
+    "deck_value": 7.42
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deathrattle_random_friendly_scaled_buff"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -10417,9 +10400,9 @@
     "deathrattle_random_friendly_scaled_buff"
    ],
    "budget": 12.2,
-   "residual": -0.6,
-   "ratio": 0.951,
-   "band": "同组正常",
+   "residual": -4.6,
+   "ratio": 0.623,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 48
   },
@@ -16193,8 +16176,8 @@
    "printed_cost": 3,
    "stat_points": 5.6,
    "keyword_points": 1.9,
-   "effect_points": 4.0,
-   "total_points": 11.5,
+   "effect_points": 0.0,
+   "total_points": 7.5,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -16210,18 +16193,12 @@
    "effects_detail": [
     {
      "template": "deploy_buff_if_enemy_hq_damaged",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 4.0,
-     "confidence": "low",
-     "note": "+2+2"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -16245,13 +16222,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 11.44
+    "deck_value": 7.44
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_buff_if_enemy_hq_damaged"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal",
@@ -16261,9 +16236,9 @@
     "deploy_buff_if_enemy_hq_damaged"
    ],
    "budget": 9.3,
-   "residual": 2.2,
-   "ratio": 1.237,
-   "band": "明显高于同组",
+   "residual": -1.8,
+   "ratio": 0.806,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 121
   },
@@ -18187,11 +18162,12 @@
    "effects_detail": [
     {
      "template": "turnmod_deploy_cost_zero_after_death",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -18218,9 +18194,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_deploy_cost_zero_after_death"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -22716,11 +22690,12 @@
    "effects_detail": [
     {
      "template": "passive_unit_reduction_per_neighbor",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -22747,9 +22722,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "passive_unit_reduction_per_neighbor"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -23442,11 +23415,12 @@
    "effects_detail": [
     {
      "template": "deploy_fill_hand_to",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -23473,9 +23447,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_fill_hand_to"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -29418,11 +29390,12 @@
    "effects_detail": [
     {
      "template": "deploy_replay_recent_friendly_deathrattles",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -29449,9 +29422,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_replay_recent_friendly_deathrattles"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -35513,11 +35484,12 @@
    "effects_detail": [
     {
      "template": "intel_revealed_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -35545,9 +35517,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "intel_revealed_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -35656,8 +35626,8 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 1.0,
-   "effect_points": 1.0,
-   "total_points": 2.0,
+   "effect_points": 0.0,
+   "total_points": 1.0,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -35673,18 +35643,12 @@
    "effects_detail": [
     {
      "template": "turn_friendly_air_attack_and_blitz",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 1.0,
-     "confidence": "low",
-     "note": "+1 攻击"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -35707,21 +35671,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.75
+    "deck_value": -0.25
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turn_friendly_air_attack_and_blitz"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "turn_friendly_air_attack_and_blitz"
    ],
    "budget": 1.8,
-   "residual": 0.2,
-   "ratio": 1.111,
+   "residual": -0.8,
+   "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
    "sample_size": 134
@@ -37552,11 +37514,12 @@
    "effects_detail": [
     {
      "template": "trigger_all_nontargeted_deploys",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -37574,9 +37537,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "trigger_all_nontargeted_deploys"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -44201,11 +44162,12 @@
    "effects_detail": [
     {
      "template": "return_enemy_hand_and_board_to_deck_top",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -44223,9 +44185,7 @@
    },
    "chain_role": "product",
    "access_tax": 18.0,
-   "unknown_templates": [
-    "return_enemy_hand_and_board_to_deck_top"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -47120,11 +47080,12 @@
    "effects_detail": [
     {
      "template": "hq_damage_by_frontline_faction_tank_cost",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -47152,9 +47113,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hq_damage_by_frontline_faction_tank_cost"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -49229,11 +49188,12 @@
    "effects_detail": [
     {
      "template": "turnmod_cp_spent_scaled_attack",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -49260,9 +49220,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_cp_spent_scaled_attack"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -51883,24 +51841,18 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 4.0,
-   "total_points": 4.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "veteran_buff_then_random_fights",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 4.0,
-     "confidence": "low",
-     "note": "+2+2"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -51923,13 +51875,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 2.69
+    "deck_value": -1.31
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "veteran_buff_then_random_fights"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -51938,9 +51888,9 @@
     "veteran_buff_then_random_fights"
    ],
    "budget": 2.0,
-   "residual": 2.0,
-   "ratio": 2.0,
-   "band": "明显高于同组",
+   "residual": -2.0,
+   "ratio": 0.0,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 89
   },
@@ -52363,11 +52313,12 @@
    "effects_detail": [
     {
      "template": "order_cost_per_enemy_hand_then_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -52395,9 +52346,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "order_cost_per_enemy_hand_then_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -55607,11 +55556,12 @@
    "effects_detail": [
     {
      "template": "swap_attack_and_action_cost",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -55638,9 +55588,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "swap_attack_and_action_cost"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -56296,11 +56244,12 @@
    "effects_detail": [
     {
      "template": "turnmod_friendly_death_add_named_pair",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -56382,9 +56331,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_friendly_death_add_named_pair"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -56513,11 +56460,12 @@
    "effects_detail": [
     {
      "template": "deploy_move_other_friendly_to_frontline",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -56544,9 +56492,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_move_other_friendly_to_frontline"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "mobility"
@@ -63844,24 +63790,18 @@
    "printed_cost": 1,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 1.0,
-   "total_points": 1.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "turnmod_japan_attack_and_op_cost",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 1.0,
-     "confidence": "low",
-     "note": "+1 攻击"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -63884,13 +63824,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 0.3
+    "deck_value": -0.7
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_japan_attack_and_op_cost"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -63899,9 +63837,9 @@
     "turnmod_japan_attack_and_op_cost"
    ],
    "budget": 1.8,
-   "residual": -0.8,
-   "ratio": 0.556,
-   "band": "同组正常",
+   "residual": -1.8,
+   "ratio": 0.0,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 134
   },
@@ -64422,11 +64360,12 @@
    "effects_detail": [
     {
      "template": "trigger_deathrattle_as_caster",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -64453,9 +64392,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "trigger_deathrattle_as_caster"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -64494,11 +64431,12 @@
    "effects_detail": [
     {
      "template": "discard_leftmost_then_damage_equal_cost",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -64524,9 +64462,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "discard_leftmost_then_damage_equal_cost"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -68557,11 +68493,12 @@
    "effects_detail": [
     {
      "template": "halifax_bomber_deploy_scaled_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -68589,9 +68526,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "halifax_bomber_deploy_scaled_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -75042,11 +74977,12 @@
    "effects_detail": [
     {
      "template": "infiltrate_commando_revealed_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -75074,9 +75010,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "infiltrate_commando_revealed_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -75805,11 +75739,12 @@
    "effects_detail": [
     {
      "template": "discard_all_hand_then_add_named_per_card",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -75875,9 +75810,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "discard_all_hand_then_add_named_per_card"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "denial"
@@ -77650,11 +77583,12 @@
    "effects_detail": [
     {
      "template": "temp_all_attack_then_suppress_unattacked",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -77681,9 +77615,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "temp_all_attack_then_suppress_unattacked"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -80130,11 +80062,12 @@
    "effects_detail": [
     {
      "template": "end_turn_hand_join",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -80161,9 +80094,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "end_turn_hand_join"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -81321,11 +81252,12 @@
    "effects_detail": [
     {
      "template": "timed_damage_hq_and_no_deploy",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -81353,9 +81285,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "timed_damage_hq_and_no_deploy"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -81803,11 +81733,12 @@
    "effects_detail": [
     {
      "template": "deathrattle_end_turn",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -81834,9 +81765,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deathrattle_end_turn"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -84346,11 +84275,12 @@
    "effects_detail": [
     {
      "template": "if_frontline_retreat_enemy",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -84377,9 +84307,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "if_frontline_retreat_enemy"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -85337,11 +85265,12 @@
    "effects_detail": [
     {
      "template": "lysander_pl_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -85368,9 +85297,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "lysander_pl_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -86383,11 +86310,12 @@
    "effects_detail": [
     {
      "template": "deck_units_attack_on_frontline_move",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -86414,9 +86342,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deck_units_attack_on_frontline_move"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "mobility"
@@ -87144,8 +87070,8 @@
    "printed_cost": 7,
    "stat_points": 12.8,
    "keyword_points": 2.65,
-   "effect_points": 2.0,
-   "total_points": 17.45,
+   "effect_points": 0.0,
+   "total_points": 15.45,
    "keywords_detail": [
     {
      "keyword": "heavyArmor2",
@@ -87161,18 +87087,12 @@
    "effects_detail": [
     {
      "template": "passive_hq_reduction_per_unit",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "受到伤害 -1"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -87195,21 +87115,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.3,
-    "deck_value": 15.9
+    "deck_value": 13.9
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "passive_hq_reduction_per_unit"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "passive_hq_reduction_per_unit"
    ],
    "budget": 13.97,
-   "residual": 3.47,
-   "ratio": 1.249,
+   "residual": 1.47,
+   "ratio": 1.106,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 4
@@ -91199,11 +91117,12 @@
    "effects_detail": [
     {
      "template": "set_weather_rain",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -91252,9 +91171,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0,
-   "unknown_templates": [
-    "set_weather_rain"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -91725,11 +91642,12 @@
    "effects_detail": [
     {
      "template": "momentum_add_named_to_frontline",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -91796,9 +91714,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "momentum_add_named_to_frontline"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -92837,11 +92753,12 @@
    "effects_detail": [
     {
      "template": "timed_no_ground_attack",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -92868,9 +92785,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "timed_no_ground_attack"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -96587,11 +96502,12 @@
    "effects_detail": [
     {
      "template": "revealed_cost_delta",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -96618,9 +96534,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "revealed_cost_delta"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -96870,11 +96784,12 @@
    "effects_detail": [
     {
      "template": "turnmod_air_op_cost_then_sunny_attack",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -96927,9 +96842,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_air_op_cost_then_sunny_attack"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -96970,11 +96883,12 @@
    "effects_detail": [
     {
      "template": "out_with_old_deathrattle_then_convert",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -97040,9 +96954,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "out_with_old_deathrattle_then_convert"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -97609,11 +97521,12 @@
    "effects_detail": [
     {
      "template": "turnmod_land_attack_damage_by_defense",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -97641,9 +97554,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_land_attack_damage_by_defense"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -99094,11 +99005,12 @@
    "effects_detail": [
     {
      "template": "pact_of_steel_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -99125,9 +99037,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "pact_of_steel_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -99714,11 +99624,12 @@
    "effects_detail": [
     {
      "template": "no_draw_next_enemy_turn_on_frontline_move",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -99745,9 +99656,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "no_draw_next_enemy_turn_on_frontline_move"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw",
@@ -99802,11 +99711,12 @@
    "effects_detail": [
     {
      "template": "zimmerit_action_count_growth",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -99833,9 +99743,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "zimmerit_action_count_growth"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -102080,11 +101988,12 @@
    "effects_detail": [
     {
      "template": "partisans_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -102111,9 +102020,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "partisans_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -102287,24 +102194,18 @@
    "printed_cost": 2,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 2.0,
-   "total_points": 2.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "temp_support_attack",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "+2 攻击"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -102327,22 +102228,20 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.0,
-    "deck_value": 1.71
+    "deck_value": -0.29
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "temp_support_attack"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "temp_support_attack"
    ],
    "budget": 2.0,
-   "residual": 0.0,
-   "ratio": 1.0,
-   "band": "同组正常",
+   "residual": -2.0,
+   "ratio": 0.0,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 144
   },
@@ -105044,11 +104943,12 @@
    "effects_detail": [
     {
      "template": "turnmod_deploy_move_to_frontline",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -105075,9 +104975,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_deploy_move_to_frontline"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "mobility"
@@ -105204,11 +105102,12 @@
    "effects_detail": [
     {
      "template": "discard_random_enemy_then_draw_if_revealed",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -105234,9 +105133,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "discard_random_enemy_then_draw_if_revealed"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw",
@@ -105422,11 +105319,12 @@
    "effects_detail": [
     {
      "template": "hand_self_to_frontline_on_claim",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -105453,9 +105351,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hand_self_to_frontline_on_claim"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -105616,11 +105512,12 @@
    "effects_detail": [
     {
      "template": "pzl_37_o_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -105647,9 +105544,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "pzl_37_o_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -105835,11 +105730,12 @@
    "effects_detail": [
     {
      "template": "deploy_copy_self_if_hq_damaged",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -105867,9 +105763,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_copy_self_if_hq_damaged"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -106939,11 +106833,12 @@
    "effects_detail": [
     {
      "template": "timed_enemy_hand_cost_plus",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -106970,9 +106865,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "timed_enemy_hand_cost_plus"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -108146,11 +108039,12 @@
    "effects_detail": [
     {
      "template": "shuffle_hand_into_deck_draw",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -108177,9 +108071,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "shuffle_hand_into_deck_draw"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw"
@@ -108585,11 +108477,12 @@
    "effects_detail": [
     {
      "template": "timed_reichsbank_next_turn",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -108607,9 +108500,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "timed_reichsbank_next_turn"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -109167,11 +109058,12 @@
    "effects_detail": [
     {
      "template": "pin_then_hq_damage_then_enemy_deck",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -109199,9 +109091,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "pin_then_hq_damage_then_enemy_deck"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -110202,24 +110092,18 @@
    "access_unpriced": true,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 8.0,
-   "total_points": 8.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "retribution_compound",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 8.0,
-     "confidence": "low",
-     "note": "获得指挥点槽 3；+3+3"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -110233,21 +110117,19 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.6,
-    "deck_value": 7.4
+    "deck_value": -0.6
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "retribution_compound"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
     "retribution_compound"
    ],
    "budget": 22.0,
-   "residual": -14.0,
-   "ratio": 0.364,
+   "residual": -22.0,
+   "ratio": 0.0,
    "band": "数据不足",
    "confidence": "low",
    "sample_size": 1
@@ -110924,11 +110806,12 @@
    "effects_detail": [
     {
      "template": "signed_dual_stat",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -110955,9 +110838,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "signed_dual_stat"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -111170,11 +111051,12 @@
    "effects_detail": [
     {
      "template": "royal_fusiliers_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -111201,9 +111083,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "royal_fusiliers_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -111374,11 +111254,12 @@
    "effects_detail": [
     {
      "template": "royal_scots_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -111405,9 +111286,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "royal_scots_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -111446,11 +111325,12 @@
    "effects_detail": [
     {
      "template": "royal_sussex_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -111477,9 +111357,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "royal_sussex_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -111531,11 +111409,12 @@
    "effects_detail": [
     {
      "template": "hq_damage_redirect_to_self",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -111563,9 +111442,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hq_damage_redirect_to_self"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -112130,11 +112007,12 @@
    "effects_detail": [
     {
      "template": "turnmod_german_deploy_buff",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -112161,9 +112039,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_german_deploy_buff"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -113087,11 +112963,12 @@
    "effects_detail": [
     {
      "template": "trigger_one_nontargeted_deploy",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -113109,9 +112986,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "trigger_one_nontargeted_deploy"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -113377,11 +113252,12 @@
    "effects_detail": [
     {
      "template": "scorched_earth_action_cost_four",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -113408,9 +113284,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "scorched_earth_action_cost_four"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -113746,11 +113620,12 @@
    "effects_detail": [
     {
      "template": "order_cost_per_named_then_add_two_blitz",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -113816,9 +113691,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "order_cost_per_named_then_add_two_blitz"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -114342,11 +114215,12 @@
    "effects_detail": [
     {
      "template": "order_damage_then_cost_per_friendly_air",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -114374,9 +114248,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "order_damage_then_cost_per_friendly_air"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -115326,11 +115198,12 @@
    "effects_detail": [
     {
      "template": "semper_fi_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -115397,9 +115270,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "semper_fi_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -117799,11 +117670,12 @@
    "effects_detail": [
     {
      "template": "turnmod_op_cost_set_four",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -117830,9 +117702,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turnmod_op_cost_set_four"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp"
@@ -118754,11 +118624,12 @@
    "effects_detail": [
     {
      "template": "discard_hand_by_cost_then_draw",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -118784,9 +118655,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "discard_hand_by_cost_then_draw"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw",
@@ -118893,24 +118762,18 @@
    "printed_cost": 5,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 2.0,
-   "total_points": 2.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "rome_hq_defense_count_buff",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "+1+1"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -118933,13 +118796,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.18,
-    "deck_value": 1.53
+    "deck_value": -0.47
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "rome_hq_defense_count_buff"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -118948,9 +118809,9 @@
     "rome_hq_defense_count_buff"
    ],
    "budget": 1.8,
-   "residual": 0.2,
-   "ratio": 1.111,
-   "band": "同组正常",
+   "residual": -1.8,
+   "ratio": 0.0,
+   "band": "略低",
    "confidence": "low",
    "sample_size": 42
   },
@@ -119105,8 +118966,8 @@
    "printed_cost": 4,
    "stat_points": 7.2,
    "keyword_points": 2.2,
-   "effect_points": 4.0,
-   "total_points": 13.4,
+   "effect_points": 0.0,
+   "total_points": 9.4,
    "keywords_detail": [
     {
      "keyword": "fury",
@@ -119122,18 +118983,12 @@
    "effects_detail": [
     {
      "template": "deploy_branch_buff_air_else_fury",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 4.0,
-     "confidence": "low",
-     "note": "+2+2"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -119156,13 +119011,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 12.03
+    "deck_value": 8.03
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_branch_buff_air_else_fury"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -119171,9 +119024,9 @@
     "deploy_branch_buff_air_else_fury"
    ],
    "budget": 9.4,
-   "residual": 4.0,
-   "ratio": 1.426,
-   "band": "明显高于同组",
+   "residual": 0.0,
+   "ratio": 1.0,
+   "band": "同组正常",
    "confidence": "low",
    "sample_size": 27
   },
@@ -121889,11 +121742,12 @@
    "effects_detail": [
     {
      "template": "stz5_katyusha_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -121959,9 +121813,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "stz5_katyusha_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -122620,11 +122472,12 @@
    "effects_detail": [
     {
      "template": "supply_drop_guard_tank_infantry",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -122651,9 +122504,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "supply_drop_guard_tank_infantry"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -122931,11 +122782,12 @@
    "effects_detail": [
     {
      "template": "supply_shortage_grant_turn_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -122963,9 +122815,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "supply_shortage_grant_turn_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal",
@@ -123573,11 +123423,12 @@
    "effects_detail": [
     {
      "template": "sustained_pressure_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -123605,9 +123456,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "sustained_pressure_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "removal"
@@ -124011,11 +123860,12 @@
    "effects_detail": [
     {
      "template": "synthetic_rubber_attack_equals_defense",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -124042,9 +123892,7 @@
    },
    "chain_role": "product",
    "access_tax": 9.0,
-   "unknown_templates": [
-    "synthetic_rubber_attack_equals_defense"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -127504,24 +127352,18 @@
    "printed_cost": 4,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 3.0,
-   "total_points": 3.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "great_expanse_slot_equalize_buff",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 3.0,
-     "confidence": "low",
-     "note": "获得指挥点槽 1"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -127544,13 +127386,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.12,
-    "deck_value": 1.63
+    "deck_value": -1.37
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "great_expanse_slot_equalize_buff"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -127559,9 +127399,9 @@
     "great_expanse_slot_equalize_buff"
    ],
    "budget": 2.0,
-   "residual": 1.0,
-   "ratio": 1.5,
-   "band": "略高",
+   "residual": -2.0,
+   "ratio": 0.0,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 82
   },
@@ -128925,11 +128765,12 @@
    "effects_detail": [
     {
      "template": "shuffle_hand_draw_equal_naval_damage",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -128957,9 +128798,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "shuffle_hand_draw_equal_naval_damage"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw",
@@ -129905,11 +129744,12 @@
    "effects_detail": [
     {
      "template": "defense_then_attack_set_equal_defense",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -129936,9 +129776,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "defense_then_attack_set_equal_defense"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -131201,11 +131039,12 @@
    "effects_detail": [
     {
      "template": "tropical_storm_shuffle_both_draw_max",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -131232,9 +131071,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "tropical_storm_shuffle_both_draw_max"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "draw"
@@ -131275,11 +131112,12 @@
    "effects_detail": [
     {
      "template": "deploy_store_target",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -131306,9 +131144,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_store_target"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -131778,11 +131614,12 @@
    "effects_detail": [
     {
      "template": "turn_cost_zero_and_overflow_grant",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -131809,9 +131646,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turn_cost_zero_and_overflow_grant"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -133476,11 +133311,12 @@
    "effects_detail": [
     {
      "template": "enemy_hand_discard_by_cost",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -133507,9 +133343,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "enemy_hand_discard_by_cost"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -133551,11 +133385,12 @@
    "effects_detail": [
     {
      "template": "timed_no_deploy",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -133573,9 +133408,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "timed_no_deploy"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -133704,11 +133537,12 @@
    "effects_detail": [
     {
      "template": "duplicate_random_hand_unit",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -133726,9 +133560,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "duplicate_random_hand_unit"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -134516,24 +134348,18 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 3.0,
-   "total_points": 3.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "turn_soviet_attack_and_overflow_grant",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 3.0,
-     "confidence": "low",
-     "note": "+3 攻击"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -134556,13 +134382,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 2.24
+    "deck_value": -0.76
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "turn_soviet_attack_and_overflow_grant"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "buff"
@@ -134571,9 +134395,9 @@
     "turn_soviet_attack_and_overflow_grant"
    ],
    "budget": 2.0,
-   "residual": 1.0,
-   "ratio": 1.5,
-   "band": "略高",
+   "residual": -2.0,
+   "ratio": 0.0,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 89
   },
@@ -134769,11 +134593,12 @@
    "effects_detail": [
     {
      "template": "set_action_cost_and_destroy_adjacent_hurt",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -134800,9 +134625,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "set_action_cost_and_destroy_adjacent_hurt"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -137770,11 +137593,12 @@
    "effects_detail": [
     {
      "template": "whirlwind_compile",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -137801,9 +137625,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "whirlwind_compile"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -137951,11 +137773,12 @@
    "effects_detail": [
     {
      "template": "reset_action_quota_on_kill",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -137982,9 +137805,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "reset_action_quota_on_kill"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -138278,11 +138099,12 @@
    "effects_detail": [
     {
      "template": "pin_enemy_air_on_deploy_while_frontline",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -138300,9 +138122,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "pin_enemy_air_on_deploy_while_frontline"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -139400,11 +139220,12 @@
    "effects_detail": [
     {
      "template": "deploy_forecast_only",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -139498,9 +139319,7 @@
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "deploy_forecast_only"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [],
    "templates": [
@@ -139533,24 +139352,18 @@
    "printed_cost": 3,
    "stat_points": 0.0,
    "keyword_points": 0.0,
-   "effect_points": 2.0,
-   "total_points": 2.0,
+   "effect_points": 0.0,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
      "template": "hand_word_cost_then_buff_word_units",
-     "class": "unknown",
+     "class": "unmodeled",
      "points": 0.0,
      "confidence": "low",
-     "note": "未量化模板",
-     "default": true
-    },
-    {
-     "template": "text_heuristic",
-     "class": "text",
-     "points": 2.0,
-     "confidence": "low",
-     "note": "+1+1"
+     "unpriced": true,
+     "assumption": "effect_not_modeled",
+     "note": "未建模效果；不当作 0 分，完整理论分数弃权"
     }
    ],
    "choice_value": 0.0,
@@ -139573,13 +139386,11 @@
     "slots_saved": 0.0,
     "slot_value": 1.5,
     "timing_penalty": 0.06,
-    "deck_value": 0.69
+    "deck_value": -1.31
    },
    "chain_role": "normal",
    "access_tax": 0.0,
-   "unknown_templates": [
-    "hand_word_cost_then_buff_word_units"
-   ],
+   "unknown_templates": [],
    "no_l1": false,
    "roles": [
     "ramp",
@@ -139589,9 +139400,9 @@
     "hand_word_cost_then_buff_word_units"
    ],
    "budget": 2.0,
-   "residual": 0.0,
-   "ratio": 1.0,
-   "band": "同组正常",
+   "residual": -2.0,
+   "ratio": 0.0,
+   "band": "明显低于同组",
    "confidence": "low",
    "sample_size": 89
   },

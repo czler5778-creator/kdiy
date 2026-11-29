@@ -28,8 +28,11 @@ def evaluate(record: dict) -> dict:
                                   "ambiguous_refused", "missing", "pool_or_target_not_enumerated",
                                   "state_required", "partial_pool", "delivery_conflict")
                               or item.get("kind") == "forecast"})
+    unmodeled = [str(item.get("template") or "") for item in
+                 record.get("effects_detail") or []
+                 if item.get("unpriced")]
     unknown = sorted(set(record.get("unknown_templates") or []) |
-                     set(legacy_unpriced) | set(derivative_gaps))
+                     set(legacy_unpriced) | set(unmodeled) | set(derivative_gaps))
     assumed = sorted({str(item.get("template") or "") for item in
                       record.get("effects_detail") or []
                       if item.get("default") or item.get("assumption")})
@@ -77,12 +80,20 @@ def evaluate(record: dict) -> dict:
     confidence = record.get("confidence") or "low"
     if status != "decomposed":
         confidence = "low"
+    total = record.get("total_points")
+    interval = None
+    if status != "partial" and isinstance(total, (int, float)):
+        margin = {"high": 0.10, "medium": 0.20, "low": 0.35}.get(confidence, 0.35)
+        interval = [round(total - abs(total) * margin, 2),
+                    round(total + abs(total) * margin, 2)]
     return {
         "schema": "kdiy.theory-review/1",
         "status": status,
         "score_scope": "included_components_only" if status == "partial" else "whole_card_prior",
         "theoretical_points": None if status == "partial" else record.get("total_points"),
         "included_points": record.get("total_points"),
+        "interval": interval,
+        "interval_note": "按展示置信度给出的粗区间；不是统计置信区间" if interval else "",
         "band": "数据不足" if status == "partial" else record.get("band"),
         "confidence": confidence,
         "unpriced_templates": unknown,

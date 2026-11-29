@@ -2,17 +2,17 @@
   "schema": "kdiy.review-readiness/1",
   "cards_total": 1646,
   "counts": {
-    "needs_review": 1625,
-    "verified": 21
+    "needs_review": 1623,
+    "verified": 23
   },
   "inputs_sha256": {
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-    "platform/local/card-occupancy-v0.json": "50d023caf35372373f2fb9ec486ad805072fa8ff557f267bf31794af32b569e9",
+    "platform/local/card-occupancy-v0.json": "1cc0a07e96209dbca7d1cdb240e97652f2a709d867ca9a210733eddfaeec56e2",
     "platform/local/card-dossiers.json": "07c60e57c27f653a7eb516273e51c4df1a571df812a48fb2012f5a40c382d4a2",
     "tools/card_analysis/meta-review-v2.json": "620f9a65dcc409cf8126a8733386a7b5bb84f4ef8963402b40efa77dc4d2bd20",
     "tools/card_analysis/meta_effects.py": "50032a249b5be9438effc21403912c16cae5fc3dcc3c8392a281c6bd04c73401",
     "tools/card_analysis/review_readiness.py": "afc9fc7b6b88cabb4998300375c6189b5861703bb5c0f387e45800f4efa99bce",
-    "tools/card_analysis/ability_model.py": "83eba06aac2c0a67dfc011ab9586ef11b34f526a94b7eb3deeb969104078ad9d",
+    "tools/card_analysis/ability_model.py": "9a297a9b1a6e0563565d52cca09b525b740ced9ee589a92cd6aeb7886750600b",
     "tools/sim/effect_lang.py": "982f9309a1290b690afd4487af2b26e3c2151ff4fb5ccda76405cf5c3be398de"
   },
   "cards": {
@@ -722,7 +722,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -1138,11 +1137,9 @@
       "source_model": "v0-prior"
     },
     "14th_brigade_nz": {
-      "mechanism_status": "needs_review",
+      "mechanism_status": "verified",
       "valuation_status": "screening_only",
-      "reasons": [
-        "主占模有未量化模板"
-      ],
+      "reasons": [],
       "templates": [
         {
           "template": "deploy_leftmost_extra_cp_slot",
@@ -2251,7 +2248,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -3521,7 +3517,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -3988,7 +3983,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -5017,7 +5011,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -5184,7 +5177,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -6464,7 +6456,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -7814,7 +7805,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -7856,7 +7846,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -8231,7 +8220,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -9837,7 +9825,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -10522,7 +10509,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -11036,7 +11022,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -11681,7 +11666,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -11803,7 +11787,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -12609,7 +12592,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -12812,7 +12794,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -12863,7 +12844,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -14639,7 +14619,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -14782,7 +14761,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -14804,7 +14782,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -15782,7 +15759,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -17250,7 +17226,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -17412,7 +17387,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -17825,7 +17799,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -18412,7 +18385,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -18682,7 +18654,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -18799,7 +18770,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -19384,7 +19354,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -19636,7 +19605,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -19889,7 +19857,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -20084,7 +20051,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -21001,7 +20967,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -21130,7 +21095,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -21410,7 +21374,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -22316,7 +22279,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -22380,7 +22342,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -22402,7 +22363,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -22543,7 +22503,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -22944,7 +22903,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -23082,7 +23040,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -23104,7 +23061,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -23591,7 +23547,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -23634,7 +23589,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -24279,7 +24233,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -24322,7 +24275,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -24376,7 +24328,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -24417,7 +24368,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -24464,7 +24414,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -24735,7 +24684,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -25022,7 +24970,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25124,7 +25071,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -25285,7 +25231,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25540,7 +25485,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -25720,7 +25664,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25772,7 +25715,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25814,7 +25756,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25836,7 +25777,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -25858,7 +25798,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -26016,7 +25955,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -26262,7 +26200,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -26317,7 +26254,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -26402,7 +26338,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -26538,7 +26473,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -26791,7 +26725,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -27391,7 +27324,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -27604,7 +27536,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -27645,7 +27576,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -27696,7 +27626,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -28338,7 +28267,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -28519,7 +28447,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -28609,7 +28536,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -28785,7 +28711,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -28903,7 +28828,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -29735,7 +29659,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -30049,7 +29972,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -30288,7 +30210,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -30586,7 +30507,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -30608,7 +30528,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -30724,7 +30643,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -31132,7 +31050,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -31151,11 +31068,9 @@
       "source_model": "v0-prior"
     },
     "u48": {
-      "mechanism_status": "needs_review",
+      "mechanism_status": "verified",
       "valuation_status": "screening_only",
-      "reasons": [
-        "主占模有未量化模板"
-      ],
+      "reasons": [],
       "templates": [
         {
           "template": "timed_no_deploy",
@@ -31196,7 +31111,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -31388,7 +31302,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -31459,7 +31372,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -32194,7 +32106,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -32236,7 +32147,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"
@@ -32316,7 +32226,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实"
       ],
       "templates": [
@@ -32584,7 +32493,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "目标或时机信息不完整"
       ],
@@ -32605,7 +32513,6 @@
       "mechanism_status": "needs_review",
       "valuation_status": "screening_only",
       "reasons": [
-        "主占模有未量化模板",
         "模板语义尚未逐项核实",
         "机制分类含名称回退或未知项",
         "目标或时机信息不完整"

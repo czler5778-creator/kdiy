@@ -14,8 +14,8 @@ from pathlib import Path
 
 from . import common, deck_review
 
-CALIBRATION = common.LOCAL / "deck-review-calibration-v1.json"
-REPORT = common.ROOT / "artifacts" / "deck-review-calibration-v1.json"
+CALIBRATION = common.LOCAL / "deck-review-calibration-v2.json"
+REPORT = common.ROOT / "artifacts" / "deck-review-calibration-v2.json"
 
 BAND_ORDER = {"A": 0, "B": 1, "C": 2, "D": 3}
 ISSUE_TERMS = {
@@ -59,6 +59,7 @@ def review_case(case):
     return {
         "id": case["id"],
         "kind": case["kind"],
+        "severity": int(case.get("severity") or 0),
         "goal": case.get("goal"),
         "expected_band": expected_band,
         "actual_letter": grade.get("letter"),
@@ -88,8 +89,18 @@ def run():
     separated = sum(1 for row in defect_rows
                     if base_score is not None and row["score"] is not None
                     and base_score > row["score"])
+    severity_rows = {}
+    for row in valid:
+        if row["severity"] > 0:
+            severity_rows.setdefault(row["severity"], []).append(row["score"])
+    severity_means = {str(level): round(sum(values) / len(values), 2)
+                      for level, values in sorted(severity_rows.items()) if values}
+    monotonic_pairs = []
+    levels = sorted(severity_rows)
+    for left, right in zip(levels, levels[1:]):
+        monotonic_pairs.append(bool(severity_means[str(left)] >= severity_means[str(right)]))
     return {
-        "schema": "kdiy.deck-review-calibration-report/1",
+        "schema": "kdiy.deck-review-calibration-report/2",
         "source": str(CALIBRATION.relative_to(common.ROOT)).replace("\\", "/"),
         "total": len(rows),
         "valid": len(valid),
@@ -102,9 +113,13 @@ def run():
         "base_score": base_score,
         "defect_separated": separated,
         "defect_separation_rate": round(separated / len(defect_rows), 3) if defect_rows else 0.0,
+        "severity_means": severity_means,
+        "severity_monotonic_pairs": monotonic_pairs,
+        "severity_monotonic_rate": round(sum(monotonic_pairs) / len(monotonic_pairs), 3)
+                                   if monotonic_pairs else 0.0,
         "limitations": [
             "内部结构标注，不是外部棋手盲评",
-            "24 副来自同一基准卡组的单轴变异，不代表全部卡组",
+            "120 副来自同一基准卡组的单轴/多轴变异，不代表全部卡组",
             "评级是结构筛查，不是胜率",
         ],
         "cases": rows,

@@ -296,7 +296,9 @@
       + "<div>关键词 <b>" + num(record.keyword_points) + "</b></div>"
       + "<div>特效 <b>" + num(record.effect_points) + "</b>"
       + (record.choice_value ? "（抉择 " + num(record.choice_value) + "）" : "") + "</div>"
-      + "<div>" + (partial ? "已计入部分" : "总占模") + " <b>" + num(record.total_points) + "</b></div>"
+      + "<div>" + (partial ? "已计入部分" : "总占模") + " <b>" + num(record.total_points) + "</b>"
+      + (theory.interval ? " <span class=\"muted\">区间 " + num(theory.interval[0]) + "–" + num(theory.interval[1]) + "</span>" : "")
+      + "</div>"
       + "<div>同组预算 <b>" + num(record.budget) + "</b></div>"
       + "<div>残差 <b>" + (partial ? "?" : (record.residual >= 0 ? "+" : "") + num(record.residual)) + "</b></div>"
       + "</div>"

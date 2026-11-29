@@ -81,4 +81,5 @@
 - [`deck-review-calibration-v1.md`](docs/deck-review-calibration-v1.md)
 - [`derivative-boundaries-v1.md`](docs/derivative-boundaries-v1.md)
 - [`2026-11-29-p0-p3.md`](docs/tasks/2026-11-29-p0-p3.md)
+- [`review-validation-v1.md`](docs/review-validation-v1.md)
 <!-- DOCS-ORPHAN-INDEX:END -->

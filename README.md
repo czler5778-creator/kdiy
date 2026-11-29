@@ -37,7 +37,7 @@
 - 每步都过官方 `validator`；
 - 备选首换：优化器返回最多 2 条第一手备选；
 - 威胁覆盖：空军/指令/铺场未识别时进入“优先修改”；
-- 校准集：`platform/local/deck-review-calibration-v1.json`（24 副结构变异卡组）。
+- 校准集：`platform/local/deck-review-calibration-v2.json`（120 副 severity 卡组）。
 
 ### 智能组建
 
@@ -171,23 +171,36 @@ python tools\portable\build_package.py --name kdiy-portable-YYYYMMDD
 
 ## DeckReview 校准
 
-`deck_calibration.py` 用 24 副结构变异卡组检查评级/优先修改：
+`deck_calibration.py` 用 120 副 severity 卡组检查评级/优先修改：
 
 ```powershell
 python -B -X utf8 -m tools.card_analysis.deck_calibration --write-report
 ```
 
-当前结果（详见 [deck-review-calibration-v1.md](docs/deck-review-calibration-v1.md)）：
+当前结果（详见 [review-validation-v1.md](docs/review-validation-v1.md)）：
 
 ```text
-valid: 24/24
-within one band: 20/24 (83.3%)
-issue hit in top changes: 18/24 (75.0%)
-exact band: 2/24 (8.3%)
-defect separated from base: 8/23 (34.8%)
+valid: 120/120
+within one band: 93/120 (77.5%)
+issue hit in top changes: 86/120 (71.7%)
+exact band: 9/120 (7.5%)
+severity order: 100%
+defect separated from base: 46/119 (38.7%)
 ```
 
-结论：优先修改比总分更敏感；评级仍是结构筛查，不是胜率，也还没有完成外部棋手校准。
+结论：优先修改比总分更敏感；severity 方向正确，但绝对等级仍不可信，也不是胜率。
+
+## 评审契约
+
+```powershell
+python -B -X utf8 -m tools.card_analysis.review_contract
+python -B -X utf8 -m tools.card_analysis.optimizer_contract
+python -B -X utf8 -m tools.card_analysis.review_robustness
+```
+
+- 单卡：分项和 = 总分；重叠只计一次；unknown 清零，未建模显式弃权；
+- 优化器：建议必变好、合法、确定性、首换支配备选；
+- 稳健性：120 副 × 64 组权重，mean Spearman 0.994。
 
 ## 衍生物边界
 
@@ -212,7 +225,7 @@ GitHub Actions 在 `.github/workflows/verify.yml` 跑不依赖浏览器的测试
 ## 已知限制
 
 1. AI 默认不可用：需要 key + DSH SDK/CLI；
-2. 不是胜率工具：占模 v0 先验，低置信卡多；评级是结构筛查，校准集 exact band 仅 8.3%；
+2. 不是胜率工具：占模 v0 先验，低置信卡多；评级是结构筛查，120 副校准 exact band 仅 7.5%；
 3. 智能组建默认忽略收藏/预算；
 4. 轴是角色/包轴，不是全部具名协同轴；
 5. 天气只到基础统计/占位；

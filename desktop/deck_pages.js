@@ -400,6 +400,7 @@
       + '<span>置信' + esc(confidence.label || "?") + "</span>"
       + (confidence.evidence_coverage !== undefined
         ? '<span>证据覆盖 ' + Math.round((Number(confidence.evidence_coverage) || 0) * 100) + "%</span>" : "")
+      + (grade.stability ? '<span>稳定性 ' + esc(grade.stability) + "</span>" : "")
       + "</div>"
       + '<div class="rv-meta">' + stats.total + " 张 · " + esc(label("nations", payload.deck.main))
       + (payload.deck.ally ? " + " + esc(label("nations", payload.deck.ally)) : "")

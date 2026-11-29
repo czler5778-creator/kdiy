@@ -23,7 +23,14 @@ jobs:
             tools.card_analysis.test_theory_queue \
             desktop.test_theory_review \
             tools.card_analysis.test_theory_consistency \
-            tools.card_analysis.test_theory_overlap
+            tools.card_analysis.test_theory_overlap \
+            tools.card_analysis.test_review_contract \
+            tools.card_analysis.test_optimizer_contract \
+            tools.card_analysis.test_review_robustness
+      - name: Review contract
+        run: python -B -X utf8 -m tools.card_analysis.review_contract
+      - name: Optimizer contract
+        run: python -B -X utf8 -m tools.card_analysis.optimizer_contract
       - name: DeckReview calibration
         run: python -B -X utf8 -m tools.card_analysis.deck_calibration --write-report
       - name: Theory iteration

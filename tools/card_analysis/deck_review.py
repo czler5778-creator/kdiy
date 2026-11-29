@@ -580,6 +580,11 @@ def review(payload):
         target_pace, pace, bool((base.get("validation") or {}).get("valid")),
         confidence_level, unit_total, expensive5, distinct,
     )
+    grade["evidence_coverage"] = round(coverage, 3)
+    grade["stability"] = ("low" if confidence_level == "low" or coverage < 0.5
+                          else "medium" if coverage < 0.8 else "high")
+    if confidence_level == "low":
+        grade["note"] += "；低置信，分数仅作筛查"
 
     verdict = "整体是%s结构。" % pace
     verdict += "结构评级 %s（置信%s）。" % (grade["letter"], confidence["label"])

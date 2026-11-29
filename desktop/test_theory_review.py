@@ -15,6 +15,17 @@ class TheoryReviewTests(unittest.TestCase):
         self.assertEqual(result["band"], "数据不足")
         self.assertEqual(result["confidence"], "low")
 
+    def test_assumed_card_has_explicit_interval(self):
+        card = {"total_points": 8.0, "band": "同组正常", "confidence": "low",
+                "unknown_templates": [], "effects_detail": [
+                    {"template": "draw", "default": True}]}
+        result = evaluate(card)
+        self.assertEqual(result["status"], "assumed")
+        self.assertEqual(len(result["interval"]), 2)
+        self.assertLessEqual(result["interval"][0], 8.0)
+        self.assertGreaterEqual(result["interval"][1], 8.0)
+        self.assertIn("不是统计置信区间", result["interval_note"])
+
     def test_default_quantity_caps_display_confidence(self):
         card = {"total_points": 8.0, "band": "同组正常", "confidence": "high",
                 "unknown_templates": [], "effects_detail": [
