@@ -26,7 +26,7 @@ from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/4"
+PROMPT_VERSION = "ai-review/5"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -64,6 +64,9 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 5. 换卡建议必须说明代价；未验证时 validated=false。
 6. 问题提到候选卡时，先查看 mentioned_cards 或调用 get_card/search_cards；未查询前不得声称卡 ID/卡文不存在。
 7. 用户要求具体换卡时，先调用 optimize_deck 获取候选；可以质疑其分数，但必须核对候选卡证据和 validator，证据不足时说明拒绝原因。
+8. 任何具体换卡都必须写入 proposed_changes；不要只在 verdict/summary 里写“去掉 X 补 Y”。没有结构化变更就不算可执行建议。
+9. 建议增加副本数量前，必须核对 copy_limit；不得建议超过上限的张数。
+10. 若你写“没有可靠证据/证据不足/不建议”，proposed_changes 必须为空；不得一边否定一边仍给换卡。
 """
 
 
