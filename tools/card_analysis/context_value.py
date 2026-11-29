@@ -221,7 +221,8 @@ def deck_context(cards, *, records, generated):
             "calibration": "未校准"}
 
 
-def card_value(card_id, *, records, generated, context=None, theoretical=False, _stack=()):
+def card_value(card_id, *, records, generated, context=None, theoretical=False,
+               ignore_derivatives=False, _stack=()):
     """Return one valuation contract for an ordinary or generated card.
 
     ``context`` may contain explicit marginal deltas keyed by card ID.  A
@@ -261,6 +262,14 @@ def card_value(card_id, *, records, generated, context=None, theoretical=False, 
         return {"card_id": card_id, "value": None, "unpriced_reason": "partial_theory_prior",
                 "included_points": theory["included_points"],
                 "missing": theory["unpriced_templates"], "calibration": "未校准"}
+    if (record.get("derivatives") or {}).get("events") and ignore_derivatives:
+        base = theory["included_points"] if access_only else theory["theoretical_points"]
+        marginal = marginal_edges(card_id, context) if context else 0
+        return {"card_id": card_id, "value": round(base + marginal, 6),
+                "single_value": base, "context_delta": marginal,
+                "scope": "base_only_derivative", "derivative_excluded": True,
+                "confidence": theory["confidence"], "calibration": "未校准",
+                "source": "platform/local/card-occupancy-v0.json"}
     if (record.get("derivatives") or {}).get("events"):
         bundles = (context or {}).get("event_scenarios") or {}
         if card_id in _stack:
@@ -348,10 +357,19 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
                     "unpriced_reason": "named_candidate_not_resolved"}
         selected = {**event, "candidate_ids": [chosen]}
     utilities = {}
+    base_fallbacks = []
     for card_id in selected["candidate_ids"]:
         candidate = card_value(card_id, records=records, generated=generated,
                                context=context, theoretical=theoretical,
                                _stack=_stack or (source_id,))
+        if candidate["value"] is None and theoretical:
+            fallback = card_value(card_id, records=records, generated=generated,
+                                  context=context, theoretical=theoretical,
+                                  ignore_derivatives=True,
+                                  _stack=_stack or (source_id,))
+            if fallback["value"] is not None:
+                candidate = fallback
+                base_fallbacks.append(card_id)
         if candidate["value"] is None:
             return {**ref, "value": None,
                     "unpriced_reason": "candidate_" + candidate["unpriced_reason"],
@@ -368,6 +386,7 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     except (ValueError, KeyError, TypeError) as exc:
         return {**ref, "value": None, "unpriced_reason": "scenario_incomplete",
                 "detail": str(exc)[:200]}
+    result["base_fallbacks"] = base_fallbacks
     return {**ref, "value": result["expected_contribution"],
             "unpriced_reason": None, "scenario": result,
             "candidate_valuation": "card_value", "calibration": "未校准"}

@@ -15,7 +15,7 @@ python -B -X utf8 -m tools.ai_review.coverage_matrix --check
 
 | 案例 | 当前可核对结果 | 仍缺什么 |
 |---|---|---|
-| BPF 双开发 | 第一事件在显式“触发一次、所有概率为 1、1 点/K”情景下值 1.5；第二事件含递归衍生候选，拒绝合并总分 | 递归候选拆分、真实/理论触发与使用假设 |
+| BPF 双开发 | 第一事件 1.5；第二事件 3.6（递归候选 base-only 回退）；合并 5.1 | 真实触发/使用假设；base-only 回退不计候选自身衍生 |
 | 158 补给营 +2 槽 | `deck_context` 从非 fallback `grant_cp` 识别为跳费来源；保留独立于衍生事件账 | 抽到/部署时机，不能把槽数直接等同卡分 |
 | RAAF 海象预报 | 27 个天气候选及模拟器执行描述可追溯；缺各变体局面效用时明确 `effect_model_missing` | 局面目标/展示方向/使用机会 |
 | 第 44 特混舰队 | 原有伤害组件保留，预报事件单列；未把天气收益当 0 | 同上；最左侧伤害条件 |
@@ -31,18 +31,18 @@ python -B -X utf8 -m tools.ai_review.coverage_matrix --check
 
 ```text
 源卡 216 / 事件 248
-可给理论值：181
-仍明确拒绝：67
-  candidate_partial_theory_prior 16
-  candidate_derivative_cycle 9
-  candidate_recursive_derivative_prior 27
+可给理论值：214
+仍明确拒绝：34
+  candidate_partial_theory_prior 19
   unresolved 15
 ```
+
+递归候选现在允许一次 `base_only_derivative` 回退：只计基础卡值，不计其自身衍生，避免递归双算；该回退会在事件结果中标记 `base_fallbacks`。
 
 固定案例：
 
 ```text
-bpf 第 1 事件：1.5；第 2 事件仍拒绝递归先验
+bpf 第 1 事件 1.5；第 2 事件 3.6（base-only 回退）；合计 5.1
 RAAF 海象：derivative_contribution 3.622222；combined_value 9.722222
 27 张天气：全部有理论值，范围 1.0–10.0
 666 个候选：539 有值，90 递归、37 partial
@@ -55,7 +55,7 @@ RAAF 海象：derivative_contribution 3.622222；combined_value 9.722222
 
 - G2：普通/衍生统一入口已运行，但天气 27 变体和部分递归候选仍无可自动计算的理论效用。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
-- G4：新接口 248 事件无静默 null；理论情景下 181 项有值、67 项明确拒绝（递归/partial/身份/cycle）；transform 用源卡理论值扣减；旧 occupancy 不写回。
+- G4：新接口 248 事件无静默 null；理论情景下 214 项有值、34 项明确拒绝（19 partial/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
 - G5：覆盖矩阵已建；随机生成卡组样本、四类决策任务复评、独立人工/所有者盲评未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
