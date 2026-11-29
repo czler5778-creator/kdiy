@@ -56,6 +56,8 @@ def _role_profile(record):
         role = ROLE_BY_VERB.get(meta.get("verb"))
         if not role:
             continue
+        if role == "ramp" and meta.get("fallback"):
+            continue
         try:
             points = float(meta.get("points") or meta.get("quantity") or 0)
         except (TypeError, ValueError):
@@ -312,6 +314,7 @@ def review(payload):
     weather_forecast = 0
     weather_payoff = 0
     research_tax = 0.0
+    slot_ramp_count = 0
 
     for card in base.get("cards") or []:
         record = occ.get(card.get("card_id")) or {}
@@ -323,6 +326,9 @@ def review(payload):
         profile = _role_profile(record)
         roles = sorted(profile)
         primary = _primary_role(profile)
+        if any(meta.get("verb") == "grant_cp" and not meta.get("fallback")
+               for meta in (record.get("meta_effects") or [])):
+            slot_ramp_count += int(card.get("count") or 1)
         count = int(card.get("count") or 1)
         theory = evaluate_theory(record) if not unknown else None
         confidence = "unknown" if unknown else theory["confidence"]
@@ -374,6 +380,11 @@ def review(payload):
             "effect": text,
             "access_tax": record.get("access_tax") or 0,
         })
+
+    # 指挥点槽是跳费，不论它是不是该卡的主角色；
+    # 护理队/澳新军团精神这类“主补牌/主防守、副跳费”的牌也必须计入。
+    if slot_ramp_count > role_primary_counts.get("ramp", 0):
+        role_primary_counts["ramp"] = slot_ramp_count
 
     findings = []
     for issue in base.get("issues") or []:
