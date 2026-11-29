@@ -142,6 +142,20 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["status"], "ok", result)
         self.assertEqual(result["followup"]["schema"], "kdiy.ai-followup/1")
 
+    def test_card_followup_schema(self):
+        answer = {
+            "schema": "kdiy.ai-followup/1", "status": "ok",
+            "answer": "它适合资源型卡组。",
+            "evidence": [{"kind": "card", "card_id": "bpf", "field": "text", "quote": "开发"}],
+            "confidence": "low", "unverified": [],
+        }
+        fake = FakeChat([json.dumps(answer, ensure_ascii=False)])
+        result = ai_review.card_followup({"card_id": "bpf", "question": "适合什么卡组？",
+                                          "review": {"verdict": "资源"}}, chat=fake,
+                                         use_cache=False)
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(result["followup"]["schema"], "kdiy.ai-followup/1")
+
     def test_no_config_is_explicit(self):
         from unittest import mock
         with mock.patch.object(ai_review, "_model_chat",

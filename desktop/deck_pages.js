@@ -10,7 +10,7 @@
   var state = {
     review: { code: "", originalCode: "", optimizedCode: "",
               originalPayload: null, payload: null, cards: [], suggestions: [], variants: [],
-              ai: null, aiBusy: false, priorQueue: [], aiHistory: [],
+              ai: null, aiBusy: false, priorQueue: [], aiHistory: [], aiPrevious: null,
               goal: "", style: "balanced", mode: "standard", busy: false },
     build: { payload: null, cards: [], busy: false,
               main: "Germany", ally: "", mode: "standard", style: "balanced",
@@ -404,10 +404,17 @@
       + (disagreements.length ? '<p class="rv-warn">与程序分歧：' + disagreements.map(function (item) {
         return esc((item.with || "?") + " " + (item.program || "?") + "→" + (item.ai || "?"));
       }).join("；") + "</p>" : "")
+      + (state.review.aiPrevious && state.review.aiPrevious.review
+        ? '<div class="ai-compare"><p class="muted">复评对比</p><p>上次：'
+          + esc((state.review.aiPrevious.review.verdict || "").slice(0, 90)) + "（"
+          + esc(state.review.aiPrevious.review.confidence || "?") + "）</p><p>本次："
+          + esc((review.verdict || "").slice(0, 90)) + "（"
+          + esc(review.confidence || "?") + "）</p></div>" : "")
       + (changes.length ? '<p>建议：' + changes.map(function (item) {
         return esc(item.remove || "?") + "→" + esc(item.add || "?");
       }).join("；") + (review.after_code ? "</p>"
-        + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>' : "</p>") : "")
+        + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>'
+        + '<button type="button" id="ai-apply-rereview" class="btn-ghost">应用并复评</button>' : "</p>") : "")
       + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
         return esc(item.card_id || "?") + "=" + esc(item.status || "?");
       }).join("、") + "（未写回）</p>" : "")
@@ -609,6 +616,18 @@
         setStatus("已把 AI 建议写入“优化后代码”，原卡组未改");
       });
     }
+    var aiRe = host.querySelector("#ai-apply-rereview");
+    if (aiRe) {
+      aiRe.addEventListener("click", function () {
+        if (!st.ai || !st.ai.review || !st.ai.review.after_code) return;
+        st.optimizedCode = st.ai.review.after_code;
+        var ta = document.getElementById("review-code-optimized");
+        if (ta) ta.value = st.optimizedCode;
+        renderDeckCompare(document.getElementById("deck-left"));
+        renderReviewCenter();
+        runAIReview(st.ai.review.after_code);
+      });
+    }
     Array.prototype.forEach.call(host.querySelectorAll(".ai-prior-btn"), function (button) {
       button.addEventListener("click", function () {
         var id = button.getAttribute("data-prior-id");
@@ -635,6 +654,7 @@
       followInput.addEventListener("keydown", function (event) {
         if (event.key === "Enter") runFollowup(followInput.value);
       });
+      renderFollowupHistory();
     }
   }
 
@@ -654,9 +674,11 @@
         ? payload.followup.answer
         : "AI 追问失败：" + ((payload.error && payload.error.code) || "ERROR");
       st.aiHistory.push({ role: "assistant", text: text });
+      saveAISession();
       renderFollowupHistory();
     }).catch(function (err) {
       st.aiHistory.push({ role: "assistant", text: "AI 追问失败：" + err.message });
+      saveAISession();
       renderFollowupHistory();
     });
   }
@@ -765,6 +787,10 @@
         state.review.payload = payload;
         state.review.cards = payload.cards || [];
         state.review.suggestions = [];
+        state.review.ai = null;
+        state.review.aiPrevious = null;
+        state.review.aiHistory = [];
+        restoreAISession();
         renderReviewCenter();
         renderReviewRight();
         renderReviewLeft(document.getElementById("deck-left"));
@@ -824,18 +850,43 @@
       .catch(function () { return []; });
   }
 
-  function runAIReview() {
+  function saveAISession() {
     var st = state.review;
-    if (!st.code) { setStatus("先导入卡组"); return; }
+    if (!st.code || !st.ai) return;
+    try {
+      localStorage.setItem("kdiy.ai.session." + encodeURIComponent(st.code), JSON.stringify({
+        ai: st.ai, previous: st.aiPrevious, history: st.aiHistory || []
+      }));
+    } catch (err) { /* storage may be disabled */ }
+  }
+
+  function restoreAISession() {
+    var st = state.review;
+    if (!st.code || st.ai) return;
+    try {
+      var saved = JSON.parse(localStorage.getItem("kdiy.ai.session." + encodeURIComponent(st.code)) || "null");
+      if (saved && saved.ai) {
+        st.ai = saved.ai;
+        st.aiPrevious = saved.previous || null;
+        st.aiHistory = saved.history || [];
+      }
+    } catch (err) { /* ignore malformed session */ }
+  }
+
+  function runAIReview(overrideCode) {
+    var st = state.review;
+    var targetCode = String(overrideCode || st.code || "");
+    if (!targetCode) { setStatus("先导入卡组"); return; }
     if (st.aiBusy) return;
+    if (overrideCode && st.ai && st.ai.status === "ok") st.aiPrevious = st.ai;
     st.aiBusy = true;
     st.ai = null;
     renderReviewLeft(document.getElementById("deck-left"));
     renderReviewRight();
-    setStatus("AI 评审中…");
+    setStatus(overrideCode ? "AI 复评中…" : "AI 评审中…");
     var finalPayload = null;
     postStream("/api/ai/review/stream", {
-      code: st.code,
+      code: targetCode,
       mode: st.mode,
       goal: st.goal,
       question: st.goal || "请评审这套卡组，指出主轴、主要短板和最优先的 1-2 个换卡。"
@@ -851,8 +902,10 @@
       }
     }).then(function () {
       if (!finalPayload) throw new Error("AI 流没有返回最终结果");
+      finalPayload.reviewed_code = targetCode;
       st.ai = finalPayload;
       st.aiBusy = false;
+      saveAISession();
       renderReviewLeft(document.getElementById("deck-left"));
       renderReviewRight();
       setStatus(finalPayload.status === "ok" ? "AI 评审完成" : "AI 未完成，程序筛查仍可用");

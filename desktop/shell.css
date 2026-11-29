@@ -1004,3 +1004,5 @@ body[data-active-mode="deck_build"] #deck-left { padding: 4px 6px 6px; }
 .ai-followup-row button { height: 26px; padding: 0 8px; font-size: 11px; }
 .ai-followup-user { color: var(--text); margin: 4px 0; }
 .ai-followup-assistant { color: var(--muted); margin: 4px 0; }
+.ai-compare { border-left: 2px solid var(--line); padding-left: 8px; margin: 6px 0; }
+.ai-compare p { margin: 3px 0; }

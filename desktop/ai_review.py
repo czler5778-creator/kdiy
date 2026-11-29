@@ -852,3 +852,85 @@ def followup(payload, chat: Callable | None = None, use_cache=True, cache_path=N
               "tool_calls": tool_calls}
     notify({"type": "final", "result": result})
     return result
+
+
+def card_followup(payload, chat: Callable | None = None, use_cache=True,
+                  cache_path=None, emit=None):
+    card_id = str(payload.get("card_id") or "").strip()
+    question = str(payload.get("question") or "").strip()
+    if not card_id or not question:
+        return {"status": "error", "error": {"code": "INVALID_ARGUMENT",
+                                             "message": "缺少 card_id/question"}}
+
+    def notify(event):
+        if emit:
+            try:
+                emit(event)
+            except Exception:  # noqa: BLE001
+                pass
+
+    key = hashlib.sha256(json.dumps({
+        "card_id": card_id, "question": question,
+        "prior": (payload.get("review") or {}).get("verdict"),
+        "prompt": "ai-card-followup/1",
+    }, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+    cache_file = cache_path or CACHE_PATH
+    if use_cache:
+        cached = _cache_get(cache_file, key)
+        if cached:
+            cached["cached"] = True
+            notify({"type": "final", "result": cached})
+            return cached
+    try:
+        packet = _card_evidence(card_id)
+    except AIConfigError as exc:
+        return {"status": "error", "error": {"code": exc.code, "message": str(exc)}}
+    prior = payload.get("review") or {}
+    messages = [
+        {"role": "system", "content": FOLLOWUP_SYSTEM_PROMPT},
+        {"role": "user", "content": "卡牌证据：\n"
+         + json.dumps(packet, ensure_ascii=False)[:16000]
+         + "\n\n上一次单卡评审：\n" + json.dumps({
+             "verdict": prior.get("verdict"), "function_reading": prior.get("function_reading"),
+             "confidence": prior.get("confidence"), "unverified": prior.get("unverified"),
+         }, ensure_ascii=False)[:5000] + "\n\n用户追问：" + question},
+    ]
+    tool_calls = []
+    try:
+        for _ in range(MAX_STEPS):
+            raw = (chat or _model_chat)(messages)
+            parsed = _parse_json(raw)
+            if isinstance(parsed, dict) and parsed.get("action") == "tool":
+                ok, message = schema.validate_tool_request(parsed)
+                if not ok:
+                    raise AIConfigError("AI_SCHEMA_INVALID", message)
+                result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
+                tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
+                notify({"type": "tool", "tool": parsed.get("tool"), "ok": result["ok"]})
+                messages.append({"role": "assistant",
+                                 "content": json.dumps(parsed, ensure_ascii=False)})
+                messages.append({"role": "user", "content": "工具结果：\n"
+                                 + json.dumps(result, ensure_ascii=False)[:16000]})
+                continue
+            if not isinstance(parsed, dict):
+                raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
+            parsed = _normalize_followup(parsed)
+            ok, message = schema.validate_followup(parsed)
+            if not ok:
+                raise AIConfigError("AI_SCHEMA_INVALID", message)
+            parsed["tool_calls"] = tool_calls
+            result = {"status": "ok", "followup": parsed, "tool_calls": tool_calls}
+            if use_cache:
+                _cache_put(cache_file, key, result)
+            notify({"type": "final", "result": result})
+            return result
+    except AIConfigError as exc:
+        result = {"status": "error", "error": {"code": exc.code, "message": str(exc)},
+                  "tool_calls": tool_calls}
+        notify({"type": "final", "result": result})
+        return result
+    result = {"status": "error", "error": {"code": "AI_MAX_STEPS",
+                                            "message": "模型在 %d 步内未给出卡牌追问" % MAX_STEPS},
+              "tool_calls": tool_calls}
+    notify({"type": "final", "result": result})
+    return result

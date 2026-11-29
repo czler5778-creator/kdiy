@@ -10,6 +10,8 @@ from pathlib import Path
 from desktop import ai_review
 
 DECKS = Path("data/quality/owner-reference-decks-2026-10-02.json")
+LEARNING = Path("platform/local/deck-learning.json")
+CALIBRATION = Path("platform/local/deck-review-calibration-v2.json")
 REPORT = Path("artifacts/ai-review/multi-deck-live-eval.json")
 QUESTIONS = [
     "这套牌的主轴和最大短板是什么？",
@@ -18,9 +20,47 @@ QUESTIONS = [
 ]
 
 
+def _collect_codes(value, out):
+    if isinstance(value, dict):
+        code = value.get("code")
+        if isinstance(code, str) and code.startswith("%%"):
+            out.append(code)
+        for child in value.values():
+            _collect_codes(child, out)
+    elif isinstance(value, list):
+        for child in value:
+            _collect_codes(child, out)
+
+
 def load_decks(limit=12):
     data = json.loads(DECKS.read_text(encoding="utf-8"))
-    return (data.get("decks") or [])[:limit]
+    decks = list(data.get("decks") or [])
+    codes = set()
+    for deck in decks:
+        codes.add(deck.get("code"))
+    if LEARNING.exists() and len(decks) < limit:
+        extra = []
+        _collect_codes(json.loads(LEARNING.read_text(encoding="utf-8")), extra)
+        for index, code in enumerate(dict.fromkeys(extra), 1):
+            if code in codes:
+                continue
+            decks.append({"id": "learning-%d" % index, "name": "参考变体 %d" % index,
+                          "code": code})
+            codes.add(code)
+            if len(decks) >= limit:
+                break
+    if len(decks) < limit and CALIBRATION.exists():
+        extra = []
+        _collect_codes(json.loads(CALIBRATION.read_text(encoding="utf-8")), extra)
+        for index, code in enumerate(dict.fromkeys(extra), 1):
+            if code in codes:
+                continue
+            decks.append({"id": "calibration-%d" % index, "name": "校准变体 %d" % index,
+                          "code": code})
+            codes.add(code)
+            if len(decks) >= limit:
+                break
+    return decks[:limit]
 
 
 def run(limit=12):
@@ -49,10 +89,10 @@ def run(limit=12):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = run(max(1, min(12, args.limit)))
+    report = run(max(1, min(30, args.limit)))
     if args.write:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",

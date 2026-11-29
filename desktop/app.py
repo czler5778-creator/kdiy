@@ -667,6 +667,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
         if parsed.path.rstrip("/") == "/api/ai/review/followup":
             self._ai_followup()
             return
+        if parsed.path.rstrip("/") == "/api/ai/card/review/followup":
+            self._ai_card_followup()
+            return
         if parsed.path.rstrip("/") == "/api/ai/card/review/stream":
             self._ai_card_review_stream()
             return
@@ -843,6 +846,22 @@ class KDIYHandler(BaseHTTPRequestHandler):
         except Exception as exc:  # noqa: BLE001
             self._send_json({"status": "error", "error": {
                 "code": "AI_FOLLOWUP_FAILED",
+                "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
+
+    def _ai_card_followup(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 单卡追问\n")
+            return
+        body = self._read_json_body(limit=128 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            self._send_json(ai_review_service.card_followup(body))
+        except Exception as exc:  # noqa: BLE001
+            self._send_json({"status": "error", "error": {
+                "code": "AI_CARD_FOLLOWUP_FAILED",
                 "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
 
     def _ai_card_review(self):

@@ -238,6 +238,10 @@
       + '<p class="muted">只按模板类别/角色近似，不考虑牌位、时机与条件；不是严格等价。</p></section>';
   }
 
+  var cardHistory = [];
+  var cardCurrent = null;
+  var cardCurrentReview = null;
+
   function cardAIHtml(result, cardId) {
     if (!result) return '<button type="button" id="card-ai-run" class="btn-primary">AI 解读这张卡</button>'
       + '<p class="muted">读取卡文、元功能、先验和同组替代；不改评分。</p>';
@@ -266,7 +270,24 @@
       }).join("、") + "（未写回）</p>" : "")
       + ((review.unverified || []).length ? '<p class="muted">未验证：'
         + esc((review.unverified || []).slice(0, 4).join("；")) + "</p>" : "")
-      + '<button type="button" id="card-ai-rerun" class="btn-ghost">重新解读</button>';
+      + '<button type="button" id="card-ai-rerun" class="btn-ghost">重新解读</button>'
+      + '<div class="ai-followup"><div id="card-ai-followup-history"></div>'
+      + '<div class="ai-followup-row"><input id="card-ai-followup-q" type="text" '
+      + 'placeholder="追问这张卡…"><button type="button" id="card-ai-followup-run">追问</button></div></div>';
+  }
+
+  function post(url, body) {
+    return fetch(url, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || data.status === "error") {
+          throw new Error((data.error && (data.error.message || data.error.code)) || ("HTTP " + response.status));
+        }
+        return data;
+      });
+    });
   }
 
   function postStream(url, body, onEvent) {
@@ -299,6 +320,7 @@
   function runCardAI(record) {
     var panel = document.getElementById("card-ai-panel");
     if (!panel || !record || !record.id) return;
+    if (cardCurrent !== record.id) { cardCurrent = record.id; cardHistory = []; cardCurrentReview = null; }
     panel.innerHTML = '<p class="muted">AI 读取卡文/元功能…</p>';
     var finalResult = null;
     postStream("/api/ai/card/review/stream", {
@@ -312,8 +334,10 @@
       }
     }).then(function () {
       if (!finalResult) throw new Error("AI 流没有返回结果");
+      cardCurrentReview = finalResult.review || null;
       panel.innerHTML = cardAIHtml(finalResult, record.id);
       bindCardAI(record);
+      renderCardFollowup();
     }).catch(function (err) {
       panel.innerHTML = '<p class="rv-warn">AI 失败：' + esc(err.message) + "</p>"
         + '<button type="button" id="card-ai-run" class="btn-ghost">重试</button>';
@@ -321,9 +345,49 @@
     });
   }
 
+  function runCardFollowup(record, question) {
+    var panel = document.getElementById("card-ai-panel");
+    question = String(question || "").trim();
+    if (!panel || !question || !record || !record.id) return;
+    var last = cardCurrentReview;
+    cardHistory.push({ role: "user", text: question });
+    renderCardFollowup();
+    post("/api/ai/card/review/followup", {
+      card_id: record.id, question: question, review: last,
+      history: cardHistory
+    }).then(function (payload) {
+      var text = payload.status === "ok" && payload.followup
+        ? payload.followup.answer
+        : "AI 追问失败：" + ((payload.error && payload.error.code) || "ERROR");
+      cardHistory.push({ role: "assistant", text: text });
+      renderCardFollowup();
+    }).catch(function (err) {
+      cardHistory.push({ role: "assistant", text: "AI 追问失败：" + err.message });
+      renderCardFollowup();
+    });
+  }
+
+  function renderCardFollowup() {
+    var host = document.getElementById("card-ai-followup-history");
+    if (!host) return;
+    host.innerHTML = cardHistory.map(function (item) {
+      return '<p class="ai-followup-' + esc(item.role) + '">'
+        + esc(item.role === "user" ? "你：" : "AI：") + esc(item.text) + "</p>";
+    }).join("");
+  }
+
   function bindCardAI(record) {
     var run = document.getElementById("card-ai-run") || document.getElementById("card-ai-rerun");
     if (run) run.addEventListener("click", function () { runCardAI(record); });
+    var followBtn = document.getElementById("card-ai-followup-run");
+    var followInput = document.getElementById("card-ai-followup-q");
+    if (followBtn && followInput) {
+      followBtn.addEventListener("click", function () { runCardFollowup(record, followInput.value); });
+      followInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") runCardFollowup(record, followInput.value);
+      });
+      renderCardFollowup();
+    }
   }
 
   function render(record, chain, subs) {
