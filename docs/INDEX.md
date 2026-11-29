@@ -84,6 +84,7 @@
 - [`review-validation-v1.md`](docs/review-validation-v1.md)
 - [`ai-review/README.md`](docs/ai-review/README.md)
 - [`ai-review/goals.md`](docs/ai-review/goals.md)
+- [`ai-review/HANDOFF-chatgpt.md`](docs/ai-review/HANDOFF-chatgpt.md)
 - [`ai-review/architecture.md`](docs/ai-review/architecture.md)
 - [`ai-review/schema.md`](docs/ai-review/schema.md)
 - [`ai-review/acceptance.md`](docs/ai-review/acceptance.md)
