@@ -994,3 +994,7 @@ body[data-active-mode="deck_build"] #deck-left { padding: 4px 6px 6px; }
 .deck-compare .gallery-grid.deck-matrix .gallery-hq .card-img-empty {
   height: 40px; aspect-ratio: auto; font-size: 8px; line-height: 1.1;
 }
+.ai-prior-queue { margin-top: 6px; }
+.ai-prior-item { display: flex; align-items: center; gap: 6px; font-size: 11px; margin: 3px 0; }
+.ai-prior-item span { flex: 1; }
+.ai-prior-btn { height: 22px; padding: 0 6px; font-size: 10px; }

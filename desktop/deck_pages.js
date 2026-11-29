@@ -10,7 +10,7 @@
   var state = {
     review: { code: "", originalCode: "", optimizedCode: "",
               originalPayload: null, payload: null, cards: [], suggestions: [], variants: [],
-              ai: null, aiBusy: false,
+              ai: null, aiBusy: false, priorQueue: [],
               goal: "", style: "balanced", mode: "standard", busy: false },
     build: { payload: null, cards: [], busy: false,
               main: "Germany", ally: "", mode: "standard", style: "balanced",
@@ -382,7 +382,17 @@
         + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>' : "</p>") : "")
       + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
         return esc(item.card_id || "?") + "=" + esc(item.status || "?");
-      }).join("、") + "（未写回）</p>" : "");
+      }).join("、") + "（未写回）</p>" : "")
+      + (state.review.priorQueue && state.review.priorQueue.length
+        ? '<div class="ai-prior-queue"><p class="muted">待审先验提案：</p>'
+          + state.review.priorQueue.slice(0, 3).map(function (item) {
+            return '<div class="ai-prior-item"><span>' + esc(item.card_id || "?")
+              + " · " + esc(item.status || "?") + "</span>"
+              + '<button type="button" class="ai-prior-btn" data-prior-id="' + esc(item.dedupe)
+              + '" data-decision="accepted">接受</button>'
+              + '<button type="button" class="ai-prior-btn" data-prior-id="' + esc(item.dedupe)
+              + '" data-decision="rejected">拒绝</button></div>';
+          }).join("") + "</div>" : "");
   }
 
   function renderReviewRight() {
@@ -562,6 +572,16 @@
         setStatus("已把 AI 建议写入“优化后代码”，原卡组未改");
       });
     }
+    Array.prototype.forEach.call(host.querySelectorAll(".ai-prior-btn"), function (button) {
+      button.addEventListener("click", function () {
+        var id = button.getAttribute("data-prior-id");
+        var decision = button.getAttribute("data-decision");
+        post("/api/ai/prior-decision", { id: id, decision: decision, reason: "UI review" })
+          .then(function () { return loadPriorQueue(); })
+          .then(function () { renderReviewRight(); })
+          .catch(function (err) { setStatus("先验提案操作失败：" + err.message); });
+      });
+    });
   }
 
   function renderBuildRight() {
@@ -708,6 +728,16 @@
     });
   }
 
+  function loadPriorQueue() {
+    return fetch("/api/ai/prior-queue", { cache: "no-store" })
+      .then(function (response) { return response.json(); })
+      .then(function (payload) {
+        state.review.priorQueue = (payload && payload.items) || [];
+        return state.review.priorQueue;
+      })
+      .catch(function () { return []; });
+  }
+
   function runAIReview() {
     var st = state.review;
     if (!st.code) { setStatus("先导入卡组"); return; }
@@ -728,6 +758,7 @@
       renderReviewLeft(document.getElementById("deck-left"));
       renderReviewRight();
       setStatus(payload.status === "ok" ? "AI 评审完成" : "AI 未完成，程序筛查仍可用");
+      return loadPriorQueue().then(function () { renderReviewRight(); });
     }).catch(function (err) {
       st.ai = { status: "error", error: { code: "REQUEST_FAILED", message: err.message } };
       st.aiBusy = false;

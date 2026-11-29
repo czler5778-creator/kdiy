@@ -36,6 +36,7 @@ DIRS = [
     "data/rules",
     "data/provenance",
     "tools/card_analysis",
+    "tools/ai_review",
     "tools/mvp",
     "tools/sim",
     "tools/deck_rules",
