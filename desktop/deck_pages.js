@@ -10,6 +10,7 @@
   var state = {
     review: { code: "", originalCode: "", optimizedCode: "",
               originalPayload: null, payload: null, cards: [], suggestions: [], variants: [],
+              ai: null, aiBusy: false,
               goal: "", style: "balanced", mode: "standard", busy: false },
     build: { payload: null, cards: [], busy: false,
               main: "Germany", ally: "", mode: "standard", style: "balanced",
@@ -165,6 +166,8 @@
       + '<div class="deck-actions">'
       + '<button type="button" id="review-parse" class="btn-primary">解析</button>'
       + '<button type="button" id="review-optimize" class="btn-ghost">优化</button>'
+      + '<button type="button" id="review-ai" class="btn-ghost"' + (st.aiBusy ? ' disabled' : '') + '>'
+      + (st.aiBusy ? 'AI 评审中…' : 'AI 深评') + '</button>'
       + '</div>'
       + '<div id="review-status" class="deck-status muted">' + (st.originalPayload ? "已解析" : "未解析") + "</div>"
       + '<div id="review-suggestions" class="deck-suggestions"></div>'
@@ -173,6 +176,7 @@
     if (st.originalPayload) renderSuggestions(root);
     root.querySelector("#review-parse").addEventListener("click", parseReview);
     root.querySelector("#review-optimize").addEventListener("click", optimizeReview);
+    root.querySelector("#review-ai").addEventListener("click", runAIReview);
     root.querySelector("#review-copy-original").addEventListener("click", function () {
       copyCode(st.originalCode || st.code);
     });
@@ -351,12 +355,41 @@
     }
   }
 
+  function aiReviewHtml(result) {
+    if (!result) return '<p class="muted">点击左侧“AI 深评”生成；不影响程序筛查。</p>';
+    if (result.status === "error") {
+      return '<p class="rv-warn">AI 不可用：' + esc((result.error && result.error.code) || "ERROR")
+        + " · " + esc((result.error && result.error.message) || "未知错误") + "</p>";
+    }
+    var review = result.review || {};
+    var evidence = review.evidence || [];
+    var changes = review.proposed_changes || [];
+    var audits = review.prior_audit || [];
+    var disagreements = review.disagreements || [];
+    return '<p class="rv-text"><b>' + esc(review.verdict || "") + "</b></p>"
+      + '<p class="muted">置信 ' + esc(review.confidence || "low") + " · "
+      + esc((review.unverified || []).length) + " 个未验证项</p>"
+      + '<p>' + esc(review.summary || "") + "</p>"
+      + (evidence.length ? '<p class="muted">证据：' + evidence.slice(0, 6).map(function (item) {
+        return esc(item.card_id || item.tool || item.kind) + (item.field ? "·" + esc(item.field) : "");
+      }).join("、") + "</p>" : "")
+      + (disagreements.length ? '<p class="rv-warn">与程序分歧：' + disagreements.map(function (item) {
+        return esc((item.with || "?") + " " + (item.program || "?") + "→" + (item.ai || "?"));
+      }).join("；") + "</p>" : "")
+      + (changes.length ? '<p>建议：' + changes.map(function (item) {
+        return esc(item.remove || "?") + "→" + esc(item.add || "?");
+      }).join("；") + "</p>" : "")
+      + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
+        return esc(item.card_id || "?") + "=" + esc(item.status || "?");
+      }).join("、") + "（未写回）</p>" : "");
+  }
+
   function renderReviewRight() {
     var host = document.querySelector("#right-session");
     if (!host) return;
     var payload = state.review.payload;
     if (!payload) {
-      host.innerHTML = '<p class="muted">导入卡组后显示卡组评审。</p>';
+      host.innerHTML = '<p class="muted">导入卡组后显示卡组评审与结构。</p>';
       return;
     }
     var stats = deckStats(payload);
@@ -512,6 +545,7 @@
       }).join("") + "</ul>"
       + (cards.length > 8 ? '<p class="muted">另有 ' + (cards.length - 8) + " 张，点击中栏卡图查看完整评析。</p>" : "")
       + "</section>"
+      + '<section class="rv-block"><h3>AI 深评</h3>' + aiReviewHtml(st.ai) + "</section>"
       + '<p class="muted">卡组评审是结构/合规筛查，包含卡牌摘要；完整 CardReview 点击单卡查看。不是胜率。</p></section>';
   }
 
@@ -656,6 +690,35 @@
     }).catch(function (err) {
       st.busy = false;
       setStatus("优化失败：" + err.message);
+    });
+  }
+
+  function runAIReview() {
+    var st = state.review;
+    if (!st.code) { setStatus("先导入卡组"); return; }
+    if (st.aiBusy) return;
+    st.aiBusy = true;
+    st.ai = null;
+    renderReviewLeft(document.getElementById("deck-left"));
+    renderReviewRight();
+    setStatus("AI 评审中…");
+    post("/api/ai/review", {
+      code: st.code,
+      mode: st.mode,
+      goal: st.goal,
+      question: st.goal || "请评审这套卡组，指出主轴、主要短板和最优先的 1-2 个换卡。"
+    }).then(function (payload) {
+      st.ai = payload;
+      st.aiBusy = false;
+      renderReviewLeft(document.getElementById("deck-left"));
+      renderReviewRight();
+      setStatus(payload.status === "ok" ? "AI 评审完成" : "AI 未完成，程序筛查仍可用");
+    }).catch(function (err) {
+      st.ai = { status: "error", error: { code: "REQUEST_FAILED", message: err.message } };
+      st.aiBusy = false;
+      renderReviewLeft(document.getElementById("deck-left"));
+      renderReviewRight();
+      setStatus("AI 评审失败：" + err.message);
     });
   }
 

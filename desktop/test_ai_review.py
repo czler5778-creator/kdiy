@@ -1,0 +1,72 @@
+import json
+import unittest
+
+from desktop import ai_review
+
+SAMPLE = "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi"
+
+
+class FakeChat:
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.calls = []
+
+    def __call__(self, messages):
+        self.calls.append(messages)
+        return self.responses.pop(0)
+
+
+def final_review():
+    return {
+        "schema": "kdiy.ai-review/1",
+        "status": "ok",
+        "verdict": "结构可用，但过牌偏薄",
+        "summary": "卡组有明确主轴；证据显示过牌不足，建议补资源。",
+        "dimensions": {"strategy": {"judgement": "主轴清晰", "confidence": "medium"}},
+        "evidence": [
+            {"kind": "card", "card_id": "bpf", "field": "text", "quote": "开发"},
+            {"kind": "tool", "tool": "review_deck", "field": "summary", "quote": "39"},
+        ],
+        "disagreements": [{"with": "program_grade", "program": "A-", "ai": "B", "reason": "证据弱"}],
+        "confidence": "low",
+        "proposed_changes": [],
+        "prior_audit": [{
+            "card_id": "bpf", "status": "challenged",
+            "base_prior": {"band": "略高", "confidence": "low"},
+            "ai_reading": {"functions": ["develop"]},
+            "evidence": [{"field": "text", "quote": "开发"}],
+            "proposed_changes": [], "writeback": False, "confidence": "low",
+        }],
+        "unverified": ["天气包是否值得保留"],
+    }
+
+
+class AIReviewTest(unittest.TestCase):
+    def test_tool_loop_and_final_schema(self):
+        fake = FakeChat([
+            json.dumps({"action": "tool", "tool": "get_card", "args": {"card_id": "bpf"}}),
+            json.dumps(final_review(), ensure_ascii=False),
+        ])
+        result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
+                                   "question": "为什么过牌不足？"}, chat=fake)
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(result["review"]["schema"], "kdiy.ai-review/1")
+        self.assertEqual(result["tool_calls"][0]["tool"], "get_card")
+        self.assertFalse(result["review"]["prior_audit"][0]["writeback"])
+
+    def test_missing_card_is_rejected(self):
+        bad = final_review()
+        bad["evidence"][0]["card_id"] = "not_a_card"
+        fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
+        result = ai_review.review({"code": SAMPLE}, chat=fake)
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["error"]["code"], "AI_EVIDENCE_INVALID")
+
+    def test_no_config_is_explicit(self):
+        result = ai_review.review({"code": SAMPLE}, chat=None)
+        self.assertEqual(result["status"], "error")
+        self.assertIn(result["error"]["code"], ("AI_DISABLED", "AI_CALL_FAILED"))
+
+
+if __name__ == "__main__":
+    unittest.main()

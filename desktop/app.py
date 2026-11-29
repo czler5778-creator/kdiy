@@ -29,8 +29,10 @@ from pathlib import Path
 
 if __package__:
     from .theory_review import evaluate as evaluate_theory
+    from . import ai_review as ai_review_service
 else:
     from theory_review import evaluate as evaluate_theory
+    import ai_review as ai_review_service
 
 APP_TITLE = "KDIY"
 WINDOW_W = 1200
@@ -661,6 +663,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path.rstrip("/") == "/api/ai/review":
+            self._ai_review()
+            return
         if parsed.path.rstrip("/") == "/api/chat":
             self._chat_stream()
             return
@@ -805,6 +810,23 @@ class KDIYHandler(BaseHTTPRequestHandler):
                              "message": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
             return
 
+    def _ai_review(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 评审\n")
+            return
+        body = self._read_json_body(limit=128 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            result = ai_review_service.review(body)
+            self._send_json(result)
+        except Exception as exc:  # noqa: BLE001 - endpoint boundary
+            self._send_json({"status": "error", "error": {
+                "code": "AI_REVIEW_FAILED",
+                "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
+
     def _chat_stream(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):
             self._send_text(403, "KDIY: 只允许本机调用会话\n")
@@ -890,6 +912,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
         route = parsed.path or "/"
         if route.rstrip("/") == "/api/chat/status":
             self._chat_status()
+            return
+        if route.rstrip("/") == "/api/ai/review/status":
+            self._send_json(ai_review_service.status(), head_only)
             return
         if route.rstrip("/") == "/api/diy/meta":
             try:
