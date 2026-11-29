@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import multiprocessing
 import time
 from pathlib import Path
 
@@ -63,25 +64,55 @@ def load_decks(limit=12):
     return decks[:limit]
 
 
-def run(limit=12):
-    rows = []
-    for index, deck in enumerate(load_decks(limit), 1):
-        question = QUESTIONS[(index - 1) % len(QUESTIONS)]
-        started = time.perf_counter()
+def _worker(deck, question, queue):
+    started = time.perf_counter()
+    try:
         result = ai_review.review({"code": deck.get("code"), "goal": "控制慢速",
                                    "question": question}, use_cache=False)
-        elapsed = round((time.perf_counter() - started) * 1000, 1)
         review = result.get("review") or {}
-        rows.append({
-            "index": index, "id": deck.get("id"), "name": deck.get("name"),
-            "status": result.get("status"),
-            "error": (result.get("error") or {}).get("code"),
-            "verdict": review.get("verdict"),
-            "confidence": review.get("confidence"),
-            "evidence": len(review.get("evidence") or []),
-            "changes": len(review.get("proposed_changes") or []),
-            "ms": elapsed,
-        })
+        row = {"index": 0, "id": deck.get("id"), "name": deck.get("name"),
+               "status": result.get("status"),
+               "error": (result.get("error") or {}).get("code"),
+               "verdict": review.get("verdict"),
+               "confidence": review.get("confidence"),
+               "evidence": len(review.get("evidence") or []),
+               "changes": len(review.get("proposed_changes") or []),
+               "ms": round((time.perf_counter() - started) * 1000, 1)}
+    except Exception as exc:  # noqa: BLE001 - worker boundary
+        row = {"index": 0, "id": deck.get("id"), "name": deck.get("name"),
+               "status": "error", "error": "WORKER_" + type(exc).__name__,
+               "verdict": None, "confidence": None, "evidence": 0, "changes": 0,
+               "ms": round((time.perf_counter() - started) * 1000, 1)}
+    queue.put(row)
+
+
+def run(limit=12, timeout=120):
+    rows = []
+    ctx = multiprocessing.get_context("spawn")
+    for index, deck in enumerate(load_decks(limit), 1):
+        question = QUESTIONS[(index - 1) % len(QUESTIONS)]
+        queue = ctx.Queue()
+        process = ctx.Process(target=_worker, args=(deck, question, queue))
+        process.start()
+        process.join(timeout)
+        if process.is_alive():
+            process.terminate()
+            process.join(5)
+            if process.is_alive():
+                process.kill()
+            row = {"index": index, "id": deck.get("id"), "name": deck.get("name"),
+                   "status": "error", "error": "TIMEOUT", "verdict": None,
+                   "confidence": None, "evidence": 0, "changes": 0,
+                   "ms": timeout * 1000}
+        else:
+            try:
+                row = queue.get_nowait()
+                row["index"] = index
+            except Exception:  # noqa: BLE001
+                row = {"index": index, "id": deck.get("id"), "name": deck.get("name"),
+                       "status": "error", "error": "NO_RESULT", "verdict": None,
+                       "confidence": None, "evidence": 0, "changes": 0, "ms": 0}
+        rows.append(row)
     passed = sum(1 for row in rows if row["status"] == "ok")
     return {"schema": "kdiy.ai-multi-deck-live-eval/1", "total": len(rows),
             "passed": passed, "rows": rows, "scope": "多副真实卡组；非胜率"}
@@ -90,9 +121,10 @@ def run(limit=12):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = run(max(1, min(30, args.limit)))
+    report = run(max(1, min(30, args.limit)), max(30, args.timeout))
     if args.write:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
         REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
