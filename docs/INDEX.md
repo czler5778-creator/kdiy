@@ -86,5 +86,6 @@
 - [`ai-review/architecture.md`](docs/ai-review/architecture.md)
 - [`ai-review/schema.md`](docs/ai-review/schema.md)
 - [`ai-review/acceptance.md`](docs/ai-review/acceptance.md)
+- [`ai-review/tool-eval.md`](docs/ai-review/tool-eval.md)
 - [`2026-11-29-ai-review-v1.md`](docs/tasks/2026-11-29-ai-review-v1.md)
 <!-- DOCS-ORPHAN-INDEX:END -->

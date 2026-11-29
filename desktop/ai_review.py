@@ -257,6 +257,42 @@ def _record_prior_audit(review, path=QUEUE_PATH):
     return added
 
 
+def prior_queue(path=QUEUE_PATH, status=None):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"schema": 1, "items": []}
+    items = [item for item in (data.get("items") or [])
+             if status is None or item.get("decision") == status]
+    items.sort(key=lambda item: float(item.get("created") or 0), reverse=True)
+    return {"schema": 1, "items": items[:50]}
+
+
+def decide_prior(audit_id, decision, reason="", path=QUEUE_PATH, reviewer="local"):
+    if decision not in ("accepted", "rejected", "pending"):
+        raise AIConfigError("INVALID_DECISION", "decision 只能是 accepted/rejected/pending")
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {"schema": 1, "items": []}
+    found = None
+    for item in data.get("items") or []:
+        if item.get("dedupe") == audit_id:
+            item["decision"] = decision
+            item["decision_reason"] = str(reason or "")[:500]
+            item["reviewer"] = str(reviewer or "local")[:80]
+            item["decided_at"] = time.time()
+            item["writeback"] = False
+            found = item
+            break
+    if not found:
+        raise AIConfigError("PRIOR_NOT_FOUND", "找不到先验提案：%s" % audit_id)
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+    return found
+
+
 def _apply_changes(code, mode, goal, changes):
     from tools.card_analysis import common
     catalog = common.load_catalog()

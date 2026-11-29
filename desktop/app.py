@@ -666,6 +666,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
         if parsed.path.rstrip("/") == "/api/ai/review":
             self._ai_review()
             return
+        if parsed.path.rstrip("/") == "/api/ai/prior-decision":
+            self._prior_decision()
+            return
         if parsed.path.rstrip("/") == "/api/chat":
             self._chat_stream()
             return
@@ -827,6 +830,25 @@ class KDIYHandler(BaseHTTPRequestHandler):
                 "code": "AI_REVIEW_FAILED",
                 "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
 
+    def _prior_decision(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用先验队列\n")
+            return
+        body = self._read_json_body(limit=16 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            item = ai_review_service.decide_prior(
+                str(body.get("id") or ""), str(body.get("decision") or ""),
+                str(body.get("reason") or ""))
+            self._send_json({"status": "ok", "item": item})
+        except Exception as exc:  # noqa: BLE001 - endpoint boundary
+            self._send_json({"status": "error", "error": {
+                "code": getattr(exc, "code", "PRIOR_DECISION_FAILED"),
+                "message": str(exc)[:400]}}, status=400)
+
     def _chat_stream(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):
             self._send_text(403, "KDIY: 只允许本机调用会话\n")
@@ -915,6 +937,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
             return
         if route.rstrip("/") == "/api/ai/review/status":
             self._send_json(ai_review_service.status(), head_only)
+            return
+        if route.rstrip("/") == "/api/ai/prior-queue":
+            self._send_json(ai_review_service.prior_queue(), head_only)
             return
         if route.rstrip("/") == "/api/diy/meta":
             try:
