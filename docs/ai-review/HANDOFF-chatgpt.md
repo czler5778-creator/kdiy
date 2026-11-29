@@ -6,6 +6,8 @@
 最新提交：`ddbd6e9 Define AI review goal system v2 and acceptance layers`  
 最新 Release：`v0.11.2-demo`
 
+> 进度更新（2026-11-29）：G1 候选卡表已建，见 `platform/local/derived-cards-v1.json` 与 `docs/tasks/2026-11-29-ai-review-v1.md`；下文 G1 待办与「当前真实状态」保留交接时快照。G2–G6 仍待执行，248 个事件尚未估值。
+
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先做 G1 衍生卡表。
 

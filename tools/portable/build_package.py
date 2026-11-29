@@ -45,6 +45,7 @@ DIRS = [
 FILES = [
     "platform/local/card-dossiers.json",
     "platform/local/card-occupancy-v0.json",
+    "platform/local/derived-cards-v1.json",
     "platform/local/review-readiness-v1.json",
     "platform/local/weather-evaluation-v1.json",
     "tools/card_analysis/meta-review-v2.json",
@@ -323,6 +324,15 @@ def build(out_root: Path, name: str, do_zip: bool, skip_check: bool) -> Path:
                 check["theory_consistency"],
                 theory_consistency.stderr.decode("utf-8", "replace")[:300]))
         print("  SELF-CHECK %s" % check["theory_consistency"])
+        derived = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.derived_cards", "--check"],
+            cwd=str(package), capture_output=True, timeout=120,
+        )
+        if derived.returncode != 0:
+            raise SystemExit("包内衍生候选表失效：%s %s" % (
+                derived.stdout.decode("utf-8", "replace")[:300],
+                derived.stderr.decode("utf-8", "replace")[:300]))
+        print("  SELF-CHECK %s" % derived.stdout.decode("utf-8", "replace").strip())
         proc = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.deck_service",
              "--code", DEFAULT_SAMPLE],
@@ -377,6 +387,7 @@ def build(out_root: Path, name: str, do_zip: bool, skip_check: bool) -> Path:
         "desktop/data/cards-pools.json", "desktop/data/cards-rarities.json", "desktop/data/cards-derived.json", "desktop/data/cards-usage.json", "desktop/data/cards-roots.json", "desktop/data/i18n.json",
         "platform/local/card-dossiers.json",
         "platform/local/card-occupancy-v0.json",
+        "platform/local/derived-cards-v1.json",
         "platform/local/review-readiness-v1.json",
         "tools/card_analysis/meta-review-v2.json",
         "artifacts/item-0003/official-verification.json",
