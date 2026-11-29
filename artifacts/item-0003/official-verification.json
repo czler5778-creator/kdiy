@@ -1,0 +1,118 @@
+{
+  "result": "PASS",
+  "version": "679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d",
+  "database": "data\\cards\\official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3",
+  "official_cards": 1646,
+  "game_version_id": 219,
+  "game_version_label": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）",
+  "coverage": {
+    "card_id": {
+      "null": 0,
+      "empty": 0
+    },
+    "official_node_id": {
+      "null": 0,
+      "empty": 0
+    },
+    "import_id": {
+      "null": 0,
+      "empty": 0
+    },
+    "name_zh": {
+      "null": 0,
+      "empty": 0
+    },
+    "name_en": {
+      "null": 0,
+      "empty": 0
+    },
+    "nation": {
+      "null": 0,
+      "empty": 0
+    },
+    "type": {
+      "null": 0,
+      "empty": 0
+    },
+    "rarity": {
+      "null": 0,
+      "empty": 0
+    },
+    "deployment_cost": {
+      "null": 0,
+      "empty": 0
+    },
+    "operation_cost": {
+      "null": 687,
+      "empty": 0
+    },
+    "attack": {
+      "null": 687,
+      "empty": 0
+    },
+    "defense": {
+      "null": 687,
+      "empty": 0
+    },
+    "effect": {
+      "null": 93,
+      "empty": 0
+    },
+    "keywords": {
+      "null": 1086,
+      "empty": 0
+    },
+    "set": {
+      "null": 0,
+      "empty": 0
+    },
+    "is_reserved": {
+      "null": 0,
+      "empty": 0
+    },
+    "mode_availability": {
+      "null": 1646,
+      "empty": 0
+    },
+    "official_verified": {
+      "null": 0,
+      "empty": 0
+    },
+    "source": {
+      "null": 0,
+      "empty": 0
+    }
+  },
+  "nation_context_count": 11,
+  "comparison": {
+    "official_only": [],
+    "community_only": [],
+    "difference_counts": {
+      "effect": 93,
+      "keywords": 1086,
+      "operation_cost": 687,
+      "attack": 687,
+      "defense": 687
+    }
+  },
+  "assertions": [
+    "official response hashes/count/pagination/unique IDs",
+    "content-addressed version",
+    "all normalized fields and raw JSON equal official source",
+    "SQLite integrity",
+    "unknowns remain NULL",
+    "official nation/HQ context",
+    "recomputed source comparison",
+    "unapproved recommendation view empty"
+  ],
+  "not_verified": [
+    "target-app license",
+    "cross-release ID stability",
+    "API SLA/update frequency",
+    "per-mode legality",
+    "official API includes every client-only special card"
+  ],
+  "applied_from_release": "1af6add9e872f0e78a2eda73e66da16df980d69fbceb13801f65c9c51aca1583",
+  "applied_data": "人工应用 KARDS 2026-10 平衡性调整（补丁说明＋前后对比图，2026-10-15 上线）；官方 GraphQL 端点当日重抓仍为补丁前数据，故本快照的数值/牌文依据是补丁说明与图，不是官方重抓；牌文仅改 zh-Hans，其它语言字段保持 218 原样。 ; 派生（W67 预置，未启用）：6 条 en-EN 按官方 2026-10 公告英文新句修正；中文 zh-Hans 与数值沿用官方 219 快照的人工补丁",
+  "applied_note": "由 tools/card_data/upgrade_release.py 按数据重建；rules/nations/sources 沿用既有 profile（传来的规则），collectible/can_create/exile 逐卡沿用旧 profile（release 载荷里没有这些字段）。"
+}

@@ -9,7 +9,9 @@ desktop/ai.config.local.json
 
 # generated release artifacts
 dist/
-artifacts/
+artifacts/*
+!artifacts/item-0003/
+!artifacts/item-0003/official-verification.json
 export/
 *.zip
 *.log
