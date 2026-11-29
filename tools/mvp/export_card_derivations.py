@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""导出“可衍生卡”关系：来源卡 → 它能在卡文中明确生成/加入手牌的卡。
+"""导出具名衍生关系：来源卡 → 卡文明确指向的候选卡。
 
-只认卡文里带引号的卡名（如“合成机油”）；通用“开发 1 张某类牌”无法映射，不导出。
+只认卡文里带引号的卡名及具名开发组；可筛选的通用池在单卡
+`derivatives` 中呈现，避免把全部合格候选误当作确定的图谱边。
 单卡卡图显示可衍生卡；卡组卡图只显示最初的那张。
 """
 from __future__ import annotations
@@ -24,12 +25,24 @@ from tools.card_analysis import derivative_model
 def build_payloads(cards, usage, generated_at=None):
     generated_at = generated_at or datetime.now().astimezone().isoformat(timespec="seconds")
     indexed = derivative_model.name_index(cards)
+    by_id = {row["id"]: row for row in cards}
     items = {}
     unresolved = {}
     for card in cards:
         cid = card["id"]
         children = []
         for event in derivative_model.named_events(card, indexed):
+            if event["kind"] == "develop_named_pool":
+                for option in event["candidate_ids"]:
+                    if option != cid and option not in [c["id"] for c in children]:
+                        children.append({"id": option, "name": by_id[option]["name"],
+                                         "kind": event["kind"], "resolution": event["resolution"]})
+                if event["missing_names"]:
+                    unresolved.setdefault(cid, []).append({
+                        "name": event["output_name"], "kind": event["kind"],
+                        "reason": "partial_pool", "missing_names": event["missing_names"],
+                        "candidate_ids": event["candidate_ids"]})
+                continue
             child = event["resolved_id"]
             if child and child != cid and child not in [c["id"] for c in children]:
                 children.append({"id": child, "name": event["output_name"],

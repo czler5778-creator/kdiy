@@ -132,7 +132,11 @@ def build():
         "bindings": bindings,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # This file is hashed into the active CKB/version bundle. Keep its bytes
+    # stable on Windows; text-mode newline conversion otherwise invalidates
+    # the bundle even when no ruling changed.
+    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8", newline="\n")
     bound = sum(1 for b in bindings if b["card_ids"])
     print("已写 %s | 裁定 %d 条，其中 精准绑定卡 的 %d 条，共 %d 张卡次"
           % (OUT.relative_to(ROOT), len(bindings), bound,

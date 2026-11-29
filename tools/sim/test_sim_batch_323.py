@@ -2,6 +2,7 @@
 import pathlib
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
@@ -12,6 +13,7 @@ from scenario import build_state
 from promotion import Promotion
 import card_word_filters
 import receipt_execution_coverage as receipt
+import develop_capture
 
 
 class Batch323Tests(unittest.TestCase):
@@ -46,12 +48,28 @@ class Batch323Tests(unittest.TestCase):
         self.assertTrue(result.get("ok"), result)
         first = result["result"]["first"]
         second = result["result"]["second"]
-        self.assertIn(first, ("blast", "production", "rush_production"))
+        self.assertIn(first, ("blast", "plan", "production"))
+        self.assertNotEqual(first, "rush_production")
         self.assertEqual(self.facts.get(second).get("faction"), "Britain")
         self.assertIs(card_word_filters.matches_word(self.facts, second, "海军"), True)
         hand_ids = [c.card_id for c in gs.players["self"].hand]
         self.assertIn(first, hand_ids)
         self.assertIn(second, hand_ids)
+
+    def test_bpf_named_pool_matches_all_three_printed_names(self):
+        _gs, actions = self._mk({"self": {"cp": 40, "slots": 8},
+                                 "opp": {"cp": 40, "slots": 8}})
+        captured = []
+
+        def capture(_actions, _side, pool, _choice, _label):
+            captured.append(tuple(pool))
+            return {"ok": True, "developed": pool[0]}
+
+        with patch.object(develop_capture, "_develop_pool", side_effect=capture):
+            result = develop_capture.run(actions, "self", self.facts.get("bpf")["effect"])
+        self.assertTrue(result["ok"], result)
+        self.assertEqual(set(captured[0]), {"blast", "plan", "production"})
+        self.assertNotIn("rush_production", captured[0])
 
     def test_receipt_states(self):
         for card_id in ("49th_karachev", "bpf"):

@@ -25,7 +25,8 @@ def evaluate(record: dict) -> dict:
     derivative_gaps = sorted({"derivative:" + str(item.get("kind") or "unknown")
                               for item in derivative_events
                               if item.get("resolution") in (
-                                  "ambiguous_refused", "missing", "pool_or_target_not_enumerated")
+                                  "ambiguous_refused", "missing", "pool_or_target_not_enumerated",
+                                  "state_required", "partial_pool", "delivery_conflict")
                               or item.get("kind") == "forecast"})
     unknown = sorted(set(record.get("unknown_templates") or []) |
                      set(legacy_unpriced) | set(derivative_gaps))
@@ -54,7 +55,7 @@ def evaluate(record: dict) -> dict:
         if record.get("access_unpriced"):
             reasons.append("非构筑卡没有已确认的手牌取得路径；牌面费用不等于实际取得成本")
         if derivative_gaps:
-            reasons.append("衍生候选池或预报收益未定价，不能显示完整理论分数")
+            reasons.append("衍生候选、交付路径或预报收益未可靠定价，不能显示完整理论分数")
         if legacy_unpriced:
             reasons.append("旧版命名效果仅按通用 1.5 点占位，完整效果未定价")
     elif assumed or flags or derivative_events:

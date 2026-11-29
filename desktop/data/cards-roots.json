@@ -1,6 +1,6 @@
 {
  "schema": "kdiy.roots/1",
- "generated_at": "2026-11-29T03:16:22+08:00",
+ "generated_at": "2026-11-29T10:40:08+08:00",
  "total": 1646,
  "items": {
   "1005th_rifles": {
@@ -4013,9 +4013,9 @@
    "chain": []
   },
   "light_infantry": {
-   "root": "321st_rifle_regiment",
+   "root": "25th_infantry_regiment",
    "chain": [
-    "321st_rifle_regiment"
+    "25th_infantry_regiment"
    ]
   },
   "lightning_conquest": {
@@ -4944,9 +4944,9 @@
    "chain": []
   },
   "plan": {
-   "root": "happy_time",
+   "root": "bpf",
    "chain": [
-    "happy_time"
+    "bpf"
    ]
   },
   "plan_d": {

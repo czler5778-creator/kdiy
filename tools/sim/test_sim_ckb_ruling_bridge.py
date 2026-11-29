@@ -62,13 +62,13 @@ class CkbRulingBridgeTests(unittest.TestCase):
         self.assertGreaterEqual(weather["card_count"], 27, "天气族至少 27 张")
 
     def test_build_is_deterministic(self):
-        before = BRIDGE.read_text(encoding="utf-8")
+        before = BRIDGE.read_bytes()
         proc = subprocess.run([sys.executable, "-X", "utf8",
                                str(ROOT / "tools" / "mechanics" / "ckb_ruling_bridge.py"),
                                "--build"], capture_output=True, text=True,
                               encoding="utf-8", errors="replace")
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(BRIDGE.read_text(encoding="utf-8"), before, "桥文件必须可重建且稳定")
+        self.assertEqual(BRIDGE.read_bytes(), before, "桥文件字节必须可重建且稳定（含换行）")
 
 
 if __name__ == "__main__":

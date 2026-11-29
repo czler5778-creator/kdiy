@@ -1,8 +1,8 @@
 {
  "schema": "kdiy.derived/1",
- "generated_at": "2026-11-29T03:16:22+08:00",
- "total_sources": 157,
- "total_children": 183,
+ "generated_at": "2026-11-29T10:40:08+08:00",
+ "total_sources": 170,
+ "total_children": 210,
  "unresolved": {
   "advanced_royal_research": [
    {
@@ -88,6 +88,26 @@
     "resolution": "unique"
    }
   ],
+  "151st_infantry_regiment": [
+   {
+    "id": "amphibious_assault",
+    "name": "两栖进攻",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "expansion",
+    "name": "扩张",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "for_prosperity",
+    "name": "为了繁荣",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   }
+  ],
   "15th_wolves_regiment": [
    {
     "id": "routed_troops",
@@ -138,6 +158,14 @@
    {
     "id": "combined_arms",
     "name": "协同作战",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
+  "25th_infantry_regiment": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵",
     "kind": "add_named",
     "resolution": "unique"
    }
@@ -204,6 +232,26 @@
     "resolution": "unique"
    }
   ],
+  "41st_infantry_regiment": [
+   {
+    "id": "death_from_above",
+    "name": "死神降临",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "unity_is_strength",
+    "name": "团结就是力量",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "we_can_do_it",
+    "name": "我们能做到！",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   }
+  ],
   "573rd_rifles": [
    {
     "id": "16th_rifles",
@@ -260,6 +308,26 @@
     "resolution": "unique"
    }
   ],
+  "740th_rifle_regiment": [
+   {
+    "id": "arctic_convoy",
+    "name": "北极护航队",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "burning_sky",
+    "name": "燃烧的天空",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "the_hammer",
+    "name": "铁锤",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   }
+  ],
   "77th_regiment": [
    {
     "id": "20th_infantry_regiment",
@@ -274,6 +342,26 @@
     "name": "爆破",
     "kind": "add_named",
     "resolution": "unique"
+   }
+  ],
+  "92_infantry_regiment": [
+   {
+    "id": "blitzkrieg",
+    "name": "闪电战",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "sky_barons",
+    "name": "空中男爵",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "tactical_strike",
+    "name": "战术打击",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
    }
   ],
   "957_volksgrenadier": [
@@ -452,6 +540,34 @@
     "resolution": "unique"
    }
   ],
+  "bp43_armored_train": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
+  "bpf": [
+   {
+    "id": "blast",
+    "name": "爆破",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "plan",
+    "name": "计划",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "production",
+    "name": "生产",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   }
+  ],
   "capitulation": [
    {
     "id": "routed_troops",
@@ -501,6 +617,14 @@
    }
   ],
   "deep_operation": [
+   {
+    "id": "light_infantry",
+    "name": "轻步兵",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
+  "depths_of_winter": [
    {
     "id": "light_infantry",
     "name": "轻步兵",
@@ -646,6 +770,14 @@
     "resolution": "unique"
    }
   ],
+  "f4f4_wildcat": [
+   {
+    "id": "brewster_f2a",
+    "name": "F2A 水牛",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
   "fiat_br_20": [
    {
     "id": "3rd_alpini_regiment",
@@ -724,6 +856,26 @@
     "name": "炮艇命中",
     "kind": "add_named",
     "resolution": "unique"
+   }
+  ],
+  "hampshire_regiment": [
+   {
+    "id": "convoy_hx_175",
+    "name": "HX 175 护航队",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "the_desert_rats",
+    "name": "沙漠之鼠",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "fortification",
+    "name": "防御工事",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
    }
   ],
   "happy_time": [
@@ -1408,6 +1560,34 @@
     "resolution": "named_rule"
    }
   ],
+  "tropic_lightning_vet": [
+   {
+    "id": "a_few_good_men",
+    "name": "好人寥寥",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "duress",
+    "name": "胁迫",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   },
+   {
+    "id": "for_freedom",
+    "name": "为了自由",
+    "kind": "develop_named_pool",
+    "resolution": "named_pool"
+   }
+  ],
+  "tupolev_tb3": [
+   {
+    "id": "i16_ishak",
+    "name": "伊-16 毛驴",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
   "type_94_tk": [
    {
     "id": "surprise_attack",
@@ -1456,6 +1636,14 @@
    {
     "id": "brewster_f2a",
     "name": "F2A 水牛",
+    "kind": "add_named",
+    "resolution": "unique"
+   }
+  ],
+  "uusimaa_regiment": [
+   {
+    "id": "sissi",
+    "name": "游击队员",
     "kind": "add_named",
     "resolution": "unique"
    }

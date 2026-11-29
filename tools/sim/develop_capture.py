@@ -126,7 +126,8 @@ def run(actions, side, text, target=None, choice=None, card_inst=None):
                 'assumption': ASSUMPTION}
     if kind == 'bpf':
         import card_word_filters as _cwf_bpf
-        named = ['blast', 'production', 'rush_production']
+        # 官方牌文：爆破／计划／生产；加急生产不是候选。
+        named = ['blast', 'plan', 'production']
         first = _develop_pool(actions, side, named, choice, '爆破/计划/生产')
         if not first.get('ok'):
             return first

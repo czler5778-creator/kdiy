@@ -2,7 +2,7 @@
 import unittest
 
 from desktop.theory_review import evaluate
-from tools.card_analysis import ability_model, derivative_model, weather_eval
+from tools.card_analysis import ability_model, derivative_model, derivative_pools, weather_eval
 from tools.mvp.export_card_derivations import build_payloads
 
 
@@ -12,8 +12,10 @@ class DerivativeModelTests(unittest.TestCase):
         cls.cards = ability_model.load_cards(sorted(ability_model.ROOT.glob(
             ability_model.DB_GLOB))[0])
         cls.by_id = {card["id"]: card for card in cls.cards}
-        cls.index = derivative_model.name_index(cls.cards)
         cls.usage = ability_model.load_usage()
+        for card in cls.cards:
+            card["collectible"] = bool(cls.usage.get(card["id"], {}).get("collectible", True))
+        cls.index = derivative_model.name_index(cls.cards)
 
     def test_counted_develop_ambiguity_is_not_a_definite_output(self):
         for card_id in ("outrage", "retribution_g"):
@@ -48,11 +50,39 @@ class DerivativeModelTests(unittest.TestCase):
     def test_unquoted_pool_and_self_copy_remain_visible(self):
         pool = derivative_model.describe({**self.by_id["colossus"],
             "templates": ["devdeck_enemy_order_copies_into_friendly_deck"]}, self.index)
-        self.assertEqual(pool["events"][0]["resolution"], "pool_or_target_not_enumerated")
-        copy = derivative_model.describe({**self.by_id["25th_infantry_regiment"],
-            "templates": ["copy_self_to_adjacent"]}, self.index)
+        self.assertEqual(pool["events"][0]["resolution"], "state_required")
+        copy = derivative_model.describe({**self.by_id["442nd_infantry_regiment"],
+            "templates": ["copy_self_to_hand"]}, self.index)
         self.assertEqual(copy["events"][0]["kind"], "copy_self")
-        self.assertEqual(copy["events"][0]["resolved_id"], "25th_infantry_regiment")
+        self.assertEqual(copy["events"][0]["resolved_id"], "442nd_infantry_regiment")
+
+    def test_42_cases_are_classified_by_output_lifecycle(self):
+        named = {"151st_infantry_regiment", "41st_infantry_regiment",
+                 "740th_rifle_regiment", "92_infantry_regiment", "hampshire_regiment",
+                 "tropic_lightning_vet", "bpf", "25th_infantry_regiment",
+                 "bp43_armored_train", "f4f4_wildcat", "tupolev_tb3", "uusimaa_regiment"}
+        cases = (set(derivative_pools.POOL_CASES) | set(derivative_pools.STATE_CASES)
+                 | set(derivative_pools.NO_OUTPUT) | named)
+        self.assertEqual(len(cases), 42)
+        for card_id in cases:
+            card = self.by_id[card_id]
+            row = derivative_model.describe(card, self.index)
+            events = (row or {}).get("events") or []
+            self.assertFalse(any(event["resolution"] == "pool_or_target_not_enumerated"
+                                 for event in events), card_id)
+            if card_id in derivative_pools.NO_OUTPUT:
+                self.assertEqual(events, [], card_id)
+
+    def test_named_and_filtered_pools_use_the_printed_candidates(self):
+        bpf = derivative_model.describe(self.by_id["bpf"], self.index)
+        self.assertEqual(set(bpf["events"][0]["candidate_ids"]),
+                         {"blast", "plan", "production"})
+        self.assertEqual(bpf["events"][1]["candidate_count"], 6)
+        self.assertEqual(derivative_model.describe(self.by_id["15_aufklrung"], self.index)
+                         ["events"][0]["candidate_count"], 16)
+        tropic = derivative_model.describe(self.by_id["tropic_lightning_vet"], self.index)
+        self.assertEqual(tropic["events"][0]["selection"],
+                         "uniform_random_one_simulator_assumption")
 
     def test_graph_covers_every_official_id_and_keeps_uncertainty(self):
         graph, roots = build_payloads(self.cards, self.usage, "test")
@@ -63,6 +93,8 @@ class DerivativeModelTests(unittest.TestCase):
         self.assertEqual(roots["items"]["retribution_l"],
                          {"root": "retribution_l", "chain": []})
         self.assertEqual(graph["items"]["yank"][0]["resolution"], "simulator_assumption")
+        self.assertEqual({row["id"] for row in graph["items"]["bpf"]},
+                         {"blast", "plan", "production"})
 
 
 if __name__ == "__main__":

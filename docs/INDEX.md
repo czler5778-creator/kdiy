@@ -69,3 +69,13 @@
 <!-- CURRENT-COUNTS:START -->
 当前口径以 `docs/COUNTS.md` / `artifacts/mechanics/current-counts.json` 为准；历史计数见 `docs/history/2026-10-25-counts-archive.md`。
 <!-- CURRENT-COUNTS:END -->
+
+<!-- DOCS-ORPHAN-INDEX:START -->
+- [`deck-review-p0.md`](docs/deck-review-p0.md)
+- [`deck-review-p1a.md`](docs/deck-review-p1a.md)
+- [`deck-review-p1b.md`](docs/deck-review-p1b.md)
+- [`RELEASE-v0.1-demo.md`](docs/RELEASE-v0.1-demo.md)
+- [`RELEASE-v0.2-demo.md`](docs/RELEASE-v0.2-demo.md)
+- [`RELEASE-v0.2.1-demo.md`](docs/RELEASE-v0.2.1-demo.md)
+- [`theory-takeover-a.md`](docs/theory-takeover-a.md)
+<!-- DOCS-ORPHAN-INDEX:END -->

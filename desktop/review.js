@@ -126,16 +126,42 @@
       }
       var kind = ({ develop_counted: "开发具名牌", granted_develop: "授予开发能力",
         add_named: "生成具名牌", shuffle_or_add_deck: "加入卡组", transform: "转化",
+        develop_named_pool: "具名候选开发", develop_catalog: "卡池筛选开发",
+        random_add: "随机生成", state_dependent_copy_or_develop: "对局状态来源",
         unresolved_generation: "生成候选池待列举", copy_self: "复制本卡" })[event.kind] || event.kind;
-      var destination = ({ hand: "手牌", board: "战场", deck: "卡组", unknown: "位置待核" })[event.destination] || event.destination;
+      var destination = ({ hand: "手牌", board: "战场", deck: "卡组",
+        owner_deck_top: "所选单位拥有者的卡组顶", unknown: "位置待核" })[event.destination] || event.destination;
+      var selection = ({ random_one: "随机 1 张", show_three_choose_one: "随机展示 3 张后选 1 张",
+        show_up_to_three_then_choose_one: "最多展示 3 张后选 1 张",
+        uniform_random_one_simulator_assumption: "模拟器均匀随机 1 张（官方未核）",
+        three_distinct_sum_to_cp_slots: "3 张不同牌、总费用受指挥点槽数限制",
+        random_three_copies: "随机复制 3 张", random_one_copy: "随机复制 1 张",
+        copy_one: "复制 1 张", copy_all: "复制全部" })[event.selection] || "";
+      var condition = ({ friendly_commando_on_board: "场上有友方突击队",
+        cp_slots: "三张总费用等于指挥点槽数",
+        selected_target_is_air: "所选目标是空军" })[event.condition] || event.condition;
+      var source = ({ enemy_revealed_cards: "敌方明牌", friendly_deck: "友方卡组",
+        enemy_deck_orders: "敌方卡组中的指令", friendly_hand_orders: "友方手牌中的指令",
+        unit_killed_by_this_card: "本卡消灭的单位", friendly_units_killed_this_turn: "本回合阵亡的友方单位",
+        main_nation_air_from_deck: "按主国决定的空军池", selected_unit: "所选单位",
+        enemy_deck: "敌方卡组" })[event.output_name] || event.output_name || "未指定";
       var resolution = event.resolution === "ambiguous_refused"
         ? "；同名 " + (event.candidate_ids || []).length + " 张，模拟器拒绝该具名开发，不能视为确定产物"
         : event.resolution === "missing" ? "；当前卡池无同名目标"
         : event.resolution === "simulator_assumption" ? "；基础版是模拟器假设，官方未核"
         : event.resolution === "pool_or_target_not_enumerated" ? "；候选池/目标未列举"
+        : event.resolution === "state_required" ? "；具体候选依赖对局状态"
+        : event.resolution === "catalog_filter" ? "；当前卡池符合筛选的候选 " + event.candidate_count + " 张（模拟器口径，官方未核）"
+        : event.resolution === "named_pool" ? "；具名候选 " + event.candidate_count + " 张"
+        : event.resolution === "partial_pool" ? "；部分具名候选在当前卡池缺失"
+        : event.resolution === "delivery_conflict" ? "；卡文入卡组与模拟器保留额外手牌产物的口径未独立核实"
         : event.resolved_id ? "；按本项目取牌规则映射至 " + event.resolved_id : "";
-      lines.push("<p>" + esc(kind) + "：" + esc(event.output_name || "未指定") + " → "
+      lines.push("<p>" + esc(kind) + "：" + esc(source) + " → "
         + esc(destination) + esc(resolution)
+        + (selection ? "；" + esc(selection) : "")
+        + (event.quantity ? "；每次 " + num(event.quantity, 0) + " 张" : "")
+        + (condition ? "；条件 " + esc(condition) : "")
+        + (event.output_cost_delta === "set_to_zero" ? "；产物费用设为 0" : "")
         + (event.output_play_cost !== null && event.output_play_cost !== undefined && event.destination === "hand"
           ? "；产物牌面花费 " + num(event.output_play_cost, 0) + "K" : "") + "。</p>");
     });

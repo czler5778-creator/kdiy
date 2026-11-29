@@ -9,8 +9,11 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
+from . import derivative_pools
+
 
 QUOTED = re.compile(r'[“「"]([^”」“「"]{1,24})[”」"]')
+NAMED_DEVELOP = re.compile(r'从(?P<body>[^。；]{1,90}?)中开发\s*(?P<count>\d+)\s*张')
 GENERATION_TEMPLATES = ("develop", "devdeck", "add_named", "random_add", "summon",
                         "spawn", "copy_self", "copy_unit", "copy_random", "copy_dead",
                         "copy_killed", "shuffle_named", "forecast")
@@ -42,7 +45,8 @@ def _operation(text, match):
         return "shuffle_or_add_deck", "deck"
     if "加入手牌" in after or "加入手中" in after:
         return "add_named", "hand"
-    if any(word in after for word in ("加入支援阵线", "加入战场", "加入前线")):
+    if any(word in after for word in ("加入支援阵线", "加入战场", "加入前线",
+                                      "加入同一阵线", "加入相邻处", "加入本单位相邻处")):
         return "add_named", "board"
     if re.search(r"(?:转化为|转换为)\s*$", before):
         return "transform", "board"
@@ -52,7 +56,37 @@ def _operation(text, match):
 def named_events(card, indexed):
     text = str(card.get("effect") or "")
     events = []
+    group_spans = []
+    for group in NAMED_DEVELOP.finditer(text):
+        quoted = [match.group(1).strip() for match in QUOTED.finditer(group.group("body"))]
+        if len(quoted) < 2:
+            continue
+        group_spans.append(group.span())
+        choices = []
+        missing = []
+        for name in quoted:
+            candidates = sorted(indexed.get(name, []), key=lambda row: (
+                _is_veteran(row), str(row.get("id") or "")))
+            if candidates:
+                choices.append(candidates[0]["id"])
+            else:
+                missing.append(name)
+        turn_start = "友方回合开始时" in text[:group.start()]
+        events.append({
+            "kind": "develop_named_pool", "output_name": "／".join(quoted),
+            "destination": "hand", "candidate_ids": choices,
+            "candidate_count": len(choices), "resolved_id": None,
+            "resolution": "partial_pool" if missing else "named_pool",
+            "missing_names": missing,
+            "selection": ("uniform_random_one_simulator_assumption" if turn_start
+                          else "show_up_to_three_then_choose_one"),
+            "timing": "friendly_turn_start" if turn_start else "on_trigger",
+            "quantity": int(group.group("count")), "value": None,
+            "evidence": "card_text_and_sim_develop_named",
+        })
     for match in QUOTED.finditer(text):
+        if any(start <= match.start() < end for start, end in group_spans):
+            continue
         operation, destination = _operation(text, match)
         if operation is None:
             continue
@@ -69,6 +103,8 @@ def named_events(card, indexed):
         # simulator. NAMED-1 applies to ordinary quoted generation routes.
         ambiguous = operation == "develop_counted" and len(ids) > 1
         chosen = ids[0] if ids and not ambiguous else None
+        amount = re.search(r"(?:将|开发)\s*(\d+)\s*(?:张|个)\s*$",
+                           text[max(0, match.start() - 18):match.start()])
         events.append({
             "kind": operation,
             "output_name": name,
@@ -81,6 +117,7 @@ def named_events(card, indexed):
                            "named_rule" if len(ids) > 1 else "unique"),
             "selection": "named_pool" if operation.startswith("develop") else "named",
             "timing": "after_first_friendly_develop_each_turn" if granted_develop else "on_trigger",
+            "quantity": int(amount.group(1)) if amount else None,
             "output_play_cost": (next((row.get("cost") for row in candidates
                                        if row.get("id") == chosen), None)
                                  if destination == "hand" else 0 if destination == "board" else None),
@@ -112,6 +149,7 @@ def describe(card, indexed, weather=None):
     events = named_events(card, indexed)
     text = str(card.get("effect") or "")
     templates = [str(item or "") for item in card.get("templates") or []]
+    events.extend(derivative_pools.events_for(card, indexed))
     has_forecast = bool(weather and "forecast_source" in weather.get("roles", []))
     if has_forecast:
         from tools.sim import weather_cards
@@ -127,7 +165,8 @@ def describe(card, indexed, weather=None):
             "deck_slots": 0, "max_plays_per_turn": 1,
             "value": None, "evidence": "weather_cards_R53",
         })
-    if not events and any(name.startswith(GENERATION_TEMPLATES) for name in templates):
+    if (not events and card.get("id") not in derivative_pools.NO_OUTPUT
+            and any(name.startswith(GENERATION_TEMPLATES) for name in templates)):
         self_copy = any(name.startswith("copy_self") for name in templates)
         destination = ("deck" if "卡组" in text else "hand" if "手牌" in text
                        else "board" if self_copy or any(name.startswith(("summon", "spawn"))
@@ -160,7 +199,8 @@ def describe(card, indexed, weather=None):
         "contribution_points": None,
         "calibration": "未校准",
         "status": ("unresolved" if any(event["resolution"] in (
-            "ambiguous_refused", "missing", "pool_or_target_not_enumerated") for event in events)
+            "ambiguous_refused", "missing", "pool_or_target_not_enumerated",
+            "state_required", "partial_pool", "delivery_conflict") for event in events)
                    else "scenario_required"),
         "value_components": ["output_utility", "selection", "trigger_frequency",
                              "delivery_delay", "hand_or_board_space", "play_cost",
