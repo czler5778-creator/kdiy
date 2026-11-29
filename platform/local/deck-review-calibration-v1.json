@@ -1,0 +1,277 @@
+{
+ "schema": "kdiy.deck-review-calibration/1",
+ "base_code": "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+ "created": "2026-11-29",
+ "scope": "24 副结构变异卡组；用于检查评级与优先修改是否随结构缺陷变化，不代表胜率校准。",
+ "bands": {
+  "A": "S/A+/A/A-/B+",
+  "B": "B/B-",
+  "C": "C+/C/C-/D"
+ },
+ "cases": [
+  {
+   "id": "base",
+   "kind": "base",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "A",
+   "human_issues": [
+    "none"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_1",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0tyzjzq;5Z6wpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_3",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqzs0tyzjzq;5Z6wpetFzw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_5",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqzs0tywRxvzjzq;5Z6wpezw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_8",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_10",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "high_12",
+   "kind": "high",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2qFqyqzs0s1tywRxvzjzq;5Z6wpe;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_1",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5ChHp2s0x0zjzq;5Z6wpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "A",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_3",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5ChHp2pcs0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_5",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_7",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "low_9",
+   "kind": "low",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHp2s0tCx0xtzjzq;5Z6wpetFzw;5Bp1p6zpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "curve"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_2",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0zjzq;5Z6wpezw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_4",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0xtzjzq;5Z6wpezw;5Bp1p6pczizpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "nodraw_6",
+   "kind": "nodraw",
+   "goal": "中速",
+   "code": "%%38|5ChHjQp2s0tCx0x5xtzjzq;5Z6wpezizw;5Bp1p6pczpzs;",
+   "human_band": "C",
+   "human_issues": [
+    "draw"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_2",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5C6whHjQp2s0tCzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_4",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5ChHjQp2s0tCxtzjzq;5ZpetFzw;5Bp1p6pczpzs;zi",
+   "human_band": "B",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "noremoval_6",
+   "kind": "noremoval",
+   "goal": "控制慢速",
+   "code": "%%38|5C6whHjQp2s0tCxtzjzq;5ZpetFzszw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "removal"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "orderonly_6",
+   "kind": "orderonly",
+   "goal": "控制慢速",
+   "code": "%%38|5C5t5u5x5y64hHijp2s0zjzq;5ZpetFzw;5Bp1p6pczp;zi",
+   "human_band": "C",
+   "human_issues": [
+    "units"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "unitonly_6",
+   "kind": "unitonly",
+   "goal": "快攻",
+   "code": "%%38|5C6xhHiDjQp2s0tCx0x5xtzizjzq;5Z6wpetFzw;5Bp1pczpzs;",
+   "human_band": "B",
+   "human_issues": [
+    "orders"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_4",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5C6w6xhHjQp2pcpes0tCtyx0x5xtzjzqzs;5ZtFzw;5Bp1p6zp;zi",
+   "human_band": "B",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_8",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5t5u5w5x5y646w6xhHiDjQjjp2p6pcpes0tCtFtyx0x5xtzizjzqzs;5Zzw;p1zp;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_12",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5Z5t5u5w5x5y646w6xhHiDijjQjjp1p2p4p5p6pcpepfqqs0tCtFtyx0x5xtzizjzmzpzqzszw;;;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  },
+  {
+   "id": "fragment_16",
+   "kind": "fragment",
+   "goal": "中速",
+   "code": "%%38|5B5C5Z5t5u5w5x5y646w6xhHiDijjQjjp1p2p4p5p6pcpepfqqs0tCtFtyx0x5xtzizjzmzpzqzszw;;;",
+   "human_band": "C",
+   "human_issues": [
+    "consistency"
+   ],
+   "label_note": "内部结构标注（基准卡组 Japan/Poland 的单点变异），不是外部棋手盲评。"
+  }
+ ]
+}

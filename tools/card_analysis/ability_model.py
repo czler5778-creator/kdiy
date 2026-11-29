@@ -347,6 +347,12 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "assumption": "enemy_cp_loss_two_next_turn",
                            "note": "敌方下回合失去 2 个指挥点；按 2×1.5 先验"})
             continue
+        if name == "devdeck_pams":
+            total += 1.5
+            detail.append({"template": name, "class": "summon", "points": 1.5,
+                           "confidence": "low", "assumption": "pams_delivery_conflict_prior",
+                           "note": "开发后入卡组与模拟器保留手牌产物的交付歧义未核；仅给 1.5 点占位"})
+            continue
         legacy_specific = {
             "devdeck_hq_low_add_named_pair": 5.0,
             "devdeck_japan_deathrattle_hq_damage": 8.0,
@@ -365,6 +371,13 @@ def effect_points(template_details, keywords, attack, defense, text=""):
             "death_grant_victory_garden": 3.0,
             "death_grant_way_of_subjects": 3.0,
             "death_grant_t3476d": 3.0,
+            "devdeck_german_join_hand_cost_floor": 2.5,
+            "death_grant_royal_marine": 2.0,
+            "devdeck_air_land_sea": 2.0,
+            "death_grant_g4m1_betty": 2.0,
+            "death_grant_kokuras_sword": 4.0,
+            "death_grant_persian_corridor": 3.0,
+            "devdeck_sea_embargo": 2.5,
         }
         if name in legacy_specific:
             points = legacy_specific[name]
@@ -412,7 +425,7 @@ def effect_points(template_details, keywords, attack, defense, text=""):
                            "confidence": "low", "assumption": "symmetric_conditional_draw",
                            "note": "双方按手牌单位数条件抽 2；条件与对称性未校准，按 2 点先验"})
             continue
-        if name in ("devdeck_pams", "betasom_compile"):
+        if name == "betasom_compile":
             total += 1.5
             detail.append({"template": name, "class": "summon", "points": 1.5,
                            "confidence": "low", "assumption": "devdeck_one_card_prior",

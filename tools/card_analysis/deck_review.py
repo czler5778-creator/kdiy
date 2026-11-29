@@ -126,8 +126,30 @@ def quick_findings(total, early, role_counts, low, high_cost):
     return findings
 
 
+def _composition_cap(unit_total, expensive5, distinct, draw_count, removal_count):
+    """Structure-only caps learned from the 24-case calibration seed.
+
+    These are guardrails, not win-rate calibration: a deck with no line, a
+    top-heavy curve, or 30+ distinct cards should not receive an A structural
+    grade just because its legality and role totals look fine.
+    """
+    cap = 100.0
+    if unit_total < 12:
+        cap = min(cap, 60.0)
+    if expensive5 >= 5:
+        cap = min(cap, 72.0)
+    if distinct >= 30:
+        cap = min(cap, 68.0)
+    if draw_count <= 2:
+        cap = min(cap, 72.0)
+    if removal_count <= 2:
+        cap = min(cap, 72.0)
+    return cap
+
+
 def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total,
-           avg_consistency, target_pace, pace, valid, confidence_level):
+           avg_consistency, target_pace, pace, valid, confidence_level,
+           unit_total=0, expensive5=0, distinct=0):
     structure = 100.0
     if not valid:
         structure = 0.0
@@ -135,6 +157,16 @@ def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total
         if early == 0:
             structure -= 15
         if total and high_cost / total > 0.45:
+            structure -= 10
+        if unit_total == 0:
+            structure -= 30
+        elif unit_total < 12:
+            structure -= 12
+        if expensive5 >= 2:
+            structure -= 5
+        if expensive5 >= 5:
+            structure -= 5
+        if distinct >= 30:
             structure -= 10
         for role in ("removal", "draw", "ramp"):
             count = primary_counts.get(role, 0)
@@ -183,6 +215,9 @@ def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total
     )
     if not valid:
         overall = 0
+    overall = min(overall, _composition_cap(unit_total, expensive5, distinct,
+                                            primary_counts.get("draw", 0),
+                                            primary_counts.get("removal", 0)))
     dimensions = {
         "legality": {"score": _clamp(legality), "letter": "通过" if valid else "失败"},
         "structure": {"score": structure, "letter": _letter(structure)},
@@ -223,6 +258,14 @@ def _top_changes(findings, primary_counts, early, high_cost, total, target_pace,
             add(68, "%s补到 3+" % label, "主角色偏薄（当前 %d）" % count)
     if target_pace and target_pace != pace:
         add(72, "按目标调整曲线", "目标%s，当前%s" % (target_pace, pace))
+    if "NO_UNITS" in codes:
+        add(86, "补单位到 12+", "当前没有单位，无法形成阵线")
+    elif "LOW_UNITS" in codes:
+        add(70, "补单位到 12+", "单位偏薄")
+    if "HIGH_CURVE_5" in codes:
+        add(64, "降 1–2 张 5 费+", "费用重心偏高")
+    if "FRAGMENTED" in codes:
+        add(56, "压缩到 24–28 种", "单卡种类过多，稳定性下降")
     if total and high_cost / total > 0.45:
         add(60, "降 1–2 张 6 费+", "6 费以上 %d/%d，费用偏高" % (high_cost, total))
     if weather_forecast and not weather_payoff:
@@ -342,10 +385,26 @@ def review(payload):
     total = sum(c.get("count") or 0 for c in cards)
     early = (base.get("curve") or {}).get("early_le2") or 0
     high_cost = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 6)
+    expensive5 = sum(c["count"] for c in cards if isinstance(c.get("cost"), int) and c["cost"] >= 5)
+    unit_total = sum(c["count"] for c in cards
+                     if c.get("type") in ("infantry", "tank", "artillery", "fighter", "bomber"))
+    distinct = len(cards)
     opening_probability = deck_probability.opening_report(cards)
     package_graph = deck_packages.build(cards)
     threat_coverage = deck_threats.build(cards)
     findings.extend(quick_findings(total, early, role_counts, low, high_cost))
+    if unit_total == 0:
+        findings.append({"code": "NO_UNITS", "severity": "warn",
+                         "message": "没有任何单位；结构评级不能按正常卡组处理"})
+    elif unit_total < 12:
+        findings.append({"code": "LOW_UNITS", "severity": "warn",
+                         "message": "单位仅 %d 张；阵线与交换能力偏薄" % unit_total})
+    if expensive5 >= 5:
+        findings.append({"code": "HIGH_CURVE_5", "severity": "warn",
+                         "message": "5 费以上 %d 张；费用重心偏高" % expensive5})
+    if distinct >= 30:
+        findings.append({"code": "FRAGMENTED", "severity": "warn",
+                         "message": "共 %d 种牌；单卡上限被摊薄，稳定性下降" % distinct})
     for package in package_graph:
         if package["status"] == "不完整" and package["axis"] != "weather":
             findings.append({
@@ -519,7 +578,7 @@ def review(payload):
         role_primary_weighted, early, high_cost, total, low, unknown_total,
         (sum(consistencies) / len(consistencies)) if consistencies else None,
         target_pace, pace, bool((base.get("validation") or {}).get("valid")),
-        confidence_level,
+        confidence_level, unit_total, expensive5, distinct,
     )
 
     verdict = "整体是%s结构。" % pace

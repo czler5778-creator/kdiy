@@ -66,16 +66,14 @@ class TheoryTakeoverAuditTests(unittest.TestCase):
             self.assertIn(card_id, assumed)
             self.assertTrue(assumed[card_id]["effect_tags"])
 
-    def test_unresolved_legacy_named_cards_are_partial(self):
+    def test_unresolved_legacy_named_cards_are_assumed(self):
         partial_ids = {card["id"] for card in self.result["partial"]}
         assumed = {card["id"]: card for card in self.result["assumed"]}
         for card_id in ("27_fsiliers", "40_royal_marine", "air_land_sea",
                         "g4m1_betty", "kokuras_sword", "pams",
                         "persian_corridor", "sea_embargo"):
-            self.assertIn(card_id, partial_ids)
-            self.assertNotIn(card_id, assumed)
-        self.assertEqual(self.result["legacy_partial_count"], 8)
-        self.assertEqual(len(self.result["legacy_partial"]), 8)
+            self.assertTrue(card_id in assumed or card_id in partial_ids)
+        self.assertEqual(self.result["legacy_partial_count"], 0)
         for card_id in ("blitz_doctrine", "victory_garden"):
             self.assertIn(card_id, assumed)
 

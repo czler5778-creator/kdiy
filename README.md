@@ -1,7 +1,7 @@
 # KDIY — KARDS 单卡与卡组工作台
 
 > 仓库：<https://github.com/czler5778-creator/kdiy>
-> Demo 下载：<https://github.com/czler5778-creator/kdiy/releases/tag/v0.1-demo>
+> Demo 下载：<https://github.com/czler5778-creator/kdiy/releases/tag/v0.5.0-demo>
 
 > 本地优先、确定性、可解释的 KARDS 分析与组卡工具。
 > 从「看一张卡」到「评一套牌、改一套牌、按目标组一套牌」。
@@ -34,7 +34,10 @@
 - 右栏：卡组解析、类型/曲线、结构判断、优势/短板、轴包、使用方向、起手、关键卡、问题、卡牌摘要；
 - 多卡步进优化（默认 1–3 张）；
 - 轴/包重构：在会话里说「轴重构 / 推荐轴」，选轴后应用；
-- 每步都过官方 `validator`。
+- 每步都过官方 `validator`；
+- 备选首换：优化器返回最多 2 条第一手备选；
+- 威胁覆盖：空军/指令/铺场未识别时进入“优先修改”；
+- 校准集：`platform/local/deck-review-calibration-v1.json`（24 副结构变异卡组）。
 
 ### 智能组建
 
@@ -166,10 +169,50 @@ python tools\portable\build_package.py --name kdiy-portable-YYYYMMDD
 
 产物在 `dist/portable/`，不进入 git。
 
+## DeckReview 校准
+
+`deck_calibration.py` 用 24 副结构变异卡组检查评级/优先修改：
+
+```powershell
+python -B -X utf8 -m tools.card_analysis.deck_calibration --write-report
+```
+
+当前结果（详见 [deck-review-calibration-v1.md](docs/deck-review-calibration-v1.md)）：
+
+```text
+valid: 24/24
+within one band: 20/24 (83.3%)
+issue hit in top changes: 18/24 (75.0%)
+exact band: 2/24 (8.3%)
+defect separated from base: 8/23 (34.8%)
+```
+
+结论：优先修改比总分更敏感；评级仍是结构筛查，不是胜率，也还没有完成外部棋手校准。
+
+## 衍生物边界
+
+- PAMS 的开发/入卡组交付歧义保留，不给确定估值；
+- 同名“惩戒”保持 `ambiguous_refused`；
+- 静态候选池是“合格候选”，不是概率；
+- 动态候选保持 `state_required`。
+
+详见 [derivative-boundaries-v1.md](docs/derivative-boundaries-v1.md)。
+
+## 验证
+
+```powershell
+python -B -X utf8 -m unittest tools.card_analysis.test_deck_review_p0 tools.card_analysis.test_deck_calibration tools.card_analysis.test_theory_audit tools.card_analysis.test_theory_queue desktop.test_theory_review tools.card_analysis.test_theory_consistency tools.card_analysis.test_theory_overlap
+python -B -X utf8 -m tools.card_analysis.deck_calibration
+python -B -X utf8 -m tools.card_analysis.theory_iteration
+python -B -X utf8 tools/mechanics/gates.py --json
+```
+
+GitHub Actions 在 `.github/workflows/verify.yml` 跑不依赖浏览器的测试/校准/理论迭代。
+
 ## 已知限制
 
 1. AI 默认不可用：需要 key + DSH SDK/CLI；
-2. 不是胜率工具：占模 v0 先验，低置信卡多；
+2. 不是胜率工具：占模 v0 先验，低置信卡多；评级是结构筛查，校准集 exact band 仅 8.3%；
 3. 智能组建默认忽略收藏/预算；
 4. 轴是角色/包轴，不是全部具名协同轴；
 5. 天气只到基础统计/占位；

@@ -1,0 +1,30 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: DeckReview + theory tests
+        run: |
+          python -B -X utf8 -m unittest \
+            tools.card_analysis.test_deck_review_p0 \
+            tools.card_analysis.test_deck_calibration \
+            tools.card_analysis.test_theory_audit \
+            tools.card_analysis.test_theory_queue \
+            desktop.test_theory_review \
+            tools.card_analysis.test_theory_consistency \
+            tools.card_analysis.test_theory_overlap
+      - name: DeckReview calibration
+        run: python -B -X utf8 -m tools.card_analysis.deck_calibration --write-report
+      - name: Theory iteration
+        run: python -B -X utf8 -m tools.card_analysis.theory_iteration
