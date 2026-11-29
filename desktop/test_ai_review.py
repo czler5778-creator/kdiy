@@ -166,6 +166,28 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["status"], "ok", result)
         self.assertEqual(result["followup"]["schema"], "kdiy.ai-followup/1")
 
+    def test_contradictory_negative_change_is_filtered(self):
+        bad = final_review()
+        bad["verdict"] = "没有可靠证据支持这个换卡。"
+        bad["proposed_changes"] = [{"remove": "shinyo_motorboats", "add": "bpf",
+                                    "reason": "x", "validated": False}]
+        fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
+        result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
+        self.assertEqual(result["status"], "ok")
+        self.assertEqual(result["review"]["proposed_changes"], [])
+        self.assertTrue(any("文字否定换卡" in item
+                            for item in result["review"]["unverified"]))
+
+    def test_text_only_fourth_copy_is_flagged(self):
+        bad = final_review()
+        bad["proposed_changes"] = []
+        bad["summary"] = "建议补第4张新西兰陆军护理队。"
+        fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
+        result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
+        self.assertEqual(result["status"], "ok")
+        self.assertTrue(any("第 4 张以上" in item
+                            for item in result["review"]["unverified"]))
+
     def test_no_config_is_explicit(self):
         from unittest import mock
         with mock.patch.object(ai_review, "_model_chat",

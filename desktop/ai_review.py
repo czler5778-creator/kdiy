@@ -430,6 +430,17 @@ def _guardrails(review, code, mode, goal):
     changes = review.get("proposed_changes") or []
     valid_changes = []
     unverified = review.setdefault("unverified", [])
+    text = " ".join(str(review.get(field) or "") for field in ("verdict", "summary"))
+    negative = ("没有可靠证据", "无可靠证据", "证据不足", "不建议", "不应换",
+                "无法支持", "会加重", "不推荐")
+    if changes and any(phrase in text for phrase in negative):
+        unverified.append("AI 文字否定换卡，但结构化输出仍提案；已过滤，避免自相矛盾")
+        changes = []
+    if not changes and re.search(r"(去掉|移除|删除|补入|加入|换成|替换).{0,30}(张|个|→|->)",
+                                 text):
+        unverified.append("AI 文字给出具体换卡，但 proposed_changes 为空；未应用")
+    if re.search(r"第\s*[4-9]\s*张", text):
+        unverified.append("AI 文字出现第 4 张以上加卡；未经过副本上限校验")
     for change in changes:
         try:
             _apply_changes(code, mode, goal, [change])
