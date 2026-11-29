@@ -34,13 +34,14 @@ python -B -X utf8 -m tools.ai_review.card_live_eval --limit 30 --write
 artifacts/ai-review/card-live-eval.json
 ```
 
-## 多卡组 10 条
+## 多卡组 30 条
 
 ```text
-total: 10
-passed: 10
-decks: 10 副参考卡组
-evidence: 5–10 条/次
+total: 30
+passed: 30
+decks: 10 副参考卡组 + 20 副参考/校准变体
+evidence: 4–10 条/次
+方式：分 3 批，每批 10 副，单副 90s 超时
 ```
 
 覆盖：
@@ -48,19 +49,22 @@ evidence: 5–10 条/次
 ```text
 日波自炸、英美米色团、日澳、英澳抽奖、美澳空手、
 美英铺场小跳、德芬车、德苏老兵、苏澳控、弹药苏
++ 20 副学习/校准变体
 ```
 
 命令：
 
 ```bash
-python -B -X utf8 -m tools.ai_review.multi_deck_eval --limit 10 --write
+python -B -X utf8 -m tools.ai_review.multi_deck_eval --limit 30 --timeout 90 --write
 ```
 
 报告：
 
 ```text
-artifacts/ai-review/multi-deck-live-eval.json
+artifacts/ai-review/multi-deck-live-eval-30.json
 ```
+
+**注意：其中 20 副是变体，不是 30 副独立人工棋手卡组。**
 
 ## 观察
 

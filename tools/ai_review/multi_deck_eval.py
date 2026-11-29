@@ -86,10 +86,10 @@ def _worker(deck, question, queue):
     queue.put(row)
 
 
-def run(limit=12, timeout=120):
+def run(limit=12, timeout=120, start=0):
     rows = []
     ctx = multiprocessing.get_context("spawn")
-    for index, deck in enumerate(load_decks(limit), 1):
+    for index, deck in enumerate(load_decks(30)[start:start + limit], start + 1):
         question = QUESTIONS[(index - 1) % len(QUESTIONS)]
         queue = ctx.Queue()
         process = ctx.Process(target=_worker, args=(deck, question, queue))
@@ -113,6 +113,8 @@ def run(limit=12, timeout=120):
                        "status": "error", "error": "NO_RESULT", "verdict": None,
                        "confidence": None, "evidence": 0, "changes": 0, "ms": 0}
         rows.append(row)
+        print("DONE %s/%s %s %s %sms" % (index, start + limit, row["name"],
+                                         row["status"], row["ms"]), flush=True)
     passed = sum(1 for row in rows if row["status"] == "ok")
     return {"schema": "kdiy.ai-multi-deck-live-eval/1", "total": len(rows),
             "passed": passed, "rows": rows, "scope": "多副真实卡组；非胜率"}
@@ -121,14 +123,17 @@ def run(limit=12, timeout=120):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=30)
+    parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--timeout", type=int, default=120)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = run(max(1, min(30, args.limit)), max(30, args.timeout))
+    report = run(max(1, min(30, args.limit)), max(30, args.timeout), max(0, args.start))
     if args.write:
         REPORT.parent.mkdir(parents=True, exist_ok=True)
-        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
-                          encoding="utf-8")
+        out = REPORT if args.start == 0 else REPORT.with_name(
+            "multi-deck-live-eval-%d.json" % args.start)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
+                       encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("total", "passed", "scope")},
                      ensure_ascii=False, indent=1))
     for row in report["rows"]:
