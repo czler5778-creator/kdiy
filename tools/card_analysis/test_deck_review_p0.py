@@ -73,6 +73,16 @@ class DeckReviewP0Tests(unittest.TestCase):
         self.assertEqual(before["dimensions"]["synergy"],
                          forecast["dimensions"]["synergy"])
 
+    def test_optimizer_does_not_assign_weather_bundle_bonus(self):
+        from . import common
+        catalog = common.load_catalog()
+        deck = catalog.parse(SAMPLE)
+        occ = deck_optimizer._occupancy()
+        replace = deck_optimizer._replaceability_map(occ)
+        result = deck_optimizer._score(catalog, deck, "standard", {}, occ,
+                                       replace, "balanced")
+        self.assertEqual(result["weather_bonus"], 0)
+
     def test_threat_matrix_marks_unseen_as_unknown(self):
         graph = deck_threats.build([
             {"card_id": "a", "name": "对空", "count": 2, "effect": "对空军造成 3 点伤害", "primary_role": "removal"},

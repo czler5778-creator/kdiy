@@ -38,7 +38,9 @@ class DerivedCardsTests(unittest.TestCase):
             self.assertEqual(card["text"], row["effect"])
             self.assertEqual(card["cost"], row["cost"])
             self.assertEqual(card["source"]["kind"], "weather_variant")
-            self.assertEqual(card["effects"]["status"], "text_only_unpriced")
+            self.assertEqual(card["effects"]["status"], "simulator_plan_unpriced")
+            self.assertEqual(len(card["effects"]["components"]), 1)
+            self.assertIn("kind", card["effects"]["components"][0])
 
     def test_official_candidate_uses_existing_analysis_without_inventing_values(self):
         card = self.payload["cards"]["plan"]

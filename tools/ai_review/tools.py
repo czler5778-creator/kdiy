@@ -155,9 +155,11 @@ def review_card(card_id):
     result = _compact_card(card, record)
     records, generated = context_value.load()
     if (record.get("derivatives") or {}).get("events"):
-        ledger = context_value.source_value(card_id, records=records, generated=generated)
+        ledger = context_value.source_value(card_id, records=records, generated=generated,
+                                            theoretical=True)
         result["derivative_context"] = {
-            "scope": "scenario_required", "legacy_included_points": ledger["legacy_included_points"],
+            "scope": "theoretical_uncalibrated", "legacy_included_points": ledger["legacy_included_points"],
+            "derivative_contribution": ledger["derivative_contribution"],
             "combined_value": ledger["combined_value"],
             "combined_unpriced_reason": ledger["combined_unpriced_reason"],
             "events": [{"kind": event["kind"], "value": event["value"],

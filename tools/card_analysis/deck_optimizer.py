@@ -3,7 +3,7 @@
 
 - 合法性：官方 Catalog.candidates + validator（只做硬约束）
 - 评分：新单卡体系 card-occupancy-v0（deck_value/confidence/consistency/slots）
-- 结构：DeckReview.findings（缺口码）、替代性、天气包、研发 access_tax
+- 结构：DeckReview.findings（缺口码）、替代性、研发 access_tax
 - 不调用 LLM；不推导胜率
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ ANALYSIS = {
         "tools/card_analysis/deck_axes.py（稳定性/卡位/时机）",
         "tools/card_analysis/deck_review.py（卡组级 findings）",
         "替代性（meta/effect 签名近似）",
-        "天气包（预报 + 天气收益）",
+        "天气来源/条件仅作诊断；天气变体未定价，不设固定包奖励",
         "研发链 access_tax（阶段/产物税）",
     ],
     "legality": "官方 validator + Catalog.candidates（只做合法性与候选池）",
@@ -178,14 +178,7 @@ def _score(catalog, deck, mode, constraints, occ, replaceability, style=None):
     role_score = sum(min(4, stats["roles"].get(role, 0))
                      for role in ("removal", "draw", "ramp", "buff"))
     low_ratio = stats["low_confidence"] / max(1, stats["total"])
-    weather = stats["weather"]
     weather_bonus = 0.0
-    if weather["forecast"] and weather["payoff"]:
-        weather_bonus = min(weather["forecast"], weather["payoff"]) * 0.6
-    elif weather["forecast"] and not weather["payoff"]:
-        weather_bonus = -0.4
-    elif weather["payoff"] and not weather["forecast"]:
-        weather_bonus = -0.2
     tax_penalty = min(2.0, stats["research_tax"] * 0.08)
     finding_penalty = 0.45 * len(stats.get("findings") or [])
     redundancy = max(0.0, stats["avg_replaceability"] - 0.55) * 0.5
@@ -366,7 +359,8 @@ def _reason(before, after):
     if after["avg_cost"] != before["avg_cost"]:
         changed.append("平均费 %.2f→%.2f" % (before["avg_cost"], after["avg_cost"]))
     if after["weather"] != before["weather"]:
-        changed.append("天气包 %s→%s" % (before["weather"], after["weather"]))
+        changed.append("天气来源/条件计数 %s→%s（收益未估值）" % (
+            before["weather"], after["weather"]))
     if after["research_tax"] != before["research_tax"]:
         changed.append("研发税 %.2f→%.2f" % (before["research_tax"], after["research_tax"]))
     if len(after["findings"]) != len(before["findings"]):

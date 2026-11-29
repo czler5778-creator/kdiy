@@ -6,6 +6,7 @@ their unresolved reason; no game-state candidate is invented.
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
 from collections import defaultdict
@@ -17,11 +18,24 @@ from tools.sim import weather_cards
 ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 WEATHER_SOURCE = ROOT / "tools/sim/weather_cards.py"
+WEATHER_EFFECTS = ROOT / "tools/sim/weather_effects.py"
 OUTPUT = ROOT / "platform/local/derived-cards-v1.json"
 
 
 def _sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _weather_plans():
+    """Read literal execution plans without importing the simulator runtime."""
+    tree = ast.parse(WEATHER_EFFECTS.read_text(encoding="utf-8"))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and any(
+            isinstance(target, ast.Name) and target.id == "VARIANTS"
+            for target in node.targets
+        ):
+            return ast.literal_eval(node.value)
+    raise ValueError("weather simulator plans not found")
 
 
 def build():
@@ -32,6 +46,9 @@ def build():
     official_db_rel = official_db[0].relative_to(ROOT).as_posix()
     official = {card["id"]: card for card in occupancy}
     weather = {card["id"]: card for card in weather_cards.all_weather_cards()}
+    weather_plans = _weather_plans()
+    if set(weather_plans) != set(weather):
+        raise ValueError("weather simulator plan does not cover exactly 27 variants")
     if len(weather) != 27 or set(weather) & set(official):
         raise ValueError("weather catalogue count or identity changed")
 
@@ -65,8 +82,10 @@ def build():
             cards[card_id] = {
                 "card_id": card_id, "name": card["name"], "cost": card["cost"],
                 "type": card["type"], "nation": card["faction"], "text": text,
-                "effects": {"text": text, "components": [], "status": "text_only_unpriced"},
+                "effects": {"text": text, "components": [weather_plans[card_id]],
+                            "status": "simulator_plan_unpriced"},
                 "source": {"kind": "weather_variant", "path": "tools/sim/weather_cards.py",
+                           "execution_path": "tools/sim/weather_effects.py",
                            "direction": card["direction"], "tier": card["tier"],
                            "variant": card["variant"], "generated_by": refs},
             }
@@ -91,7 +110,8 @@ def build():
         "scope": "candidate identity and effect text; no derivative valuation",
         "inputs_sha256": {official_db_rel: _sha(official_db[0]),
                           "platform/local/card-occupancy-v0.json": _sha(OCCUPANCY),
-                          "tools/sim/weather_cards.py": _sha(WEATHER_SOURCE)},
+                          "tools/sim/weather_cards.py": _sha(WEATHER_SOURCE),
+                          "tools/sim/weather_effects.py": _sha(WEATHER_EFFECTS)},
         "counts": {"source_cards": len({e["source_card_id"] for e in events}),
                    "events": len(events), "candidate_cards": len(cards),
                    "weather_variants": len(weather),

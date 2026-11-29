@@ -4,7 +4,8 @@
  "inputs_sha256": {
   "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
   "platform/local/card-occupancy-v0.json": "1cc0a07e96209dbca7d1cdb240e97652f2a709d867ca9a210733eddfaeec56e2",
-  "tools/sim/weather_cards.py": "9e1749b22cf477cd84f1fa8d342f7a7adc9db1091786c5e2405ff71bbcb08b27"
+  "tools/sim/weather_cards.py": "9e1749b22cf477cd84f1fa8d342f7a7adc9db1091786c5e2405ff71bbcb08b27",
+  "tools/sim/weather_effects.py": "fd59b7b5ede146e6eb7800e963973ad41cb923b652e696792f692ac82826bf37"
  },
  "counts": {
   "source_cards": 216,
@@ -25466,12 +25467,27 @@
    "text": "使所有陆军具有 +2 攻击力，空军具有 +3 攻击力，直到回合结束。",
    "effects": {
     "text": "使所有陆军具有 +2 攻击力，空军具有 +3 攻击力，直到回合结束。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "stats_by_type_temp",
+      "buff": {
+       "ground": [
+        2,
+        0
+       ],
+       "air": [
+        3,
+        0
+       ]
+      }
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 2,
     "variant": "a",
@@ -25538,12 +25554,19 @@
    "text": "使所有友方单位具有 +1 攻击力和 -1 行动花费，直到回合结束。",
    "effects": {
     "text": "使所有友方单位具有 +1 攻击力和 -1 行动花费，直到回合结束。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "friendly_stats_and_op_temp",
+      "attack": 1,
+      "op_cost": -1
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 2,
     "variant": "b",
@@ -25610,12 +25633,17 @@
    "text": "本回合，友方单位部署时，使其随机对 1 个敌方目标造成等同于其攻击力的伤害。",
    "effects": {
     "text": "本回合，友方单位部署时，使其随机对 1 个敌方目标造成等同于其攻击力的伤害。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "deploy_random_damage"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 2,
     "variant": "c",
@@ -25682,12 +25710,17 @@
    "text": "本回合，使所有单位获得 +3 攻击力。回合结束后，压制未攻击的友方单位。",
    "effects": {
     "text": "本回合，使所有单位获得 +3 攻击力。回合结束后，压制未攻击的友方单位。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "all_units_attack_temp_pin_unattacked"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 4,
     "variant": "a",
@@ -25754,12 +25787,18 @@
    "text": "本回合，友方单位部署或加入时，使其获得 +2 攻击力和闪击。",
    "effects": {
     "text": "本回合，友方单位部署或加入时，使其获得 +2 攻击力和闪击。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "deploy_rule_blitz_stats",
+      "attack": 2
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 4,
     "variant": "b",
@@ -25826,12 +25865,17 @@
    "text": "将 1 个友方单位的复制加入支援阵线。将其压制，直到回合结束。",
    "effects": {
     "text": "将 1 个友方单位的复制加入支援阵线。将其压制，直到回合结束。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "copy_friendly_to_support_pin"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 4,
     "variant": "c",
@@ -25898,12 +25942,17 @@
    "text": "将手中所有单位加入战场。将其压制，直到回合结束。",
    "effects": {
     "text": "将手中所有单位加入战场。将其压制，直到回合结束。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "hand_units_to_battlefield_pinned"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 6,
     "variant": "a",
@@ -25970,12 +26019,19 @@
    "text": "使所有友方单位获得 +3+2。",
    "effects": {
     "text": "使所有友方单位获得 +3+2。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "friendly_stats_perm",
+      "attack": 3,
+      "defense": 2
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 6,
     "variant": "b",
@@ -26042,12 +26098,17 @@
    "text": "本回合，友方空军行动花费为 0，攻击时也对敌方总部造成伤害。",
    "effects": {
     "text": "本回合，友方空军行动花费为 0，攻击时也对敌方总部造成伤害。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "air_free_and_hq_hit"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "blue_sky",
     "tier": 6,
     "variant": "c",
@@ -26114,12 +26175,18 @@
    "text": "造成 3 点伤害，随机分配至所有敌方目标。",
    "effects": {
     "text": "造成 3 点伤害，随机分配至所有敌方目标。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "damage_distribute_enemies",
+      "amount": 3
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 2,
     "variant": "a",
@@ -26186,12 +26253,17 @@
    "text": "随机使 1 张敌方手牌获得 +1 花费，随机使 1 张友方卡牌获得 -1 花费。",
    "effects": {
     "text": "随机使 1 张敌方手牌获得 +1 花费，随机使 1 张友方卡牌获得 -1 花费。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "hand_cost_swap"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 2,
     "variant": "b",
@@ -26258,12 +26330,18 @@
    "text": "随机对 1 个敌方单位造成 5 点伤害。",
    "effects": {
     "text": "随机对 1 个敌方单位造成 5 点伤害。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "random_enemy_unit_damage",
+      "amount": 5
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 2,
     "variant": "c",
@@ -26330,12 +26408,17 @@
    "text": "双方将所有手牌洗入卡组，抽取等同于最大洗入数量的卡牌。",
    "effects": {
     "text": "双方将所有手牌洗入卡组，抽取等同于最大洗入数量的卡牌。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "both_shuffle_hands_draw"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 4,
     "variant": "a",
@@ -26402,12 +26485,22 @@
    "text": "对 1 个敌方目标造成 3 点伤害，随机对敌方单位重复 2 次，每次造成的伤害 -1。",
    "effects": {
     "text": "对 1 个敌方目标造成 3 点伤害，随机对敌方单位重复 2 次，每次造成的伤害 -1。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "damage_then_repeat_random_enemies",
+      "target": 3,
+      "repeat": [
+       2,
+       1
+      ]
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 4,
     "variant": "b",
@@ -26474,12 +26567,17 @@
    "text": "随机使 1 个敌方单位撤退，然后随机消灭 1 个敌方单位。",
    "effects": {
     "text": "随机使 1 个敌方单位撤退，然后随机消灭 1 个敌方单位。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "retreat_then_destroy_random_enemy"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 4,
     "variant": "c",
@@ -26546,12 +26644,17 @@
    "text": "抽 3 张牌，对友方总部造成等同于手牌数的伤害。",
    "effects": {
     "text": "抽 3 张牌，对友方总部造成等同于手牌数的伤害。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "draw_then_hq_damage_by_hand"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 6,
     "variant": "a",
@@ -26618,12 +26721,17 @@
    "text": "使所有单位撤退。",
    "effects": {
     "text": "使所有单位撤退。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "all_units_retreat"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 6,
     "variant": "b",
@@ -26690,12 +26798,19 @@
    "text": "对 1 个敌方单位造成 6 点伤害，对相邻目标造成 2 点伤害。",
    "effects": {
     "text": "对 1 个敌方单位造成 6 点伤害，对相邻目标造成 2 点伤害。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "damage_target_and_adjacent",
+      "amount": 6,
+      "adjacent": 2
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "gale",
     "tier": 6,
     "variant": "c",
@@ -26762,12 +26877,18 @@
    "text": "增加 6 点防御力，随机分配至所有友方目标。",
    "effects": {
     "text": "增加 6 点防御力，随机分配至所有友方目标。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "friendly_defense_distribute",
+      "amount": 6
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 2,
     "variant": "a",
@@ -26834,12 +26955,17 @@
    "text": "抑制 1 个单位，抽 1 张牌。",
    "effects": {
     "text": "抑制 1 个单位，抽 1 张牌。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "inhibit_target_draw_one"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 2,
     "variant": "b",
@@ -26906,12 +27032,18 @@
    "text": "使所有敌方单位获得 -1 攻击力。",
    "effects": {
     "text": "使所有敌方单位获得 -1 攻击力。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "enemy_attack_temp",
+      "attack": -1
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 2,
     "variant": "c",
@@ -26978,12 +27110,20 @@
    "text": "使所有友方步兵和总部获得 +3 防御力，使其他友方单位获得 +2 防御力。",
    "effects": {
     "text": "使所有友方步兵和总部获得 +3 防御力，使其他友方单位获得 +2 防御力。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "friendly_defense_by_type",
+      "infantry": 3,
+      "other": 2,
+      "hq": 3
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 4,
     "variant": "a",
@@ -27050,12 +27190,17 @@
    "text": "压制所有敌方单位。",
    "effects": {
     "text": "压制所有敌方单位。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "pin_all_enemies"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 4,
     "variant": "b",
@@ -27122,12 +27267,18 @@
    "text": "抽 3 张牌，选择并弃 1 张牌。",
    "effects": {
     "text": "抽 3 张牌，选择并弃 1 张牌。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "draw_then_discard",
+      "draw": 3
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 4,
     "variant": "c",
@@ -27194,12 +27345,17 @@
    "text": "双方移除手中和/或场上 2 张花费最高的卡牌。",
    "effects": {
     "text": "双方移除手中和/或场上 2 张花费最高的卡牌。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "remove_two_expensive_both"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 6,
     "variant": "a",
@@ -27266,12 +27422,17 @@
    "text": "使所有单位的攻击力、防御力和行动花费为 2。",
    "effects": {
     "text": "使所有单位的攻击力、防御力和行动花费为 2。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "all_units_stats_and_op_2"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 6,
     "variant": "b",
@@ -27338,12 +27499,17 @@
    "text": "使所有友方步兵获得 +2+2 并能再次行动。",
    "effects": {
     "text": "使所有友方步兵获得 +2+2 并能再次行动。",
-    "components": [],
-    "status": "text_only_unpriced"
+    "components": [
+     {
+      "kind": "friendly_infantry_extra_action"
+     }
+    ],
+    "status": "simulator_plan_unpriced"
    },
    "source": {
     "kind": "weather_variant",
     "path": "tools/sim/weather_cards.py",
+    "execution_path": "tools/sim/weather_effects.py",
     "direction": "mist",
     "tier": 6,
     "variant": "c",

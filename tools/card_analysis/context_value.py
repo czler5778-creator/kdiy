@@ -27,6 +27,128 @@ def load():
     return records, generated
 
 
+def _targets(context):
+    # deck_counts alone cannot tell type; callers may pass explicit target counts.
+    supplied = (context or {}).get("target_counts") or {}
+    return {
+        "ground": int(supplied.get("ground", 3)),
+        "air": int(supplied.get("air", 1)),
+        "units": int(supplied.get("units", 3)),
+        "enemy_units": int(supplied.get("enemy_units", 2)),
+        "deployments": int(supplied.get("deployments", 2)),
+        "hand_units": int(supplied.get("hand_units", 2)),
+        "hand_size": int(supplied.get("hand_size", 5)),
+    }
+
+
+def weather_utility(card, context=None):
+    """Theoretical, uncalibrated utility for a generated weather variant.
+
+    This is a point-scale heuristic from the simulator's effect components. It
+    is *not* empirical calibration and must not be presented as such.
+    """
+    targets = _targets(context)
+    total = 0.0
+    notes = []
+    for component in (card.get("effects") or {}).get("components") or []:
+        kind = component.get("kind")
+        if kind == "stats_by_type_temp":
+            ground = component.get("buff", {}).get("ground", [0, 0])
+            air = component.get("buff", {}).get("air", [0, 0])
+            value = (ground[0] * targets["ground"] * 0.8
+                     + ground[1] * targets["ground"] * 0.4
+                     + air[0] * targets["air"] * 0.8
+                     + air[1] * targets["air"] * 0.4)
+            total += value
+            notes.append("ground/air attack buff")
+        elif kind == "friendly_stats_and_op_temp":
+            value = (component.get("attack", 0) * targets["units"] * 0.8
+                     - component.get("op_cost", 0) * targets["units"] * 0.5)
+            total += value
+            notes.append("friendly stats/op")
+        elif kind == "deploy_random_damage":
+            total += targets["deployments"] * 3 * 0.8
+            notes.append("deploy damage")
+        elif kind == "all_units_attack_temp_pin_unattacked":
+            total += targets["units"] * 3 * 0.8 - 1.0
+            notes.append("all-unit attack, pin risk")
+        elif kind == "deploy_rule_blitz_stats":
+            total += targets["deployments"] * (component.get("attack", 0) * 0.8 + 1.5)
+            notes.append("deploy blitz/stats")
+        elif kind == "copy_friendly_to_support_pin":
+            total += 4.0 - 1.0
+            notes.append("copy pinned unit")
+        elif kind == "hand_units_to_battlefield_pinned":
+            total += targets["hand_units"] * 3.0
+            notes.append("hand units to board, pinned")
+        elif kind == "friendly_stats_perm":
+            total += targets["units"] * (component.get("attack", 0) * 0.8
+                                         + component.get("defense", 0) * 0.4)
+            notes.append("permanent friendly stats")
+        elif kind == "air_free_and_hq_hit":
+            total += targets["air"] * 4.0
+            notes.append("air free/hq pressure")
+        elif kind == "damage_distribute_enemies":
+            total += min(component.get("amount", 0), targets["enemy_units"] + 1) * 1.0
+            notes.append("distributed damage")
+        elif kind == "hand_cost_swap":
+            total += 1.0
+            notes.append("hand cost swap")
+        elif kind == "random_enemy_unit_damage":
+            total += min(component.get("amount", 0), 5) * 1.0
+            notes.append("random unit damage")
+        elif kind == "friendly_defense_distribute":
+            total += component.get("amount", 0) * 0.4
+            notes.append("defense distribution")
+        elif kind == "inhibit_target_draw_one":
+            total += 1.0 + 1.5
+            notes.append("inhibit + draw")
+        elif kind == "enemy_attack_temp":
+            total += abs(component.get("attack", 0)) * targets["enemy_units"] * 0.8
+            notes.append("enemy attack debuff")
+        elif kind == "damage_then_repeat_random_enemies":
+            total += component.get("target", 3) + 2 * 1.0
+            notes.append("target + repeat damage")
+        elif kind == "both_shuffle_hands_draw":
+            total += 1.5
+            notes.append("hand shuffle/draw")
+        elif kind == "retreat_then_destroy_random_enemy":
+            total += 2.0 + 4.0
+            notes.append("retreat + destroy")
+        elif kind == "draw_then_hq_damage_by_hand":
+            total += 3 * 1.5 - 1.0
+            notes.append("draw with HQ cost")
+        elif kind == "all_units_retreat":
+            total += 2.0
+            notes.append("mass retreat")
+        elif kind == "damage_target_and_adjacent":
+            total += component.get("amount", 0) + 2 * component.get("adjacent", 0)
+            notes.append("target + adjacent damage")
+        elif kind == "remove_two_expensive_both":
+            total += 4.0
+            notes.append("remove expensive")
+        elif kind == "all_units_stats_and_op_2":
+            total += targets["units"] * 1.0
+            notes.append("normalize units")
+        elif kind == "friendly_infantry_extra_action":
+            total += min(targets["ground"], 2) * 3.0
+            notes.append("infantry extra action")
+        elif kind == "pin_all_enemies":
+            total += targets["enemy_units"] * 1.0
+            notes.append("pin enemies")
+        elif kind == "draw_then_discard":
+            total += component.get("draw", 0) * 1.5 - 1.0
+            notes.append("draw then discard")
+        elif kind == "friendly_defense_by_type":
+            total += (targets["ground"] * component.get("other", 0) * 0.4
+                      + component.get("hq", 0) * 0.4)
+            notes.append("defense by type")
+    return {"card_id": card.get("card_id"), "value": round(total, 6),
+            "scope": "theoretical_weather_utility", "confidence": "low",
+            "calibration": "未校准", "assumptions": targets, "notes": notes,
+            "evidence": "weather_effects.VARIANTS + simulator component descriptions"}
+
+
 def marginal_edges(card_id, context):
     """Marginal value of declared pair/axis/package edges, counted once.
 
@@ -99,7 +221,7 @@ def deck_context(cards, *, records, generated):
             "calibration": "未校准"}
 
 
-def card_value(card_id, *, records, generated, context=None):
+def card_value(card_id, *, records, generated, context=None, _stack=()):
     """Return one valuation contract for an ordinary or generated card.
 
     ``context`` may contain explicit marginal deltas keyed by card ID.  A
@@ -121,6 +243,13 @@ def card_value(card_id, *, records, generated, context=None):
                 "single_value": base, "context_delta": marginal,
                 "scope": "deck_context_assumption", "confidence": "low",
                 "calibration": "未校准", "source": supplied["evidence"]}
+    if record is None and candidate is not None and candidate.get("source", {}).get("kind") == "weather_variant":
+        base = weather_utility(candidate, context)
+        marginal = marginal_edges(card_id, context) if context else 0
+        base["value"] = round(base["value"] + marginal, 6)
+        base["context_delta"] = marginal
+        base["scope"] = "weather_utility_with_deck_context" if context else "theoretical_weather_utility"
+        return base
     if record is None:
         return {"card_id": card_id, "value": None, "unpriced_reason": "effect_model_missing",
                 "source": candidate["source"]["path"], "calibration": "未校准"}
@@ -133,6 +262,22 @@ def card_value(card_id, *, records, generated, context=None):
                 "included_points": theory["included_points"],
                 "missing": theory["unpriced_templates"], "calibration": "未校准"}
     if (record.get("derivatives") or {}).get("events"):
+        bundles = (context or {}).get("event_scenarios") or {}
+        if card_id in _stack:
+            return {"card_id": card_id, "value": None,
+                    "unpriced_reason": "derivative_cycle", "calibration": "未校准"}
+        if card_id in bundles:
+            nested = source_value(card_id, records=records, generated=generated,
+                                  scenarios=bundles[card_id], context=context,
+                                  _stack=_stack + (card_id,))
+            if nested["combined_value"] is not None:
+                marginal = marginal_edges(card_id, context)
+                return {"card_id": card_id,
+                        "value": round(nested["combined_value"] + marginal, 6),
+                        "single_value": nested["combined_value"],
+                        "context_delta": marginal, "scope": "nested_derivative_scenario",
+                        "confidence": "low", "calibration": "未校准",
+                        "source": "platform/local/card-occupancy-v0.json"}
         return {"card_id": card_id, "value": None,
                 "unpriced_reason": "recursive_derivative_prior",
                 "included_points": theory["included_points"], "calibration": "未校准"}
@@ -148,7 +293,24 @@ def card_value(card_id, *, records, generated, context=None):
             "source": "platform/local/card-occupancy-v0.json"}
 
 
-def event_value(source_id, event_index, *, records, generated, scenario=None, context=None):
+def theoretical_scenario(event):
+    """A full-chain theoretical assumption set, never empirical calibration."""
+    if event.get("kind") == "transform":
+        return None
+    scenario = {
+        "trigger_probability": 1.0, "space_probability": 1.0,
+        "delivery_probability": 1.0, "use_probability": 1.0,
+        "expected_trigger_count": 1.0, "hand_space_cost": 0.0,
+        "cp_shadow_price": 1.0, "draw_probability": 1.0,
+        "weather_cost_discount": 0.0,
+    }
+    if event.get("kind") == "forecast":
+        scenario["direction"] = "blue_sky"
+    return scenario
+
+
+def event_value(source_id, event_index, *, records, generated, scenario=None, context=None,
+                theoretical=False, _stack=()):
     events = (records[source_id].get("derivatives") or {}).get("events") or []
     event = events[event_index]
     ref = {"source_card_id": source_id, "event_index": event_index,
@@ -156,6 +318,10 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     if event.get("resolution") in derivative_value.BLOCKED:
         return {**ref, "value": None,
                 "unpriced_reason": "unresolved_" + event["resolution"]}
+    if scenario is None and theoretical:
+        scenario = theoretical_scenario(event)
+        if scenario is not None:
+            scenario = dict(scenario)
     if scenario is None:
         return {**ref, "value": None,
                 "unpriced_reason": "scenario_required"}
@@ -169,7 +335,7 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     utilities = {}
     for card_id in selected["candidate_ids"]:
         candidate = card_value(card_id, records=records, generated=generated,
-                               context=context)
+                               context=context, _stack=_stack or (source_id,))
         if candidate["value"] is None:
             return {**ref, "value": None,
                     "unpriced_reason": "candidate_" + candidate["unpriced_reason"],
@@ -191,7 +357,8 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
             "candidate_valuation": "card_value", "calibration": "未校准"}
 
 
-def source_value(source_id, *, records, generated, scenarios=None, context=None):
+def source_value(source_id, *, records, generated, scenarios=None, context=None,
+                 theoretical=False, _stack=()):
     """Credit each priced event once; keep the old total separate.
 
     The old effect prior may already include generated output.  Until its
@@ -200,9 +367,11 @@ def source_value(source_id, *, records, generated, scenarios=None, context=None)
     """
     record = records[source_id]
     events = (record.get("derivatives") or {}).get("events") or []
-    scenarios = scenarios or {}
+    scenarios = scenarios or (context or {}).get("event_scenarios", {}).get(source_id) or {}
     results = [event_value(source_id, i, records=records, generated=generated,
-                           scenario=scenarios.get(i), context=context)
+                           scenario=scenarios.get(i, scenarios.get(str(i))), context=context,
+                           theoretical=theoretical,
+                           _stack=_stack or (source_id,))
                for i in range(len(events))]
     priced = [row["value"] for row in results if row["value"] is not None]
     details = record.get("effects_detail") or []
@@ -232,8 +401,9 @@ def source_value(source_id, *, records, generated, scenarios=None, context=None)
             "occupancy_modified": False}
 
 
-def coverage(*, records, generated):
-    rows = [source_value(card_id, records=records, generated=generated)
+def coverage(*, records, generated, theoretical=False):
+    rows = [source_value(card_id, records=records, generated=generated,
+                         theoretical=theoretical)
             for card_id, record in records.items()
             if (record.get("derivatives") or {}).get("events")]
     events = [event for row in rows for event in row["events"]]

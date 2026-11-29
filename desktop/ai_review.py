@@ -26,7 +26,7 @@ from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/3"
+PROMPT_VERSION = "ai-review/4"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -62,6 +62,8 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 3. 评分是先验，不是事实；低置信时明确降级。
 4. 先验审计只能提案，writeback 必须 false。
 5. 换卡建议必须说明代价；未验证时 validated=false。
+6. 问题提到候选卡时，先查看 mentioned_cards 或调用 get_card/search_cards；未查询前不得声称卡 ID/卡文不存在。
+7. 用户要求具体换卡时，先调用 optimize_deck 获取候选；可以质疑其分数，但必须核对候选卡证据和 validator，证据不足时说明拒绝原因。
 """
 
 
@@ -167,7 +169,19 @@ def _evidence_packet(payload):
     code = str(payload.get("code") or "").strip()
     mode = str(payload.get("mode") or "standard")
     goal = str(payload.get("goal") or "")
-    packet = {}
+    packet = {"mentioned_cards": []}
+    question = str(payload.get("question") or "").casefold()
+    if question:
+        from tools.card_analysis import common
+        catalog = common.load_catalog()
+        found = sorted((card for card in catalog.cards.values()
+                        if len(str(card.get("name") or "")) >= 4
+                        and str(card["name"]).casefold() in question),
+                       key=lambda card: (-len(card["name"]), card["card_id"]))[:3]
+        for card in found:
+            result = registry.call("get_card", {"card_id": card["card_id"]})
+            if result["ok"]:
+                packet["mentioned_cards"].append(result["data"])
     for name, args in (
         ("validate_deck", {"code": code, "mode": mode, "goal": goal}),
         ("review_deck", {"code": code, "mode": mode, "goal": goal}),

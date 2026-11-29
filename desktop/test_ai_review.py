@@ -44,6 +44,16 @@ def final_review():
 
 
 class AIReviewTest(unittest.TestCase):
+    def test_named_swap_candidates_enter_evidence_before_model(self):
+        packet = ai_review._evidence_packet({
+            "code": SAMPLE,
+            "question": "为什么把暂避锋芒换成虎式坦克 H 型？",
+        })
+        names = {card["name"] for card in packet["mentioned_cards"]}
+        self.assertIn("暂避锋芒", names)
+        self.assertIn("虎式坦克 H 型", names)
+        self.assertTrue(all(card["card_id"] for card in packet["mentioned_cards"]))
+
     def test_tool_loop_and_final_schema(self):
         fake = FakeChat([
             json.dumps({"action": "tool", "tool": "get_card", "args": {"card_id": "bpf"}}),
