@@ -221,7 +221,7 @@ def deck_context(cards, *, records, generated):
             "calibration": "未校准"}
 
 
-def card_value(card_id, *, records, generated, context=None, _stack=()):
+def card_value(card_id, *, records, generated, context=None, theoretical=False, _stack=()):
     """Return one valuation contract for an ordinary or generated card.
 
     ``context`` may contain explicit marginal deltas keyed by card ID.  A
@@ -269,6 +269,7 @@ def card_value(card_id, *, records, generated, context=None, _stack=()):
         if card_id in bundles:
             nested = source_value(card_id, records=records, generated=generated,
                                   scenarios=bundles[card_id], context=context,
+                                  theoretical=theoretical,
                                   _stack=_stack + (card_id,))
             if nested["combined_value"] is not None:
                 marginal = marginal_edges(card_id, context)
@@ -276,6 +277,18 @@ def card_value(card_id, *, records, generated, context=None, _stack=()):
                         "value": round(nested["combined_value"] + marginal, 6),
                         "single_value": nested["combined_value"],
                         "context_delta": marginal, "scope": "nested_derivative_scenario",
+                        "confidence": "low", "calibration": "未校准",
+                        "source": "platform/local/card-occupancy-v0.json"}
+        if theoretical:
+            nested = source_value(card_id, records=records, generated=generated,
+                                  context=context, theoretical=True,
+                                  _stack=_stack + (card_id,))
+            if nested["combined_value"] is not None:
+                marginal = marginal_edges(card_id, context) if context else 0
+                return {"card_id": card_id,
+                        "value": round(nested["combined_value"] + marginal, 6),
+                        "single_value": nested["combined_value"],
+                        "context_delta": marginal, "scope": "nested_theoretical_derivative",
                         "confidence": "low", "calibration": "未校准",
                         "source": "platform/local/card-occupancy-v0.json"}
         return {"card_id": card_id, "value": None,
@@ -335,7 +348,8 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     utilities = {}
     for card_id in selected["candidate_ids"]:
         candidate = card_value(card_id, records=records, generated=generated,
-                               context=context, _stack=_stack or (source_id,))
+                               context=context, theoretical=theoretical,
+                               _stack=_stack or (source_id,))
         if candidate["value"] is None:
             return {**ref, "value": None,
                     "unpriced_reason": "candidate_" + candidate["unpriced_reason"],

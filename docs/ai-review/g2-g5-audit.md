@@ -31,12 +31,12 @@ python -B -X utf8 -m tools.ai_review.coverage_matrix --check
 
 ```text
 源卡 216 / 事件 248
-可给理论值：161
-仍明确拒绝：87
+可给理论值：168
+仍明确拒绝：80
   scenario_required 15（主要是 transform 缺被替换单位）
-  candidate_partial_theory_prior 13
-  candidate_recursive_derivative_prior 36
-  candidate_derivative_cycle 8
+  candidate_partial_theory_prior 16
+  candidate_recursive_derivative_prior 25
+  candidate_derivative_cycle 9
   unresolved 15
 ```
 
@@ -56,7 +56,7 @@ RAAF 海象：derivative_contribution 3.622222；combined_value 9.722222
 
 - G2：普通/衍生统一入口已运行，但天气 27 变体和部分递归候选仍无可自动计算的理论效用。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
-- G4：新接口 248 事件无静默 null；理论情景下 161 项有值、87 项明确拒绝（递归/partial/身份/transform）；旧 occupancy 不写回。
+- G4：新接口 248 事件无静默 null；理论情景下 168 项有值、80 项明确拒绝（递归/partial/身份/transform）；旧 occupancy 不写回。
 - G5：覆盖矩阵已建；随机生成卡组样本、四类决策任务复评、独立人工/所有者盲评未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
