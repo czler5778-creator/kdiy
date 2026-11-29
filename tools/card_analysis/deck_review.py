@@ -271,9 +271,9 @@ def _top_changes(findings, primary_counts, early, high_cost, total, target_pace,
     if total and high_cost / total > 0.45:
         add(60, "降 1–2 张 6 费+", "6 费以上 %d/%d，费用偏高" % (high_cost, total))
     if weather_forecast and not weather_payoff:
-        add(58, "补天气收益或去掉天气组件", "只有预报，没有收益")
+        add(58, "补显式天气收益卡或去掉预报", "只有预报，没有显式天气收益卡；预报本身仍会产生天气")
     if weather_payoff and not weather_forecast:
-        add(58, "补天气预报或去掉天气组件", "只有收益，没有预报")
+        add(58, "补天气预报或去掉天气收益", "只有显式天气收益，没有预报")
     if confidence_level == "low":
         add(52, "复核低置信/未收录卡", "当前结论置信低，先补证据")
     if threat_coverage:
@@ -313,6 +313,8 @@ def review(payload):
     slots = 0
     weather_forecast = 0
     weather_payoff = 0
+    weather_forecast_cards = []
+    weather_payoff_cards = []
     research_tax = 0.0
     slot_ramp_count = 0
 
@@ -356,8 +358,12 @@ def review(payload):
         text = str(card.get("effect") or (catalog.cards.get(card.get("card_id")) or {}).get("effect") or "")
         if "预报" in text:
             weather_forecast += count
+            weather_forecast_cards.append({"card_id": card.get("card_id"),
+                                           "name": card.get("name"), "count": count})
         if any(token in text for token in ("天气牌", "晴天", "降雨", "风暴")):
             weather_payoff += count
+            weather_payoff_cards.append({"card_id": card.get("card_id"),
+                                         "name": card.get("name"), "count": count})
         research_tax += float(record.get("access_tax") or 0) * count
         evidence_weight += count * CONF_WEIGHT.get(confidence, 0)
         if unknown:
@@ -522,10 +528,10 @@ def review(payload):
         })
     if weather_forecast and not weather_payoff:
         findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
-                         "message": "天气包不完整：有预报，无天气收益"})
+                         "message": "天气包不完整：有预报，无显式天气收益卡；预报本身仍会产生天气"})
     elif weather_payoff and not weather_forecast:
         findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
-                         "message": "天气包不完整：有收益，无预报"})
+                         "message": "天气包不完整：有显式天气收益，无预报"})
 
     archetype_key, archetype_source = deck_archetype.detect(pace, goal, avg_cost)
     archetype = deck_archetype.fit(archetype_key, role_primary_counts, early)
@@ -572,7 +578,7 @@ def review(payload):
     if weather_forecast and weather_payoff:
         strengths.append("天气包：预报 %d / 收益 %d，有组合基础" % (weather_forecast, weather_payoff))
     elif weather_forecast or weather_payoff:
-        weaknesses.append("天气包不完整：预报 %d / 收益 %d" % (weather_forecast, weather_payoff))
+        weaknesses.append("天气包不完整：预报 %d / 显式收益 %d" % (weather_forecast, weather_payoff))
     if research_tax:
         weaknesses.append("研发链额外获取成本 %.1fK" % research_tax)
     if low:
@@ -670,7 +676,11 @@ def review(payload):
                                if deck_values and not partial_total and not unknown_total else None),
             "avg_consistency": round(sum(consistencies) / len(consistencies), 3) if consistencies else None,
             "slot_total": round(slots, 3),
-            "weather": {"forecast": weather_forecast, "payoff": weather_payoff},
+            "weather": {"forecast": weather_forecast, "payoff": weather_payoff,
+                        "forecast_cards": weather_forecast_cards,
+                        "payoff_cards": weather_payoff_cards,
+                        "payoff_scope": "explicit_text_only",
+                        "note": "payoff 只统计显式提到天气牌/晴天/降雨/风暴的卡；预报本身仍会产生天气，不等于无效"},
             "research_tax": round(research_tax, 3),
         },
         "findings": findings,
