@@ -46,6 +46,26 @@ class DerivativeValueTests(unittest.TestCase):
         value = derivative_value.evaluate_event(event, scenario({"a": -2}), {})
         self.assertEqual(value["expected_contribution"], -4)
 
+    def test_transform_subtracts_replaced_unit(self):
+        event = {"kind": "transform", "resolution": "unique",
+                 "candidate_ids": ["a"], "destination": "board",
+                 "selection": "named", "quantity": 1}
+        with self.assertRaises(KeyError):
+            derivative_value.evaluate_event(event, scenario({"a": 5}), {})
+        result = derivative_value.evaluate_event(
+            event, scenario({"a": 5}, replaced_utility=7), {})
+        self.assertEqual(result["expected_contribution"], -2)
+
+    def test_shuffle_requires_draw_probability(self):
+        event = {"kind": "shuffle_or_add_deck", "resolution": "unique",
+                 "candidate_ids": ["a"], "destination": "deck",
+                 "selection": "named", "quantity": 1}
+        with self.assertRaises(KeyError):
+            derivative_value.evaluate_event(event, scenario({"a": 8}), {"a": 2})
+        result = derivative_value.evaluate_event(
+            event, scenario({"a": 8}, draw_probability=0.25), {"a": 2})
+        self.assertEqual(result["expected_contribution"], 2)
+
     def test_unresolved_state_or_missing_utility_fails_closed(self):
         event = {"kind": "develop_catalog", "resolution": "state_required",
                  "candidate_ids": ["a"], "destination": "hand",

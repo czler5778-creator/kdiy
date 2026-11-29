@@ -89,6 +89,7 @@
 - [`ai-review/architecture.md`](docs/ai-review/architecture.md)
 - [`ai-review/schema.md`](docs/ai-review/schema.md)
 - [`ai-review/acceptance.md`](docs/ai-review/acceptance.md)
+- [`ai-review/g2-g5-audit.md`](docs/ai-review/g2-g5-audit.md)
 - [`ai-review/tool-eval.md`](docs/ai-review/tool-eval.md)
 - [`ai-review/live-eval.md`](docs/ai-review/live-eval.md)
 - [`ai-review/card-eval.md`](docs/ai-review/card-eval.md)

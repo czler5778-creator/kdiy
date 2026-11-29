@@ -40,10 +40,10 @@ def build(cards):
     payoff = _by_text(cards, WEATHER_PAYOFF)
     graph.append({
         "axis": "weather", "label": "天气/预报",
-        "status": _status(forecast, payoff),
+        "status": ("待估值" if forecast else "不完整" if payoff else "缺失"),
         "enablers": [_entry(card) for card in forecast],
         "payoffs": [_entry(card) for card in payoff],
-        "note": "预报牌需要天气收益牌兑现",
+        "note": "预报生成的天气牌本身有效果；具体收益需按变体、目标与使用机会核算",
     })
 
     buff = _by_primary(cards, "buff")

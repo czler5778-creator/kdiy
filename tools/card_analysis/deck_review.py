@@ -183,17 +183,12 @@ def _grade(primary_counts, credible, early, high_cost, total, low, unknown_total
     structure = _clamp(structure)
 
     synergy = 55.0
-    weather = primary_counts.get("weather", 0)
-    if weather and primary_counts.get("weather_payoff", 0):
-        synergy += 15
     if primary_counts.get("buff", 0) >= 3 and primary_counts.get("generation", 0) >= 3:
         synergy += 10
     if primary_counts.get("ramp", 0) >= 3 and high_cost >= 3:
         synergy += 10
     if primary_counts.get("removal", 0) >= 5 and primary_counts.get("draw", 0) >= 5:
         synergy += 5
-    if weather and not primary_counts.get("weather_payoff", 0):
-        synergy -= 10
     synergy = _clamp(synergy)
 
     consistency = 50.0 if avg_consistency is None else float(avg_consistency) * 100
@@ -270,8 +265,6 @@ def _top_changes(findings, primary_counts, early, high_cost, total, target_pace,
         add(56, "压缩到 24–28 种", "单卡种类过多，稳定性下降")
     if total and high_cost / total > 0.45:
         add(60, "降 1–2 张 6 费+", "6 费以上 %d/%d，费用偏高" % (high_cost, total))
-    if weather_forecast and not weather_payoff:
-        add(58, "补显式天气收益卡或去掉预报", "只有预报，没有显式天气收益卡；预报本身仍会产生天气")
     if weather_payoff and not weather_forecast:
         add(58, "补天气预报或去掉天气收益", "只有显式天气收益，没有预报")
     if confidence_level == "low":
@@ -526,10 +519,7 @@ def review(payload):
             "message": "结论置信%s：证据覆盖 %d%%，低置信 %d 张；结论只用于筛查" % (
                 confidence["label"], round(coverage * 100), low),
         })
-    if weather_forecast and not weather_payoff:
-        findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
-                         "message": "天气包不完整：有预报，无显式天气收益卡；预报本身仍会产生天气"})
-    elif weather_payoff and not weather_forecast:
+    if weather_payoff and not weather_forecast:
         findings.append({"code": "WEATHER_INCOMPLETE", "severity": "warn",
                          "message": "天气包不完整：有显式天气收益，无预报"})
 
@@ -575,10 +565,10 @@ def review(payload):
         else:
             weaknesses.append("%s主要靠低置信卡：主角色 %d 张，可信覆盖 %.1f" % (
                 ROLE_LABELS[role], count, credible))
-    if weather_forecast and weather_payoff:
-        strengths.append("天气包：预报 %d / 收益 %d，有组合基础" % (weather_forecast, weather_payoff))
-    elif weather_forecast or weather_payoff:
-        weaknesses.append("天气包不完整：预报 %d / 显式收益 %d" % (weather_forecast, weather_payoff))
+    if weather_forecast:
+        strengths.append("衍生来源：预报 %d 张；天气实际收益仍需按变体与目标核算" % weather_forecast)
+    elif weather_payoff:
+        weaknesses.append("天气条件卡 %d 张，但无预报来源" % weather_payoff)
     if research_tax:
         weaknesses.append("研发链额外获取成本 %.1fK" % research_tax)
     if low:

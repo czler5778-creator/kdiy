@@ -61,8 +61,17 @@ class DeckReviewP0Tests(unittest.TestCase):
         ])
         weather = [item for item in graph if item["axis"] == "weather"][0]
         buff = [item for item in graph if item["axis"] == "buff_wide"][0]
-        self.assertEqual(weather["status"], "完整")
+        self.assertEqual(weather["status"], "待估值")
         self.assertEqual(buff["status"], "不完整")
+
+    def test_forecast_without_text_payoff_is_not_auto_penalized(self):
+        before = deck_review._grade({"weather": 0}, {}, 8, 3, 39, 0, 0,
+                                    0.7, None, "中速", True, "low", 18)
+        forecast = deck_review._grade({"weather": 6, "weather_payoff": 0}, {},
+                                      8, 3, 39, 0, 0, 0.7, None, "中速", True,
+                                      "low", 18)
+        self.assertEqual(before["dimensions"]["synergy"],
+                         forecast["dimensions"]["synergy"])
 
     def test_threat_matrix_marks_unseen_as_unknown(self):
         graph = deck_threats.build([

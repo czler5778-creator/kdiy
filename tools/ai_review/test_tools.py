@@ -33,6 +33,8 @@ class ToolsTest(unittest.TestCase):
         review = registry.call("review_deck", {"code": SAMPLE, "goal": "控制慢速"})
         self.assertTrue(review["ok"])
         self.assertIn("grade", review["data"])
+        self.assertEqual(review["data"]["context_state"]["schema"],
+                         "kdiy.deck-context/1")
         signals = registry.call("get_deck_signals", {"code": SAMPLE})
         self.assertTrue(signals["ok"])
         valid = registry.call("validate_deck", {"code": SAMPLE})

@@ -333,6 +333,19 @@ def build(out_root: Path, name: str, do_zip: bool, skip_check: bool) -> Path:
                 derived.stdout.decode("utf-8", "replace")[:300],
                 derived.stderr.decode("utf-8", "replace")[:300]))
         print("  SELF-CHECK %s" % derived.stdout.decode("utf-8", "replace").strip())
+        derivative_coverage = subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", "-c",
+             "from tools.card_analysis import context_value as c; "
+             "r,g=c.load(); x=c.coverage(records=r,generated=g); "
+             "print('DERIVATIVE_STATUS',x['source_cards'],x['events'],x['priced'])"],
+            cwd=str(package), capture_output=True, timeout=120,
+        )
+        check["derivative_coverage"] = derivative_coverage.stdout.decode("utf-8", "replace").strip()
+        if derivative_coverage.returncode != 0 or "DERIVATIVE_STATUS 216 248" not in check["derivative_coverage"]:
+            raise SystemExit("包内衍生事件状态失效：%s %s" % (
+                check["derivative_coverage"],
+                derivative_coverage.stderr.decode("utf-8", "replace")[:300]))
+        print("  SELF-CHECK %s" % check["derivative_coverage"])
         proc = subprocess.run(
             [sys.executable, "-B", "-X", "utf8", "-m", "tools.card_analysis.deck_service",
              "--code", DEFAULT_SAMPLE],

@@ -59,6 +59,46 @@ def marginal_edges(card_id, context):
     return round(after - before, 6)
 
 
+def deck_context(cards, *, records, generated):
+    """Evidence-only axis state from a deck list, with no invented weights."""
+    counts = {row["card_id"]: int(row.get("count") or 1) for row in cards}
+    forecasts = []
+    payoff = []
+    ramp = []
+    high_cost = []
+    unit_types = {"infantry", "tank", "artillery", "fighter", "bomber"}
+    targets = Counter()
+    for card_id, count in counts.items():
+        record = records.get(card_id) or {}
+        if any(event.get("kind") == "forecast" for event in
+               (record.get("derivatives") or {}).get("events") or []):
+            forecasts.append({"card_id": card_id, "count": count})
+        if (record.get("derivatives") or {}).get("payoff_directions"):
+            payoff.append({"card_id": card_id, "count": count,
+                           "directions": record["derivatives"]["payoff_directions"]})
+        if any(item.get("verb") == "grant_cp" and not item.get("fallback")
+               for item in record.get("meta_effects") or []):
+            ramp.append({"card_id": card_id, "count": count})
+        if (record.get("printed_cost", record.get("cost")) or 0) >= 6:
+            high_cost.append({"card_id": card_id, "count": count})
+        if record.get("type") in unit_types:
+            targets[record["type"]] += count
+    weather_ids = [card_id for card_id, card in generated.items()
+                   if card["source"]["kind"] == "weather_variant"]
+    return {"schema": "kdiy.deck-context/1", "deck_counts": counts,
+            "axes": {
+                "weather": {"derivative_sources": forecasts, "payoffs": payoff,
+                            "generated_candidate_ids": weather_ids if forecasts else [],
+                            "target_group_in_deck": dict(targets),
+                            "saturation_rule": "at_most_one_weather_play_per_turn",
+                            "value": None, "unpriced_reason": "variant_utility_and_game_state_missing"},
+                "ramp_high": {"direct_supply": ramp, "payoffs": high_cost,
+                              "value": None, "unpriced_reason": "timing_and_draw_state_missing"},
+            },
+            "pair_accounting": "one_edge_one_weight; axis/package are labels",
+            "calibration": "未校准"}
+
+
 def card_value(card_id, *, records, generated, context=None):
     """Return one valuation contract for an ordinary or generated card.
 
@@ -85,7 +125,10 @@ def card_value(card_id, *, records, generated, context=None):
         return {"card_id": card_id, "value": None, "unpriced_reason": "effect_model_missing",
                 "source": candidate["source"]["path"], "calibration": "未校准"}
     theory = evaluate_theory(record)
-    if theory["status"] == "partial":
+    access_only = (candidate is not None and theory["status"] == "partial"
+                   and record.get("access_unpriced")
+                   and not theory["unpriced_templates"] and not record.get("no_l1"))
+    if theory["status"] == "partial" and not access_only:
         return {"card_id": card_id, "value": None, "unpriced_reason": "partial_theory_prior",
                 "included_points": theory["included_points"],
                 "missing": theory["unpriced_templates"], "calibration": "未校准"}
@@ -96,10 +139,12 @@ def card_value(card_id, *, records, generated, context=None):
     marginal = marginal_edges(card_id, context) if context else 0
     if type(marginal) not in (int, float):
         raise ValueError("marginal card points must be numeric")
-    return {"card_id": card_id, "value": round(theory["theoretical_points"] + marginal, 6),
-            "single_value": theory["theoretical_points"], "context_delta": marginal,
+    single = theory["included_points"] if access_only else theory["theoretical_points"]
+    return {"card_id": card_id, "value": round(single + marginal, 6),
+            "single_value": single, "context_delta": marginal,
             "scope": "deck_context" if context else "single_theory",
             "confidence": theory["confidence"], "calibration": "未校准",
+            "access_path": "source_event" if access_only else "ordinary",
             "source": "platform/local/card-occupancy-v0.json"}
 
 
@@ -114,8 +159,15 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     if scenario is None:
         return {**ref, "value": None,
                 "unpriced_reason": "scenario_required"}
+    selected = event
+    if event.get("selection") == "named" and len(ref["candidate_ids"]) > 1:
+        chosen = event.get("resolved_id")
+        if chosen not in ref["candidate_ids"]:
+            return {**ref, "value": None,
+                    "unpriced_reason": "named_candidate_not_resolved"}
+        selected = {**event, "candidate_ids": [chosen]}
     utilities = {}
-    for card_id in ref["candidate_ids"]:
+    for card_id in selected["candidate_ids"]:
         candidate = card_value(card_id, records=records, generated=generated,
                                context=context)
         if candidate["value"] is None:
@@ -130,7 +182,7 @@ def event_value(source_id, event_index, *, records, generated, scenario=None, co
     costs.update({card_id: row["cost"] for card_id, row in generated.items()
                   if card_id not in costs})
     try:
-        result = derivative_value.evaluate_event(event, supplied, costs)
+        result = derivative_value.evaluate_event(selected, supplied, costs)
     except (ValueError, KeyError, TypeError) as exc:
         return {**ref, "value": None, "unpriced_reason": "scenario_incomplete",
                 "detail": str(exc)[:200]}
@@ -153,11 +205,30 @@ def source_value(source_id, *, records, generated, scenarios=None, context=None)
                            scenario=scenarios.get(i), context=context)
                for i in range(len(events))]
     priced = [row["value"] for row in results if row["value"] is not None]
+    details = record.get("effects_detail") or []
+    generation_prior = sum(float(item.get("points") or 0) for item in details
+                           if item.get("class") == "summon")
+    effect_points = sum(float(item.get("points") or 0) for item in details)
+    opaque_generation = any(event.get("kind") != "forecast" for event in events) and not any(
+        item.get("class") == "summon" for item in details)
+    mixed_generation = any(item.get("class") != "summon" and any(
+        token in str(item.get("template") or "") for token in
+        ("add_named", "develop", "shuffle", "copy_", "summon", "spawn", "convert_"))
+        for item in details)
+    decomposable = (not opaque_generation and not mixed_generation
+                    and not record.get("unknown_templates")
+                    and all(not item.get("unpriced") for item in details)
+                    and abs(effect_points - float(record.get("effect_points") or 0)) < 1e-6)
+    combined = (round(float(record["total_points"]) - generation_prior + sum(priced), 6)
+                if decomposable and len(priced) == len(events) and events else None)
     return {"card_id": source_id, "legacy_included_points": record.get("total_points"),
             "derivative_contribution": round(sum(priced), 6) if priced else None,
             "priced_events": len(priced), "events": results,
-            "combined_value": None,
-            "combined_unpriced_reason": "legacy_generation_prior_not_decomposed",
+            "generation_prior_removed": round(generation_prior, 6) if decomposable else None,
+            "combined_value": combined,
+            "combined_unpriced_reason": None if combined is not None else (
+                "event_unpriced" if len(priced) != len(events) else
+                "legacy_generation_prior_not_decomposed"),
             "occupancy_modified": False}
 
 

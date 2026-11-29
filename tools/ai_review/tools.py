@@ -200,6 +200,9 @@ def review_deck(code, mode="standard", goal=""):
         result = deck_review.review({"code": code, "mode": mode, "goal": goal})
     except Exception as exc:  # noqa: BLE001 - tool boundary
         raise ToolError("DECK_INVALID", str(exc))
+    records, generated = context_value.load()
+    axes = context_value.deck_context(result.get("cards") or [],
+                                      records=records, generated=generated)
     return _ok({
         "summary": result.get("summary"),
         "grade": result.get("grade"),
@@ -212,6 +215,7 @@ def review_deck(code, mode="standard", goal=""):
         "curve": result.get("curve"),
         "validation": result.get("validation"),
         "archetype": result.get("archetype"),
+        "context_state": axes,
         "cards": [{"card_id": card.get("card_id"), "name": card.get("name"),
                    "count": card.get("count"), "cost": card.get("cost"),
                    "type": card.get("type"), "rarity": card.get("rarity"),

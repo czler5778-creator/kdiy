@@ -91,6 +91,12 @@ def evaluate_event(event, scenario, printed_costs):
     destination = event.get("destination")
     if destination not in ("hand", "board", "deck"):
         raise ValueError(f"unsupported output destination: {destination}")
+    if event.get("kind") == "transform" and destination != "board":
+        raise ValueError("transform destination must be board")
+    replaced_utility = (_finite(scenario["replaced_utility"], "replaced_utility")
+                        if event.get("kind") == "transform" else 0.0)
+    draw_probability = (_finite(scenario["draw_probability"], "draw_probability",
+                                lower=0, upper=1) if destination == "deck" else 1.0)
     values = []
     for card_id in ids:
         gross = _finite(utilities[card_id], card_id)
@@ -119,7 +125,9 @@ def evaluate_event(event, scenario, printed_costs):
     if type(quantity) is not int or quantity <= 0:
         raise ValueError("unknown output quantity")
     before_constraints = quantity * per_output
-    benefit = before_constraints * math.prod(probs.values()) * triggers
+    if event.get("kind") == "transform":
+        before_constraints -= replaced_utility * quantity
+    benefit = before_constraints * math.prod(probs.values()) * triggers * draw_probability
     hand_penalty = (quantity * hand_cost * probs["trigger_probability"]
                     * probs["space_probability"] * probs["delivery_probability"]
                     * triggers if destination == "hand" else 0.0)
