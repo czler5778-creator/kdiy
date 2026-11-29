@@ -20,6 +20,7 @@ import json
 import mimetypes
 import os
 import posixpath
+import queue
 import subprocess
 import sys
 import threading
@@ -663,11 +664,17 @@ class KDIYHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path.rstrip("/") == "/api/ai/review/stream":
+            self._ai_review_stream()
+            return
         if parsed.path.rstrip("/") == "/api/ai/review":
             self._ai_review()
             return
         if parsed.path.rstrip("/") == "/api/ai/prior-decision":
             self._prior_decision()
+            return
+        if parsed.path.rstrip("/") == "/api/ai/prior-apply":
+            self._prior_apply()
             return
         if parsed.path.rstrip("/") == "/api/chat":
             self._chat_stream()
@@ -813,6 +820,46 @@ class KDIYHandler(BaseHTTPRequestHandler):
                              "message": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
             return
 
+    def _ai_review_stream(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 评审\n")
+            return
+        body = self._read_json_body(limit=128 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        events = queue.Queue()
+
+        def work():
+            try:
+                ai_review_service.review(body, emit=events.put)
+            except Exception as exc:  # noqa: BLE001 - thread boundary
+                events.put({"type": "final", "result": {
+                    "status": "error", "error": {
+                        "code": "AI_REVIEW_FAILED",
+                        "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}})
+            finally:
+                events.put(None)
+
+        threading.Thread(target=work, daemon=True).start()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        try:
+            while True:
+                event = events.get(timeout=300)
+                if event is None:
+                    break
+                payload = json.dumps(event, ensure_ascii=False).encode("utf-8")
+                self.wfile.write(b"data: " + payload + b"\n\n")
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, queue.Empty):
+            pass
+
     def _ai_review(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):
             self._send_text(403, "KDIY: 只允许本机调用 AI 评审\n")
@@ -829,6 +876,23 @@ class KDIYHandler(BaseHTTPRequestHandler):
             self._send_json({"status": "error", "error": {
                 "code": "AI_REVIEW_FAILED",
                 "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
+
+    def _prior_apply(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用先验 overlay\n")
+            return
+        body = self._read_json_body(limit=16 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            item = ai_review_service.apply_prior(str(body.get("id") or ""))
+            self._send_json({"status": "ok", "item": item})
+        except Exception as exc:  # noqa: BLE001 - endpoint boundary
+            self._send_json({"status": "error", "error": {
+                "code": getattr(exc, "code", "PRIOR_APPLY_FAILED"),
+                "message": str(exc)[:400]}}, status=400)
 
     def _prior_decision(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):
@@ -943,6 +1007,9 @@ class KDIYHandler(BaseHTTPRequestHandler):
             return
         if route.rstrip("/") == "/api/ai/prior-writeback-plan":
             self._send_json(ai_review_service.prior_writeback_plan(), head_only)
+            return
+        if route.rstrip("/") == "/api/ai/prior-overlay":
+            self._send_json(ai_review_service.prior_overlay(), head_only)
             return
         if route.rstrip("/") == "/api/diy/meta":
             try:

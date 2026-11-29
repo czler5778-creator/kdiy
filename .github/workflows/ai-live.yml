@@ -1,0 +1,23 @@
+name: ai-live
+
+# Optional live AI evaluation. Requires a self-hosted runner labelled `dsh`
+# with a configured DSH profile/key. It is intentionally not part of every push.
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: [self-hosted, dsh]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: AI live eval (3 cases)
+        run: python -B -X utf8 -m tools.ai_review.live_eval --limit 3 --write
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-live-report
+          path: artifacts/ai-review/live-eval.json

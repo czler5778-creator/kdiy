@@ -18,6 +18,7 @@ from tools.card_analysis import common, deck_optimizer, deck_review, deck_servic
 from desktop.theory_review import evaluate as evaluate_theory
 
 OCCUPANCY = common.LOCAL / "card-occupancy-v0.json"
+OVERLAY = common.LOCAL / "prior-overlay-v1.json"
 MAX_TEXT = 500
 UNITS = {"infantry", "tank", "artillery", "fighter", "bomber"}
 
@@ -250,8 +251,18 @@ def optimize_deck(code, mode="standard", goal="", max_changes=2):
                 "scope": result.get("scope")})
 
 
+def get_prior_overlay(card_id=""):
+    data = common.read_json(OVERLAY, {})
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    if card_id:
+        items = [item for item in items if item.get("card_id") == card_id]
+    return _ok({"version": data.get("version") or "", "items": items[:50],
+                "count": len(items), "occupancy_modified": False})
+
+
 TOOLS = {
     "get_card": get_card,
+    "get_prior_overlay": get_prior_overlay,
     "search_cards": search_cards,
     "review_card": review_card,
     "review_deck": review_deck,

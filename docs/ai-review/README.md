@@ -33,10 +33,11 @@ AI 任意 shell / 文件 / 网络
 ### D1 AI 接入
 
 ```text
-优先：DSH harness + 服务端工具循环
-兜底：直接 API + 同一套服务端工具循环
+V1.1 对外只依赖 DSH：
+  DSH CLI + DSH profiles + deepseek_harness + key
 ```
 
+直连 API 仅保留为开发兜底，不作为交付路径。  
 AI 不直接执行 shell；它只输出工具请求，服务端执行白名单函数。
 
 ### D2 第一版范围

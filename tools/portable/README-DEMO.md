@@ -15,6 +15,26 @@ KDIY Demo 是一个本地优先的 KARDS 单卡 + 卡组工作台：
 
 核心分析是**确定性规则 + 官方校验**；AI 会话是可选层，不配置也能演示主要功能。
 
+### AI 评审助手（可选）
+
+AI 评审只依赖 DSH：
+
+```text
+DSH CLI
+DSH profiles
+deepseek_harness
+DEEPSEEK_API_KEY 或 ai_key.local.json
+```
+
+没有这些时：
+
+- `first_run.py --check` 的 `ai_ready=false`；
+- 卡组页 AI 深评会明确提示不可用；
+- 程序筛查、优化、组建仍可用。
+
+AI 评审不会执行 shell，只能调用白名单只读工具；换卡必须先过 validator。
+
+
 ---
 
 ## 1. 这个 Demo 能做什么

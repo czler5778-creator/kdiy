@@ -38,6 +38,34 @@
     });
   }
 
+  function postStream(url, body, onEvent) {
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (response) {
+      if (!response.ok || !response.body) throw new Error("HTTP " + response.status);
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      function pump() {
+        return reader.read().then(function (result) {
+          if (result.done) return;
+          buffer += decoder.decode(result.value, { stream: true });
+          var parts = buffer.split("\n\n");
+          buffer = parts.pop();
+          parts.forEach(function (part) {
+            var line = part.split("\n").find(function (item) { return item.indexOf("data: ") === 0; });
+            if (!line) return;
+            try { onEvent(JSON.parse(line.slice(6))); } catch (err) { /* ignore malformed event */ }
+          });
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
   var TYPE_LABELS = {
     infantry: "步兵", tank: "坦克", artillery: "炮兵", fighter: "战斗机",
     bomber: "轰炸机", order: "指令", countermeasure: "反制",
@@ -391,7 +419,11 @@
               + '<button type="button" class="ai-prior-btn" data-prior-id="' + esc(item.dedupe)
               + '" data-decision="accepted">接受</button>'
               + '<button type="button" class="ai-prior-btn" data-prior-id="' + esc(item.dedupe)
-              + '" data-decision="rejected">拒绝</button></div>';
+              + '" data-decision="rejected">拒绝</button>'
+              + (item.decision === "accepted"
+                ? '<button type="button" class="ai-prior-btn" data-apply-id="' + esc(item.dedupe)
+                  + '">应用</button>' : "")
+              + "</div>";
           }).join("") + "</div>" : "");
   }
 
@@ -582,6 +614,15 @@
           .catch(function (err) { setStatus("先验提案操作失败：" + err.message); });
       });
     });
+    Array.prototype.forEach.call(host.querySelectorAll("[data-apply-id]"), function (button) {
+      button.addEventListener("click", function () {
+        var id = button.getAttribute("data-apply-id");
+        post("/api/ai/prior-apply", { id: id })
+          .then(function () { return loadPriorQueue(); })
+          .then(function () { renderReviewRight(); setStatus("先验已写入 overlay（未改占用数据）"); })
+          .catch(function (err) { setStatus("先验应用失败：" + err.message); });
+      });
+    });
   }
 
   function renderBuildRight() {
@@ -747,17 +788,29 @@
     renderReviewLeft(document.getElementById("deck-left"));
     renderReviewRight();
     setStatus("AI 评审中…");
-    post("/api/ai/review", {
+    var finalPayload = null;
+    postStream("/api/ai/review/stream", {
       code: st.code,
       mode: st.mode,
       goal: st.goal,
       question: st.goal || "请评审这套卡组，指出主轴、主要短板和最优先的 1-2 个换卡。"
-    }).then(function (payload) {
-      st.ai = payload;
+    }, function (event) {
+      if (event.type === "stage") {
+        setStatus("AI：" + (event.stage === "evidence" ? "构建证据" :
+          event.stage === "evidence_ready" ? "证据就绪" :
+          event.stage === "model" ? "模型推理" : event.stage));
+      } else if (event.type === "tool") {
+        setStatus("AI 调用工具：" + event.tool);
+      } else if (event.type === "final") {
+        finalPayload = event.result;
+      }
+    }).then(function () {
+      if (!finalPayload) throw new Error("AI 流没有返回最终结果");
+      st.ai = finalPayload;
       st.aiBusy = false;
       renderReviewLeft(document.getElementById("deck-left"));
       renderReviewRight();
-      setStatus(payload.status === "ok" ? "AI 评审完成" : "AI 未完成，程序筛查仍可用");
+      setStatus(finalPayload.status === "ok" ? "AI 评审完成" : "AI 未完成，程序筛查仍可用");
       return loadPriorQueue().then(function () { renderReviewRight(); });
     }).catch(function (err) {
       st.ai = { status: "error", error: { code: "REQUEST_FAILED", message: err.message } };

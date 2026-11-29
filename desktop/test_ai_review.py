@@ -93,6 +93,23 @@ class AIReviewTest(unittest.TestCase):
             self.assertTrue(two.get("cached"))
             self.assertEqual(len(second.calls), 0)
 
+    def test_prior_overlay_is_versioned_and_does_not_touch_occupancy(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = Path(tmp) / "queue.json"
+            overlay = Path(tmp) / "overlay.json"
+            review = final_review()
+            ai_review._record_prior_audit(review, path=queue)
+            item = ai_review.prior_queue(queue)["items"][0]
+            ai_review.decide_prior(item["dedupe"], "accepted", path=queue)
+            result = ai_review.apply_prior(item["dedupe"], path=queue,
+                                           overlay_path=overlay)
+            self.assertEqual(result["writeback"], "overlay_only")
+            self.assertFalse(result["occupancy_modified"])
+            data = json.loads(overlay.read_text(encoding="utf-8"))
+            self.assertEqual(data["schema"], 1)
+            self.assertTrue(data["version"])
+            self.assertEqual(len(data["items"]), 1)
+
     def test_no_config_is_explicit(self):
         from unittest import mock
         with mock.patch.object(ai_review, "_model_chat",

@@ -29,6 +29,7 @@ MAX_TOKENS = 8192
 PROMPT_VERSION = "ai-review/3"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
+OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
 CACHE_TTL_SECONDS = 24 * 60 * 60
 SYSTEM_PROMPT = """你是 KDIY 的 AI 卡组评审员。只输出 JSON，不要 Markdown 代码围栏。
 
@@ -37,7 +38,7 @@ SYSTEM_PROMPT = """你是 KDIY 的 AI 卡组评审员。只输出 JSON，不要 
 
 允许的工具：
 get_card, search_cards, review_card, review_deck, optimize_deck,
-validate_deck, get_deck_signals, get_effect_ast
+validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 
 最终必须输出 kdiy.ai-review/1：
 {
@@ -171,6 +172,7 @@ def _evidence_packet(payload):
         ("validate_deck", {"code": code, "mode": mode, "goal": goal}),
         ("review_deck", {"code": code, "mode": mode, "goal": goal}),
         ("get_deck_signals", {"code": code, "mode": mode, "goal": goal}),
+        ("get_prior_overlay", {}),
     ):
         result = registry.call(name, args)
         packet[name] = result
@@ -293,6 +295,52 @@ def decide_prior(audit_id, decision, reason="", path=QUEUE_PATH, reviewer="local
     return found
 
 
+def prior_overlay(path=OVERLAY_PATH):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    return {"schema": 1, "version": data.get("version") or "",
+            "updated": data.get("updated") or "", "items": items}
+
+
+def apply_prior(audit_id, path=QUEUE_PATH, overlay_path=OVERLAY_PATH):
+    """Write an accepted proposal to the AI overlay, never to occupancy."""
+    queue = prior_queue(path, status="accepted")
+    target = next((item for item in queue.get("items") or []
+                   if item.get("dedupe") == audit_id), None)
+    if not target:
+        raise AIConfigError("PRIOR_NOT_ACCEPTED", "提案未 accepted：%s" % audit_id)
+    if not target.get("evidence"):
+        raise AIConfigError("PRIOR_EVIDENCE_MISSING", "提案缺少证据")
+    current = prior_overlay(overlay_path)
+    items = [item for item in current.get("items") or []
+             if item.get("card_id") != target.get("card_id")]
+    items.append({
+        "card_id": target.get("card_id"),
+        "overlay": {
+            "base_prior": target.get("base_prior"),
+            "ai_reading": target.get("ai_reading"),
+            "proposed_changes": target.get("proposed_changes"),
+        },
+        "evidence": target.get("evidence"),
+        "status": target.get("status"),
+        "source_audit": audit_id,
+        "accepted_at": target.get("decided_at"),
+    })
+    version = hashlib.sha256(json.dumps(items, ensure_ascii=False,
+                                       sort_keys=True).encode("utf-8")).hexdigest()
+    data = {"schema": 1, "version": version, "updated": time.time(),
+            "items": items, "history": (current.get("items") or [])}
+    Path(overlay_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(overlay_path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                                  encoding="utf-8")
+    return {"version": version, "card_id": target.get("card_id"),
+            "items": len(items), "writeback": "overlay_only",
+            "occupancy_modified": False}
+
+
 def prior_writeback_plan(path=QUEUE_PATH):
     """L3 gate preview: never mutates occupancy; lists what would be required."""
     queue = prior_queue(path, status="accepted")
@@ -390,20 +438,31 @@ def _guardrails(review, code, mode, goal):
 
 
 def review(payload, chat: Callable | None = None, use_cache=True, cache_path=None,
-           queue_path=None):
+           queue_path=None, emit=None):
+    def notify(event):
+        if emit:
+            try:
+                emit(event)
+            except Exception:  # noqa: BLE001 - streaming must not break review
+                pass
     code = str(payload.get("code") or "").strip()
     if not code:
         return {"status": "error", "error": {"code": "INVALID_ARGUMENT",
                                              "message": "缺少卡组代码"}}
+    notify({"type": "stage", "stage": "start"})
     key = _cache_key(payload)
     cache_file = cache_path or CACHE_PATH
     if use_cache:
         cached = _cache_get(cache_file, key)
         if cached:
             cached["cached"] = True
+            notify({"type": "final", "result": cached})
             return cached
     try:
+        notify({"type": "stage", "stage": "evidence"})
         packet = _evidence_packet(payload)
+        notify({"type": "stage", "stage": "evidence_ready",
+                "summary": (packet.get("review_deck") or {}).get("data", {}).get("summary")})
     except AIConfigError as exc:
         return {"status": "error", "error": {"code": exc.code, "message": str(exc)}}
     mode = str(payload.get("mode") or "standard")
@@ -417,6 +476,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
     retries = 0
     try:
         for _ in range(MAX_STEPS):
+            notify({"type": "stage", "stage": "model"})
             raw = (chat or _model_chat)(messages)
             try:
                 parsed = _parse_json(raw)
@@ -426,6 +486,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
                         raise AIConfigError("AI_SCHEMA_INVALID", message)
                     result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
                     tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
+                    notify({"type": "tool", "tool": parsed.get("tool"), "ok": result["ok"]})
                     messages.append({"role": "assistant", "content": json.dumps(parsed, ensure_ascii=False)})
                     messages.append({"role": "user", "content": "工具结果：\n"
                                      + json.dumps(result, ensure_ascii=False)[:16000]})
@@ -448,10 +509,15 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
             _record_prior_audit(parsed, queue_path or QUEUE_PATH)
             if use_cache:
                 _cache_put(cache_file, key, result)
+            notify({"type": "final", "result": result})
             return result
     except AIConfigError as exc:
-        return {"status": "error", "error": {"code": exc.code, "message": str(exc)},
-                "tool_calls": tool_calls}
-    return {"status": "error", "error": {"code": "AI_MAX_STEPS",
-                                          "message": "模型在 %d 步内未给出最终评审" % MAX_STEPS},
-            "tool_calls": tool_calls}
+        result = {"status": "error", "error": {"code": exc.code, "message": str(exc)},
+                  "tool_calls": tool_calls}
+        notify({"type": "final", "result": result})
+        return result
+    result = {"status": "error", "error": {"code": "AI_MAX_STEPS",
+                                            "message": "模型在 %d 步内未给出最终评审" % MAX_STEPS},
+              "tool_calls": tool_calls}
+    notify({"type": "final", "result": result})
+    return result

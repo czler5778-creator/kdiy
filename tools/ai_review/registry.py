@@ -8,6 +8,7 @@ from .tools import TOOLS, ToolError, _fail
 
 ALLOWED = {
     "get_card": {"card_id": str},
+    "get_prior_overlay": {"card_id": str},
     "search_cards": {"query": str, "nation": str, "type": str,
                      "cost_min": int, "cost_max": int, "limit": int},
     "review_card": {"card_id": str},
