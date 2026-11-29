@@ -33,6 +33,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+desktop/.ai-review-cache.json
+desktop/.prior-review-queue.json
 node_modules/
 *.sqlite3-wal
 *.sqlite3-shm

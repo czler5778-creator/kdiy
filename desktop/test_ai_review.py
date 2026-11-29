@@ -1,5 +1,7 @@
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from desktop import ai_review
 
@@ -47,8 +49,11 @@ class AIReviewTest(unittest.TestCase):
             json.dumps({"action": "tool", "tool": "get_card", "args": {"card_id": "bpf"}}),
             json.dumps(final_review(), ensure_ascii=False),
         ])
-        result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
-                                   "question": "为什么过牌不足？"}, chat=fake)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = ai_review.review({"code": SAMPLE, "goal": "控制慢速",
+                                       "question": "为什么过牌不足？"}, chat=fake,
+                                      use_cache=False,
+                                      queue_path=Path(tmp) / "queue.json")
         self.assertEqual(result["status"], "ok", result)
         self.assertEqual(result["review"]["schema"], "kdiy.ai-review/1")
         self.assertEqual(result["tool_calls"][0]["tool"], "get_card")
@@ -58,9 +63,33 @@ class AIReviewTest(unittest.TestCase):
         bad = final_review()
         bad["evidence"][0]["card_id"] = "not_a_card"
         fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
-        result = ai_review.review({"code": SAMPLE}, chat=fake)
+        result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
         self.assertEqual(result["status"], "error")
         self.assertEqual(result["error"]["code"], "AI_EVIDENCE_INVALID")
+
+    def test_invalid_change_is_rejected(self):
+        bad = final_review()
+        bad["proposed_changes"] = [{"remove": "not_a_card", "add": "bpf",
+                                    "reason": "x", "validated": False}]
+        fake = FakeChat([json.dumps(bad, ensure_ascii=False)])
+        result = ai_review.review({"code": SAMPLE}, chat=fake, use_cache=False)
+        self.assertEqual(result["status"], "error")
+        self.assertEqual(result["error"]["code"], "AI_CHANGE_INVALID")
+
+    def test_cache_and_prior_queue(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "cache.json"
+            queue = Path(tmp) / "queue.json"
+            first = FakeChat([json.dumps(final_review(), ensure_ascii=False)])
+            one = ai_review.review({"code": SAMPLE}, chat=first, use_cache=True,
+                                   cache_path=cache, queue_path=queue)
+            self.assertEqual(one["status"], "ok")
+            self.assertTrue(queue.exists())
+            second = FakeChat([])
+            two = ai_review.review({"code": SAMPLE}, chat=second, use_cache=True,
+                                   cache_path=cache, queue_path=queue)
+            self.assertTrue(two.get("cached"))
+            self.assertEqual(len(second.calls), 0)
 
     def test_no_config_is_explicit(self):
         result = ai_review.review({"code": SAMPLE}, chat=None)

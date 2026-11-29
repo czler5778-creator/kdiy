@@ -378,7 +378,8 @@
       }).join("；") + "</p>" : "")
       + (changes.length ? '<p>建议：' + changes.map(function (item) {
         return esc(item.remove || "?") + "→" + esc(item.add || "?");
-      }).join("；") + "</p>" : "")
+      }).join("；") + (review.after_code ? "</p>"
+        + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>' : "</p>") : "")
       + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
         return esc(item.card_id || "?") + "=" + esc(item.status || "?");
       }).join("、") + "（未写回）</p>" : "");
@@ -547,6 +548,18 @@
       + "</section>"
       + '<section class="rv-block"><h3>AI 深评</h3>' + aiReviewHtml(st.ai) + "</section>"
       + '<p class="muted">卡组评审是结构/合规筛查，包含卡牌摘要；完整 CardReview 点击单卡查看。不是胜率。</p></section>';
+    var aiApply = host.querySelector("#ai-apply-code");
+    if (aiApply) {
+      aiApply.addEventListener("click", function () {
+        if (!st.ai || !st.ai.review || !st.ai.review.after_code) return;
+        st.optimizedCode = st.ai.review.after_code;
+        var ta = document.getElementById("review-code-optimized");
+        if (ta) ta.value = st.optimizedCode;
+        renderDeckCompare(document.getElementById("deck-left"));
+        renderReviewCenter();
+        setStatus("已把 AI 建议写入“优化后代码”，原卡组未改");
+      });
+    }
   }
 
   function renderBuildRight() {

@@ -7,10 +7,12 @@ No shell, file write, network tool, or prior writeback is allowed.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
 import sys
+import time
 import urllib.request
 from pathlib import Path
 from typing import Callable
@@ -24,6 +26,10 @@ from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
 MAX_TOKENS = 1800
+PROMPT_VERSION = "ai-review/1"
+CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
+QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
+CACHE_TTL_SECONDS = 24 * 60 * 60
 SYSTEM_PROMPT = """你是 KDIY 的 AI 卡组评审员。只输出 JSON，不要 Markdown 代码围栏。
 
 你可以先请求工具，最多 6 步。工具请求格式：
@@ -136,7 +142,118 @@ def _evidence_packet(payload):
     return packet
 
 
-def _guardrails(review):
+def _cache_key(payload):
+    material = json.dumps({
+        "code": payload.get("code"), "mode": payload.get("mode"),
+        "goal": payload.get("goal"), "question": payload.get("question"),
+        "model": os.environ.get("KDIY_AI_MODEL") or "deepseek-chat",
+        "prompt": PROMPT_VERSION,
+    }, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _cache_get(path, key):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    item = (data.get("items") or {}).get(key)
+    if not item or time.time() - float(item.get("created") or 0) > CACHE_TTL_SECONDS:
+        return None
+    return item.get("result")
+
+
+def _cache_put(path, key, result):
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    items = data.get("items") if isinstance(data.get("items"), dict) else {}
+    items[key] = {"created": time.time(), "result": result}
+    data = {"schema": 1, "items": items}
+    try:
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                              encoding="utf-8")
+    except OSError:
+        pass
+
+
+def _record_prior_audit(review, path=QUEUE_PATH):
+    audits = review.get("prior_audit") or []
+    if not audits:
+        return 0
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {"schema": 1, "items": []}
+    items = data.get("items") if isinstance(data.get("items"), list) else []
+    existing = {item.get("dedupe") for item in items}
+    added = 0
+    for audit in audits:
+        if audit.get("status") not in ("challenged", "supplemented"):
+            continue
+        material = json.dumps({"card_id": audit.get("card_id"),
+                               "status": audit.get("status"),
+                               "evidence": audit.get("evidence"),
+                               "proposed": audit.get("proposed_changes")},
+                              ensure_ascii=False, sort_keys=True)
+        dedupe = hashlib.sha256(material.encode("utf-8")).hexdigest()
+        if dedupe in existing:
+            continue
+        items.append({"dedupe": dedupe, "card_id": audit.get("card_id"),
+                      "status": audit.get("status"), "evidence": audit.get("evidence"),
+                      "proposed_changes": audit.get("proposed_changes"),
+                      "base_prior": audit.get("base_prior"),
+                      "ai_reading": audit.get("ai_reading"),
+                      "writeback": False, "created": time.time()})
+        existing.add(dedupe)
+        added += 1
+    if added:
+        try:
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(json.dumps({"schema": 1, "items": items},
+                                             ensure_ascii=False, indent=1) + "\n",
+                                  encoding="utf-8")
+        except OSError:
+            return 0
+    return added
+
+
+def _apply_changes(code, mode, goal, changes):
+    from tools.card_analysis import common
+    catalog = common.load_catalog()
+    deck = catalog.parse(code)
+    counts = {entry["card_id"]: entry["count"] for entry in deck["cards"]}
+    limits = catalog.profile["rules"]["copy_limits"]
+    for change in changes:
+        remove = str(change.get("remove") or "")
+        add = str(change.get("add") or "")
+        if not remove or not add:
+            raise AIConfigError("AI_CHANGE_INVALID", "换卡缺少 remove/add")
+        if remove not in catalog.cards or add not in catalog.cards:
+            raise AIConfigError("AI_CHANGE_INVALID", "换卡包含未知卡 ID")
+        if counts.get(remove, 0) <= 0:
+            raise AIConfigError("AI_CHANGE_INVALID", "要移除的卡不在卡组：%s" % remove)
+        limit = limits.get(catalog.cards[add].get("rarity"), 4)
+        if counts.get(add, 0) + 1 > limit:
+            raise AIConfigError("AI_CHANGE_INVALID", "加入后超过副本上限：%s" % add)
+        counts[remove] -= 1
+        if counts[remove] <= 0:
+            counts.pop(remove)
+        counts[add] = counts.get(add, 0) + 1
+    new_deck = {"main": deck["main"], "ally": deck["ally"],
+                "hq": deck["hq"],
+                "cards": [{"card_id": card_id, "count": count}
+                          for card_id, count in sorted(counts.items())]}
+    new_code = catalog.export(new_deck)
+    result = registry.call("validate_deck", {"code": new_code, "mode": mode, "goal": goal})
+    if not result["ok"] or not result["data"].get("valid"):
+        raise AIConfigError("AI_CHANGE_INVALID", "换卡后卡组不合法")
+    return new_code
+
+
+def _guardrails(review, code, mode, goal):
     ok, message = schema.validate_final(review)
     if not ok:
         raise AIConfigError("AI_SCHEMA_INVALID", message)
@@ -156,18 +273,34 @@ def _guardrails(review):
             raise AIConfigError("AI_WRITEBACK_DENIED", "prior_audit.writeback 必须为 false")
         if audit.get("status") in ("challenged", "supplemented") and not audit.get("evidence"):
             raise AIConfigError("AI_EVIDENCE_MISSING", "先验批判缺少证据")
+    changes = review.get("proposed_changes") or []
+    if changes:
+        after_code = _apply_changes(code, mode, goal, changes)
+        for change in changes:
+            change["validated"] = True
+        review["after_code"] = after_code
     return review
 
 
-def review(payload, chat: Callable | None = None):
+def review(payload, chat: Callable | None = None, use_cache=True, cache_path=None,
+           queue_path=None):
     code = str(payload.get("code") or "").strip()
     if not code:
         return {"status": "error", "error": {"code": "INVALID_ARGUMENT",
                                              "message": "缺少卡组代码"}}
+    key = _cache_key(payload)
+    cache_file = cache_path or CACHE_PATH
+    if use_cache:
+        cached = _cache_get(cache_file, key)
+        if cached:
+            cached["cached"] = True
+            return cached
     try:
         packet = _evidence_packet(payload)
     except AIConfigError as exc:
         return {"status": "error", "error": {"code": exc.code, "message": str(exc)}}
+    mode = str(payload.get("mode") or "standard")
+    goal = str(payload.get("goal") or "")
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "确定性证据包：\n" + json.dumps(packet, ensure_ascii=False)[:24000]
@@ -191,9 +324,13 @@ def review(payload, chat: Callable | None = None):
             if not isinstance(parsed, dict):
                 raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
             parsed["tool_calls"] = tool_calls
-            _guardrails(parsed)
-            return {"status": "ok", "review": parsed, "tool_calls": tool_calls,
-                    "evidence_packet": packet}
+            _guardrails(parsed, code, mode, goal)
+            result = {"status": "ok", "review": parsed, "tool_calls": tool_calls,
+                      "evidence_packet": packet}
+            _record_prior_audit(parsed, queue_path or QUEUE_PATH)
+            if use_cache:
+                _cache_put(cache_file, key, result)
+            return result
     except AIConfigError as exc:
         return {"status": "error", "error": {"code": exc.code, "message": str(exc)},
                 "tool_calls": tool_calls}
