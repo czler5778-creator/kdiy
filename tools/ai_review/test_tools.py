@@ -14,6 +14,12 @@ class ToolsTest(unittest.TestCase):
         self.assertTrue(card["ok"])
         self.assertEqual(card["data"]["card_id"], "bpf")
         self.assertIn("text", card["data"])
+        reviewed = registry.call("review_card", {"card_id": "bpf"})
+        self.assertTrue(reviewed["ok"])
+        events = reviewed["data"]["derivative_context"]["events"]
+        self.assertEqual(len(events), 2)
+        self.assertTrue(all(event["value"] is not None or event["unpriced_reason"]
+                            for event in events))
 
     def test_search_and_effect(self):
         result = registry.call("search_cards", {"query": "太平洋", "limit": 5})

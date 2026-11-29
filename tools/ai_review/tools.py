@@ -14,7 +14,7 @@ import json
 import re
 from pathlib import Path
 
-from tools.card_analysis import common, deck_optimizer, deck_review, deck_service
+from tools.card_analysis import common, context_value, deck_optimizer, deck_review, deck_service
 from desktop.theory_review import evaluate as evaluate_theory
 
 OCCUPANCY = common.LOCAL / "card-occupancy-v0.json"
@@ -152,7 +152,20 @@ def review_card(card_id):
     record = _records().get(card_id)
     if not record:
         raise ToolError("CARD_NOT_REVIEWED", "卡牌缺少评审记录：%s" % card_id)
-    return _ok(_compact_card(card, record))
+    result = _compact_card(card, record)
+    records, generated = context_value.load()
+    if (record.get("derivatives") or {}).get("events"):
+        ledger = context_value.source_value(card_id, records=records, generated=generated)
+        result["derivative_context"] = {
+            "scope": "scenario_required", "legacy_included_points": ledger["legacy_included_points"],
+            "combined_value": ledger["combined_value"],
+            "combined_unpriced_reason": ledger["combined_unpriced_reason"],
+            "events": [{"kind": event["kind"], "value": event["value"],
+                        "unpriced_reason": event["unpriced_reason"],
+                        "candidate_count": len(event["candidate_ids"])}
+                       for event in ledger["events"]],
+        }
+    return _ok(result)
 
 
 def get_effect_ast(card_id):
