@@ -78,4 +78,7 @@
 - [`RELEASE-v0.2-demo.md`](docs/RELEASE-v0.2-demo.md)
 - [`RELEASE-v0.2.1-demo.md`](docs/RELEASE-v0.2.1-demo.md)
 - [`theory-takeover-a.md`](docs/theory-takeover-a.md)
+- [`deck-review-calibration-v1.md`](docs/deck-review-calibration-v1.md)
+- [`derivative-boundaries-v1.md`](docs/derivative-boundaries-v1.md)
+- [`2026-11-29-p0-p3.md`](docs/tasks/2026-11-29-p0-p3.md)
 <!-- DOCS-ORPHAN-INDEX:END -->
