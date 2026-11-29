@@ -1,0 +1,69 @@
+# -*- coding: utf-8 -*-
+"""Optional multi-deck live evaluation. Not part of CI."""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from desktop import ai_review
+
+DECKS = Path("data/quality/owner-reference-decks-2026-10-02.json")
+REPORT = Path("artifacts/ai-review/multi-deck-live-eval.json")
+QUESTIONS = [
+    "这套牌的主轴和最大短板是什么？",
+    "这套牌的控制/快攻目标与结构一致吗？",
+    "最优先的 1 个合法换卡是什么？",
+]
+
+
+def load_decks(limit=12):
+    data = json.loads(DECKS.read_text(encoding="utf-8"))
+    return (data.get("decks") or [])[:limit]
+
+
+def run(limit=12):
+    rows = []
+    for index, deck in enumerate(load_decks(limit), 1):
+        question = QUESTIONS[(index - 1) % len(QUESTIONS)]
+        started = time.perf_counter()
+        result = ai_review.review({"code": deck.get("code"), "goal": "控制慢速",
+                                   "question": question}, use_cache=False)
+        elapsed = round((time.perf_counter() - started) * 1000, 1)
+        review = result.get("review") or {}
+        rows.append({
+            "index": index, "id": deck.get("id"), "name": deck.get("name"),
+            "status": result.get("status"),
+            "error": (result.get("error") or {}).get("code"),
+            "verdict": review.get("verdict"),
+            "confidence": review.get("confidence"),
+            "evidence": len(review.get("evidence") or []),
+            "changes": len(review.get("proposed_changes") or []),
+            "ms": elapsed,
+        })
+    passed = sum(1 for row in rows if row["status"] == "ok")
+    return {"schema": "kdiy.ai-multi-deck-live-eval/1", "total": len(rows),
+            "passed": passed, "rows": rows, "scope": "多副真实卡组；非胜率"}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--limit", type=int, default=12)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    report = run(max(1, min(12, args.limit)))
+    if args.write:
+        REPORT.parent.mkdir(parents=True, exist_ok=True)
+        REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+    print(json.dumps({k: report[k] for k in ("total", "passed", "scope")},
+                     ensure_ascii=False, indent=1))
+    for row in report["rows"]:
+        print("%s %s -> %s %s evidence=%s changes=%s %sms" % (
+            row["index"], row["name"], row["status"], row["error"],
+            row["evidence"], row["changes"], row["ms"]))
+
+
+if __name__ == "__main__":
+    main()

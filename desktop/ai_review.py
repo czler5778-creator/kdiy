@@ -521,3 +521,202 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
               "tool_calls": tool_calls}
     notify({"type": "final", "result": result})
     return result
+
+
+CARD_SYSTEM_PROMPT = """你是 KDIY 的单卡评审员。只输出 JSON，不要 Markdown 代码围栏。
+
+必须输出 kdiy.ai-card-review/1；禁止输出 kdiy.ai-review/1、summary、dimensions 或 proposed_changes。
+先按需请求工具，最多 6 步：
+{"action":"tool","tool":"get_effect_ast","args":{"card_id":"..."}}
+
+允许工具：
+get_card, get_effect_ast, review_card, get_prior_overlay, search_cards
+
+最终输出 kdiy.ai-card-review/1：
+{
+ "schema":"kdiy.ai-card-review/1",
+ "status":"ok",
+ "card_id":"...",
+ "verdict":"一句话结论",
+ "function_reading":"这个效果做什么、何时触发、目标/条件/代价",
+ "meta_functions":["draw","removal"],
+ "context_fit":"在给定卡组/目标中的适配或不适配",
+ "strength_prior":{"band":"...","confidence":"low|medium|high","agreement":"agree|challenge|uncertain","reason":"..."},
+ "alternatives":[{"card_id":"...","reason":"..."}],
+ "evidence":[{"kind":"card|tool","card_id":"...","tool":"...","field":"...","quote":"..."}],
+ "prior_audit":[{"card_id":"...","status":"accepted|challenged|supplemented","base_prior":{},"ai_reading":{},"evidence":[],"proposed_changes":[],"writeback":false,"confidence":"low|medium|high"}],
+ "unverified":[],
+ "confidence":"low|medium|high"
+}
+
+规则：
+1. 不编造卡 ID/卡文/数值；不确定写 unverified。
+2. 评分是先验；可以质疑，但必须引用证据。
+3. 不能预测胜率。
+4. prior_audit.writeback 必须 false。
+"""
+
+
+def _card_cache_key(payload):
+    material = json.dumps({
+        "card_id": payload.get("card_id"), "question": payload.get("question"),
+        "deck_code": payload.get("deck_code"), "goal": payload.get("goal"),
+        "model": os.environ.get("KDIY_AI_MODEL") or "deepseek-chat",
+        "prompt": "ai-card-review/1",
+    }, ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
+def _card_evidence(card_id):
+    packet = {}
+    calls = (
+        ("get_card", {"card_id": card_id}),
+        ("get_effect_ast", {"card_id": card_id}),
+        ("review_card", {"card_id": card_id}),
+        ("get_prior_overlay", {"card_id": card_id}),
+    )
+    for name, args in calls:
+        result = registry.call(name, args)
+        if not result["ok"]:
+            raise AIConfigError(result["error"]["code"], result["error"]["message"])
+        packet[name] = result
+    return packet
+
+
+def _card_guardrails(review, card_id):
+    ok, message = schema.validate_card_final(review)
+    if not ok:
+        raise AIConfigError("AI_SCHEMA_INVALID", message)
+    if review.get("card_id") != card_id:
+        raise AIConfigError("AI_CARD_MISMATCH", "评审卡 ID 与请求不一致")
+    try:
+        catalog = __import__("tools.card_analysis.common", fromlist=["load_catalog"]).load_catalog()
+        known = set(catalog.cards)
+    except Exception:  # noqa: BLE001
+        known = set()
+    for item in review.get("evidence") or []:
+        cid = item.get("card_id")
+        if cid and known and cid not in known:
+            raise AIConfigError("AI_EVIDENCE_INVALID", "引用不存在卡牌：%s" % cid)
+    for alt in review.get("alternatives") or []:
+        cid = alt.get("card_id")
+        if cid and known and cid not in known:
+            raise AIConfigError("AI_CARD_MISMATCH", "替代卡不存在：%s" % cid)
+    for audit in review.get("prior_audit") or []:
+        if audit.get("writeback") is not False:
+            raise AIConfigError("AI_WRITEBACK_DENIED", "prior_audit.writeback 必须为 false")
+    return review
+
+
+def _normalize_card_review(payload, card_id):
+    if not isinstance(payload, dict) or payload.get("schema") == "kdiy.ai-card-review/1":
+        return payload
+    if payload.get("schema") != "kdiy.ai-review/1":
+        return payload
+    dims = payload.get("dimensions") or {}
+    return {
+        "schema": "kdiy.ai-card-review/1",
+        "status": "ok",
+        "card_id": card_id,
+        "verdict": payload.get("verdict") or "",
+        "function_reading": payload.get("summary") or "",
+        "meta_functions": [],
+        "context_fit": str(dims.get("deck_fit") or dims.get("card_role") or ""),
+        "strength_prior": {
+            "band": str(dims.get("cost_efficiency") or "未校准"),
+            "confidence": payload.get("confidence") or "low",
+            "agreement": "uncertain",
+            "reason": "模型按卡组 schema 输出，服务端归一化为单卡 schema",
+        },
+        "alternatives": [],
+        "evidence": payload.get("evidence") or [],
+        "prior_audit": payload.get("prior_audit") or [],
+        "unverified": payload.get("unverified") or [],
+        "confidence": payload.get("confidence") or "low",
+    }
+
+
+def review_card(payload, chat: Callable | None = None, use_cache=True, cache_path=None,
+                queue_path=None, emit=None, schema_retry=True):
+    card_id = str(payload.get("card_id") or "").strip()
+    if not card_id:
+        return {"status": "error", "error": {"code": "INVALID_ARGUMENT",
+                                             "message": "缺少 card_id"}}
+
+    def notify(event):
+        if emit:
+            try:
+                emit(event)
+            except Exception:  # noqa: BLE001
+                pass
+
+    notify({"type": "stage", "stage": "start"})
+    key = _card_cache_key(payload)
+    cache_file = cache_path or CACHE_PATH
+    if use_cache:
+        cached = _cache_get(cache_file, key)
+        if cached:
+            cached["cached"] = True
+            notify({"type": "final", "result": cached})
+            return cached
+    try:
+        notify({"type": "stage", "stage": "evidence"})
+        packet = _card_evidence(card_id)
+    except AIConfigError as exc:
+        return {"status": "error", "error": {"code": exc.code, "message": str(exc)}}
+    messages = [
+        {"role": "system", "content": CARD_SYSTEM_PROMPT},
+        {"role": "user", "content": "卡牌证据：\n" + json.dumps(packet, ensure_ascii=False)[:24000]
+         + "\n\n用户问题：" + str(payload.get("question") or "请解读这张卡在给定卡组中的功能。")},
+    ]
+    tool_calls = []
+    retries = 0
+    try:
+        for _ in range(MAX_STEPS):
+            notify({"type": "stage", "stage": "model"})
+            raw = (chat or _model_chat)(messages)
+            try:
+                parsed = _parse_json(raw)
+                if isinstance(parsed, dict) and parsed.get("action") == "tool":
+                    ok, message = schema.validate_tool_request(parsed)
+                    if not ok:
+                        raise AIConfigError("AI_SCHEMA_INVALID", message)
+                    result = registry.call(str(parsed.get("tool")), parsed.get("args") or {})
+                    tool_calls.append({"tool": parsed.get("tool"), "ok": result["ok"]})
+                    notify({"type": "tool", "tool": parsed.get("tool"), "ok": result["ok"]})
+                    messages.append({"role": "assistant",
+                                     "content": json.dumps(parsed, ensure_ascii=False)})
+                    messages.append({"role": "user", "content": "工具结果：\n"
+                                     + json.dumps(result, ensure_ascii=False)[:16000]})
+                    continue
+                if not isinstance(parsed, dict):
+                    raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
+                parsed = _normalize_card_review(parsed, card_id)
+                parsed["tool_calls"] = tool_calls
+                _card_guardrails(parsed, card_id)
+            except AIConfigError as exc:
+                if retries < 1 and schema_retry and exc.code in (
+                        "AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID", "AI_CARD_MISMATCH"):
+                    retries += 1
+                    messages.append({"role": "user", "content":
+                                     "上一次输出不符合 card schema：%s。请只输出 kdiy.ai-card-review/1 合法 JSON。"
+                                     % exc})
+                    continue
+                raise
+            result = {"status": "ok", "review": parsed, "tool_calls": tool_calls,
+                      "evidence_packet": packet}
+            _record_prior_audit(parsed, queue_path or QUEUE_PATH)
+            if use_cache:
+                _cache_put(cache_file, key, result)
+            notify({"type": "final", "result": result})
+            return result
+    except AIConfigError as exc:
+        result = {"status": "error", "error": {"code": exc.code, "message": str(exc)},
+                  "tool_calls": tool_calls}
+        notify({"type": "final", "result": result})
+        return result
+    result = {"status": "error", "error": {"code": "AI_MAX_STEPS",
+                                            "message": "模型在 %d 步内未给出卡牌评审" % MAX_STEPS},
+              "tool_calls": tool_calls}
+    notify({"type": "final", "result": result})
+    return result

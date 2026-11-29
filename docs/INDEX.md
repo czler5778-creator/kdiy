@@ -88,5 +88,6 @@
 - [`ai-review/acceptance.md`](docs/ai-review/acceptance.md)
 - [`ai-review/tool-eval.md`](docs/ai-review/tool-eval.md)
 - [`ai-review/live-eval.md`](docs/ai-review/live-eval.md)
+- [`ai-review/card-eval.md`](docs/ai-review/card-eval.md)
 - [`2026-11-29-ai-review-v1.md`](docs/tasks/2026-11-29-ai-review-v1.md)
 <!-- DOCS-ORPHAN-INDEX:END -->

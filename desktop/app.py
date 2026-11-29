@@ -664,6 +664,12 @@ class KDIYHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urllib.parse.urlsplit(self.path)
+        if parsed.path.rstrip("/") == "/api/ai/card/review/stream":
+            self._ai_card_review_stream()
+            return
+        if parsed.path.rstrip("/") == "/api/ai/card/review":
+            self._ai_card_review()
+            return
         if parsed.path.rstrip("/") == "/api/ai/review/stream":
             self._ai_review_stream()
             return
@@ -819,6 +825,62 @@ class KDIYHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": False, "code": "AI_STATUS_FAILED",
                              "message": "%s: %s" % (type(exc).__name__, str(exc)[:300])})
             return
+
+    def _ai_card_review(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 单卡评审\n")
+            return
+        body = self._read_json_body(limit=64 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        try:
+            result = ai_review_service.review_card(body)
+            self._send_json(result)
+        except Exception as exc:  # noqa: BLE001 - endpoint boundary
+            self._send_json({"status": "error", "error": {
+                "code": "AI_CARD_REVIEW_FAILED",
+                "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}, status=500)
+
+    def _ai_card_review_stream(self):
+        if self.client_address[0] not in ("127.0.0.1", "::1"):
+            self._send_text(403, "KDIY: 只允许本机调用 AI 单卡评审\n")
+            return
+        body = self._read_json_body(limit=64 * 1024)
+        if not body:
+            self._send_json({"status": "error", "error": {
+                "code": "REQUEST_INVALID", "message": "请求体不是合法 JSON"}}, status=400)
+            return
+        events = queue.Queue()
+
+        def work():
+            try:
+                ai_review_service.review_card(body, emit=events.put)
+            except Exception as exc:  # noqa: BLE001
+                events.put({"type": "final", "result": {
+                    "status": "error", "error": {
+                        "code": "AI_CARD_REVIEW_FAILED",
+                        "message": "%s: %s" % (type(exc).__name__, str(exc)[:400])}}})
+            finally:
+                events.put(None)
+
+        threading.Thread(target=work, daemon=True).start()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.close_connection = True
+        try:
+            while True:
+                event = events.get(timeout=300)
+                if event is None:
+                    break
+                self.wfile.write(b"data: " + json.dumps(event, ensure_ascii=False).encode("utf-8") + b"\n\n")
+                self.wfile.flush()
+        except (BrokenPipeError, ConnectionResetError, queue.Empty):
+            pass
 
     def _ai_review_stream(self):
         if self.client_address[0] not in ("127.0.0.1", "::1"):

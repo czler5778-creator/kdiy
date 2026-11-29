@@ -238,6 +238,94 @@
       + '<p class="muted">只按模板类别/角色近似，不考虑牌位、时机与条件；不是严格等价。</p></section>';
   }
 
+  function cardAIHtml(result, cardId) {
+    if (!result) return '<button type="button" id="card-ai-run" class="btn-primary">AI 解读这张卡</button>'
+      + '<p class="muted">读取卡文、元功能、先验和同组替代；不改评分。</p>';
+    if (result.status === "error") {
+      return '<p class="rv-warn">AI 不可用：' + esc((result.error && result.error.code) || "ERROR")
+        + " · " + esc((result.error && result.error.message) || "未知错误") + "</p>"
+        + '<button type="button" id="card-ai-run" class="btn-ghost">重试</button>';
+    }
+    var review = result.review || {};
+    var prior = review.strength_prior || {};
+    var alternatives = review.alternatives || [];
+    var audits = review.prior_audit || [];
+    return '<p class="rv-text"><b>' + esc(review.verdict || "") + "</b></p>"
+      + '<p>' + esc(review.function_reading || "") + "</p>"
+      + '<p class="muted">功能：' + esc((review.meta_functions || []).join("、") || "未标注")
+      + " · 置信 " + esc(review.confidence || "low") + "</p>"
+      + (review.context_fit ? '<p>卡组适配：' + esc(review.context_fit) + "</p>" : "")
+      + '<p>先验：' + esc(prior.band || "?") + " / " + esc(prior.confidence || "?")
+      + " / " + esc(prior.agreement || "?") + "</p>"
+      + (prior.reason ? '<p class="muted">' + esc(prior.reason) + "</p>" : "")
+      + (alternatives.length ? '<p>替代：' + alternatives.map(function (item) {
+        return esc(item.card_id || "?") + (item.reason ? "（" + esc(item.reason) + "）" : "");
+      }).join("；") + "</p>" : "")
+      + (audits.length ? '<p class="muted">先验审计：' + audits.map(function (item) {
+        return esc(item.card_id || "?") + "=" + esc(item.status || "?");
+      }).join("、") + "（未写回）</p>" : "")
+      + ((review.unverified || []).length ? '<p class="muted">未验证：'
+        + esc((review.unverified || []).slice(0, 4).join("；")) + "</p>" : "")
+      + '<button type="button" id="card-ai-rerun" class="btn-ghost">重新解读</button>';
+  }
+
+  function postStream(url, body, onEvent) {
+    return fetch(url, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body || {})
+    }).then(function (response) {
+      if (!response.ok || !response.body) throw new Error("HTTP " + response.status);
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = "";
+      function pump() {
+        return reader.read().then(function (result) {
+          if (result.done) return;
+          buffer += decoder.decode(result.value, { stream: true });
+          var parts = buffer.split("\n\n");
+          buffer = parts.pop();
+          parts.forEach(function (part) {
+            var line = part.split("\n").find(function (item) { return item.indexOf("data: ") === 0; });
+            if (!line) return;
+            try { onEvent(JSON.parse(line.slice(6))); } catch (err) { /* ignore */ }
+          });
+          return pump();
+        });
+      }
+      return pump();
+    });
+  }
+
+  function runCardAI(record) {
+    var panel = document.getElementById("card-ai-panel");
+    if (!panel || !record || !record.id) return;
+    panel.innerHTML = '<p class="muted">AI 读取卡文/元功能…</p>';
+    var finalResult = null;
+    postStream("/api/ai/card/review/stream", {
+      card_id: record.id,
+      question: "请解释这张卡的功能、在卡组中的用法，并批判/补充现有先验。"
+    }, function (event) {
+      if (event.type === "stage") {
+        panel.innerHTML = '<p class="muted">AI：' + esc(event.stage) + "</p>";
+      } else if (event.type === "final") {
+        finalResult = event.result;
+      }
+    }).then(function () {
+      if (!finalResult) throw new Error("AI 流没有返回结果");
+      panel.innerHTML = cardAIHtml(finalResult, record.id);
+      bindCardAI(record);
+    }).catch(function (err) {
+      panel.innerHTML = '<p class="rv-warn">AI 失败：' + esc(err.message) + "</p>"
+        + '<button type="button" id="card-ai-run" class="btn-ghost">重试</button>';
+      bindCardAI(record);
+    });
+  }
+
+  function bindCardAI(record) {
+    var run = document.getElementById("card-ai-run") || document.getElementById("card-ai-rerun");
+    if (run) run.addEventListener("click", function () { runCardAI(record); });
+  }
+
   function render(record, chain, subs) {
     var host = document.getElementById("right-session");
     if (!host) return;
@@ -336,6 +424,8 @@
         ? (probe.ok ? "通过" : "未观察到") + " · " + esc(probe.summary || "")
         : '<span class="muted">未跑 L2 探针</span>') + "</p></section>"
       + chainHtml
+      + '<section class="rv-block"><h3>AI 解读</h3><div id="card-ai-panel">'
+      + cardAIHtml(null, record.id) + "</div></section>"
       + '<section class="rv-block"><h3>数据缺口</h3><ul>'
       + (record.unknown_templates && record.unknown_templates.length
         ? "<li>未量化模板：" + esc(record.unknown_templates.join("、")) + "</li>" : "")
@@ -343,6 +433,7 @@
       + (!probe ? "<li>没有 L2 实测，行为判断可能不足</li>" : "")
       + "</ul></section></div>";
     host.innerHTML = html;
+    bindCardAI(record);
     var title = document.querySelector("#right .col-title");
     if (title) title.textContent = "右栏：单卡评析";
   }

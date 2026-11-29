@@ -13,6 +13,26 @@ def validate_tool_request(payload):
     return True, ""
 
 
+def validate_card_final(payload):
+    if not isinstance(payload, dict):
+        return False, "card review must be an object"
+    if payload.get("schema") != "kdiy.ai-card-review/1":
+        return False, "wrong card schema"
+    if payload.get("status") != "ok":
+        return False, "card review status must be ok"
+    for field in ("card_id", "verdict", "function_reading", "confidence"):
+        if not isinstance(payload.get(field), str) or not payload[field].strip():
+            return False, "missing %s" % field
+    if payload["confidence"] not in ("low", "medium", "high"):
+        return False, "invalid confidence"
+    if not isinstance(payload.get("evidence"), list) or len(payload["evidence"]) < 2:
+        return False, "need at least two evidence entries"
+    for audit in payload.get("prior_audit") or []:
+        if audit.get("writeback") is not False:
+            return False, "prior_audit.writeback must be false"
+    return True, ""
+
+
 def validate_final(payload):
     if not isinstance(payload, dict):
         return False, "review must be an object"

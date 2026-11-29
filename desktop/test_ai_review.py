@@ -110,6 +110,24 @@ class AIReviewTest(unittest.TestCase):
             self.assertTrue(data["version"])
             self.assertEqual(len(data["items"]), 1)
 
+    def test_card_review_schema(self):
+        card = {
+            "schema": "kdiy.ai-card-review/1", "status": "ok", "card_id": "bpf",
+            "verdict": "低费步兵，适合早期节奏。",
+            "function_reading": "2 费部署，提供早期单位。",
+            "meta_functions": ["tempo"], "context_fit": "适合快攻。",
+            "strength_prior": {"band": "同组正常", "confidence": "low",
+                               "agreement": "uncertain", "reason": "先验未校准"},
+            "alternatives": [], "evidence": [
+                {"kind": "card", "card_id": "bpf", "field": "cost", "quote": "2"},
+                {"kind": "tool", "tool": "review_card", "field": "band", "quote": "同组正常"}],
+            "prior_audit": [], "unverified": ["未实战"], "confidence": "low",
+        }
+        fake = FakeChat([json.dumps(card, ensure_ascii=False)])
+        result = ai_review.review_card({"card_id": "bpf"}, chat=fake, use_cache=False)
+        self.assertEqual(result["status"], "ok", result)
+        self.assertEqual(result["review"]["schema"], "kdiy.ai-card-review/1")
+
     def test_no_config_is_explicit(self):
         from unittest import mock
         with mock.patch.object(ai_review, "_model_chat",
