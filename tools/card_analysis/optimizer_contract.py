@@ -41,6 +41,16 @@ def run():
     checks["alternatives_not_better"] = all(
         float(alt.get("delta") or 0) <= primary_delta + 1e-9 for alt in alternatives)
     checks["alternatives_have_codes"] = all(bool(alt.get("after_code")) for alt in alternatives)
+    # No immediate reversal: re-optimizing the suggested deck must not swap the
+    # same two cards straight back.
+    after_result = deck_optimizer.optimize({
+        "code": suggestion.get("after_code"), "mode": "standard",
+        "goal": "控制慢速", "max_changes": 1})
+    after_suggestions = after_result.get("suggestions") or []
+    reversed_ids = {change.get("remove", {}).get("card_id")
+                    for change in (after_suggestions[0].get("changes") if after_suggestions else [])}
+    added_ids = {change.get("add", {}).get("card_id") for change in suggestion.get("changes") or []}
+    checks["no_immediate_cycle"] = not (reversed_ids & added_ids)
     # Applying the suggestion must not silently remove a partial-valued card.
     removed = [change.get("remove", {}).get("card_id") for change in suggestion.get("changes") or []]
     checks["removed_cards_present"] = all(bool(card_id) for card_id in removed)
