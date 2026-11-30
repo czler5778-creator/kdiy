@@ -241,6 +241,13 @@ def review_deck(code, mode="standard", goal=""):
                  "roles": card.get("roles"),
                  "band": card.get("band"), "confidence": card.get("confidence")}
         record = records.get(card_id) or {}
+        entry["effect"] = str(card.get("effect") or record.get("effect") or "")[:240]
+        entry["meta_effects"] = [
+            {"verb": meta.get("verb"), "source_template": meta.get("source_template"),
+             "points": meta.get("points")}
+            for meta in (record.get("meta_effects") or [])[:8]
+        ]
+        entry["role_detail"] = card.get("role_detail")
         if (record.get("derivatives") or {}).get("events"):
             ledger = context_value.source_value(card_id, records=records,
                                                 generated=generated, theoretical=True)

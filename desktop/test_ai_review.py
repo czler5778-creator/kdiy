@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/11")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/12")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -55,6 +55,7 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("board_width", ai_review.SYSTEM_PROMPT)
         self.assertIn("weather.payoff", ai_review.SYSTEM_PROMPT)
         self.assertIn("PACKAGE_INCOMPLETE", ai_review.SYSTEM_PROMPT)
+        self.assertIn("attack_delta", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
@@ -111,6 +112,12 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("ramp", cards["nzans"])
         self.assertIn("ramp", cards["the_anzac_spirit"])
         self.assertNotIn("ramp", cards["158_nachschub"])
+        hs = next(row for row in packet["review_deck"]["data"]["cards"]
+                  if row["card_id"] == "henschel_hs_129")
+        self.assertIn("pressure", hs["roles"])
+        self.assertNotIn("buff", hs["roles"])
+        self.assertIn("对抗陆军", hs["effect"])
+        self.assertEqual(hs["meta_effects"][0]["source_template"], "attack_delta")
 
     def test_combo_and_nation_context_reach_the_packet(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

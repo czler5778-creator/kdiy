@@ -34,12 +34,12 @@ ROLE_BY_VERB = {
 ROLE_LABELS = {
     "removal": "解场/去除", "draw": "补牌/资源", "ramp": "跳费",
     "resource": "指挥点/爆费", "buff": "增益/站场", "generation": "铺场/生成",
-    "defense": "防守/恢复",
+    "defense": "防守/恢复", "pressure": "压力/单卡强化",
     "denial": "断水/干扰", "weather": "天气/预报", "research": "研发/产物",
 }
 ROLE_PRIORITY = {
     "removal": 0, "draw": 1, "ramp": 2, "resource": 3, "generation": 4,
-    "buff": 5, "defense": 6, "denial": 7, "flex": 8,
+    "buff": 5, "pressure": 5.5, "defense": 6, "denial": 7, "flex": 8,
 }
 CONF_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.35, "unknown": 0.0}
 CONF_LABEL = {"high": "高", "medium": "中", "low": "低", "unknown": "未知"}
@@ -53,6 +53,7 @@ def _occ():
 def _role_profile(record):
     """按 meta_effects 的 points 归并角色，返回 role -> {points,label}。"""
     scores = Counter()
+    effect = str((record or {}).get("effect") or "")
     for meta in (record or {}).get("meta_effects") or []:
         role = ROLE_BY_VERB.get(meta.get("verb"))
         if (meta.get("verb") == "grant_cp"
@@ -60,6 +61,11 @@ def _role_profile(record):
             # Permanent command-point slot is ramp; temporary grant_cp stays
             # "resource". The verb alone cannot distinguish them.
             role = "ramp"
+        if (meta.get("verb") == "buff"
+                and meta.get("source_template") in ("attack_delta", "self_buff", "defense_delta")
+                and "友方" not in effect):
+            # Self stat changes are pressure, not team-wide buff enablers.
+            role = "pressure"
         if not role:
             continue
         if role == "ramp" and meta.get("fallback"):
