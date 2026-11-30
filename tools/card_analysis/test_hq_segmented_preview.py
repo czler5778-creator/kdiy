@@ -21,10 +21,11 @@ class HqSegmentedPreviewTests(unittest.TestCase):
         rows = {row["card_id"]: row for row in data["items"]}
         self.assertEqual(rows["air_blitz"]["expected"], 3.155)
         self.assertEqual(rows["km_bismarck"]["ceiling"], 17.0)
-        self.assertEqual(rows["manhattan_project"]["expected"], 27.125)
-        self.assertEqual(rows["manhattan_project"]["ceiling"], 71.7)
+        self.assertEqual(rows["manhattan_project"]["expected"], 27.085295)
+        self.assertEqual(rows["manhattan_project"]["ceiling"], 71.590047)
         self.assertEqual(rows["manhattan_project"]["expected_units"], 3.25)
-        self.assertEqual(rows["manhattan_project"]["unit_component_per_unit"], 6.3)
+        self.assertEqual(rows["manhattan_project"]["unit_component_per_unit"], 6.287783)
+        self.assertEqual(rows["manhattan_project"]["unit_kill_probability"], 0.9592760180995475)
 
 
 if __name__ == "__main__":

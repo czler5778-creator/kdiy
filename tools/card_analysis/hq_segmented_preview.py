@@ -19,6 +19,10 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/hq-segmented-preview-20261201.json
 
 HQ_STATES = [(20, 0.25), (15, 0.30), (10, 0.25), (5, 0.15), (1, 0.05)]
 UNIT_VALUE = 6.3  # median total_points of unit copies in 20 valid owner decks
+UNIT_KILL_PROBABILITY = 0.9592760180995475  # HP <= 6 in 442 unit copies
+UNIT_UNKILLED_DAMAGE_VALUE = 6.0  # a >6 HP unit still takes 6 damage
+UNIT_EFFECTIVE_VALUE = round(UNIT_KILL_PROBABILITY * UNIT_VALUE +
+                             (1 - UNIT_KILL_PROBABILITY) * UNIT_UNKILLED_DAMAGE_VALUE, 6)
 BOARD_CATEGORY_UNITS = {"weak": 2, "medium": 3, "strong": 4}
 BOARD_CATEGORY_COUNTS = {"weak": 3, "medium": 9, "strong": 8}
 EXPECTED_UNITS = round(sum(BOARD_CATEGORY_UNITS[key] * count
@@ -78,15 +82,17 @@ def build():
             "writeback": False,
         }
         if card.get("units"):
-            row["unit_component_per_unit"] = UNIT_VALUE
+            row["unit_component_per_unit"] = UNIT_EFFECTIVE_VALUE
+            row["unit_base_value"] = UNIT_VALUE
+            row["unit_kill_probability"] = UNIT_KILL_PROBABILITY
             row["expected_units"] = EXPECTED_UNITS
             row["unit_scenarios"] = [
-                {"units": units, "unit_value": round(units * UNIT_VALUE, 6)}
+                {"units": units, "unit_value": round(units * UNIT_EFFECTIVE_VALUE, 6)}
                 for units in range(0, 10)
             ]
             row["floor"] = round(hq_floor, 6)
-            row["ceiling"] = round(hq_ceiling + 9 * UNIT_VALUE, 6)
-            row["expected"] = round(hq_expected + EXPECTED_UNITS * UNIT_VALUE, 6)
+            row["ceiling"] = round(hq_ceiling + 9 * UNIT_EFFECTIVE_VALUE, 6)
+            row["expected"] = round(hq_expected + EXPECTED_UNITS * UNIT_EFFECTIVE_VALUE, 6)
         else:
             row["floor"] = hq_floor
             row["expected"] = hq_expected
@@ -96,6 +102,10 @@ def build():
         "schema": "kdiy.hq-segmented-preview/1",
         "hq_state_model": [{"hq": hq, "weight": weight} for hq, weight in HQ_STATES],
         "unit_value": UNIT_VALUE,
+        "unit_effective_value": UNIT_EFFECTIVE_VALUE,
+        "unit_kill_probability": UNIT_KILL_PROBABILITY,
+        "unit_hp_distribution": {"1": 85, "2": 105, "3": 91, "4": 84, "5": 44,
+                                 "6": 15, "7": 6, "8": 7, "9": 3, "10": 2},
         "expected_units": EXPECTED_UNITS,
         "target_count_source": "board_width categories of 20 valid owner decks: weak=2, medium=3, strong=4; counts 3/9/8",
         "writeback": False,
