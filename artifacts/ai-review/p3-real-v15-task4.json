@@ -1,0 +1,73 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T16:10:26+0800",
+ "prompt_version": "ai-review/15",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 55.911,
+ "results": [
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 55911,
+   "verdict": "先验上建议用第 3 张「抑制」替换「德意志帝国研发」，降低费用重心并补充早期互动，但须实战验证。",
+   "summary": "这 39 张卡组合法性通过，抽牌包 10 张、跳费槽 5 个，资源并不薄；但 review_deck 标出「5 费以上 10 张」与「目标偏控制/慢速，当前曲线偏中速」，费用重心确实偏高。reich_research 是 3 费抉择衍生，需再付费用才兑现，缺少立即场面。suppression 为 1 费抑制，若有友方空军则抽 1 张；卡组中 Ar 196、Fw 190、He 115、Hs 129、RAAF 海象、He 162 等空军可提供触发条件，且其 copy_limit=4、当前仅 2 张，加至 3 张合法。此为先验结构优化提案，非胜率判断，未实测。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "card",
+     "card_id": "suppression",
+     "field": "effect",
+     "quote": "抑制 1 个单位。若有友方空军，抽 1 张牌。"
+    },
+    {
+     "kind": "card",
+     "card_id": "reich_research",
+     "field": "effect",
+     "quote": "抉择：将 1 张“V-1 飞行炸弹” 或 1 张“扩展德意志帝国研发”加入手牌。"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "reich_research",
+     "add": "suppression",
+     "reason": "reich_research 需额外费用兑现衍生，3 费空过窗口与当前高曲线冲突；suppression 为 1 费抑制/条件抽牌，卡组已有多种空军可触发抽 1，且增加第 3 张未超过 copy_limit=4。",
+     "expected_effect": "降低平均费用与卡手率，增加早期互动和过牌；不保证胜率。",
+     "when": "需要提速、对抗快攻/中速，或环境铺场较多时。",
+     "keep_when": "环境偏慢且需要 V-1/扩展研发链提供对低费单位的硬解与后续资源时，保留 reich_research。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "optimize_deck 候选未在本次证据包中返回，替换未经实战或模拟验证。",
+    "suppression 的抽牌触发依赖友方空军在场并可存活，兑现时机未验证。"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}
