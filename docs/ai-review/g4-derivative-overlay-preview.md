@@ -1,6 +1,6 @@
 # G4 衍生估值 overlay 预览
 
-状态：**applied_safe_subset_123_of_216；54 张未写回**（2026-12-01）
+状态：**applied_safe_subset_metadata_123_of_216；54 张未写回**（2026-12-01）
 
 ## 结果
 
@@ -30,20 +30,32 @@ applied = false
 ```text
 applied_cards：123 / 216
 before：1cc0a07e96209dbc...
-after：d653c4f5c1246258...
-backup：artifacts/card-analysis/backups/card-occupancy-v0-before-safe-writeback-20261201-014815.json
+after：5a529ca57682b965...
+backup：artifacts/card-analysis/backups/card-occupancy-v0-before-safe-writeback-20261201-021032.json
 report：artifacts/card-analysis/derivative-writeback-report-20261201.json
-report SHA-256：580445a17613d2082db4619a9618d4757013ff2541cb7ec915b3510c4f16e0d1
+report SHA-256：7ccafc6da7ace1a84247c3cf42655e8db657356481bba573ec2b4c038b24b727
 ```
+
+只写 `derivative_contribution` / `combined_value`，**不改 `total_points` 和 effects_detail**。原因：第一次尝试改 `total_points` 后 `THEORY_CONSISTENCY` 出现 238 errors，已回滚；metadata-only 才能同时保持理论账一致。
 
 写后验证：
 
 ```text
 safe diff changed = 0
 remaining diff changed = 54（全部 combined_value 为空）
+THEORY_CONSISTENCY PASS errors=0
+REVIEW_READINESS_OK
+DERIVED_CARDS_PASS
 ```
 
-54 张只保留衍生 ledger，不改 `total_points`。`source_value` 现在优先读取已写入的 `combined_value`，保证不会二次叠加。
+```text
+102nd_rifles_vet
+total_points=13.1（未改）
+derivative_contribution=3.0
+combined_value=14.6
+```
+
+`source_value` 优先读取已写入的 `combined_value`，不会二次叠加。
 
 ## 写回 diff 预览（历史）
 

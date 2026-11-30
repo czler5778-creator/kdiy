@@ -85,8 +85,9 @@ def build_diff(safe_only=False):
         after = {
             "derivative_contribution": item["derivative_contribution"],
             "combined_value": item["combined_value"],
-            "total_points": item["combined_value"] if item["combined_value"] is not None
-            else card.get("total_points"),
+            # Keep the legacy total; total_points is only rewritten after a
+            # full component decomposition, which this overlay does not do.
+            "total_points": card.get("total_points"),
         }
         if safe_only and after["combined_value"] is None:
             continue

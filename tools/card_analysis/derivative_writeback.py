@@ -57,7 +57,8 @@ def main(argv=None):
         card = cards[item["card_id"]]
         card["derivative_contribution"] = item["after"]["derivative_contribution"]
         card["combined_value"] = item["after"]["combined_value"]
-        card["total_points"] = item["after"]["total_points"]
+        # total_points/effects_detail are intentionally untouched: rewriting
+        # total_points without decomposing effects breaks theory consistency.
     fd, tmp_name = tempfile.mkstemp(prefix="occupancy-", suffix=".json",
                                     dir=str(OCCUPANCY.parent))
     try:

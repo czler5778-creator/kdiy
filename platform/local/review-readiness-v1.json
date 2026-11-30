@@ -7,7 +7,7 @@
   },
   "inputs_sha256": {
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-    "platform/local/card-occupancy-v0.json": "1cc0a07e96209dbca7d1cdb240e97652f2a709d867ca9a210733eddfaeec56e2",
+    "platform/local/card-occupancy-v0.json": "5a529ca57682b965f0b5d93ba1b13703aaa9ea52b74e2d4da6e5b5c1e36a2ff8",
     "platform/local/card-dossiers.json": "5c5b218dfb07ea9471da7b9e46a702d3c720b642942d25d51f23809db561921a",
     "tools/card_analysis/meta-review-v2.json": "620f9a65dcc409cf8126a8733386a7b5bb84f4ef8963402b40efa77dc4d2bd20",
     "tools/card_analysis/meta_effects.py": "50032a249b5be9438effc21403912c16cae5fc3dcc3c8392a281c6bd04c73401",

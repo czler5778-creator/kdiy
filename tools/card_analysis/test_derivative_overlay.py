@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import unittest
 
 from tools.card_analysis import context_value, derivative_overlay
@@ -40,6 +41,11 @@ class DerivativeOverlayTests(unittest.TestCase):
                                             generated=generated, theoretical=True)
         self.assertEqual(ledger["scope"], "written_derivative_overlay")
         self.assertEqual(ledger["combined_value"], 14.6)
+        card = next(card for card in json.loads(
+            derivative_overlay.OCCUPANCY.read_text(encoding="utf-8"))["cards"]
+                    if card["id"] == "102nd_rifles_vet")
+        self.assertEqual(card["total_points"], 13.1)
+        self.assertEqual(card["combined_value"], 14.6)
 
     def test_safe_writeback_preview_excludes_null_combined(self):
         safe = derivative_overlay.build_diff(safe_only=True)
