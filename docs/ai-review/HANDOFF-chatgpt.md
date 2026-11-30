@@ -6,7 +6,7 @@
 最新提交：以 `git log -1 --oneline` 为准（本轮续作提交）  
 最新 Release：`v0.11.2-demo`（G6 正式 Release 仍未发布）
 
-> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但**第 3 问被所有者否决**（虎式 H 不适合慢速大件），v6 整体 `not_passed`；v7 第 3 问已 1 次授权复测并 **accepted**；v8 泛化复测 accepted_with_followup；v9 加组合技/主国上下文；v10 加 board_width（德澳大跳不能稳定铺场），**待 1 次授权复测**。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
+> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但**第 3 问被所有者否决**（虎式 H 不适合慢速大件），v6 整体 `not_passed`；v7 第 3 问已 1 次授权复测并 **accepted**；v8 泛化 accepted_with_followup；v9/v10 加组合技/主国/board_width，v10 卡组宽度这题已 **accepted**；P3 四问整体 v10 复跑未做。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
@@ -30,7 +30,7 @@ candidate_opposing_or_hand_state_required 10
 unresolved 15（missing 1 / state_required 11 / ambiguous 2 / delivery_conflict 1）
 ```
 
-v5b 四任务的所有者判定（`docs/ai-review/p3-owner-v5b.json`）：任务 1 partial、任务 2/3 accepted、任务 4 conditional，**整体 not_passed**。v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但第 3 问被所有者否决（虎式 H 慢速大件不合格），**v6 整体 not_passed**（`p3-owner-v6.json`）。v7 第 3 问已 1 次授权复测并 **accepted**（`p3-owner-v7.json`），但所有者要求泛化到其他大单位；v8 已加 `unit_viability` 通用画像，待 1 次授权复测。
+v5b 四任务的所有者判定（`docs/ai-review/p3-owner-v5b.json`）：任务 1 partial、任务 2/3 accepted、任务 4 conditional，**整体 not_passed**。v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但第 3 问被所有者否决（虎式 H 慢速大件不合格），**v6 整体 not_passed**（`p3-owner-v6.json`）。v7 第 3 问 1 次复测 **accepted**（`p3-owner-v7.json`）；v8 泛化 **accepted_with_followup**（`p3-owner-v8.json`）；v9 加组合技/主国上下文，v10 加 board_width，卡组宽度这题 **accepted**（`p3-owner-v10.json`）。
 
 本轮新增：
 
@@ -45,11 +45,11 @@ P3 v6：4 次授权调用 / 98.1s / 4 个 schema ok；第 3 问被所有者否�
 v7：第 3 问 1 次复测明确拒绝，accepted；但只复述 owner_note，未泛化
 v8：unit_viability 泛化 accepted_with_followup；要求组合技/主国上下文
 v9：combo_notes（虎王德国铺场/OTK）+ nation_profiles + context_notes
-v10 加 board_width（德澳大跳不能稳定铺场）；1 次复测已用 board_width 区分三种情况，待所有者判定
+v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻 strong）；1 次复测 accepted
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1380 文件；zip 12.2 MB；包内 54/54）
 ```
 
-仍未完成：P3 v10 复测结果所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
+仍未完成：P3 四问整体 v10 复跑（可选）、G3 权重标定、独立盲评、G6 正式 Release。  
 详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---

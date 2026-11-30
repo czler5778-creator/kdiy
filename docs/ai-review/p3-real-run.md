@@ -203,7 +203,7 @@ v7 第 3 问 1 次授权复测（2026-11-30 09:04，37.8s，`ai-review/7`）：�
 
 v10 补 `board_width_context`：单位数、低费单位、低费占比、铺场产出/群体增益；`de-au-ramp` 为 `weak`，苏澳进攻/日苏/日澳/美苏/苏美快攻为 `strong`；虎王德国铺场组合要求 `board_width=strong`。
 
-v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：结果 `artifacts/ai-review/p3-real-v10-boardwidth.json`（SHA-256 `46433e524dcdd815ff378c29a6d93e5ebe9acf0225375ce6e01dd942235aab1f`）。回答按三种情况：普通慢速只是条件终端（12 费 4 油，需德国单位承接回费）；德国铺场是最合理形态，但本套 `board_width=weak`（19 单位/10 低费/0.526/score1），`king_tiger_german_wide=not_active`；OTK `not_active`，缺 `second_front`/`panzer_iiif`，可选日本件与 Anzac 不匹配。`proposed_changes=[]`，待所有者判定。
+v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：结果 `artifacts/ai-review/p3-real-v10-boardwidth.json`（SHA-256 `46433e524dcdd815ff378c29a6d93e5ebe9acf0225375ce6e01dd942235aab1f`）。回答按三种情况：普通慢速只是条件终端（12 费 4 油，需德国单位承接回费）；德国铺场是最合理形态，但本套 `board_width=weak`（19 单位/10 低费/0.526/score1），`king_tiger_german_wide=not_active`；OTK `not_active`，缺 `second_front`/`panzer_iiif`，可选日本件与 Anzac 不匹配。`proposed_changes=[]`。**所有者判定 accepted（通过）**，原文 `p3-owner-v10.json`。
 
 v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
 

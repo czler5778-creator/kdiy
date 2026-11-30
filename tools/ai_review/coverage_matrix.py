@@ -23,6 +23,7 @@ P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
 P3_OWNER_V8 = ROOT / "docs/ai-review/p3-owner-v8.json"
+P3_OWNER_V10 = ROOT / "docs/ai-review/p3-owner-v10.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -161,6 +162,9 @@ def build():
     p3_v10_run = (isinstance(p3_v10_rows, list) and len(p3_v10_rows) == 1
                   and p3_v10_rows[0].get("status") == "ok"
                   and int(p3_v10.get("model_calls") or 0) == 1)
+    owner_v10 = json.loads(P3_OWNER_V10.read_text(encoding="utf-8")) if P3_OWNER_V10.is_file() else {}
+    owner_v10_ok = bool(owner_v10.get("tasks") and
+                        owner_v10["tasks"][0].get("verdict") == "accepted") if p3_v10_run else False
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -236,10 +240,10 @@ def build():
                 "high_cost_unit_generalization": "accepted_context_followup"
                 if owner_v8_ok else ("real_run_pending_owner" if p3_v8_run else
                                      "implemented_local_untested"),
-                "combo_nation_context": "real_run_pending_owner"
-                if p3_v10_run else "implemented_local_untested",
-                "board_width_context": "real_run_pending_owner"
-                if p3_v10_run else "implemented_local_untested",
+                "combo_nation_context": "accepted" if owner_v10_ok else
+                ("real_run_pending_owner" if p3_v10_run else "implemented_local_untested"),
+                "board_width_context": "accepted" if owner_v10_ok else
+                ("real_run_pending_owner" if p3_v10_run else "implemented_local_untested"),
                 "v10_board_width": {
                     "path": str(P3_REPORT_V10.relative_to(ROOT)).replace("\\", "/")
                     if p3_v10_run else None,
@@ -247,7 +251,12 @@ def build():
                     if p3_v10_run else None,
                     "prompt_version": p3_v10.get("prompt_version") if p3_v10_run else None,
                     "model_calls": p3_v10.get("model_calls") if p3_v10_run else None,
-                    "quality_verdict": "owner_review_pending" if p3_v10_run else "not_run"}},
+                    "quality_verdict": "accepted" if owner_v10_ok else
+                    ("owner_review_pending" if p3_v10_run else "not_run"),
+                    "owner_review_path": str(P3_OWNER_V10.relative_to(ROOT)).replace("\\", "/")
+                    if owner_v10_ok else None,
+                    "owner_review_sha256": hashlib.sha256(P3_OWNER_V10.read_bytes()).hexdigest()
+                    if owner_v10_ok else None}},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),

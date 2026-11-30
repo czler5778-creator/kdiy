@@ -36,14 +36,15 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(evidence["v8_generalization"]["owner_review_path"],
                          "docs/ai-review/p3-owner-v8.json")
         self.assertEqual(evidence["high_cost_unit_generalization"], "accepted_context_followup")
-        self.assertEqual(evidence["combo_nation_context"], "real_run_pending_owner")
-        self.assertEqual(evidence["board_width_context"], "real_run_pending_owner")
+        self.assertEqual(evidence["combo_nation_context"], "accepted")
+        self.assertEqual(evidence["board_width_context"], "accepted")
         self.assertEqual(evidence["v10_board_width"]["path"],
                          "artifacts/ai-review/p3-real-v10-boardwidth.json")
         self.assertEqual(evidence["v10_board_width"]["prompt_version"], "ai-review/10")
         self.assertEqual(evidence["v10_board_width"]["model_calls"], 1)
-        self.assertEqual(evidence["v10_board_width"]["quality_verdict"],
-                         "owner_review_pending")
+        self.assertEqual(evidence["v10_board_width"]["quality_verdict"], "accepted")
+        self.assertEqual(evidence["v10_board_width"]["owner_review_path"],
+                         "docs/ai-review/p3-owner-v10.json")
 
 
 if __name__ == "__main__":
