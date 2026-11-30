@@ -203,6 +203,8 @@ v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。�
 
 v17 任务4复跑给出蝾螈→抑制，但没有 alternatives；v17 只在 prompt 要求、schema 未强制。已加硬门禁：换卡类问题必须至少 1 个 alternatives；同时修“资源不支持笼统称资源薄”的误报。prompt v18，任务4待重跑。
 
+v18 任务4（1次，39.3s）：主方案 `蝾螈→嗡嗡炸弹`，备选 `蝾螈→交叉火力`、`蝾螈→抑制`，均含 pros/cons/when/keep_when；schema ok。首次 harness 漏记 alternatives，已修字段并从 raw+guardrail 重放恢复。随后 v19 发现蝾螈“移除直到下个友方回合”被标成 destroy/removal，已改为 mobility + temporary_return，prompt v19 规则 23；v18 的蝾螈建议失效，任务4待重跑。
+
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 
 ## 仍不能通过的发布项

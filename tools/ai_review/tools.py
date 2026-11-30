@@ -248,6 +248,9 @@ def review_deck(code, mode="standard", goal=""):
             for meta in (record.get("meta_effects") or [])[:8]
         ]
         entry["role_detail"] = card.get("role_detail")
+        if any(meta.get("source_template") == "remove_self_until_next_friendly_turn"
+               for meta in (record.get("meta_effects") or [])):
+            entry["temporary_return"] = "next_friendly_turn"
         events = (record.get("derivatives") or {}).get("events") or []
         if events:
             entry["derivatives"] = [

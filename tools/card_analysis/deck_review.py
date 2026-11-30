@@ -35,11 +35,12 @@ ROLE_LABELS = {
     "removal": "解场/去除", "draw": "补牌/资源", "ramp": "跳费",
     "resource": "指挥点/爆费", "buff": "增益/站场", "generation": "铺场/生成",
     "defense": "防守/恢复", "pressure": "压力/单卡强化",
+    "mobility": "机动/回场",
     "denial": "断水/干扰", "weather": "天气/预报", "research": "研发/产物",
 }
 ROLE_PRIORITY = {
     "removal": 0, "draw": 1, "ramp": 2, "resource": 3, "generation": 4,
-    "buff": 5, "pressure": 5.5, "defense": 6, "denial": 7, "flex": 8,
+    "buff": 5, "pressure": 5.5, "mobility": 5.7, "defense": 6, "denial": 7, "flex": 8,
     "research": 8.5,
 }
 CONF_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.35, "unknown": 0.0}
@@ -71,6 +72,10 @@ def _role_profile(record):
             # "Look at top N, choose one, draw it" is card selection/draw,
             # not generic summon/generation.
             role = "draw"
+        if meta.get("source_template") == "remove_self_until_next_friendly_turn":
+            # Temporary self-exile; the unit returns next friendly turn. It is
+            # not a permanent removal/loss of board presence.
+            role = "mobility"
         if not role:
             continue
         if role == "ramp" and meta.get("fallback"):
@@ -85,6 +90,12 @@ def _role_profile(record):
             scores.setdefault(role, 0.0)
     if str((record or {}).get("chain_role") or "").startswith("research"):
         scores.setdefault("research", 0.0)
+    if any(meta.get("source_template") == "remove_self_until_next_friendly_turn"
+           for meta in (record or {}).get("meta_effects") or []):
+        # The stored roles may still say "removal"; temporary self-exile is not
+        # permanent removal.
+        scores.pop("removal", None)
+        scores.setdefault("mobility", 0.0)
     return {
         role: {"role": role, "label": ROLE_LABELS.get(role, role), "points": round(points, 2)}
         for role, points in scores.items()
