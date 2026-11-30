@@ -1,0 +1,97 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T17:00:02+0800",
+ "prompt_version": "ai-review/20",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 46.839,
+ "results": [
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 46839,
+   "verdict": "条件性换卡：对阵快攻或宽场较多时，可去掉鼠式坦克，补第二张交叉火力，降低曲线并提高中期清场密度。",
+   "summary": "这是基于现有牌表的条件性提案，不是普遍更优结论。review_deck 的 HIGH_CURVE_5 显示 5 费以上 10 张，且 DIRECTION_MISMATCH 提示目标偏控制但曲线偏中速；maus 为 12 费、油费 4，虽有即时清场效果，兑现窗口仍窄。crossfire 仅 5 费，对所有敌方单位造成 1 点并可连锁，当前仅 1 张、copy_limit=2，补第 2 张能提高中期宽场应对密度。代价是失去 maus 的 12/10 身材与无条件小费清场；若环境偏重甲慢速或跳费稳定，则应保留 maus。结构评级 B+ 仅作筛查，不是胜率。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "HIGH_CURVE_5：5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "card",
+     "card_id": "maus",
+     "field": "effect",
+     "quote": "部署：消灭所有花费不大于 3 的单位。每有 1 个，对 1 个敌方目标造成 2 点伤害。"
+    },
+    {
+     "kind": "card",
+     "card_id": "crossfire",
+     "field": "effect",
+     "quote": "对所有敌方单位造成 1 点伤害。若有单位被消灭，重复此效果。"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "maus",
+     "add": "crossfire",
+     "reason": "maus 为 12 费、油费 4；crossfire 为 5 费，当前仅 1 张且 copy_limit=2，补第 2 张可降低费用重心并增加中期清场密度。",
+     "expected_effect": "降低 12 费终结件的卡手率，增加对宽场或低血量单位的连续去除机会；不提供 maus 的站场与无条件清场。",
+     "when": "快攻、宽场或中速铺场较多，且 12 费难以稳定兑现时。",
+     "keep_when": "环境偏重甲慢速，或跳费槽与过牌能稳定把 maus 提前打出，或需要 12/10 重甲站场时。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "alternatives": [
+    {
+     "remove": "maus",
+     "add": "suppression",
+     "pros": "1 费更灵活，可抑制关键单位，并在有友方空军时抽牌；牌表已有多种空军。",
+     "cons": "不是硬去除，不能替代 maus 的清场与站场；抽牌依赖空军触发。",
+     "when": "需要更低曲线和更多早期拖延时。",
+     "keep_when": "需要保留高费清场终结能力时。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    },
+    {
+     "remove": "leopold",
+     "add": "crossfire",
+     "pros": "同样降低 10 费上限，交叉火力可更早处理宽场。",
+     "cons": "失去利奥波德的全场回手，对高费或重甲场面的压制下降。",
+     "when": "宽场快攻多且高费难以兑现时。",
+     "keep_when": "需要全场回手拖入后期时。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    }
+   ],
+   "unverified": [
+    "optimize_deck 未返回候选，因此本提案未与系统候选分数对比",
+    "实际抽到与打出时机、对手环境未验证"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}
