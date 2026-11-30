@@ -91,11 +91,41 @@ def _damage(scope, text):
     return int(match.group(1)) if match else None
 
 
+def _infer_scope(text):
+    if "总部" in text:
+        return "hq"
+    if "所有敌方单位" in text or "所有单位" in text:
+        return "all_units"
+    if "所有敌方目标" in text or "所有目标" in text:
+        return "all_targets"
+    if "相邻" in text or "对其" in text or "1 个" in text or "1个单位" in text:
+        return "single_unit"
+    return None
+
+
+def _fixed_damage(text):
+    match = re.search(r"造成\s*(\d+)\s*点伤害", text)
+    return int(match.group(1)) if match else None
+
+
+def _value_for_scope(scope, damage):
+    unit = per_unit_value(damage)
+    if scope == "hq":
+        return hq_bounds(damage)[1]
+    if scope == "all_units":
+        return EXPECTED_UNITS * unit
+    if scope == "all_targets":
+        return hq_bounds(damage)[1] + EXPECTED_UNITS * unit
+    if scope == "single_unit":
+        return unit
+    return None
+
+
 def build():
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     rows = []
     counts = {"modeled": 0, "random_pending": 0, "conditional_pending": 0,
-              "not_damage_instance": 0}
+              "not_damage_instance": 0, "per_trigger": 0, "conditional_value": 0}
     for item in inventory["items"]:
         scope = item["scope"]
         text = item["text"]
@@ -103,6 +133,22 @@ def build():
             rows.append({**item, "status": "not_damage_instance",
                          "reason": scope})
             counts["not_damage_instance"] += 1
+            continue
+        if scope in ("trigger_damage", "conditional_damage"):
+            damage = _fixed_damage(text)
+            subscope = _infer_scope(text)
+            value = _value_for_scope(subscope, damage) if damage else None
+            if value is None:
+                rows.append({**item, "status": "conditional_pending",
+                             "reason": "unparsed_trigger_or_condition"})
+                counts["conditional_pending"] += 1
+                continue
+            key = "per_trigger_value" if scope == "trigger_damage" else "per_condition_value"
+            status = "per_trigger" if scope == "trigger_damage" else "conditional_value"
+            rows.append({**item, "status": status, "damage": damage,
+                         "subscope": subscope, key: round(value, 6),
+                         "note": "value per trigger/condition; occurrence rate not modeled"})
+            counts["per_trigger" if scope == "trigger_damage" else "conditional_value"] += 1
             continue
         damage = _damage(scope, text)
         if scope == "random_all_targets":
