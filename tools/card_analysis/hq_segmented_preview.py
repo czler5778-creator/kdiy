@@ -17,7 +17,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/hq-segmented-preview-20261201.json"
 
-HQ_STATES = [(20, 0.30), (15, 0.30), (10, 0.20), (5, 0.15), (1, 0.05)]
+HQ_STATES = [(20, 0.25), (15, 0.30), (10, 0.25), (5, 0.15), (1, 0.05)]
+UNIT_VALUE = 6.3  # median total_points of unit copies in 20 valid owner decks
+BOARD_CATEGORY_UNITS = {"weak": 2, "medium": 3, "strong": 4}
+BOARD_CATEGORY_COUNTS = {"weak": 3, "medium": 9, "strong": 8}
+EXPECTED_UNITS = round(sum(BOARD_CATEGORY_UNITS[key] * count
+                           for key, count in BOARD_CATEGORY_COUNTS.items())
+                       / sum(BOARD_CATEGORY_COUNTS.values()), 6)
 CARDS = {
     "air_blitz": {"name": "空中闪击", "cost": 3, "hq_damage": 3, "unit_damage": 0},
     "km_bismarck": {"name": "KM 俾斯麦号", "cost": 10, "hq_damage": 8, "unit_damage": 0},
@@ -72,14 +78,15 @@ def build():
             "writeback": False,
         }
         if card.get("units"):
-            row["unit_component_per_unit"] = 5.0
+            row["unit_component_per_unit"] = UNIT_VALUE
+            row["expected_units"] = EXPECTED_UNITS
             row["unit_scenarios"] = [
-                {"units": units, "unit_value": round(units * 5.0, 6)}
-                for units in card["units"]
+                {"units": units, "unit_value": round(units * UNIT_VALUE, 6)}
+                for units in range(0, 10)
             ]
             row["floor"] = round(hq_floor, 6)
-            row["ceiling"] = round(hq_ceiling + max(card["units"]) * 5.0, 6)
-            row["expected"] = round(hq_expected + 2 * 5.0, 6)
+            row["ceiling"] = round(hq_ceiling + 9 * UNIT_VALUE, 6)
+            row["expected"] = round(hq_expected + EXPECTED_UNITS * UNIT_VALUE, 6)
         else:
             row["floor"] = hq_floor
             row["expected"] = hq_expected
@@ -88,8 +95,11 @@ def build():
     return {
         "schema": "kdiy.hq-segmented-preview/1",
         "hq_state_model": [{"hq": hq, "weight": weight} for hq, weight in HQ_STATES],
+        "unit_value": UNIT_VALUE,
+        "expected_units": EXPECTED_UNITS,
+        "target_count_source": "board_width categories of 20 valid owner decks: weak=2, medium=3, strong=4; counts 3/9/8",
         "writeback": False,
-        "note": "read-only; unit component is 5 per killed unit, N=2 assumed for expected",
+        "note": "read-only; unit value 6.3 is the median unit total_points; target counts are a category proxy",
         "items": rows,
     }
 
