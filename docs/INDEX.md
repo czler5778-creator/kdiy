@@ -102,6 +102,7 @@
 - [`ai-review/p3-owner-blind-v2.json`](docs/ai-review/p3-owner-blind-v2.json)
 - [`ai-review/p3-owner-blind-v3.json`](docs/ai-review/p3-owner-blind-v3.json)
 - [`ai-review/g5-1-derivative-contract.md`](docs/ai-review/g5-1-derivative-contract.md)
+- [`ai-review/g4-derivative-overlay-preview.md`](docs/ai-review/g4-derivative-overlay-preview.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)
 - [`ai-review/p3-real-run.md`](docs/ai-review/p3-real-run.md)
 - [`ai-review/followup.md`](docs/ai-review/followup.md)

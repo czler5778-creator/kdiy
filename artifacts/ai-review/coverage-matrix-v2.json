@@ -213,6 +213,12 @@
   "violations": 0,
   "warnings": 1
  },
+ "g4_derivative_overlay": {
+  "status": "preview_ready",
+  "path": "artifacts/card-analysis/derivative-overlay-preview-20261201.json",
+  "sha256": "5d854bb04b7161b07f582a7accf6c8db09d403cb48cc2232ffda602a3cbbc489",
+  "writeback": false
+ },
  "gaps": {
   "archetypes": [],
   "derivative_types_in_reference": [

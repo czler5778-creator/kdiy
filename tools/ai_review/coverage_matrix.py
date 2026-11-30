@@ -28,6 +28,7 @@ P3_REPORT_V16_TASK4 = ROOT / "artifacts/ai-review/p3-real-v16-task4.json"
 P3_REPORT_V20_TASK4 = ROOT / "artifacts/ai-review/p3-real-v20-task4.json"
 P3_OWNER_V20 = ROOT / "docs/ai-review/p3-owner-v20.json"
 P3_OWNER_BLIND_V3 = ROOT / "docs/ai-review/p3-owner-blind-v3.json"
+G4_OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -398,6 +399,14 @@ def build():
                 "kinds": contract_report["kinds"],
                 "violations": len(contract_report["violations"]),
                 "warnings": len(contract_report["warnings"]),
+            },
+            "g4_derivative_overlay": {
+                "status": "preview_ready" if G4_OVERLAY.is_file() else "not_run",
+                "path": str(G4_OVERLAY.relative_to(ROOT)).replace("\\", "/")
+                if G4_OVERLAY.is_file() else None,
+                "sha256": hashlib.sha256(G4_OVERLAY.read_bytes()).hexdigest()
+                if G4_OVERLAY.is_file() else None,
+                "writeback": False,
             },
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
