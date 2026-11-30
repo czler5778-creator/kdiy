@@ -10,11 +10,11 @@ class DamageModelTests(unittest.TestCase):
     def test_phase1_counts_and_no_writeback(self):
         data = damage_model.build()
         self.assertEqual(data["writeback"], False)
-        self.assertEqual(data["counts"]["modeled"], 149)
+        self.assertEqual(data["counts"]["modeled"], 151)
         self.assertEqual(data["counts"]["random_pending"], 5)
-        self.assertEqual(data["counts"]["conditional_pending"], 97)
-        self.assertEqual(data["counts"]["not_damage_instance"], 46)
-        self.assertEqual(data["counts"]["per_trigger"], 5)
+        self.assertEqual(data["counts"]["conditional_pending"], 91)
+        self.assertEqual(data["counts"]["not_damage_instance"], 49)
+        self.assertEqual(data["counts"]["per_trigger"], 6)
         self.assertEqual(data["counts"]["conditional_value"], 4)
 
     def test_manhattan_and_hq_values(self):
@@ -35,6 +35,14 @@ class DamageModelTests(unittest.TestCase):
         self.assertGreater(rows["eagle_claws"]["expected"], 10)
         self.assertAlmostEqual(rows["fw_190_f9"]["per_condition_value"], 4.165, places=6)
         self.assertAlmostEqual(rows["air_defense"]["per_condition_value"], 5.097964, places=6)
+
+    def test_targeted_dependency_overrides(self):
+        data = damage_model.build()
+        rows = {row["card_id"]: row for row in data["items"]}
+        self.assertEqual(rows["a6m2_zero"]["status"], "modeled")
+        self.assertEqual(rows["shibata_regiment"]["status"], "per_trigger")
+        self.assertGreater(rows["aerosani"]["expected"], 7)
+        self.assertEqual(rows["type_92_jyushokosha"]["status"], "not_damage_instance")
 
 
 if __name__ == "__main__":

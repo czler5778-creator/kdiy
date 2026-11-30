@@ -67,7 +67,8 @@ ceiling  最好合法情景：choice/random 取最大
 曼哈顿、战略重心、地毯式轰炸、交叉火力、斯大林管风琴等
 ```
 
-单位伤害卡暂不替换本体 total，避免与身材分重复。
+单位伤害卡暂不替换本体 total，避免与身材分重复。  
+54 张中只有 `yank` 仍依赖未定价的惩戒变体；它本身就是每回合重复开发，保持未定价。
 
 ## 仍需你确认的高值样本
 
@@ -91,7 +92,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：32d76c0dc9ed2cb0591c54a2f38ec6f2671fedf568fba9d4ae423e90b76c0116
+SHA-256：e1d2540cdc1b05822b2d518094071c7d9d6c9c78bca7da795b47ca998a6b6b85
 ```
 
 重跑：

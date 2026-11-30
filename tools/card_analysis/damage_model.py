@@ -36,6 +36,18 @@ NUMBER = {
     "random_all_targets": r"造成\s*(\d+)\s*点伤害，随机分配至所有敌方目标",
 }
 
+TARGETED_OVERRIDES = {
+    "a6m2_zero": {"status": "modeled", "scope": "single_unit", "damage": 1},
+    "shibata_regiment": {"status": "per_trigger", "scope": "hq", "damage": 1},
+    "aerosani": {"status": "modeled", "scope": "multi_target", "damage": 2},
+    "type_92_jyushokosha": {"status": "not_damage_instance",
+                            "reason": "trigger_on_damage"},
+    "type_94_tk_early": {"status": "not_damage_instance",
+                         "reason": "trigger_on_damage"},
+    "panzer_ib": {"status": "not_damage_instance",
+                  "reason": "trigger_on_damage"},
+}
+
 
 def hq_weight(hq):
     if hq > 10:
@@ -129,6 +141,33 @@ def build():
     for item in inventory["items"]:
         scope = item["scope"]
         text = item["text"]
+        card_id = item["card_id"]
+        override = TARGETED_OVERRIDES.get(card_id)
+        if override:
+            if override["status"] == "not_damage_instance":
+                rows.append({**item, "status": "not_damage_instance",
+                             "reason": override["reason"]})
+                counts["not_damage_instance"] += 1
+                continue
+            damage = override["damage"]
+            unit = per_unit_value(damage)
+            if override["scope"] == "hq":
+                value = hq_bounds(damage)[1]
+                rows.append({**item, "status": "per_trigger", "damage": damage,
+                             "subscope": "hq", "per_trigger_value": round(value, 6),
+                             "note": "value per trigger; occurrence rate not modeled"})
+                counts["per_trigger"] += 1
+            elif override["scope"] == "multi_target":
+                rows.append({**item, "status": "modeled", "damage": damage,
+                             "model": "two_adjacent_targets",
+                             "floor": 0.0, "expected": round(2 * unit, 6),
+                             "ceiling": round(2 * UNIT_VALUE, 6)})
+                counts["modeled"] += 1
+            else:
+                rows.append({**item, "status": "modeled", "damage": damage,
+                             "floor": unit, "expected": unit, "ceiling": unit})
+                counts["modeled"] += 1
+            continue
         if scope in ("damage_modifier", "self_damage"):
             rows.append({**item, "status": "not_damage_instance",
                          "reason": scope})

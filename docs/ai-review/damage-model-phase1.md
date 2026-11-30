@@ -6,18 +6,19 @@
 
 ```text
 伤害文本卡：306
-已建模：149
+已建模：151
   fixed scopes：128
   all_type_choice：1
   扩展单体/阵线/空军等：14
   固定随机分配：6
-按触发/条件给单次值：9
-  per_trigger：5
+  定向补丁：2（A6M2、气动雪橇）
+按触发/条件给单次值：10
+  per_trigger：6
   conditional_value：4
 待补：
   random variable：5
-  conditional/variable/trigger：97
-  not a damage instance：46
+  conditional/variable/trigger：91
+  not a damage instance：49
 ```
 
 固定范围：
@@ -63,6 +64,8 @@ hq 58
 - 触发/条件卡现在给出**单次触发值**，不假设触发频率：
   - `fw_190_f9`：条件满足时 4 总部伤害 → 4.165
   - `air_defense`：单位攻击时 3 伤害 → 5.098
+- 定向补丁：A6M2 部署 1 伤害、气动雪橇双目标 2 伤害、新发田总部 1 点按触发值；
+- 54 张预览的 pending 依赖只剩 `yank`（本身因重复开发未定价），其余 53 张的伤害依赖已闭合。
 - 随机变量伤害（信浓、终焉之行等）仍显式 pending；
 - 46 张是伤害修正/自伤，不是独立伤害实例，已单独分类。
 
@@ -77,5 +80,5 @@ hq 58
 
 ```text
 artifacts/card-analysis/damage-card-model-20261201.json
-SHA-256：fd8990280c083633c022f865c94235d4d3c3228f66e13449f9331e30af0ac6f0
+SHA-256：88d58b7a590442fb31d4a26506c0962569d5f8e894e4cce4d5f95be58073a243
 ```
