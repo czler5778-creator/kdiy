@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import unittest
 
-from tools.card_analysis import derivative_overlay
+from tools.card_analysis import context_value, derivative_overlay
 
 
 class DerivativeOverlayTests(unittest.TestCase):
@@ -29,14 +29,21 @@ class DerivativeOverlayTests(unittest.TestCase):
         after = hashlib.sha256(derivative_overlay.OCCUPANCY.read_bytes()).hexdigest()
         self.assertEqual(before, after)
         self.assertFalse(diff["writeback"])
-        self.assertEqual(diff["changed_cards"], 177)
+        self.assertEqual(diff["changed_cards"], 54)
         self.assertEqual(diff["source_cards"], 216)
         self.assertTrue(all(not item["applied"] for item in diff["items"]))
         self.assertTrue(any(item["changed"] for item in diff["items"]))
 
+    def test_written_combined_value_is_authoritative(self):
+        records, generated = context_value.load()
+        ledger = context_value.source_value("102nd_rifles_vet", records=records,
+                                            generated=generated, theoretical=True)
+        self.assertEqual(ledger["scope"], "written_derivative_overlay")
+        self.assertEqual(ledger["combined_value"], 14.6)
+
     def test_safe_writeback_preview_excludes_null_combined(self):
         safe = derivative_overlay.build_diff(safe_only=True)
-        self.assertEqual(safe["changed_cards"], 123)
+        self.assertEqual(safe["changed_cards"], 0)
         self.assertEqual(safe["source_cards"], 123)
         self.assertTrue(safe["safe_only"])
         self.assertTrue(all(item["after"]["combined_value"] is not None

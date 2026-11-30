@@ -419,6 +419,21 @@ def source_value(source_id, *, records, generated, scenarios=None, context=None,
                            theoretical=theoretical,
                            _stack=_stack or (source_id,))
                for i in range(len(events))]
+    if record.get("combined_value") is not None:
+        marginal = marginal_edges(source_id, context) if context else 0
+        return {"card_id": source_id,
+                "legacy_included_points": record.get("total_points"),
+                "derivative_contribution": record.get("derivative_contribution"),
+                "priced_events": len(events),
+                "events": results,
+                "combined_value": record.get("combined_value"),
+                "combined_unpriced_reason": None,
+                "occupancy_modified": True,
+                "value": round(float(record["combined_value"]) + marginal, 6),
+                "single_value": record.get("combined_value"),
+                "scope": "written_derivative_overlay",
+                "confidence": "low", "calibration": "未校准",
+                "source": "platform/local/card-occupancy-v0.json"}
     priced = [row["value"] for row in results if row["value"] is not None]
     details = record.get("effects_detail") or []
     generation_prior = sum(float(item.get("points") or 0) for item in details

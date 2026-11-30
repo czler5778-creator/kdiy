@@ -1,6 +1,6 @@
 # G4 衍生估值 overlay 预览
 
-状态：**writeback_preview_ready；未写回**（2026-12-01）
+状态：**applied_safe_subset_123_of_216；54 张未写回**（2026-12-01）
 
 ## 结果
 
@@ -25,7 +25,27 @@ priced_events = 1
 applied = false
 ```
 
-## 写回 diff 预览
+## 已执行的安全写回
+
+```text
+applied_cards：123 / 216
+before：1cc0a07e96209dbc...
+after：d653c4f5c1246258...
+backup：artifacts/card-analysis/backups/card-occupancy-v0-before-safe-writeback-20261201-014815.json
+report：artifacts/card-analysis/derivative-writeback-report-20261201.json
+report SHA-256：580445a17613d2082db4619a9618d4757013ff2541cb7ec915b3510c4f16e0d1
+```
+
+写后验证：
+
+```text
+safe diff changed = 0
+remaining diff changed = 54（全部 combined_value 为空）
+```
+
+54 张只保留衍生 ledger，不改 `total_points`。`source_value` 现在优先读取已写入的 `combined_value`，保证不会二次叠加。
+
+## 写回 diff 预览（历史）
 
 ```text
 changed_cards：177 / 216

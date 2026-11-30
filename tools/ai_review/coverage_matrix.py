@@ -31,6 +31,7 @@ P3_OWNER_BLIND_V3 = ROOT / "docs/ai-review/p3-owner-blind-v3.json"
 G4_OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
 G4_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json"
 G4_SAFE = ROOT / "artifacts/card-analysis/derivative-overlay-safe-writeback-preview-20261201.json"
+G4_REPORT = ROOT / "artifacts/card-analysis/derivative-writeback-report-20261201.json"
 G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
@@ -404,9 +405,10 @@ def build():
                 "warnings": len(contract_report["warnings"]),
             },
             "g4_derivative_overlay": {
-                "status": "safe_writeback_preview_ready" if G4_SAFE.is_file() else
-                ("writeback_preview_ready" if G4_DIFF.is_file() else
-                 ("preview_ready" if G4_OVERLAY.is_file() else "not_run")),
+                "status": "applied_safe_subset" if G4_REPORT.is_file() else
+                ("safe_writeback_preview_ready" if G4_SAFE.is_file() else
+                 ("writeback_preview_ready" if G4_DIFF.is_file() else
+                  ("preview_ready" if G4_OVERLAY.is_file() else "not_run"))),
                 "path": str(G4_OVERLAY.relative_to(ROOT)).replace("\\", "/")
                 if G4_OVERLAY.is_file() else None,
                 "sha256": hashlib.sha256(G4_OVERLAY.read_bytes()).hexdigest()
@@ -415,7 +417,9 @@ def build():
                 if G4_DIFF.is_file() else None,
                 "safe_writeback_preview": str(G4_SAFE.relative_to(ROOT)).replace("\\", "/")
                 if G4_SAFE.is_file() else None,
-                "writeback": False,
+                "writeback_report": str(G4_REPORT.relative_to(ROOT)).replace("\\", "/")
+                if G4_REPORT.is_file() else None,
+                "writeback": "partial_123_of_216" if G4_REPORT.is_file() else False,
             },
             "g3_axis_weights": {
                 "status": "owner_pairwise_recorded" if G3_WEIGHTS.is_file() else "not_run",

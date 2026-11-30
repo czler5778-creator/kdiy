@@ -21,8 +21,9 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(result["g5_1_derivative_contract"]["violations"], 0)
         self.assertEqual(len(result["g5_1_derivative_contract"]["kinds"]), 11)
         self.assertEqual(result["g4_derivative_overlay"]["status"],
-                         "safe_writeback_preview_ready")
-        self.assertFalse(result["g4_derivative_overlay"]["writeback"])
+                         "applied_safe_subset")
+        self.assertEqual(result["g4_derivative_overlay"]["writeback"],
+                         "partial_123_of_216")
         self.assertEqual(result["g3_axis_weights"]["status"],
                          "owner_pairwise_recorded")
         evidence = result["four_decision_task_evidence"]

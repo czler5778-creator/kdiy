@@ -723,7 +723,7 @@
    "stat_points": 11.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 13.1,
+   "total_points": 14.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -809,7 +809,9 @@
    "ratio": 1.409,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 3.0,
+   "combined_value": 14.6
   },
   {
    "id": "103rd_cavalry_recon",
@@ -3545,7 +3547,7 @@
    "stat_points": 9.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 11.1,
+   "total_points": 10.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -3631,7 +3633,9 @@
    "ratio": 0.91,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 1.0,
+   "combined_value": 10.6
   },
   {
    "id": "128th_rifles",
@@ -5579,7 +5583,7 @@
    "stat_points": 3.6,
    "keyword_points": 0.8,
    "effect_points": 1.5,
-   "total_points": 5.9,
+   "total_points": 7.4,
    "keywords_detail": [
     {
      "keyword": "shock",
@@ -5682,7 +5686,9 @@
    "ratio": 0.634,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 3.0,
+   "combined_value": 7.4
   },
   {
    "id": "152e_rgiment",
@@ -6141,7 +6147,7 @@
    "stat_points": 4.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 6.1,
+   "total_points": 6.709107,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -6249,7 +6255,9 @@
    "ratio": 0.859,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 2.109107,
+   "combined_value": 6.709107
   },
   {
    "id": "15_cm_autokanone",
@@ -7323,7 +7331,7 @@
    "stat_points": 9.2,
    "keyword_points": 0.0,
    "effect_points": 3.5,
-   "total_points": 12.7,
+   "total_points": 18.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -7428,7 +7436,9 @@
    "ratio": 1.124,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 7.0,
+   "combined_value": 18.2
   },
   {
    "id": "171_infantry_regiment",
@@ -7879,7 +7889,7 @@
    "stat_points": 4.6,
    "keyword_points": 2.0,
    "effect_points": 1.5,
-   "total_points": 8.1,
+   "total_points": 11.9,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -7976,7 +7986,9 @@
    "ratio": 1.141,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 5.3,
+   "combined_value": 11.9
   },
   {
    "id": "179th_tomahawks",
@@ -9177,7 +9189,7 @@
    "stat_points": 13.6,
    "keyword_points": 7.0,
    "effect_points": 1.5,
-   "total_points": 22.1,
+   "total_points": 45.8,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -9294,7 +9306,9 @@
    "ratio": 1.503,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 17
+   "sample_size": 17,
+   "derivative_contribution": 25.2,
+   "combined_value": 45.8
   },
   {
    "id": "190th_guard_rifles",
@@ -10848,7 +10862,7 @@
    "stat_points": 7.6,
    "keyword_points": 2.3,
    "effect_points": 1.5,
-   "total_points": 11.4,
+   "total_points": 22.4,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -10945,7 +10959,9 @@
    "ratio": 1.009,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 12.5,
+   "combined_value": 22.4
   },
   {
    "id": "1st_san_marco",
@@ -11505,7 +11521,7 @@
    "stat_points": 6.6,
    "keyword_points": 1.9,
    "effect_points": 1.5,
-   "total_points": 10.0,
+   "total_points": 15.2,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -11618,7 +11634,9 @@
    "ratio": 0.82,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 6.7,
+   "combined_value": 15.2
   },
   {
    "id": "20th_infantry_regiment",
@@ -13494,7 +13512,7 @@
    "stat_points": 12.2,
    "keyword_points": 2.9,
    "effect_points": 1.5,
-   "total_points": 16.6,
+   "total_points": 17.1,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -13591,7 +13609,9 @@
    "ratio": 1.085,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 5
+   "sample_size": 5,
+   "derivative_contribution": 2.0,
+   "combined_value": 17.1
   },
   {
    "id": "266th_guard_rifles",
@@ -14054,7 +14074,7 @@
    "stat_points": 11.2,
    "keyword_points": 2.6,
    "effect_points": 1.5,
-   "total_points": 15.3,
+   "total_points": 52.1,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -14151,7 +14171,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 5
+   "sample_size": 5,
+   "derivative_contribution": 38.3,
+   "combined_value": 52.1
   },
   {
    "id": "27_fsiliers",
@@ -16475,7 +16497,7 @@
    "stat_points": 8.6,
    "keyword_points": 2.9,
    "effect_points": 1.5,
-   "total_points": 13.0,
+   "total_points": 22.2,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -16572,7 +16594,9 @@
    "ratio": 1.15,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 10.7,
+   "combined_value": 22.2
   },
   {
    "id": "31e_algriens",
@@ -16688,7 +16712,7 @@
    "stat_points": 2.6,
    "keyword_points": 1.3,
    "effect_points": 1.5,
-   "total_points": 5.4,
+   "total_points": 5.9,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -16785,7 +16809,9 @@
    "ratio": 1.019,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 73
+   "sample_size": 73,
+   "derivative_contribution": 2.0,
+   "combined_value": 5.9
   },
   {
    "id": "327th_pathfinders",
@@ -18786,7 +18812,7 @@
    "stat_points": 6.6,
    "keyword_points": 1.5,
    "effect_points": 1.5,
-   "total_points": 9.6,
+   "total_points": 19.8,
    "keywords_detail": [
     {
      "keyword": "covert",
@@ -18884,7 +18910,9 @@
    "ratio": 1.032,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 11.7,
+   "combined_value": 19.8
   },
   {
    "id": "38th_independent",
@@ -20102,7 +20130,7 @@
    "stat_points": 5.6,
    "keyword_points": 2.0,
    "effect_points": 1.5,
-   "total_points": 9.1,
+   "total_points": 12.9,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -20200,7 +20228,9 @@
    "ratio": 0.805,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 5.3,
+   "combined_value": 12.9
   },
   {
    "id": "3rd_guards_regiment",
@@ -20594,7 +20624,7 @@
    "stat_points": 1.6,
    "keyword_points": 0.0,
    "effect_points": 3.0,
-   "total_points": 4.6,
+   "total_points": 3.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -20713,7 +20743,9 @@
    "ratio": 0.868,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 73
+   "sample_size": 73,
+   "derivative_contribution": 2.0,
+   "combined_value": 3.6
   },
   {
    "id": "3rd_yokosuka",
@@ -21084,7 +21116,7 @@
    "stat_points": 9.6,
    "keyword_points": 0.0,
    "effect_points": 5.4,
-   "total_points": 15.0,
+   "total_points": 31.5,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -21208,7 +21240,9 @@
    "ratio": 2.113,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 18.0,
+   "combined_value": 31.5
   },
   {
    "id": "41st_bicycle_regiment",
@@ -21307,7 +21341,7 @@
    "stat_points": 5.6,
    "keyword_points": 1.9,
    "effect_points": 1.5,
-   "total_points": 9.0,
+   "total_points": 8.5,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -21410,7 +21444,9 @@
    "ratio": 0.796,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 1.0,
+   "combined_value": 8.5
   },
   {
    "id": "42nd_rifles",
@@ -21752,7 +21788,7 @@
    "stat_points": 6.6,
    "keyword_points": 1.2,
    "effect_points": 1.5,
-   "total_points": 9.3,
+   "total_points": 14.1,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -21847,7 +21883,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 6.3,
+   "combined_value": 14.1
   },
   {
    "id": "44th_silesia",
@@ -22458,7 +22496,7 @@
    "stat_points": 15.2,
    "keyword_points": 3.4,
    "effect_points": 1.5,
-   "total_points": 20.1,
+   "total_points": 38.7,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -22553,7 +22591,9 @@
    "ratio": 1.314,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 5
+   "sample_size": 5,
+   "derivative_contribution": 20.1,
+   "combined_value": 38.7
   },
   {
    "id": "48e_rgiment_dinfanterie",
@@ -23267,7 +23307,7 @@
    "stat_points": 6.6,
    "keyword_points": 3.0,
    "effect_points": 1.5,
-   "total_points": 11.1,
+   "total_points": 16.7,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -23374,7 +23414,9 @@
    "ratio": 0.982,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 7.1,
+   "combined_value": 16.7
   },
   {
    "id": "4th_brigade_nz",
@@ -25117,7 +25159,7 @@
    "stat_points": 4.6,
    "keyword_points": 2.6,
    "effect_points": 1.5,
-   "total_points": 8.7,
+   "total_points": 16.4,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -25224,7 +25266,9 @@
    "ratio": 0.935,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 9.2,
+   "combined_value": 16.4
   },
   {
    "id": "57th_rifles",
@@ -25762,7 +25806,7 @@
    "stat_points": 4.6,
    "keyword_points": 1.6,
    "effect_points": 1.5,
-   "total_points": 7.7,
+   "total_points": 12.5,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -25859,7 +25903,9 @@
    "ratio": 1.085,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 6.3,
+   "combined_value": 12.5
   },
   {
    "id": "5th_bersaglieri",
@@ -25885,7 +25931,7 @@
    "stat_points": 10.2,
    "keyword_points": 3.6,
    "effect_points": 1.5,
-   "total_points": 15.3,
+   "total_points": 53.6,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -25992,7 +26038,9 @@
    "ratio": 1.354,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 39.8,
+   "combined_value": 53.6
   },
   {
    "id": "5th_brigade",
@@ -26778,7 +26826,7 @@
    "stat_points": 7.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 9.1,
+   "total_points": 16.7,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -26862,7 +26910,9 @@
    "ratio": 0.805,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 9.1,
+   "combined_value": 16.7
   },
   {
    "id": "61st_infantry_regiment",
@@ -27143,7 +27193,7 @@
    "stat_points": 7.6,
    "keyword_points": 0.0,
    "effect_points": 5.5,
-   "total_points": 13.1,
+   "total_points": 18.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -27236,7 +27286,9 @@
    "ratio": 1.159,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 7.2,
+   "combined_value": 18.8
   },
   {
    "id": "641st_rifles",
@@ -27603,7 +27655,7 @@
    "stat_points": 5.6,
    "keyword_points": 0.8,
    "effect_points": 3.5,
-   "total_points": 9.9,
+   "total_points": 14.4,
    "keywords_detail": [
     {
      "keyword": "shock",
@@ -27721,7 +27773,9 @@
    "ratio": 0.876,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 6.0,
+   "combined_value": 14.4
   },
   {
    "id": "66th_independent",
@@ -28053,7 +28107,7 @@
    "stat_points": 13.6,
    "keyword_points": 0.0,
    "effect_points": 3.3,
-   "total_points": 16.9,
+   "total_points": 27.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -28159,7 +28213,9 @@
    "ratio": 1.15,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 17
+   "sample_size": 17,
+   "derivative_contribution": 11.7,
+   "combined_value": 27.1
   },
   {
    "id": "6th_airlanding_brigade",
@@ -28931,7 +28987,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 16.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -29019,7 +29075,9 @@
    "ratio": null,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "derivative_contribution": 16.2,
+   "combined_value": 16.2
   },
   {
    "id": "70th_brigade",
@@ -29458,7 +29516,7 @@
    "stat_points": 9.6,
    "keyword_points": 1.2,
    "effect_points": 1.5,
-   "total_points": 12.3,
+   "total_points": 13.8,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -29561,7 +29619,9 @@
    "ratio": 1.008,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 3.0,
+   "combined_value": 13.8
   },
   {
    "id": "74_panzergrenadier",
@@ -30403,7 +30463,7 @@
    "stat_points": 6.6,
    "keyword_points": 2.7,
    "effect_points": 1.5,
-   "total_points": 10.8,
+   "total_points": 14.3,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -30510,7 +30570,9 @@
    "ratio": 1.161,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 5.0,
+   "combined_value": 14.3
   },
   {
    "id": "78th_steel_regiment",
@@ -32084,7 +32146,7 @@
    "stat_points": 4.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 6.1,
+   "total_points": 6.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -32170,7 +32232,9 @@
    "ratio": 0.859,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 2.0,
+   "combined_value": 6.6
   },
   {
    "id": "87_grenadier",
@@ -32871,7 +32935,7 @@
    "stat_points": 7.6,
    "keyword_points": 0.8,
    "effect_points": 1.5,
-   "total_points": 9.9,
+   "total_points": 8.4,
    "keywords_detail": [
     {
      "keyword": "shock",
@@ -32974,7 +33038,9 @@
    "ratio": 0.811,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 0.0,
+   "combined_value": 8.4
   },
   {
    "id": "92nd_naval_brigade",
@@ -33265,7 +33331,9 @@
    "ratio": 0.859,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 95
+   "sample_size": 95,
+   "derivative_contribution": 1.5,
+   "combined_value": 6.1
   },
   {
    "id": "95th_rifle_regiment",
@@ -33448,7 +33516,7 @@
    "stat_points": 2.6,
    "keyword_points": 1.4,
    "effect_points": 3.5,
-   "total_points": 7.5,
+   "total_points": 24.0,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -33564,7 +33632,9 @@
    "ratio": 1.415,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 73
+   "sample_size": 73,
+   "derivative_contribution": 18.0,
+   "combined_value": 24.0
   },
   {
    "id": "980_volksgrenadier",
@@ -33950,7 +34020,7 @@
    "stat_points": 8.6,
    "keyword_points": 3.5,
    "effect_points": 1.5,
-   "total_points": 13.6,
+   "total_points": 37.3,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -34057,7 +34127,9 @@
    "ratio": 1.462,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 25.2,
+   "combined_value": 37.3
   },
   {
    "id": "9th_guards_regiment",
@@ -36893,7 +36965,7 @@
    "stat_points": 3.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 5.1,
+   "total_points": 12.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -36979,7 +37051,9 @@
    "ratio": 0.843,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 18
+   "sample_size": 18,
+   "derivative_contribution": 8.4,
+   "combined_value": 12.0
   },
   {
    "id": "aichi_d3a2",
@@ -37310,7 +37384,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 7.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -37396,7 +37470,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 7.2,
+   "combined_value": 7.2
   },
   {
    "id": "air_defense",
@@ -37756,7 +37832,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.0,
-   "total_points": 3.0,
+   "total_points": 3.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -37852,7 +37928,9 @@
    "ratio": 1.667,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 3.2,
+   "combined_value": 3.2
   },
   {
    "id": "air_superiority",
@@ -39180,7 +39258,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 4.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -39266,7 +39344,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 4.9,
+   "combined_value": 4.9
   },
   {
    "id": "argyllshire_highlanders",
@@ -40286,7 +40366,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 2.2,
-   "total_points": 2.2,
+   "total_points": 9.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -40392,7 +40472,9 @@
    "ratio": 1.1,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 8.4,
+   "combined_value": 9.1
   },
   {
    "id": "aunt_frieda",
@@ -41161,7 +41243,7 @@
    "stat_points": 5.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 6.7,
+   "total_points": 5.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -41247,7 +41329,9 @@
    "ratio": 0.899,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 10
+   "sample_size": 10,
+   "derivative_contribution": 0.0,
+   "combined_value": 5.2
   },
   {
    "id": "b25_mitchell",
@@ -44219,7 +44303,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 2.5,
-   "total_points": 2.5,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -44305,7 +44389,9 @@
    "ratio": 1.25,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 0.0,
+   "combined_value": 0.0
   },
   {
    "id": "blitzkrieg",
@@ -45347,7 +45433,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 4.0,
-   "total_points": 4.0,
+   "total_points": 8.758268,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -45452,7 +45538,9 @@
    "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "derivative_contribution": 8.758268,
+   "combined_value": 8.758268
   },
   {
    "id": "bomber_run",
@@ -45624,7 +45712,7 @@
    "stat_points": 8.0,
    "keyword_points": 4.4,
    "effect_points": 1.5,
-   "total_points": 13.9,
+   "total_points": 14.4,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -45731,7 +45819,9 @@
    "ratio": 1.188,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 15
+   "sample_size": 15,
+   "derivative_contribution": 2.0,
+   "combined_value": 14.4
   },
   {
    "id": "bpf",
@@ -45754,7 +45844,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.0,
-   "total_points": 3.0,
+   "total_points": 5.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -45868,7 +45958,9 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 5.1,
+   "combined_value": 5.1
   },
   {
    "id": "breaking_point",
@@ -47869,7 +47961,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 0.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -47956,7 +48048,9 @@
    "ratio": 1.456,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "derivative_contribution": 0.1,
+   "combined_value": 0.1
   },
   {
    "id": "caproni_ca_133",
@@ -49973,7 +50067,7 @@
    "stat_points": 4.6,
    "keyword_points": 2.0,
    "effect_points": 1.5,
-   "total_points": 8.1,
+   "total_points": 6.6,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -50070,7 +50164,9 @@
    "ratio": 0.871,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 0.0,
+   "combined_value": 6.6
   },
   {
    "id": "colonial_dreams",
@@ -50496,7 +50592,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 9.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -50582,7 +50678,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 9.6,
+   "combined_value": 9.6
   },
   {
    "id": "commandos_kieffer",
@@ -51082,7 +51180,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.5,
-   "total_points": 3.5,
+   "total_points": 3.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -51187,7 +51285,9 @@
    "ratio": 1.75,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 1.0,
+   "combined_value": 3.0
   },
   {
    "id": "contest_doctrine",
@@ -53359,7 +53459,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.5,
-   "total_points": 3.5,
+   "total_points": 5.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -53464,7 +53564,9 @@
    "ratio": 1.944,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 3.4,
+   "combined_value": 5.4
   },
   {
    "id": "dawn_operations",
@@ -53987,7 +54089,7 @@
    "stat_points": 0.0,
    "keyword_points": 1.0,
    "effect_points": 3.5,
-   "total_points": 4.5,
+   "total_points": 5.0,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -54104,7 +54206,9 @@
    "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 2.0,
+   "combined_value": 5.0
   },
   {
    "id": "defeat_in_detail",
@@ -56992,7 +57096,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 2.5,
-   "total_points": 2.5,
+   "total_points": 4.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -57098,7 +57202,9 @@
    "ratio": 1.25,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 11
+   "sample_size": 11,
+   "derivative_contribution": 3.0,
+   "combined_value": 4.0
   },
   {
    "id": "duress",
@@ -57981,7 +58087,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 8.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -58067,7 +58173,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 8.6,
+   "combined_value": 8.6
   },
   {
    "id": "empire_of_the_sun",
@@ -58828,7 +58936,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 5.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -58914,7 +59022,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 15
+   "sample_size": 15,
+   "derivative_contribution": 5.0,
+   "combined_value": 5.0
   },
   {
    "id": "entrapment",
@@ -60859,7 +60969,7 @@
    "stat_points": 4.2,
    "keyword_points": 1.6,
    "effect_points": 1.5,
-   "total_points": 7.3,
+   "total_points": 9.4,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -60956,7 +61066,9 @@
    "ratio": 1.281,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 3.6,
+   "combined_value": 9.4
   },
   {
    "id": "f6f3_hellcat",
@@ -61492,7 +61604,7 @@
    "stat_points": 3.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 4.7,
+   "total_points": 10.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -61578,7 +61690,9 @@
    "ratio": 0.653,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 6.8,
+   "combined_value": 10.0
   },
   {
    "id": "fiat_c_r_32",
@@ -62748,7 +62862,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 7.5,
-   "total_points": 7.5,
+   "total_points": 13.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -62853,7 +62967,9 @@
    "ratio": 5.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 7
+   "sample_size": 7,
+   "derivative_contribution": 7.9,
+   "combined_value": 13.9
   },
   {
    "id": "first_to_fight",
@@ -65216,7 +65332,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 4.5,
-   "total_points": 4.5,
+   "total_points": 6.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -65325,7 +65441,9 @@
    "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 3.0,
+   "combined_value": 6.0
   },
   {
    "id": "frontal_defense",
@@ -65400,7 +65518,7 @@
    "stat_points": 7.6,
    "keyword_points": 1.5,
    "effect_points": 1.5,
-   "total_points": 10.6,
+   "total_points": 13.1,
    "keywords_detail": [
     {
      "keyword": "fury",
@@ -65497,7 +65615,9 @@
    "ratio": 1.14,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 4.0,
+   "combined_value": 13.1
   },
   {
    "id": "frozen_assets",
@@ -65914,7 +66034,9 @@
    "ratio": 1.093,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 8
+   "sample_size": 8,
+   "derivative_contribution": 1.5,
+   "combined_value": 4.1
   },
   {
    "id": "fw_190_a",
@@ -67964,7 +68086,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 0.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -68050,7 +68172,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 42
+   "sample_size": 42,
+   "derivative_contribution": 0.0,
+   "combined_value": 0.0
   },
   {
    "id": "gunboat_raid",
@@ -68699,7 +68823,7 @@
    "stat_points": 8.2,
    "keyword_points": 2.6,
    "effect_points": 1.5,
-   "total_points": 12.3,
+   "total_points": 13.4,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -68802,7 +68926,9 @@
    "ratio": 0.837,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 17
+   "sample_size": 17,
+   "derivative_contribution": 2.6,
+   "combined_value": 13.4
   },
   {
    "id": "happy_time",
@@ -68825,7 +68951,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 0.5,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -68911,7 +69037,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "derivative_contribution": 0.5,
+   "combined_value": 0.5
   },
   {
    "id": "harass",
@@ -69098,7 +69226,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 3.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -69184,7 +69312,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 15
+   "sample_size": 15,
+   "derivative_contribution": 3.4,
+   "combined_value": 3.4
   },
   {
    "id": "heatwave",
@@ -69361,7 +69491,7 @@
    "stat_points": 2.6,
    "keyword_points": 1.3,
    "effect_points": 1.5,
-   "total_points": 5.4,
+   "total_points": 3.9,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -69458,7 +69588,9 @@
    "ratio": 1.149,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 13
+   "sample_size": 13,
+   "derivative_contribution": 0.0,
+   "combined_value": 3.9
   },
   {
    "id": "heinkel_he_219",
@@ -70001,7 +70133,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.05,
-   "total_points": 1.05,
+   "total_points": 19.312603,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -70124,7 +70256,9 @@
    "ratio": 0.525,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 19.312603,
+   "combined_value": 19.312603
   },
   {
    "id": "hidden_plans",
@@ -70879,7 +71013,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 3.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -70966,7 +71100,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 3.6,
+   "combined_value": 3.6
   },
   {
    "id": "hms_illustrious",
@@ -70989,7 +71125,7 @@
    "stat_points": 0.0,
    "keyword_points": 1.0,
    "effect_points": 3.5,
-   "total_points": 4.5,
+   "total_points": 10.2,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -71106,7 +71242,9 @@
    "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 7.2,
+   "combined_value": 10.2
   },
   {
    "id": "hms_sceptre",
@@ -71360,7 +71498,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 5.0,
-   "total_points": 5.0,
+   "total_points": 23.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -71462,7 +71600,9 @@
    "ratio": 1.786,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 12
+   "sample_size": 12,
+   "derivative_contribution": 23.1,
+   "combined_value": 23.1
   },
   {
    "id": "home_guard",
@@ -71485,7 +71625,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.5,
-   "total_points": 3.5,
+   "total_points": 6.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -71591,7 +71731,9 @@
    "ratio": 1.944,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 4.0,
+   "combined_value": 6.0
   },
   {
    "id": "honor",
@@ -72748,7 +72890,7 @@
    "stat_points": 2.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 4.1,
+   "total_points": 6.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -72834,7 +72976,9 @@
    "ratio": 0.719,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 3.6,
+   "combined_value": 6.2
   },
   {
    "id": "i16_ishak",
@@ -74737,7 +74881,7 @@
    "stat_points": 6.6,
    "keyword_points": 3.0,
    "effect_points": 7.5,
-   "total_points": 17.1,
+   "total_points": 19.0,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -74851,7 +74995,9 @@
    "ratio": 1.402,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 3.4,
+   "combined_value": 19.0
   },
   {
    "id": "infantry_regiment_61",
@@ -75346,7 +75492,7 @@
    "stat_points": 15.6,
    "keyword_points": 2.8,
    "effect_points": 1.5,
-   "total_points": 19.9,
+   "total_points": 38.3,
    "keywords_detail": [
     {
      "keyword": "heavyArmor2",
@@ -75441,7 +75587,9 @@
    "ratio": 0.926,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 3
+   "sample_size": 3,
+   "derivative_contribution": 19.9,
+   "combined_value": 38.3
   },
   {
    "id": "irish_guards",
@@ -76994,7 +77142,7 @@
    "stat_points": 7.6,
    "keyword_points": 3.5,
    "effect_points": 1.5,
-   "total_points": 12.6,
+   "total_points": 14.5,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -77102,7 +77250,9 @@
    "ratio": 1.115,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 80
+   "sample_size": 80,
+   "derivative_contribution": 3.4,
+   "combined_value": 14.5
   },
   {
    "id": "joint_operation",
@@ -77198,7 +77348,7 @@
    "stat_points": 4.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 5.7,
+   "total_points": 4.2,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -77284,7 +77434,9 @@
    "ratio": 0.792,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 0.0,
+   "combined_value": 4.2
   },
   {
    "id": "ju_87_b_stuka",
@@ -80474,7 +80626,7 @@
    "stat_points": 9.8,
    "keyword_points": 2.8,
    "effect_points": 1.5,
-   "total_points": 14.1,
+   "total_points": 19.4,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -80571,7 +80723,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 5
+   "sample_size": 5,
+   "derivative_contribution": 6.8,
+   "combined_value": 19.4
   },
   {
    "id": "king_tiger",
@@ -83146,7 +83300,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 13.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -83232,7 +83386,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 13.6,
+   "combined_value": 13.6
   },
   {
    "id": "layforce",
@@ -84089,7 +84245,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.0,
-   "total_points": 3.0,
+   "total_points": 4.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -84175,7 +84331,9 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 4.0,
+   "combined_value": 4.0
   },
   {
    "id": "lion_for_a_day",
@@ -85828,7 +85986,7 @@
    "stat_points": 5.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 6.7,
+   "total_points": 11.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -85912,7 +86070,9 @@
    "ratio": 0.822,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 31
+   "sample_size": 31,
+   "derivative_contribution": 6.7,
+   "combined_value": 11.9
   },
   {
    "id": "m26_pershing",
@@ -86820,7 +86980,7 @@
    "stat_points": 7.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 8.7,
+   "total_points": 15.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -86906,7 +87066,9 @@
    "ratio": 0.744,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 15
+   "sample_size": 15,
+   "derivative_contribution": 8.7,
+   "combined_value": 15.9
   },
   {
    "id": "m4a3r3_zippo",
@@ -88172,7 +88334,7 @@
    "stat_points": 8.8,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 10.3,
+   "total_points": 8.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -88258,7 +88420,9 @@
    "ratio": 0.904,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "derivative_contribution": 0.0,
+   "combined_value": 8.8
   },
   {
    "id": "manhattan_project",
@@ -90674,7 +90838,7 @@
    "stat_points": 3.6,
    "keyword_points": 1.7,
    "effect_points": 1.5,
-   "total_points": 6.8,
+   "total_points": 9.3,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -90771,7 +90935,9 @@
    "ratio": 1.283,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 73
+   "sample_size": 73,
+   "derivative_contribution": 4.0,
+   "combined_value": 9.3
   },
   {
    "id": "mig_3",
@@ -91291,7 +91457,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.3,
-   "total_points": 3.3,
+   "total_points": 13.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -91397,7 +91563,9 @@
    "ratio": 1.65,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 12.0,
+   "combined_value": 13.8
   },
   {
    "id": "mobilization",
@@ -92040,7 +92208,7 @@
    "stat_points": 6.2,
    "keyword_points": 2.2,
    "effect_points": 1.5,
-   "total_points": 9.9,
+   "total_points": 6.9,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -92138,7 +92306,9 @@
    "ratio": 1.375,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": -1.5,
+   "combined_value": 6.9
   },
   {
    "id": "mosquito_f_mk_ii",
@@ -92164,7 +92334,7 @@
    "stat_points": 7.2,
    "keyword_points": 1.2,
    "effect_points": 1.5,
-   "total_points": 9.9,
+   "total_points": 6.9,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -92262,7 +92432,9 @@
    "ratio": 1.053,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 27
+   "sample_size": 27,
+   "derivative_contribution": -1.5,
+   "combined_value": 6.9
   },
   {
    "id": "mosquito_fb_mk_vi",
@@ -92906,7 +93078,7 @@
    "stat_points": 3.6,
    "keyword_points": 1.2,
    "effect_points": 1.5,
-   "total_points": 6.3,
+   "total_points": 7.3,
    "keywords_detail": [
     {
      "keyword": "ambush",
@@ -93003,7 +93175,9 @@
    "ratio": 1.105,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 2.5,
+   "combined_value": 7.3
   },
   {
    "id": "n1kj_shiden",
@@ -94552,7 +94726,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 4.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -94638,7 +94812,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "derivative_contribution": 4.8,
+   "combined_value": 4.8
   },
   {
    "id": "night_witches",
@@ -94661,7 +94837,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 4.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -94747,7 +94923,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 4.8,
+   "combined_value": 4.8
   },
   {
    "id": "no_10_commando",
@@ -95109,7 +95287,7 @@
    "stat_points": 1.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 3.1,
+   "total_points": 2.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -95211,7 +95389,9 @@
    "ratio": 0.585,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 73
+   "sample_size": 73,
+   "derivative_contribution": 1.0,
+   "combined_value": 2.6
   },
   {
    "id": "no_9_commando",
@@ -96096,7 +96276,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 6.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -96182,7 +96362,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 6.8,
+   "combined_value": 6.8
   },
   {
    "id": "orders_from_above",
@@ -96363,7 +96545,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.5,
    "effect_points": 1.5,
-   "total_points": 2.0,
+   "total_points": 0.1,
    "keywords_detail": [
     {
      "keyword": "intel1",
@@ -96461,7 +96643,9 @@
    "ratio": 0.714,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 12
+   "sample_size": 12,
+   "derivative_contribution": -0.4,
+   "combined_value": 0.1
   },
   {
    "id": "orp_orze",
@@ -100336,7 +100520,7 @@
    "stat_points": 3.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 5.1,
+   "total_points": 6.7,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -100423,7 +100607,9 @@
    "ratio": 1.074,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 3.1,
+   "combined_value": 6.7
   },
   {
    "id": "panzer_iia",
@@ -102543,7 +102729,7 @@
    "stat_points": 5.2,
    "keyword_points": 0.0,
    "effect_points": 2.5,
-   "total_points": 7.7,
+   "total_points": 9.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -102636,7 +102822,9 @@
    "ratio": 1.069,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 3.6,
+   "combined_value": 9.8
   },
   {
    "id": "pb4y2_privateer",
@@ -103442,7 +103630,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 14.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -103528,7 +103716,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 14.0,
+   "combined_value": 14.0
   },
   {
    "id": "planned_attack",
@@ -103735,7 +103925,7 @@
    "stat_points": 2.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 4.1,
+   "total_points": 2.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -103821,7 +104011,9 @@
    "ratio": 0.569,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 0.0,
+   "combined_value": 2.6
   },
   {
    "id": "pontoon_bridge",
@@ -104172,7 +104364,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 2.76,
-   "total_points": 2.76,
+   "total_points": 20.71,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -104277,7 +104469,9 @@
    "ratio": 2.68,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "derivative_contribution": 19.45,
+   "combined_value": 20.71
   },
   {
    "id": "production",
@@ -104915,7 +105109,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 1.5,
+   "combined_value": 1.5
   },
   {
    "id": "provence_landing",
@@ -105387,7 +105583,7 @@
    "stat_points": 3.2,
    "keyword_points": 1.0,
    "effect_points": 1.5,
-   "total_points": 5.7,
+   "total_points": 4.7,
    "keywords_detail": [
     {
      "keyword": "intel2",
@@ -105484,7 +105680,9 @@
    "ratio": 0.942,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 18
+   "sample_size": 18,
+   "derivative_contribution": 0.5,
+   "combined_value": 4.7
   },
   {
    "id": "pzl_37_o",
@@ -107204,7 +107402,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 7.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -107290,7 +107488,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 7.0,
+   "combined_value": 7.0
   },
   {
    "id": "rasputitsa",
@@ -108835,7 +109035,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 2.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -108921,7 +109121,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 2.0,
+   "combined_value": 2.0
   },
   {
    "id": "resistance_b",
@@ -110872,7 +111074,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 0.1,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -110959,7 +111161,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "derivative_contribution": 0.1,
+   "combined_value": 0.1
   },
   {
    "id": "routed_troops",
@@ -112714,7 +112918,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 3.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -112800,7 +113004,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 3.4,
+   "combined_value": 3.4
   },
   {
    "id": "sapporo_regiment",
@@ -113020,7 +113226,7 @@
    "stat_points": 3.2,
    "keyword_points": 0.0,
    "effect_points": 4.5,
-   "total_points": 7.7,
+   "total_points": 11.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -113111,7 +113317,9 @@
    "ratio": 1.638,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 13
+   "sample_size": 13,
+   "derivative_contribution": 5.7,
+   "combined_value": 11.9
   },
   {
    "id": "sbd_3_dauntless",
@@ -113394,7 +113602,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.5,
    "effect_points": 1.5,
-   "total_points": 2.0,
+   "total_points": 9.7,
    "keywords_detail": [
     {
      "keyword": "intel1",
@@ -113491,7 +113699,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "derivative_contribution": 9.2,
+   "combined_value": 9.7
   },
   {
    "id": "scrap_metal",
@@ -116585,7 +116795,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.3,
-   "total_points": 3.3,
+   "total_points": 13.5,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -116691,7 +116901,9 @@
    "ratio": 1.65,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 11.7,
+   "combined_value": 13.5
   },
   {
    "id": "sincerely_yours",
@@ -117011,7 +117223,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 3.0,
-   "total_points": 3.0,
+   "total_points": 4.9,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -117115,7 +117327,9 @@
    "ratio": 2.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 15
+   "sample_size": 15,
+   "derivative_contribution": 3.4,
+   "combined_value": 4.9
   },
   {
    "id": "sky_barons",
@@ -117213,7 +117427,7 @@
    "stat_points": 8.6,
    "keyword_points": 4.4,
    "effect_points": 1.5,
-   "total_points": 14.5,
+   "total_points": 18.0,
    "keywords_detail": [
     {
      "keyword": "fury",
@@ -117320,7 +117534,9 @@
    "ratio": 1.189,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 5.0,
+   "combined_value": 18.0
   },
   {
    "id": "sloped_armor",
@@ -117347,7 +117563,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 38.3,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -117433,7 +117649,9 @@
    "ratio": null,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "derivative_contribution": 38.3,
+   "combined_value": 38.3
   },
   {
    "id": "sneak_attack",
@@ -119921,7 +120139,7 @@
    "stat_points": 9.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 10.7,
+   "total_points": 11.8,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -120007,7 +120225,9 @@
    "ratio": 0.995,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 10
+   "sample_size": 10,
+   "derivative_contribution": 2.6,
+   "combined_value": 11.8
   },
   {
    "id": "stirling_mk_iii",
@@ -120032,7 +120252,7 @@
    "stat_points": 9.2,
    "keyword_points": 2.5,
    "effect_points": 1.5,
-   "total_points": 13.2,
+   "total_points": 10.7,
    "keywords_detail": [
     {
      "keyword": "blitz",
@@ -120129,7 +120349,9 @@
    "ratio": 1.228,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 10
+   "sample_size": 10,
+   "derivative_contribution": -1.0,
+   "combined_value": 10.7
   },
   {
    "id": "storm_division",
@@ -120605,7 +120827,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 7.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -120691,7 +120913,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "derivative_contribution": 7.0,
+   "combined_value": 7.0
   },
   {
    "id": "strike_from_the_woods",
@@ -124833,7 +125057,7 @@
    "stat_points": 5.6,
    "keyword_points": 2.0,
    "effect_points": 1.5,
-   "total_points": 9.1,
+   "total_points": 14.3,
    "keywords_detail": [
     {
      "keyword": "guard",
@@ -124931,7 +125155,9 @@
    "ratio": 0.867,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 20
+   "sample_size": 20,
+   "derivative_contribution": 6.7,
+   "combined_value": 14.3
   },
   {
    "id": "t70",
@@ -128341,7 +128567,7 @@
    "stat_points": 7.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 9.1,
+   "total_points": 8.6,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -128427,7 +128653,9 @@
    "ratio": 0.978,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 1.0,
+   "combined_value": 8.6
   },
   {
    "id": "the_rock_of_gibraltar",
@@ -129810,7 +130038,7 @@
    "stat_points": 9.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 10.7,
+   "total_points": 15.5,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -129896,7 +130124,9 @@
    "ratio": 0.955,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16
+   "sample_size": 16,
+   "derivative_contribution": 6.3,
+   "combined_value": 15.5
   },
   {
    "id": "timely_supplies",
@@ -130616,7 +130846,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 23.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -130703,7 +130933,9 @@
    "ratio": 0.536,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 12
+   "sample_size": 12,
+   "derivative_contribution": 23.4,
+   "combined_value": 23.4
   },
   {
    "id": "trento_division",
@@ -131010,7 +131242,9 @@
    "ratio": 1.402,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 48
+   "sample_size": 48,
+   "derivative_contribution": 1.5,
+   "combined_value": 17.1
   },
   {
    "id": "tropical_storm",
@@ -131342,7 +131576,7 @@
    "stat_points": 6.2,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 7.7,
+   "total_points": 13.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -131428,7 +131662,9 @@
    "ratio": 1.034,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 10
+   "sample_size": 10,
+   "derivative_contribution": 7.2,
+   "combined_value": 13.4
   },
   {
    "id": "tupolev_tu2",
@@ -132485,7 +132721,7 @@
    "stat_points": 2.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 3.5,
+   "total_points": 2.5,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -132571,7 +132807,9 @@
    "ratio": 0.737,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 0.5,
+   "combined_value": 2.5
   },
   {
    "id": "type_94_tk_early",
@@ -133669,7 +133907,7 @@
    "stat_points": 0.0,
    "keyword_points": 1.0,
    "effect_points": 1.5,
-   "total_points": 2.5,
+   "total_points": 8.0,
    "keywords_detail": [
     {
      "keyword": "intel2",
@@ -133766,7 +134004,9 @@
    "ratio": 1.25,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "derivative_contribution": 7.0,
+   "combined_value": 8.0
   },
   {
    "id": "unexpected_resistance",
@@ -134044,7 +134284,7 @@
    "stat_points": 2.6,
    "keyword_points": 1.2,
    "effect_points": 3.0,
-   "total_points": 6.8,
+   "total_points": 6.3,
    "keywords_detail": [
     {
      "keyword": "smokescreen",
@@ -134179,7 +134419,9 @@
    "ratio": 1.432,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "derivative_contribution": 1.0,
+   "combined_value": 6.3
   },
   {
    "id": "upgrade",
@@ -135450,7 +135692,7 @@
    "stat_points": 0.0,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 1.5,
+   "total_points": 14.4,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -135536,7 +135778,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 42
+   "sample_size": 42,
+   "derivative_contribution": 14.4,
+   "combined_value": 14.4
   },
   {
    "id": "utsunomiya_regiment",
@@ -135632,7 +135876,7 @@
    "stat_points": 6.6,
    "keyword_points": 0.0,
    "effect_points": 1.5,
-   "total_points": 8.1,
+   "total_points": 10.0,
    "keywords_detail": [],
    "effects_detail": [
     {
@@ -135718,7 +135962,9 @@
    "ratio": 0.871,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 121
+   "sample_size": 121,
+   "derivative_contribution": 3.4,
+   "combined_value": 10.0
   },
   {
    "id": "v1_flying_bomb",
