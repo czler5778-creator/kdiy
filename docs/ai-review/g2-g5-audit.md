@@ -197,7 +197,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 ### 续轮 11：v11 四问整体复跑（2026-11-30）
 
-4 次授权调用 / 110.1s / 4 schema ok，结果 `p3-real-v11-four.json`（SHA-256 `14230b4aae1d1c888799860b07cd98a84c9d343d7562befb260b49667fe78dcd`）。任务 1 改判最大短板为“宽场/低费站场不足”，明确不是补牌/跳费资源不够，写出 5 跳费槽、1 临时 CP、4 张生产、6 预报，天气 27 变体 19/7 不再用 payoff 判弱；任务 2 正确区分临时 CP 与跳费；任务 3 再次拒绝虎 H；任务 4 给 Hs 129→抑制的条件方案。所有者判定待定。
+4 次授权调用 / 110.1s / 4 schema ok，结果 `p3-real-v11-four.json`（SHA-256 `14230b4aae1d1c888799860b07cd98a84c9d343d7562befb260b49667fe78dcd`）。任务 1 改判最大短板为“宽场/低费站场不足”，明确不是补牌/跳费资源不够，写出 5 跳费槽、1 临时 CP、4 张生产、6 预报，天气 27 变体 19/7 不再用 payoff 判弱；任务 2 正确区分临时 CP 与跳费；任务 3 再次拒绝虎 H；任务 4 给 Hs 129→抑制的条件方案。所有者判定：任务 1/2/3 **accepted**，任务 4 **rejected**（`p3-owner-v11.json`）。任务 4 的根因是 `attack_delta` 自身 +2 攻击被当成团队 buff，Hs 129 实际是 5 费 4/5 战斗机/去除压力件；待分开 self-buff 与 team-buff 后只重跑任务 4。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 
@@ -206,7 +206,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度 accepted、四问任务 1 选 A/2/3/4 accepted；v11 四问已复跑、待判定；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度 accepted、四问任务 1 选 A/2/3/4 accepted；v11 四问任务 1/2/3 accepted、任务 4 rejected；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

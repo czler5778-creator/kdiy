@@ -233,7 +233,7 @@ prompt v11 已修正：`weather_context`（含 27 变体）、`production_source
 - 任务 3：再次拒绝虎式 H；unit_viability + owner_note；`proposed_changes=[]`。
 - 任务 4：`henschel_hs_129→suppression` 条件方案，快攻/中速宽场、Hs 129 因 board_width weak 难兑现时换，保留条件明确；`validated=deck_legality_only`。
 
-所有者判定：**待定**。v11 只在最终代码上验证，不能替代所有者对任务 1 新答案的确认。
+所有者判定：任务 1/2/3 **accepted**，任务 4 **rejected**（`p3-owner-v11.json`）。任务 4 方案 `Hs 129→抑制` 的问题：程序把 Hs 129 的 `attack_delta`（自身对地面/总部 +2 攻击）当成团队 buff/宽场 enabler；实际 Hs 129 是 5 费 4/5 战斗机，部署与敌方单位战斗，属去除/压力，不是群体增益。用这个被误判的“唯一 buff 件”换抑制会削弱空中去除/站场，AI 方案不应成立。下一步分开 self-buff 与 team-buff，只重跑任务 4（需 1 次授权）。
 
 v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
 
