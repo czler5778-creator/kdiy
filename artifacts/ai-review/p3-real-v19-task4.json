@@ -1,0 +1,101 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T16:53:30+0800",
+ "prompt_version": "ai-review/19",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 30.169,
+ "results": [
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 30168,
+   "verdict": "条件方案：可用 1 张“抑制”替换 1 张“He 162 蝾螈”，以降低费用重心并增加低费互动；这不是普遍更优解。",
+   "summary": "卡组合法性通过，抽牌与跳费结构均有支撑，但审计显示 5 费以上 10 张、费用重心偏高，且 35/39 张为低置信，只能作筛查。蝾螈为 4 费空中单位，攻击后移除本单位直到下个友方回合开始，属于临时回场而非永久损失；但在需要低费互动时，其即时防守收益有限。抑制为 1 费，可抑制 1 个单位，若有友方空军则抽 1 张；卡组有 RAAF 海象、Ar 196 等空军来源，结构上具备触发条件，但实际抽到与合法目标时机未验证。故提案为一次条件性曲线调整，不宣称该替换普遍更优，也未声称能预测胜率。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "salamander",
+     "field": "effect",
+     "quote": "本单位攻击后，移除本单位，直到下个友方回合开始。"
+    },
+    {
+     "kind": "card",
+     "card_id": "suppression",
+     "field": "effect",
+     "quote": "抑制 1 个单位。若有友方空军，抽 1 张牌。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings[HIGH_CURVE_5]",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "salamander",
+     "add": "suppression",
+     "reason": "用 1 费抑制替换 1 张 4 费蝾螈，降低费用重心；抑制在友方空军存活时可补牌，卡组存在多个空军来源。代价是失去蝾螈的空中站场与临时回场持续攻击能力。",
+     "expected_effect": "增加低费互动与潜在过牌，减少一张中费空中单位；效果依赖友方空军与目标时机，属于结构改善而非胜率提升。",
+     "when": "需要降低曲线、面对依赖单个关键单位的快攻或中速铺场环境，且卡组仍有足够空军站场时。",
+     "keep_when": "对手频繁需要空中单位持续站场、或蝾螈的反复攻击与临时回场更契合当前对局时，保留蝾螈。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "未调用 optimize_deck 获取候选集，无法确认此交换在候选中的相对优劣。",
+    "抑制的抽牌触发依赖友方空军与合法目标，实际触发率未实测。",
+    "AI 把换卡写成绝对结论；未证明适用于所有对局"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "alternatives": [
+    {
+     "remove": "fw_190_jagdbomber",
+     "add": "suppression",
+     "pros": "同样降低费用重心，保留蝾螈的空中机动性；抑制补牌条件仍有空军支撑。",
+     "cons": "失去 5 费将敌方陆军返回手牌的即时解场，面对高威胁地面单位时更吃其他去除。",
+     "when": "环境更偏多单位小威胁、需要低费节奏而非单体重置时。",
+     "keep_when": "对手存在必须回手的大单位或关键陆军时，保留 Fw 190。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    },
+    {
+     "remove": "salamander",
+     "add": "tactical_retreat",
+     "pros": "1 费可让低费德国单位撤退并复制，配合已有德国单位可复用部署收益。",
+     "cons": "需要场上有合法德国单位，且不提供直接抑制或空军站场；可能卡手。",
+     "when": "已有稳定德国低费单位站场、希望重复部署收益时。",
+     "keep_when": "缺少可回手目标或更需要对敌方单位的直接限制时，保留蝾螈。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    }
+   ],
+   "recovered_from_raw": true,
+   "raw_sha256": "de8c4f7560c2475e4312ddf516a0fec10edb1440b5211a717e2c21a2d868ee00"
+  }
+ ],
+ "recovered_note": "harness omitted alternatives; restored from last-model-raw after guardrail replay"
+}

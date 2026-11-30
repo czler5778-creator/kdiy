@@ -128,6 +128,7 @@ def main(argv=None):
             "confidence": review.get("confidence"),
             "evidence": review.get("evidence"),
             "proposed_changes": review.get("proposed_changes"),
+            "alternatives": review.get("alternatives"),
             "unverified": review.get("unverified"),
             "validation_note": review.get("validation_note"),
             "resource_claim_conflict": review.get("resource_claim_conflict"),
