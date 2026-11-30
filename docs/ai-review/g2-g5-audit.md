@@ -130,7 +130,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 真实结果同时暴露两处守卫误报：模型写“不能据此断言资源不足”“不能断言该替换普遍更优”，旧守卫仍按肯定主张标记。已改为否定语境感知，并放宽对“未重新运行 validator / validated=false”陈旧说明的清理；用保存的模型原文做本地重放，**0 次新模型调用**。原文与重放前状态备份为 `p3-real-v6-before-guardrail-replay.json`（SHA-256 `9055f5ec0c40f41dc32e74804c7cf96c19d710a106cb424d3414c1c4782b0710`）。
 
-边界：4/4 schema 通过不等于质量通过；所有者尚未对 v6 四项判定；v5b 仍为 `not_passed`；G2–G4 未校准；G6 未发布。
+边界：4/4 schema 通过不等于质量通过；所有者尚未对 v6 四项判定；v5b 仍为 `not_passed`；G2–G4 未校准；G6 未发布。P3 后定向 37 项、桌面自测 54/54、docs links 9/9、manifest PASS；更早的全量 v7 通过，最终代码未再跑全量轮次。
 
 ## 仍不能通过的发布项
 
