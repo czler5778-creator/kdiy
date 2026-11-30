@@ -203,7 +203,7 @@ v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。�
 
 v17 任务4复跑给出蝾螈→抑制，但没有 alternatives；v17 只在 prompt 要求、schema 未强制。已加硬门禁：换卡类问题必须至少 1 个 alternatives；同时修“资源不支持笼统称资源薄”的误报。prompt v18，任务4待重跑。
 
-G5.1 衍生物全局契约：248 事件 / 11 类 kind / 0 violations / 1 显式 warning（主动声纳 missing）；`derivative_contract.py` + `test_derivative_contract.py`；PASS。G5 盲评本身仍 not_passed（任务2 4/8、任务4 rejected）。
+v22 角色冗余：`jp-fr-resist` 任务4改为 `猛袭→出动`，备选 `猛袭→巡洋舰侦察机`、`新发田→出动`；不再砍 Ki-61/太阳帝国/至死方休。这是修复验证，不是新盲评样本；G5 仍需新卡组重测。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 

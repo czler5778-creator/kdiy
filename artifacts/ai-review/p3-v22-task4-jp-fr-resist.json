@@ -1,0 +1,2375 @@
+{
+ "status": "ok",
+ "review": {
+  "schema": "kdiy.ai-review/1",
+  "status": "ok",
+  "verdict": "主方案：把 1 张猛袭换成 1 张出动，在不增加费用的前提下，用更广的目标类型覆盖来弥补当前未识别的对空答案；这是结构条件方案，不是已证实的最优解。",
+  "summary": "卡组合法，控制向但曲线偏中速，5 费以上有 9 张，跳费槽为 0，只有亡命之计 1 张临时指挥点记录。冗余证据显示低费去除已有 9 张，因此优先削减可替代的低费去除，而不是先砍唯一高费清场或空军核心。主方案把 1 张猛袭换成 1 张出动：出动 0 费，可压制坦克、抑制步兵、消灭炮兵、使空军撤退，代价是对高攻步兵不再有猛袭式硬解。天气轴方面有 6 张预报源而显式 payoff 为 0，但 27 张变体中 19 张有理论值、8 张缺局面，不能据此断言天气轴弱。未运行优化器，主方案只能视为条件提案，不能称为普遍最优。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "redundancy_context.cheap_removal_copies",
+    "quote": "cheap_removal_copies: 9；guidance: 低费去除副本多时优先砍冗余低费去除/多余复制；不要先砍唯一高费 win condition、清场或空军核心。"
+   },
+   {
+    "kind": "card",
+    "card_id": "sally",
+    "field": "effect",
+    "quote": "指向 1 个单位。若是坦克，将其压制；若是步兵，将其抑制；若是炮兵，将其消灭；若是空军，使其撤退。"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "threat_coverage.matrix.air",
+    "quote": "空军/轰炸：未识别，count: 0；未识别不等于无解。"
+   }
+  ],
+  "proposed_changes": [
+   {
+    "remove": "ferocious_assault",
+    "add": "sally",
+    "reason": "低费去除已有 9 张，猛袭 2 张属于可削减冗余；出动 0 费且目标类型更广，可补当前威胁矩阵中未识别的空军候选答案，并保留对坦克/步兵/炮兵的处理能力。",
+    "expected_effect": "降低费用重心并增加对多类型单位的灵活交互；对空军只是撤退而非消灭，对高攻步兵失去稳定硬解，实际收益取决于对手单位构成与出牌时机。",
+    "when": "适用于单位类型混合、早期需要低费灵活交互、且空军或坦克压力可被压制/撤退处理的环境。",
+    "keep_when": "若环境以高攻步兵为主，或需要猛袭的 2 费步兵硬解来保住节奏，则保留猛袭，不执行此替换。",
+    "validated": true,
+    "validation_scope": "deck_legality_only",
+    "effect_applicability": "not_checked"
+   }
+  ],
+  "alternatives": [
+   {
+    "remove": "ferocious_assault",
+    "add": "cruiser_scouts",
+    "pros": "增加 1 张预报源，情报 3 可辅助决策，压制 1 个单位，并能与 H8K 二式大艇的“友方预报时抽 1 张牌”形成联动。",
+    "cons": "费用从 2 升到 3，失去猛袭的步兵硬解；卡组已有 6 张预报源，且显式天气 payoff 为 0，27 张变体中仍有 8 张缺局面无法定价。",
+    "when": "适用于节奏较慢、计划依靠 H8K 持续过牌并接受用压制换取节奏的环境。",
+    "keep_when": "若早期需要 2 费即时去除，或对手以步兵快攻为主，则保留猛袭。",
+    "validated": true,
+    "validation_scope": "deck_legality_only",
+    "applied": false
+   },
+   {
+    "remove": "shibata_regiment",
+    "add": "sally",
+    "pros": "从 4 张新发田联队中削减 1 张，保留低费去除总数，同时增加对坦克/步兵/炮兵/空军的类型覆盖。",
+    "cons": "失去新发田联队对敌方使用指令时的总部伤害压力；面对指令密集卡组时，反制价值下降。",
+    "when": "适用于对手单位类型多样、指令较少，且需要提高低费交互灵活度的环境。",
+    "keep_when": "若环境指令多、需要靠新发田联队持续惩罚敌方施法，则保留 4 张新发田联队。",
+    "validated": true,
+    "validation_scope": "deck_legality_only",
+    "applied": false
+   }
+  ],
+  "unverified": [
+   "未运行 optimize_deck，无法确认候选池排序，主方案不能称为最佳替换。",
+   "天气变体 27 张中 8 张缺局面无法定价，天气预报收益与实际兑现时机未验证。",
+   "20 张卡尚未实测，卡牌作用主要来自模板与卡文；实际对局表现未验证。"
+  ],
+  "tool_calls": [],
+  "after_code": "%%36|5C5F636BE7hHjjqDrkwXx3znzv;2h2lvczm;7etK;2p7ag3",
+  "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。"
+ },
+ "tool_calls": [],
+ "evidence_packet": {
+  "mentioned_cards": [],
+  "validate_deck": {
+   "ok": true,
+   "data": {
+    "valid": true,
+    "validation": {
+     "valid": true,
+     "status": "valid",
+     "issues": [],
+     "metrics": {
+      "non_hq_count": 39,
+      "ally_count": 9,
+      "reserve_count": 0,
+      "removed": {},
+      "added": {},
+      "replacements": 0,
+      "missing_cards": null,
+      "wildcards_required": null
+     },
+     "checked": [
+      "game_rules",
+      "deck_diff"
+     ],
+     "skipped": [
+      "locked_cards",
+      "max_replacements",
+      "inventory",
+      "wildcards"
+     ],
+     "provenance": {
+      "game_version": 219,
+      "game_version_label": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）",
+      "catalog_version": "679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d",
+      "profile_version": "0ff55807de467d6f2a117ae203f3bdc7e8a747994f51bd5782358b1ab7cf84ac",
+      "verified_at": "2026-10-25T16:28:53.859627+00:00"
+     },
+     "scope": "结构化卡组的本地规则校验；不是客户端导入成功、可发布许可或实时版本查询。"
+    }
+   },
+   "error": null
+  },
+  "review_deck": {
+   "ok": true,
+   "data": {
+    "summary": {
+     "total": 39,
+     "distinct": 22,
+     "bands": {
+      "明显低于同组": 1,
+      "略高": 1,
+      "明显高于同组": 4,
+      "同组正常": 13,
+      "数据不足": 6,
+      "略低": 14
+     },
+     "low_confidence": 24,
+     "known": 39,
+     "unknown": 0,
+     "partial_theory": 6,
+     "evidence_coverage": 0.523,
+     "avg_deck_value": null,
+     "avg_consistency": 0.652,
+     "slot_total": 2.0,
+     "weather": {
+      "forecast": 6,
+      "payoff": 0,
+      "forecast_cards": [
+       {
+        "card_id": "cruiser_scouts",
+        "name": "巡洋舰侦察机",
+        "count": 2
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1
+       },
+       {
+        "card_id": "yokosuka_e14y",
+        "name": "E14Y 零式小型水侦",
+        "count": 3
+       }
+      ],
+      "payoff_cards": [],
+      "payoff_scope": "explicit_text_only",
+      "note": "payoff 只统计显式提到天气牌/晴天/降雨/风暴的卡；预报本身仍会产生天气，不等于无效"
+     },
+     "research_tax": 0.0
+    },
+    "grade": {
+     "letter": "B",
+     "score": 67,
+     "dimensions": {
+      "legality": {
+       "score": 100,
+       "letter": "通过"
+      },
+      "structure": {
+       "score": 70,
+       "letter": "B+"
+      },
+      "synergy": {
+       "score": 60,
+       "letter": "B-"
+      },
+      "consistency": {
+       "score": 53,
+       "letter": "C+"
+      },
+      "direction": {
+       "score": 55.0,
+       "letter": "B-"
+      }
+     },
+     "confidence": "low",
+     "note": "结构评级，不是胜率；低置信/未收录会降低结论置信；低置信，分数仅作筛查",
+     "evidence_coverage": 0.523,
+     "stability": "low"
+    },
+    "confidence": {
+     "level": "low",
+     "label": "低",
+     "evidence_coverage": 0.523,
+     "known": 39,
+     "unknown": 0,
+     "low_confidence": 24,
+     "reason": "证据覆盖 52%；未收录 0 张；低置信 24 张"
+    },
+    "findings": [
+     {
+      "code": "NOT_SIMULATED",
+      "severity": "warn",
+      "message": "20 张卡尚未实测（深度<L2），其作用只来自模板/卡文",
+      "evidence": [
+       "2nd_raiding_brigade",
+       "77th_regiment",
+       "arming_the_resistance",
+       "banzai",
+       "cruiser_scouts",
+       "empire_of_the_sun",
+       "ferocious_assault",
+       "imperial_research",
+       "kawanishi_h8k",
+       "ki30_ann"
+      ]
+     },
+     {
+      "code": "NO_RAMP",
+      "severity": "warn",
+      "message": "未识别跳费角色"
+     },
+     {
+      "code": "LOW_CONFIDENCE",
+      "severity": "warn",
+      "message": "低置信卡占比 24/39；结论只用于筛查"
+     },
+     {
+      "code": "HIGH_CURVE_5",
+      "severity": "warn",
+      "message": "5 费以上 9 张；费用重心偏高"
+     },
+     {
+      "code": "PACKAGE_INCOMPLETE",
+      "severity": "warn",
+      "message": "包不完整：增益/宽场（增益需要足够单位/铺场兑现）"
+     },
+     {
+      "code": "PACKAGE_INCOMPLETE",
+      "severity": "warn",
+      "message": "包不完整：跳费/高费（跳费需要有值得提前打出的高费牌）"
+     },
+     {
+      "code": "PARTIAL_THEORY",
+      "severity": "warn",
+      "message": "6 张卡只有部分理论估值；不计算完整卡组平均价值"
+     },
+     {
+      "code": "DIRECTION_MISMATCH",
+      "severity": "warn",
+      "message": "目标偏控制/慢速，当前曲线偏中速"
+     },
+     {
+      "code": "ARCHETYPE_GAP",
+      "severity": "warn",
+      "message": "控制原型低于目标：补牌/资源 6（目标 8–15）、跳费 0（目标 3–10）"
+     }
+    ],
+    "top_changes": [
+     {
+      "priority": 78,
+      "action": "补跳费",
+      "reason": "主角色缺失",
+      "severity": "warn"
+     },
+     {
+      "priority": 78,
+      "action": "补增益/站场",
+      "reason": "主角色缺失",
+      "severity": "warn"
+     },
+     {
+      "priority": 72,
+      "action": "按目标调整曲线",
+      "reason": "目标控制/慢速，当前中速",
+      "severity": "warn"
+     }
+    ],
+    "role_primary_counts": {
+     "removal": 21,
+     "generation": 4,
+     "denial": 2,
+     "flex": 1,
+     "draw": 6,
+     "defense": 2
+    },
+    "packages": [
+     {
+      "axis": "removal",
+      "label": "解场/去除",
+      "count": 21,
+      "unique": 13,
+      "raw_count": 21,
+      "raw_unique": 13,
+      "quality": 10.1,
+      "status": "充足"
+     },
+     {
+      "axis": "draw",
+      "label": "补牌/资源",
+      "count": 6,
+      "unique": 3,
+      "raw_count": 6,
+      "raw_unique": 3,
+      "quality": 5.3,
+      "status": "充足"
+     },
+     {
+      "axis": "ramp",
+      "label": "跳费",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     },
+     {
+      "axis": "buff",
+      "label": "增益/站场",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     },
+     {
+      "axis": "generation",
+      "label": "铺场/生成",
+      "count": 4,
+      "unique": 2,
+      "raw_count": 4,
+      "raw_unique": 2,
+      "quality": 1.4,
+      "status": "可用"
+     },
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "count": 6,
+      "unique": 0,
+      "raw_count": 6,
+      "raw_unique": 0,
+      "quality": 6,
+      "status": "充足"
+     }
+    ],
+    "package_graph": [
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "status": "待估值",
+      "enablers": [
+       {
+        "card_id": "cruiser_scouts",
+        "name": "巡洋舰侦察机",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "yokosuka_e14y",
+        "name": "E14Y 零式小型水侦",
+        "count": 3,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "预报生成的天气牌本身有效果；具体收益需按变体、目标与使用机会核算"
+     },
+     {
+      "axis": "buff_wide",
+      "label": "增益/宽场",
+      "status": "不完整",
+      "enablers": [],
+      "payoffs": [
+       {
+        "card_id": "77th_regiment",
+        "name": "步兵第七十七联队",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "type_94_tk",
+        "name": "九四式轻装甲车",
+        "count": 3,
+        "cost": 1
+       }
+      ],
+      "note": "增益需要足够单位/铺场兑现"
+     },
+     {
+      "axis": "ramp_high",
+      "label": "跳费/高费",
+      "status": "不完整",
+      "enablers": [],
+      "payoffs": [
+       {
+        "card_id": "banzai",
+        "name": "万岁冲锋",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "empire_of_the_sun",
+        "name": "太阳帝国",
+        "count": 1,
+        "cost": 9
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "ki61itei",
+        "name": "Ki-61-I 三式战一型丁 飞燕",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "to_the_last_man",
+        "name": "至死方休",
+        "count": 1,
+        "cost": 10
+       }
+      ],
+      "note": "跳费需要有值得提前打出的高费牌"
+     },
+     {
+      "axis": "draw_key",
+      "label": "补牌/关键卡",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "ki46_dinah_iii",
+        "name": "Ki-46 百式司侦",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "vive_la_resistance",
+        "name": "抵抗万岁！",
+        "count": 4,
+        "cost": 2
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "ki61itei",
+        "name": "Ki-61-I 三式战一型丁 飞燕",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "utsunomiya_regiment",
+        "name": "宇都宫联队",
+        "count": 4,
+        "cost": 5
+       },
+       {
+        "card_id": "77th_regiment",
+        "name": "步兵第七十七联队",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "2nd_raiding_brigade",
+        "name": "第二挺进团",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "note": "补牌需要可兑现的关键卡；不是越多越好"
+     },
+     {
+      "axis": "research",
+      "label": "研发/衍生",
+      "status": "有额外成本",
+      "enablers": [
+       {
+        "card_id": "imperial_research",
+        "name": "帝国研发",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "研发链按有效费用计入额外获取成本"
+     }
+    ],
+    "threat_coverage": {
+     "matrix": [
+      {
+       "threat": "ground",
+       "label": "地面单位",
+       "status": "有候选答案",
+       "count": 10,
+       "answers": [
+        {
+         "card_id": "2nd_raiding_brigade",
+         "name": "第二挺进团",
+         "count": 1
+        },
+        {
+         "card_id": "arming_the_resistance",
+         "name": "武装抵抗",
+         "count": 2
+        },
+        {
+         "card_id": "banzai",
+         "name": "万岁冲锋",
+         "count": 1
+        },
+        {
+         "card_id": "desperate_measures",
+         "name": "亡命之计",
+         "count": 1
+        },
+        {
+         "card_id": "empire_of_the_sun",
+         "name": "太阳帝国",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "air",
+       "label": "空军/轰炸",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "order",
+       "label": "指令/反制",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "wide",
+       "label": "铺场/宽场",
+       "status": "有候选答案",
+       "count": 3,
+       "answers": [
+        {
+         "card_id": "banzai",
+         "name": "万岁冲锋",
+         "count": 1
+        },
+        {
+         "card_id": "desperate_measures",
+         "name": "亡命之计",
+         "count": 1
+        },
+        {
+         "card_id": "to_the_last_man",
+         "name": "至死方休",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "heavy",
+       "label": "重甲/高防",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "counter",
+       "label": "反制",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      }
+     ],
+     "confidence": "low",
+     "note": "按明确单位/敌方目标动作筛候选；未做完整规则与局面合法性验证，未识别不等于无解"
+    },
+    "curve": {
+     "hist": {
+      "0": 1,
+      "1": 7,
+      "2": 8,
+      "3": 12,
+      "4": 2,
+      "5": 4,
+      "6": 3,
+      "9": 1,
+      "10": 1
+     },
+     "mean_cost": 3.18,
+     "early_le2": 16
+    },
+    "validation": {
+     "valid": true,
+     "status": "valid",
+     "issues": [],
+     "metrics": {
+      "non_hq_count": 39,
+      "ally_count": 9,
+      "reserve_count": 0,
+      "removed": {},
+      "added": {},
+      "replacements": 0,
+      "missing_cards": null,
+      "wildcards_required": null
+     },
+     "checked": [
+      "game_rules",
+      "deck_diff"
+     ],
+     "skipped": [
+      "locked_cards",
+      "max_replacements",
+      "inventory",
+      "wildcards"
+     ],
+     "provenance": {
+      "game_version": 219,
+      "game_version_label": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）",
+      "catalog_version": "679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d",
+      "profile_version": "0ff55807de467d6f2a117ae203f3bdc7e8a747994f51bd5782358b1ab7cf84ac",
+      "verified_at": "2026-10-25T16:28:53.859627+00:00"
+     },
+     "scope": "结构化卡组的本地规则校验；不是客户端导入成功、可发布许可或实时版本查询。"
+    },
+    "archetype": {
+     "key": "control",
+     "label": "控制",
+     "early_min": 3,
+     "early": 16,
+     "early_status": "达标",
+     "checks": [
+      {
+       "axis": "removal",
+       "label": "解场/去除",
+       "count": 21,
+       "target": [
+        6,
+        12
+       ],
+       "status": "高于目标"
+      },
+      {
+       "axis": "draw",
+       "label": "补牌/资源",
+       "count": 6,
+       "target": [
+        8,
+        15
+       ],
+       "status": "低于目标"
+      },
+      {
+       "axis": "ramp",
+       "label": "跳费",
+       "count": 0,
+       "target": [
+        3,
+        10
+       ],
+       "status": "低于目标"
+      }
+     ],
+     "note": "启发式目标区间，不是胜率；版本/环境变化后需校准",
+     "source": "目标关键词"
+    },
+    "context_state": {
+     "schema": "kdiy.deck-context/1",
+     "deck_counts": {
+      "2nd_raiding_brigade": 1,
+      "77th_regiment": 1,
+      "arming_the_resistance": 2,
+      "banzai": 1,
+      "cruiser_scouts": 2,
+      "desperate_measures": 1,
+      "empire_of_the_sun": 1,
+      "ferocious_assault": 2,
+      "imperial_research": 1,
+      "kawanishi_h8k": 1,
+      "ki30_ann": 1,
+      "ki46_dinah_iii": 1,
+      "ki61itei": 1,
+      "liberation": 2,
+      "overpower": 1,
+      "sally": 1,
+      "shibata_regiment": 4,
+      "to_the_last_man": 1,
+      "type_94_tk": 3,
+      "utsunomiya_regiment": 4,
+      "vive_la_resistance": 4,
+      "yokosuka_e14y": 3
+     },
+     "axes": {
+      "weather": {
+       "derivative_sources": [
+        {
+         "card_id": "cruiser_scouts",
+         "count": 2
+        },
+        {
+         "card_id": "kawanishi_h8k",
+         "count": 1
+        },
+        {
+         "card_id": "yokosuka_e14y",
+         "count": 3
+        }
+       ],
+       "payoffs": [],
+       "generated_candidate_ids": [
+        "wx_blue_sky_2a",
+        "wx_blue_sky_2b",
+        "wx_blue_sky_2c",
+        "wx_blue_sky_4a",
+        "wx_blue_sky_4b",
+        "wx_blue_sky_4c",
+        "wx_blue_sky_6a",
+        "wx_blue_sky_6b",
+        "wx_blue_sky_6c",
+        "wx_gale_2a",
+        "wx_gale_2b",
+        "wx_gale_2c",
+        "wx_gale_4a",
+        "wx_gale_4b",
+        "wx_gale_4c",
+        "wx_gale_6a",
+        "wx_gale_6b",
+        "wx_gale_6c",
+        "wx_mist_2a",
+        "wx_mist_2b",
+        "wx_mist_2c",
+        "wx_mist_4a",
+        "wx_mist_4b",
+        "wx_mist_4c",
+        "wx_mist_6a",
+        "wx_mist_6b",
+        "wx_mist_6c"
+       ],
+       "target_group_in_deck": {
+        "infantry": 10,
+        "bomber": 2,
+        "fighter": 5,
+        "tank": 3
+       },
+       "saturation_rule": "at_most_one_weather_play_per_turn",
+       "value": null,
+       "unpriced_reason": "variant_utility_and_game_state_missing"
+      },
+      "ramp_high": {
+       "direct_supply": [],
+       "payoffs": [
+        {
+         "card_id": "banzai",
+         "count": 1
+        },
+        {
+         "card_id": "empire_of_the_sun",
+         "count": 1
+        },
+        {
+         "card_id": "kawanishi_h8k",
+         "count": 1
+        },
+        {
+         "card_id": "ki61itei",
+         "count": 1
+        },
+        {
+         "card_id": "to_the_last_man",
+         "count": 1
+        }
+       ],
+       "command_points": [
+        {
+         "card_id": "desperate_measures",
+         "count": 1
+        }
+       ],
+       "value": null,
+       "unpriced_reason": "timing_and_draw_state_missing"
+      }
+     },
+     "pair_accounting": "one_edge_one_weight; axis/package are labels",
+     "calibration": "未校准"
+    },
+    "derivative_summary": {
+     "cards_with_events": 6,
+     "priced_cards": 2,
+     "partial_cards": 1,
+     "unpriced_cards": 3,
+     "scope": "theoretical_uncalibrated"
+    },
+    "cards": [
+     {
+      "card_id": "2nd_raiding_brigade",
+      "name": "第二挺进团",
+      "count": 1,
+      "cost": 3,
+      "type": "infantry",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "明显低于同组",
+      "confidence": "low",
+      "effect": "部署：消灭 1 个攻击力不大于 2 的敌方单位。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_by_filter",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "77th_regiment",
+      "name": "步兵第七十七联队",
+      "count": 1,
+      "cost": 3,
+      "type": "infantry",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "略高",
+      "confidence": "low",
+      "effect": "本单位消灭 1 个单位后，将 1 个“塞班混成守备队”加入支援阵线。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "add_named_to_support",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "塞班混成守备队",
+        "card_id": "20th_infantry_regiment",
+        "candidate_ids": [
+         "20th_infantry_regiment"
+        ],
+        "destination": "board",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": 1,
+         "attack": null,
+         "defense": null,
+         "type": "infantry"
+        },
+        "text": ""
+       }
+      ],
+      "derivative_value": 5.0,
+      "derivative_combined_value": 14.3,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "arming_the_resistance",
+      "name": "武装抵抗",
+      "count": 2,
+      "cost": 4,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "对 1 个单位造成 5 点伤害。将等同于溢出伤害的“抵抗”加入敌方卡组。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "order_damage_overflow_resistance",
+        "points": 0.9
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 0.9
+       }
+      ]
+     },
+     {
+      "card_id": "banzai",
+      "name": "万岁冲锋",
+      "count": 1,
+      "cost": 6,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "消灭所有攻击力不大于 4 的单位，结束回合。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_all_filtered",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "cruiser_scouts",
+      "name": "巡洋舰侦察机",
+      "count": 2,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "denial",
+      "roles": [
+       "denial"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "情报 3。压制 1 个单位并预报。",
+      "meta_effects": [
+       {
+        "verb": "discard",
+        "source_template": "suppress",
+        "points": 1.3
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "denial",
+        "label": "断水/干扰",
+        "points": 1.3
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "天气变体",
+        "card_id": null,
+        "candidate_ids": [
+         "wx_blue_sky_2a",
+         "wx_blue_sky_2b",
+         "wx_blue_sky_2c",
+         "wx_blue_sky_4a",
+         "wx_blue_sky_4b",
+         "wx_blue_sky_4c",
+         "wx_blue_sky_6a",
+         "wx_blue_sky_6b",
+         "wx_blue_sky_6c",
+         "wx_mist_2a",
+         "wx_mist_2b",
+         "wx_mist_2c",
+         "wx_mist_4a",
+         "wx_mist_4b",
+         "wx_mist_4c",
+         "wx_mist_6a",
+         "wx_mist_6b",
+         "wx_mist_6c",
+         "wx_gale_2a",
+         "wx_gale_2b",
+         "wx_gale_2c",
+         "wx_gale_4a",
+         "wx_gale_4b",
+         "wx_gale_4c",
+         "wx_gale_6a",
+         "wx_gale_6b",
+         "wx_gale_6c"
+        ],
+        "destination": "hand",
+        "timing": "next_friendly_turn_after_draw",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": null,
+         "attack": null,
+         "defense": null,
+         "type": null
+        },
+        "text": ""
+       }
+      ],
+      "derivative_value": null,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "event_unpriced",
+      "derivative_events": 1
+     },
+     {
+      "card_id": "desperate_measures",
+      "name": "亡命之计",
+      "count": 1,
+      "cost": 2,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal",
+       "resource"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "对所有敌方目标造成 2 点伤害。友方失去 1 个指挥点槽。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "aoe_damage_all",
+        "points": 1.8
+       },
+       {
+        "verb": "grant_cp",
+        "source_template": "lose_cp_slot",
+        "points": -1.2
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 1.8
+       },
+       {
+        "role": "resource",
+        "label": "指挥点/爆费",
+        "points": 1.2
+       }
+      ]
+     },
+     {
+      "card_id": "empire_of_the_sun",
+      "name": "太阳帝国",
+      "count": 1,
+      "cost": 9,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "消灭 1 个敌方单位。抽取等同于其攻击力的卡牌。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_by_filter",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "ferocious_assault",
+      "name": "猛袭",
+      "count": 2,
+      "cost": 2,
+      "type": "order",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "消灭 1 个步兵。若其攻击力大于友方指挥点槽数，失去 1 个指挥点槽。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_infantry_then_lose_slot",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "imperial_research",
+      "name": "帝国研发",
+      "count": 1,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "flex",
+      "roles": [
+       "flex",
+       "research"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "抉择：将 1 张“气球炸弹” 或 1 张“扩展帝国研发”加入手中。",
+      "meta_effects": [
+       {
+        "verb": "choice",
+        "source_template": "choice",
+        "points": 1.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "flex",
+        "label": "flex",
+        "points": 1.0
+       },
+       {
+        "role": "research",
+        "label": "研发/产物",
+        "points": 0.0
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "气球炸弹",
+        "card_id": "balloon_bombs",
+        "candidate_ids": [
+         "balloon_bombs"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": 0,
+         "attack": null,
+         "defense": null,
+         "type": "order"
+        },
+        "text": "压制所有敌方单位。"
+       },
+       {
+        "output_name": "扩展帝国研发",
+        "card_id": "expanded_imperial_rd",
+        "candidate_ids": [
+         "expanded_imperial_rd"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": 6,
+         "attack": null,
+         "defense": null,
+         "type": "order"
+        },
+        "text": "抉择：将 1 张“氧气鱼雷” 或 1 张“高级帝国研发”加入手中。"
+       }
+      ],
+      "derivative_value": 12.3,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "legacy_generation_prior_not_decomposed",
+      "derivative_events": 2
+     },
+     {
+      "card_id": "kawanishi_h8k",
+      "name": "H8K 二式大艇",
+      "count": 1,
+      "cost": 6,
+      "type": "bomber",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "友方预报时，抽 1 张牌。\\r\\n部署：预报。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "天气变体",
+        "card_id": null,
+        "candidate_ids": [
+         "wx_blue_sky_2a",
+         "wx_blue_sky_2b",
+         "wx_blue_sky_2c",
+         "wx_blue_sky_4a",
+         "wx_blue_sky_4b",
+         "wx_blue_sky_4c",
+         "wx_blue_sky_6a",
+         "wx_blue_sky_6b",
+         "wx_blue_sky_6c",
+         "wx_mist_2a",
+         "wx_mist_2b",
+         "wx_mist_2c",
+         "wx_mist_4a",
+         "wx_mist_4b",
+         "wx_mist_4c",
+         "wx_mist_6a",
+         "wx_mist_6b",
+         "wx_mist_6c",
+         "wx_gale_2a",
+         "wx_gale_2b",
+         "wx_gale_2c",
+         "wx_gale_4a",
+         "wx_gale_4b",
+         "wx_gale_4c",
+         "wx_gale_6a",
+         "wx_gale_6b",
+         "wx_gale_6c"
+        ],
+        "destination": "hand",
+        "timing": "next_friendly_turn_after_draw",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": null,
+         "attack": null,
+         "defense": null,
+         "type": null
+        },
+        "text": ""
+       }
+      ],
+      "derivative_value": null,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "event_unpriced",
+      "derivative_events": 1
+     },
+     {
+      "card_id": "ki30_ann",
+      "name": "Ki-30 九七轻爆",
+      "count": 1,
+      "cost": 3,
+      "type": "bomber",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "本单位攻击时，对敌方总部造成 2 点伤害。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "damage_hq",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "ki46_dinah_iii",
+      "name": "Ki-46 百式司侦",
+      "count": 1,
+      "cost": 3,
+      "type": "fighter",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "同组正常",
+      "confidence": "high",
+      "effect": "部署：抽 2 张花费为 1 的单位。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw_filtered",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "ki61itei",
+      "name": "Ki-61-I 三式战一型丁 飞燕",
+      "count": 1,
+      "cost": 6,
+      "type": "fighter",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "defense",
+       "removal"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "亡计：对敌方总部造成 2 点伤害，使友方总部获得 +2 防御力。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "damage_hq",
+        "points": 1.8
+       },
+       {
+        "verb": "heal",
+        "source_template": "hq_defense",
+        "points": 1.4
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 1.8
+       },
+       {
+        "role": "defense",
+        "label": "防守/恢复",
+        "points": 1.4
+       }
+      ]
+     },
+     {
+      "card_id": "liberation",
+      "name": "解放",
+      "count": 2,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "defense",
+      "roles": [
+       "defense"
+      ],
+      "band": "明显高于同组",
+      "confidence": "medium",
+      "effect": "将 3 张“抵抗”加入敌方卡组。使友方总部获得 +6 防御力。",
+      "meta_effects": [
+       {
+        "verb": "heal",
+        "source_template": "hq_defense",
+        "points": 4.2
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "defense",
+        "label": "防守/恢复",
+        "points": 4.2
+       }
+      ]
+     },
+     {
+      "card_id": "overpower",
+      "name": "摧枯拉朽",
+      "count": 1,
+      "cost": 2,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "消灭 1 个攻击力不大于 2 的单位和其他同名单位。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_attack_max_and_same_name",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "sally",
+      "name": "出动",
+      "count": 1,
+      "cost": 0,
+      "type": "order",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "removal",
+      "roles": [
+       "denial",
+       "removal"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "指向 1 个单位。若是坦克，将其压制；若是步兵，将其抑制；若是炮兵，将其消灭；若是空军，使其撤退。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_target",
+        "points": 3.0
+       },
+       {
+        "verb": "discard",
+        "source_template": "suppress_target",
+        "points": 1.3
+       },
+       {
+        "verb": "discard",
+        "source_template": "retreat_target",
+        "points": 1.3
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       },
+       {
+        "role": "denial",
+        "label": "断水/干扰",
+        "points": 2.6
+       }
+      ]
+     },
+     {
+      "card_id": "shibata_regiment",
+      "name": "新发田联队",
+      "count": 4,
+      "cost": 1,
+      "type": "infantry",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "略低",
+      "confidence": "medium",
+      "effect": "敌方使用指令时，对其总部造成 1 点伤害。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "damage_enemy_hq_on_enemy_order",
+        "points": 0.9
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 0.9
+       }
+      ]
+     },
+     {
+      "card_id": "to_the_last_man",
+      "name": "至死方休",
+      "count": 1,
+      "cost": 10,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "消灭所有单位。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "destroy_all_filtered",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ]
+     },
+     {
+      "card_id": "type_94_tk",
+      "name": "九四式轻装甲车",
+      "count": 3,
+      "cost": 1,
+      "type": "tank",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "部署：将 1 张“偷袭”加入手牌。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "add_named_to_hand",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "偷袭",
+        "card_id": "surprise_attack",
+        "candidate_ids": [
+         "surprise_attack"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": 1,
+         "attack": null,
+         "defense": null,
+         "type": "order"
+        },
+        "text": "压制 1 个敌方单位。若其已被压制，将其消灭。"
+       }
+      ],
+      "derivative_value": 0.5,
+      "derivative_combined_value": 2.5,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "utsunomiya_regiment",
+      "name": "宇都宫联队",
+      "count": 4,
+      "cost": 5,
+      "type": "infantry",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "略低",
+      "confidence": "medium",
+      "effect": "敌方使用指令时，对其总部造成 2 点伤害。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "damage_enemy_hq_on_enemy_order",
+        "points": 0.9
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 0.9
+       }
+      ]
+     },
+     {
+      "card_id": "vive_la_resistance",
+      "name": "抵抗万岁！",
+      "count": 4,
+      "cost": 2,
+      "type": "order",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "同组正常",
+      "confidence": "high",
+      "effect": "将 2 张“抵抗”加入敌方卡组。抽 1 张牌。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "yokosuka_e14y",
+      "name": "E14Y 零式小型水侦",
+      "count": 3,
+      "cost": 3,
+      "type": "fighter",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "",
+      "roles": [],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "部署：预报。",
+      "meta_effects": [
+       {
+        "verb": "forecast",
+        "source_template": "deploy_forecast_only",
+        "points": 0.0
+       }
+      ],
+      "role_detail": [],
+      "derivatives": [
+       {
+        "output_name": "天气变体",
+        "card_id": null,
+        "candidate_ids": [
+         "wx_blue_sky_2a",
+         "wx_blue_sky_2b",
+         "wx_blue_sky_2c",
+         "wx_blue_sky_4a",
+         "wx_blue_sky_4b",
+         "wx_blue_sky_4c",
+         "wx_blue_sky_6a",
+         "wx_blue_sky_6b",
+         "wx_blue_sky_6c",
+         "wx_mist_2a",
+         "wx_mist_2b",
+         "wx_mist_2c",
+         "wx_mist_4a",
+         "wx_mist_4b",
+         "wx_mist_4c",
+         "wx_mist_6a",
+         "wx_mist_6b",
+         "wx_mist_6c",
+         "wx_gale_2a",
+         "wx_gale_2b",
+         "wx_gale_2c",
+         "wx_gale_4a",
+         "wx_gale_4b",
+         "wx_gale_4c",
+         "wx_gale_6a",
+         "wx_gale_6b",
+         "wx_gale_6c"
+        ],
+        "destination": "hand",
+        "timing": "next_friendly_turn_after_draw",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "stats": {
+         "cost": null,
+         "attack": null,
+         "defense": null,
+         "type": null
+        },
+        "text": ""
+       }
+      ],
+      "derivative_value": null,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "event_unpriced",
+      "derivative_events": 1
+     }
+    ]
+   },
+   "error": null
+  },
+  "get_deck_signals": {
+   "ok": true,
+   "data": {
+    "summary": {
+     "total": 39,
+     "distinct": 22,
+     "bands": {
+      "明显低于同组": 1,
+      "略高": 1,
+      "明显高于同组": 4,
+      "同组正常": 13,
+      "数据不足": 6,
+      "略低": 14
+     },
+     "low_confidence": 24,
+     "known": 39,
+     "unknown": 0,
+     "partial_theory": 6,
+     "evidence_coverage": 0.523,
+     "avg_deck_value": null,
+     "avg_consistency": 0.652,
+     "slot_total": 2.0,
+     "weather": {
+      "forecast": 6,
+      "payoff": 0,
+      "forecast_cards": [
+       {
+        "card_id": "cruiser_scouts",
+        "name": "巡洋舰侦察机",
+        "count": 2
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1
+       },
+       {
+        "card_id": "yokosuka_e14y",
+        "name": "E14Y 零式小型水侦",
+        "count": 3
+       }
+      ],
+      "payoff_cards": [],
+      "payoff_scope": "explicit_text_only",
+      "note": "payoff 只统计显式提到天气牌/晴天/降雨/风暴的卡；预报本身仍会产生天气，不等于无效"
+     },
+     "research_tax": 0.0
+    },
+    "role_primary_counts": {
+     "removal": 21,
+     "generation": 4,
+     "denial": 2,
+     "flex": 1,
+     "draw": 6,
+     "defense": 2
+    },
+    "packages": [
+     {
+      "axis": "removal",
+      "label": "解场/去除",
+      "count": 21,
+      "unique": 13,
+      "raw_count": 21,
+      "raw_unique": 13,
+      "quality": 10.1,
+      "status": "充足"
+     },
+     {
+      "axis": "draw",
+      "label": "补牌/资源",
+      "count": 6,
+      "unique": 3,
+      "raw_count": 6,
+      "raw_unique": 3,
+      "quality": 5.3,
+      "status": "充足"
+     },
+     {
+      "axis": "ramp",
+      "label": "跳费",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     },
+     {
+      "axis": "buff",
+      "label": "增益/站场",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     },
+     {
+      "axis": "generation",
+      "label": "铺场/生成",
+      "count": 4,
+      "unique": 2,
+      "raw_count": 4,
+      "raw_unique": 2,
+      "quality": 1.4,
+      "status": "可用"
+     },
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "count": 6,
+      "unique": 0,
+      "raw_count": 6,
+      "raw_unique": 0,
+      "quality": 6,
+      "status": "充足"
+     }
+    ],
+    "package_graph": [
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "status": "待估值",
+      "enablers": [
+       {
+        "card_id": "cruiser_scouts",
+        "name": "巡洋舰侦察机",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "yokosuka_e14y",
+        "name": "E14Y 零式小型水侦",
+        "count": 3,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "预报生成的天气牌本身有效果；具体收益需按变体、目标与使用机会核算"
+     },
+     {
+      "axis": "buff_wide",
+      "label": "增益/宽场",
+      "status": "不完整",
+      "enablers": [],
+      "payoffs": [
+       {
+        "card_id": "77th_regiment",
+        "name": "步兵第七十七联队",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "type_94_tk",
+        "name": "九四式轻装甲车",
+        "count": 3,
+        "cost": 1
+       }
+      ],
+      "note": "增益需要足够单位/铺场兑现"
+     },
+     {
+      "axis": "ramp_high",
+      "label": "跳费/高费",
+      "status": "不完整",
+      "enablers": [],
+      "payoffs": [
+       {
+        "card_id": "banzai",
+        "name": "万岁冲锋",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "empire_of_the_sun",
+        "name": "太阳帝国",
+        "count": 1,
+        "cost": 9
+       },
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "ki61itei",
+        "name": "Ki-61-I 三式战一型丁 飞燕",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "to_the_last_man",
+        "name": "至死方休",
+        "count": 1,
+        "cost": 10
+       }
+      ],
+      "note": "跳费需要有值得提前打出的高费牌"
+     },
+     {
+      "axis": "draw_key",
+      "label": "补牌/关键卡",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "kawanishi_h8k",
+        "name": "H8K 二式大艇",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "ki46_dinah_iii",
+        "name": "Ki-46 百式司侦",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "vive_la_resistance",
+        "name": "抵抗万岁！",
+        "count": 4,
+        "cost": 2
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "ki61itei",
+        "name": "Ki-61-I 三式战一型丁 飞燕",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "utsunomiya_regiment",
+        "name": "宇都宫联队",
+        "count": 4,
+        "cost": 5
+       },
+       {
+        "card_id": "77th_regiment",
+        "name": "步兵第七十七联队",
+        "count": 1,
+        "cost": 3
+       },
+       {
+        "card_id": "2nd_raiding_brigade",
+        "name": "第二挺进团",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "note": "补牌需要可兑现的关键卡；不是越多越好"
+     },
+     {
+      "axis": "research",
+      "label": "研发/衍生",
+      "status": "有额外成本",
+      "enablers": [
+       {
+        "card_id": "imperial_research",
+        "name": "帝国研发",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "研发链按有效费用计入额外获取成本"
+     }
+    ],
+    "threat_coverage": {
+     "matrix": [
+      {
+       "threat": "ground",
+       "label": "地面单位",
+       "status": "有候选答案",
+       "count": 10,
+       "answers": [
+        {
+         "card_id": "2nd_raiding_brigade",
+         "name": "第二挺进团",
+         "count": 1
+        },
+        {
+         "card_id": "arming_the_resistance",
+         "name": "武装抵抗",
+         "count": 2
+        },
+        {
+         "card_id": "banzai",
+         "name": "万岁冲锋",
+         "count": 1
+        },
+        {
+         "card_id": "desperate_measures",
+         "name": "亡命之计",
+         "count": 1
+        },
+        {
+         "card_id": "empire_of_the_sun",
+         "name": "太阳帝国",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "air",
+       "label": "空军/轰炸",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "order",
+       "label": "指令/反制",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "wide",
+       "label": "铺场/宽场",
+       "status": "有候选答案",
+       "count": 3,
+       "answers": [
+        {
+         "card_id": "banzai",
+         "name": "万岁冲锋",
+         "count": 1
+        },
+        {
+         "card_id": "desperate_measures",
+         "name": "亡命之计",
+         "count": 1
+        },
+        {
+         "card_id": "to_the_last_man",
+         "name": "至死方休",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "heavy",
+       "label": "重甲/高防",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "counter",
+       "label": "反制",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      }
+     ],
+     "confidence": "low",
+     "note": "按明确单位/敌方目标动作筛候选；未做完整规则与局面合法性验证，未识别不等于无解"
+    },
+    "findings": [
+     "NOT_SIMULATED",
+     "NO_RAMP",
+     "LOW_CONFIDENCE",
+     "HIGH_CURVE_5",
+     "PACKAGE_INCOMPLETE",
+     "PACKAGE_INCOMPLETE",
+     "PARTIAL_THEORY",
+     "DIRECTION_MISMATCH",
+     "ARCHETYPE_GAP"
+    ],
+    "confidence": {
+     "level": "low",
+     "label": "低",
+     "evidence_coverage": 0.523,
+     "known": 39,
+     "unknown": 0,
+     "low_confidence": 24,
+     "reason": "证据覆盖 52%；未收录 0 张；低置信 24 张"
+    }
+   },
+   "error": null
+  },
+  "get_prior_overlay": {
+   "ok": true,
+   "data": {
+    "version": "",
+    "items": [],
+    "count": 0,
+    "occupancy_modified": false
+   },
+   "error": null
+  },
+  "nation_context": {
+   "schema": "kdiy.nation-context/1",
+   "main": null,
+   "ally": null,
+   "caution": "主国倾向只是先验；以卡组证据和组合件为准，不按国籍一刀切"
+  },
+  "board_width": {
+   "schema": "kdiy.board-width/1",
+   "category": "medium",
+   "score": 2,
+   "max_score": 4,
+   "units": 20,
+   "cheap_units": 14,
+   "cheap_ratio": 0.7,
+   "token_sources": 13,
+   "buff_sources": 1,
+   "reason": "单位数不足、低费单位不足",
+   "scope": "heuristic board-width screening; not a win rate",
+   "uncalibrated": true
+  },
+  "big_unit_profiles": {},
+  "redundancy_context": {
+   "cheap_removal_copies": 9,
+   "cheap_removal_cards": [
+    {
+     "card_id": "desperate_measures",
+     "name": "亡命之计",
+     "count": 1,
+     "cost": 2,
+     "type": "order"
+    },
+    {
+     "card_id": "ferocious_assault",
+     "name": "猛袭",
+     "count": 2,
+     "cost": 2,
+     "type": "order"
+    },
+    {
+     "card_id": "overpower",
+     "name": "摧枯拉朽",
+     "count": 1,
+     "cost": 2,
+     "type": "order"
+    },
+    {
+     "card_id": "sally",
+     "name": "出动",
+     "count": 1,
+     "cost": 0,
+     "type": "order"
+    },
+    {
+     "card_id": "shibata_regiment",
+     "name": "新发田联队",
+     "count": 4,
+     "cost": 1,
+     "type": "infantry"
+    }
+   ],
+   "high_cost_core_cards": [
+    {
+     "card_id": "banzai",
+     "name": "万岁冲锋",
+     "count": 1,
+     "cost": 6,
+     "type": "order"
+    },
+    {
+     "card_id": "empire_of_the_sun",
+     "name": "太阳帝国",
+     "count": 1,
+     "cost": 9,
+     "type": "order"
+    },
+    {
+     "card_id": "ki61itei",
+     "name": "Ki-61-I 三式战一型丁 飞燕",
+     "count": 1,
+     "cost": 6,
+     "type": "fighter"
+    },
+    {
+     "card_id": "to_the_last_man",
+     "name": "至死方休",
+     "count": 1,
+     "cost": 10,
+     "type": "order"
+    }
+   ],
+   "air_unit_cards": [
+    {
+     "card_id": "kawanishi_h8k",
+     "name": "H8K 二式大艇",
+     "count": 1,
+     "cost": 6,
+     "type": "bomber"
+    },
+    {
+     "card_id": "ki30_ann",
+     "name": "Ki-30 九七轻爆",
+     "count": 1,
+     "cost": 3,
+     "type": "bomber"
+    },
+    {
+     "card_id": "ki46_dinah_iii",
+     "name": "Ki-46 百式司侦",
+     "count": 1,
+     "cost": 3,
+     "type": "fighter"
+    },
+    {
+     "card_id": "ki61itei",
+     "name": "Ki-61-I 三式战一型丁 飞燕",
+     "count": 1,
+     "cost": 6,
+     "type": "fighter"
+    },
+    {
+     "card_id": "yokosuka_e14y",
+     "name": "E14Y 零式小型水侦",
+     "count": 3,
+     "cost": 3,
+     "type": "fighter"
+    }
+   ],
+   "guidance": "低费去除副本多时优先砍冗余低费去除/多余复制；不要先砍唯一高费 win condition、清场或空军核心。"
+  },
+  "weather_context": {
+   "forecast_cards": [
+    {
+     "card_id": "cruiser_scouts",
+     "name": "巡洋舰侦察机",
+     "count": 2
+    },
+    {
+     "card_id": "kawanishi_h8k",
+     "name": "H8K 二式大艇",
+     "count": 1
+    },
+    {
+     "card_id": "yokosuka_e14y",
+     "name": "E14Y 零式小型水侦",
+     "count": 3
+    }
+   ],
+   "forecast": 6,
+   "explicit_payoff": 0,
+   "payoff_scope": "explicit_text_only",
+   "variant_utility": {
+    "total": 27,
+    "priced": 19,
+    "unpriced": 8,
+    "min": 1.6,
+    "max": 10.0,
+    "mean": 4.637,
+    "scope": "theoretical_uncalibrated; requires board state"
+   },
+   "caution": "payoff=0 只表示卡文没有显式提到天气；预报本身会生成天气，不是天气弱"
+  },
+  "resource_context": {
+   "draw_package": {
+    "count": 6,
+    "status": "充足",
+    "quality": 5.3
+   },
+   "ramp_slots": [],
+   "temporary_command_points": [
+    {
+     "card_id": "desperate_measures",
+     "count": 1
+    }
+   ],
+   "forecast_sources": [
+    {
+     "card_id": "cruiser_scouts",
+     "count": 2
+    },
+    {
+     "card_id": "kawanishi_h8k",
+     "count": 1
+    },
+    {
+     "card_id": "yokosuka_e14y",
+     "count": 3
+    }
+   ],
+   "production_sources": [],
+   "derivative_draw_sources": [],
+   "draw_bundle": {
+    "direct_count": 6,
+    "derivative_source_count": 0,
+    "note": "补牌判断必须加 derivatives 产物里的抽牌/滤牌；如突击队给计划、汉普郡团开发护航队"
+   },
+   "burst_resource_summary": {
+    "ramp_slots": 0,
+    "temporary_command_points": 1,
+    "production_cards": 0,
+    "production_potential_cp": 0,
+    "forecast_sources": 6,
+    "note": "生产牌为 0 费获得 1 指挥点；按张数上限估算，实际看抽到/打出时机"
+   },
+   "friendly_return_reuse_text_candidates": [],
+   "labels": {
+    "draw_package": "补牌/续航包；status=充足/可用/薄弱",
+    "ramp_slots": "永久增加指挥点槽（跳费）",
+    "temporary_command_points": "临时指挥点，不是跳费槽",
+    "production_sources": "给“生产”的牌；每张生产=0 费获得 1 指挥点",
+    "forecast_sources": "预报来源，生成天气衍生牌",
+    "friendly_return_reuse_text_candidates": "把友方单位返回手牌/撤退以复用的卡文候选"
+   },
+   "scope": "structural_evidence_only; timing_and_realized_value_unverified"
+  }
+ }
+}

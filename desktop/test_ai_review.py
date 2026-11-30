@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/21")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/22")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -168,6 +168,14 @@ class AIReviewTest(unittest.TestCase):
         review["summary"] = "资源证据不支持笼统称资源薄；实际有 5 个跳费槽。"
         result = ai_review._guardrails(review, SAMPLE, "standard", "控制慢速")
         self.assertFalse(result.get("resource_claim_conflict"))
+
+    def test_redundancy_context_prefers_cheap_removal(self):
+        code = "%%36|5C5F636BhHjjqDrkvcwXx3znzv;2h2lE7zm;7etK;2p7ag3"
+        packet = ai_review._evidence_packet({"code": code})
+        redundancy = packet["redundancy_context"]
+        self.assertGreaterEqual(redundancy["cheap_removal_copies"], 8)
+        self.assertGreaterEqual(len(redundancy["high_cost_core_cards"]), 3)
+        self.assertGreaterEqual(len(redundancy["air_unit_cards"]), 4)
 
     def test_derivative_draw_sources_are_exposed(self):
         code = "%%28|0d0m19DRgvhDoosQsRw2yEyJ;0leFjophqYs0tyw8;1V;u5yH"
