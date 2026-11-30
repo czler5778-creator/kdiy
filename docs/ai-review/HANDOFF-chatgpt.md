@@ -49,9 +49,9 @@ v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻
 v10 四问：4 次复跑 / 117.8s / 4 schema ok；任务 1 选 A、任务 2/3/4 accepted
 v11 四问：4 次复跑；任务 1/2/3 accepted、任务 4 rejected（证据缺卡文，Hs 129 self-buff 误判）
 v20 任务4：主方案鼠式→交叉火力+2备选；所有者 accepted，P3 四问内容全部通过
-全量回归：571 套件 / 5473 测试 / 0 skip / source_unchanged / gates 11/11 PASS（v20 代码，806.3s）
+v22：G5.1 衍生物契约 PASS；G5 四任务盲评通过；全量 571/5473 PASS（916.2s）
 多轴上下文：最新 20 套已分析宽度/曲线/资源/交互/包/一致性/原型/主国/tier
-预览包：kdiy-portable-20261130-ai-review-v6-preview（1381 文件；zip 12.2 MB；包内 54/54；SHA-256 a6fe0723…）
+预览包：kdiy-portable-20261130-ai-review-v6-preview（1384 文件；zip 12.2 MB；包内 54/54；SHA-256 d7fa22f1…）
 ```
 
 仍未完成：P3 v11 任务 4 重跑、G3 权重标定、独立盲评、G6 正式 Release。  
