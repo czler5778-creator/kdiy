@@ -176,6 +176,13 @@
    "prompt_version": "ai-review/15",
    "model_calls": 1,
    "quality_verdict": "owner_review_pending"
+  },
+  "v16_task4": {
+   "path": "artifacts/ai-review/p3-real-v16-task4.json",
+   "sha256": "a4d4220e85d28b77e897d69efdbd4b98f1e0a03d441d743f07659bd58207410a",
+   "prompt_version": "ai-review/16",
+   "model_calls": 1,
+   "quality_verdict": "owner_review_pending"
   }
  },
  "gaps": {
@@ -185,7 +192,7 @@
   ],
   "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "v15_task4_owner_review_pending"
+  "four_decision_tasks": "v16_task4_owner_review_pending"
  },
  "rows": [
   {

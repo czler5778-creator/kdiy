@@ -1,0 +1,72 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T16:27:47+0800",
+ "prompt_version": "ai-review/16",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 41.044,
+ "results": [
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 41044,
+   "verdict": "条件方案：需要补前期互动时，将鼠式坦克换成1张抑制；若你稳定跳费且依赖清场，则保留鼠式。",
+   "summary": "当前卡组39张合法，但结构评级B+、置信低；5费以上10张、均值3.41，费用重心偏高。鼠式12费、油费4，部署可消灭≤3费单位并造成后续伤害，不是纯身材件，但兑现前的空过窗口和油费仍需计入。抑制1费，当前2张、上限4张，可增至3张；卡文在有友方空军时抽1，卡组中有RAAF海象、Ar 196、He 115等空军，触发条件有结构支撑。换入后放弃鼠式的清场上限，换取更低费用和过牌；未实测，不能据此预测胜率。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "card",
+     "card_id": "maus",
+     "field": "unit_viability",
+     "quote": "12 费 12/10，油费 4；有立即影响；有正向效果；高费风险较低；重甲降低部分去除风险但不等于免疫"
+    },
+    {
+     "kind": "card",
+     "card_id": "suppression",
+     "field": "effect/copy_limit",
+     "quote": "抑制 1 个单位。若有友方空军，抽 1 张牌；copy_limit=4，当前2张"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "maus",
+     "add": "suppression",
+     "reason": "鼠式12费油4且当前5+费偏多；抑制1费可补前期互动，并在己方空军时过牌，增到3张仍未超上限4。代价是放弃鼠式对≤3费单位的清场和后续伤害。",
+     "expected_effect": "降低高费空过窗口，增加低费抑制与空军触发过牌；不保证提升胜率。",
+     "when": "对手偏快攻/低费宽场，且你需要更多前期互动与过牌时",
+     "keep_when": "你稳定跳费、常能在12费落地鼠式，或对手依赖≤3费单位需要清场时，保留鼠式",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "未获取 optimize_deck 候选池；该换卡未做对局实测，抑制触发率与鼠式实际兑现时机未验证。"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}
