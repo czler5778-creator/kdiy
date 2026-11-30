@@ -18,13 +18,14 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/damage-card-inventory-20261201.jso
 
 RULES = [
     ("random_all_targets", r"随机分配至所有敌方目标"),
+    ("all_type_choice", r"对所有陆军\s*或\s*空军造成"),
     ("all_targets", r"对所有(?:敌方)?目标造成"),
     ("all_units", r"对所有敌方单位造成"),
     ("all_ground", r"对所有陆军造成"),
     ("all_air", r"对所有空军造成"),
     ("single_target", r"对(?:敌方[^，。]*?)?\s*1\s*个(?:敌方)?目标造成"),
     ("single_unit", r"对\s*1\s*个(?:敌方)?单位造成"),
-    ("hq", r"对(?:敌方)?总部造成"),
+    ("hq", r"对\s*(?:敌方)?\s*(?:1\s*个)?\s*总部造成"),
 ]
 
 

@@ -1,0 +1,176 @@
+# -*- coding: utf-8 -*-
+"""Unified damage-card model, phase 1: fixed scopes.
+
+Read-only. Computes damage-only floor/expected/ceiling for fixed
+single-unit / all-units / all-targets / HQ cards. Random-allocation and
+conditional/variable cards are left explicitly pending.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+INVENTORY = ROOT / "artifacts/card-analysis/damage-card-inventory-20261201.json"
+DEFAULT_OUT = ROOT / "artifacts/card-analysis/damage-card-model-20261201.json"
+
+UNIT_VALUE = 6.3
+UNIT_HP_DIST = {1: 85, 2: 105, 3: 91, 4: 84, 5: 44, 6: 15, 7: 6, 8: 7, 9: 3, 10: 2}
+TOTAL_UNITS = sum(UNIT_HP_DIST.values())
+EXPECTED_UNITS = 3.25
+MAX_UNITS = 9
+HQ_STATES = [(20, 0.25), (15, 0.30), (10, 0.25), (5, 0.15), (1, 0.05)]
+DAMAGE_VALUE_PER_POINT = 1.0
+
+NUMBER = {
+    "all_targets": r"对所有(?:敌方)?目标造成\s*(\d+)\s*点伤害",
+    "all_units": r"对所有敌方单位造成\s*(\d+)\s*点伤害",
+    "hq": r"对\s*(?:敌方)?\s*(?:1\s*个)?\s*总部造成\s*(\d+)\s*点伤害",
+    "single_unit": r"对\s*1\s*个(?:敌方)?单位造成\s*(\d+)\s*点伤害",
+    "single_target": r"对(?:敌方[^，。]*?)?\s*1\s*个(?:敌方)?目标造成\s*(\d+)\s*点伤害",
+    "random_all_targets": r"造成\s*(\d+)\s*点伤害，随机分配至所有敌方目标",
+}
+
+
+def hq_weight(hq):
+    if hq > 10:
+        return 0.7
+    if hq >= 6:
+        return 1.0
+    return 2.5
+
+
+def segmented_damage_value(damage, hq):
+    remaining = float(damage)
+    current = float(hq)
+    value = 0.0
+    while remaining > 0 and current > 0:
+        if current > 10:
+            step = min(remaining, current - 10)
+            weight = 0.7
+        elif current > 6:
+            step = min(remaining, current - 6)
+            weight = 1.0
+        else:
+            step = min(remaining, current)
+            weight = 2.5
+        value += step * weight
+        remaining -= step
+        current -= step
+    return value
+
+
+def hq_bounds(damage):
+    floor = segmented_damage_value(damage, 20)
+    expected = sum(segmented_damage_value(damage, hq) * weight
+                   for hq, weight in HQ_STATES)
+    ceiling = max(segmented_damage_value(damage, hq) for hq in range(1, 21))
+    return floor, expected, ceiling
+
+
+def per_unit_value(damage):
+    total = 0.0
+    for hp, count in UNIT_HP_DIST.items():
+        if hp <= damage:
+            total += UNIT_VALUE * count
+        else:
+            total += damage * DAMAGE_VALUE_PER_POINT * count
+    return round(total / TOTAL_UNITS, 6)
+
+
+def _damage(scope, text):
+    pattern = NUMBER.get(scope)
+    if not pattern:
+        return None
+    match = re.search(pattern, text)
+    return int(match.group(1)) if match else None
+
+
+def build():
+    inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
+    rows = []
+    counts = {"modeled": 0, "random_pending": 0, "conditional_pending": 0}
+    for item in inventory["items"]:
+        scope = item["scope"]
+        text = item["text"]
+        damage = _damage(scope, text)
+        if scope == "random_all_targets":
+            if damage is None:
+                rows.append({**item, "status": "random_pending",
+                             "reason": "random_damage_value_unparsed"})
+                counts["random_pending"] += 1
+                continue
+            targets = 1 + EXPECTED_UNITS
+            expected_damage = damage / targets
+            hq_floor, hq_expected, hq_ceiling = hq_bounds(expected_damage)
+            expected = hq_expected + EXPECTED_UNITS * per_unit_value(expected_damage)
+            rows.append({**item, "status": "modeled", "damage": damage,
+                         "model": "random_allocation_mean_split",
+                         "unit_value": per_unit_value(expected_damage),
+                         "floor": 0.0, "expected": round(expected, 6),
+                         "ceiling": round(hq_bounds(damage)[2], 6)})
+            counts["modeled"] += 1
+            continue
+        if scope == "other_damage" or damage is None:
+            rows.append({**item, "status": "conditional_pending",
+                         "reason": "variable_or_conditional_damage"})
+            counts["conditional_pending"] += 1
+            continue
+        unit = per_unit_value(damage)
+        if scope == "hq":
+            floor, expected, ceiling = hq_bounds(damage)
+        elif scope == "all_targets":
+            hq_floor, hq_expected, hq_ceiling = hq_bounds(damage)
+            floor = hq_floor
+            expected = hq_expected + EXPECTED_UNITS * unit
+            ceiling = hq_ceiling + MAX_UNITS * unit
+        elif scope == "all_units":
+            floor = 0.0
+            expected = EXPECTED_UNITS * unit
+            ceiling = MAX_UNITS * unit
+        elif scope == "single_unit":
+            floor = expected = ceiling = unit
+        elif scope == "single_target":
+            hq_floor, hq_expected, hq_ceiling = hq_bounds(damage)
+            floor = min(unit, hq_floor)
+            expected = max(unit, hq_expected)
+            ceiling = max(unit, hq_ceiling)
+        else:
+            rows.append({**item, "status": "conditional_pending",
+                         "reason": "unknown_scope"})
+            counts["conditional_pending"] += 1
+            continue
+        rows.append({**item, "status": "modeled", "damage": damage,
+                     "unit_value": unit, "floor": round(floor, 6),
+                     "expected": round(expected, 6), "ceiling": round(ceiling, 6)})
+        counts["modeled"] += 1
+    return {
+        "schema": "kdiy.damage-card-model/1",
+        "phase": "fixed_scopes",
+        "counts": counts,
+        "unit_value": UNIT_VALUE,
+        "unit_hp_distribution": {str(k): v for k, v in UNIT_HP_DIST.items()},
+        "expected_units": EXPECTED_UNITS,
+        "writeback": False,
+        "items": rows,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    args = parser.parse_args(argv)
+    data = build()
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
+    print("DAMAGE_MODEL phase=%s counts=%s writeback=false out=%s"
+          % (data["phase"], data["counts"], out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

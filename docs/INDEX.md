@@ -107,6 +107,7 @@
 - [`ai-review/g4-prior-decomposition-preview.md`](docs/ai-review/g4-prior-decomposition-preview.md)
 - [`ai-review/g4-three-value-preview.md`](docs/ai-review/g4-three-value-preview.md)
 - [`ai-review/hq-segmented-preview.md`](docs/ai-review/hq-segmented-preview.md)
+- [`ai-review/damage-model-phase1.md`](docs/ai-review/damage-model-phase1.md)
 - [`ai-review/g3-pairwise-questions.md`](docs/ai-review/g3-pairwise-questions.md)
 - [`ai-review/g3-axis-weights-v1.md`](docs/ai-review/g3-axis-weights-v1.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)
