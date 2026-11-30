@@ -9,7 +9,7 @@ from pathlib import Path
 
 from desktop.theory_review import evaluate as evaluate_theory
 from tools.ai_review.multi_deck_eval import load_decks
-from tools.card_analysis import common, context_value, deck_service
+from tools.card_analysis import common, context_value, deck_service, derivative_contract
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -240,6 +240,7 @@ def build():
         P3_OWNER if owner_verdict else None)
     owner_sha = (hashlib.sha256(owner_path.read_bytes()).hexdigest()
                  if owner_path is not None else None)
+    contract_report = derivative_contract.audit()
     return {"schema": "kdiy.ai-review-coverage/2",
             "scope": "30 existing reference decks; name-based archetype classification; no quality score",
             "source_sha256": hashlib.sha256(context_value.OCCUPANCY.read_bytes()).hexdigest(),
@@ -387,6 +388,13 @@ def build():
                     if owner_v20_ok else None,
                     "owner_review_sha256": hashlib.sha256(P3_OWNER_V20.read_bytes()).hexdigest()
                     if owner_v20_ok else None}},
+            "g5_1_derivative_contract": {
+                "status": "passed" if contract_report["ok"] else "failed",
+                "events": contract_report["events"],
+                "kinds": contract_report["kinds"],
+                "violations": len(contract_report["violations"]),
+                "warnings": len(contract_report["warnings"]),
+            },
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),

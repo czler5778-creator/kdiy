@@ -194,6 +194,25 @@
    "owner_review_sha256": "3373bee8e99b094210e99199775ad57f1d00ca12009b09bf7bfface0af715e13"
   }
  },
+ "g5_1_derivative_contract": {
+  "status": "passed",
+  "events": 248,
+  "kinds": {
+   "add_named": 162,
+   "copy_self": 6,
+   "develop_catalog": 13,
+   "develop_counted": 2,
+   "develop_named_pool": 7,
+   "forecast": 10,
+   "granted_develop": 1,
+   "random_add": 7,
+   "shuffle_or_add_deck": 15,
+   "state_dependent_copy_or_develop": 10,
+   "transform": 15
+  },
+  "violations": 0,
+  "warnings": 1
+ },
  "gaps": {
   "archetypes": [],
   "derivative_types_in_reference": [

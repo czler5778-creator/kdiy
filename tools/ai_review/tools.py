@@ -264,7 +264,20 @@ def review_deck(code, mode="standard", goal=""):
                  "quantity": event.get("quantity"),
                  "value": event.get("value"),
                  "status": event.get("status"),
-                 "text": str((catalog.cards.get(event.get("resolved_id")) or {}).get("effect") or "")[:160]}
+                 "stats": {
+                     "cost": ((catalog.cards.get(event.get("resolved_id")) or
+                               generated.get(event.get("resolved_id")) or {}).get("cost")),
+                     "attack": ((catalog.cards.get(event.get("resolved_id")) or
+                                 generated.get(event.get("resolved_id")) or {}).get("attack")),
+                     "defense": ((catalog.cards.get(event.get("resolved_id")) or
+                                  generated.get(event.get("resolved_id")) or {}).get("defense")),
+                     "type": ((catalog.cards.get(event.get("resolved_id")) or
+                               generated.get(event.get("resolved_id")) or {}).get("type")),
+                 },
+                 "text": str(((catalog.cards.get(event.get("resolved_id")) or
+                               generated.get(event.get("resolved_id")) or {}).get("effect") or
+                              (catalog.cards.get(event.get("resolved_id")) or
+                               generated.get(event.get("resolved_id")) or {}).get("text") or ""))[:160]}
                 for event in events[:3]
             ]
         if (record.get("derivatives") or {}).get("events"):
