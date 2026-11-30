@@ -32,6 +32,7 @@ G4_OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201
 G4_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json"
 G4_SAFE = ROOT / "artifacts/card-analysis/derivative-overlay-safe-writeback-preview-20261201.json"
 G4_REPORT = ROOT / "artifacts/card-analysis/derivative-writeback-report-20261201.json"
+G4_UNPRICED = ROOT / "artifacts/card-analysis/derivative-unpriced-ledger-20261201.json"
 G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
@@ -420,6 +421,10 @@ def build():
                 "writeback_report": str(G4_REPORT.relative_to(ROOT)).replace("\\", "/")
                 if G4_REPORT.is_file() else None,
                 "writeback": "partial_123_of_216" if G4_REPORT.is_file() else False,
+                "unpriced_ledger": str(G4_UNPRICED.relative_to(ROOT)).replace("\\", "/")
+                if G4_UNPRICED.is_file() else None,
+                "unpriced": 93 if G4_UNPRICED.is_file() else 0,
+                "silent_null": 0,
             },
             "g3_axis_weights": {
                 "status": "owner_pairwise_recorded" if G3_WEIGHTS.is_file() else "not_run",
