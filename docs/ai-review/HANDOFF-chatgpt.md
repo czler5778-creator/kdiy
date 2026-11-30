@@ -6,7 +6,7 @@
 最新提交：以 `git log -1 --oneline` 为准（本轮续作提交）  
 最新 Release：`v0.11.2-demo`（G6 正式 Release 仍未发布）
 
-> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已按反馈本地修正，尚无真实复跑。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
+> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已按反馈本地修正，并已获授权 4 次真实复跑（4/4 schema ok，98.1s），**质量待所有者判定**。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
@@ -30,7 +30,7 @@ candidate_opposing_or_hand_state_required 10
 unresolved 15（missing 1 / state_required 11 / ambiguous 2 / delivery_conflict 1）
 ```
 
-v5b 四任务的所有者判定（`docs/ai-review/p3-owner-v5b.json`）：任务 1 partial、任务 2/3 accepted、任务 4 conditional，**整体 not_passed**。因此本轮不是“P3 已通过”。
+v5b 四任务的所有者判定（`docs/ai-review/p3-owner-v5b.json`）：任务 1 partial、任务 2/3 accepted、任务 4 conditional，**整体 not_passed**。v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），**质量待所有者判定**，不能写成已通过。
 
 本轮新增：
 
@@ -41,10 +41,11 @@ resource_claim_conflict：文字称资源不足但证据有资源时标未核实
 coverage_matrix：1 条合法 random 补充探针（不冒充参考卡组）
 CKB 版本包修复：version_bundle --check OK；gates 11/11
 全量 v7：571 套件 / 5473 测试 / 0 跳过 / source_unchanged=true；round kit 全步骤 exit 0
-预览包：kdiy-portable-20261130-ai-review-v6-preview（1372 文件；zip 12.2 MB；包内 54/54）
+P3 v6：4 次授权调用 / 98.1s / 4 个 schema ok；结果见 artifacts/ai-review/p3-real-v6.json
+预览包：kdiy-portable-20261130-ai-review-v6-preview（1374 文件；zip 12.2 MB；包内 54/54）
 ```
 
-仍未完成：P3 v6 真实复评与所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
+仍未完成：P3 v6 所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
 详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---

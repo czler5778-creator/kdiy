@@ -102,12 +102,19 @@
   "occupancy_modified": false
  },
  "four_decision_task_evidence": {
-  "path": "artifacts/ai-review/p3-real-v5b.json",
-  "sha256": "fc2e5b439258b026006d8f5a5c95aa6e638baf190e0de4ea7ed10500b01c473d",
+  "path": "artifacts/ai-review/p3-real-v6.json",
+  "sha256": "8fb72c034f0bb1e726a8070355dd23b981365b8c4dc75f4fb216e205a71b9e0a",
   "runs": 4,
-  "quality_verdict": "not_passed",
+  "prompt_version": "ai-review/6",
+  "model_calls": 4,
+  "wall_seconds": 98.062,
+  "quality_verdict": "owner_review_pending",
   "owner_review_path": "docs/ai-review/p3-owner-v5b.json",
-  "owner_review_sha256": "a93ce90c66fd9d4db594e63ceb6898e869a70b6f748bca92202e957b00d374f7"
+  "owner_review_sha256": "a93ce90c66fd9d4db594e63ceb6898e869a70b6f748bca92202e957b00d374f7",
+  "v5b": {
+   "path": "artifacts/ai-review/p3-real-v5b.json",
+   "quality_verdict": "not_passed"
+  }
  },
  "gaps": {
   "archetypes": [],
@@ -116,7 +123,7 @@
   ],
   "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "not_passed"
+  "four_decision_tasks": "owner_review_pending"
  },
  "rows": [
   {

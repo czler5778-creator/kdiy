@@ -173,3 +173,24 @@ reason: 待审计提案，8 费、低置信，可能加重曲线
 - 任务 3 有“反对换卡但输出换卡”的内部矛盾；
 - 任务 4 有“文字建议但无结构化变更”的落地缺口；
 - 这两项不应由程序自评通过。
+
+## v6 复评（2026-11-30，授权 4 次）
+
+所有者 2026-11-30 回复“允许”，上限 4 次。入口 `tools/ai_review/p3_real_v6.py --authorized`；`use_cache=False`、`schema_retry=False`；同一 `de-au-ramp` 代码与四个问题。
+
+```text
+模型调用 4 / 评审请求 4 / 墙钟 98.1s / deepseek-flash / schema ok 4/4
+结果：artifacts/ai-review/p3-real-v6.json
+SHA-256：8fb72c034f0bb1e726a8070355dd23b981365b8c4dc75f4fb216e205a71b9e0a
+```
+
+四问要点：
+
+1. 最大短板：明确“资源本身并不薄”，列出 draw 10、跳费槽 5、158 临时指挥点、forecast 6；短板落在方向兑现、buff/站场与高费曲线。
+2. 158：正确说明是击杀触发 2 个临时指挥点的资源件，不是跳费槽。
+3. 暂避锋芒→虎式 H：给出 `when`/`keep_when` 条件方案，写明 8 费卡手与低费回手协同代价。
+4. 可执行换卡：`maus→crossfire`，`when=快攻/中速较多、Maus 常卡手`，`keep_when=慢速内卷、需要 12 费终结时保留`；与所有者此前的快攻/慢速取舍一致。
+
+两处换卡均为 `validated=true / deck_legality_only`，只证明构筑合法，不证明效果收益。真实结果还暴露两处否定句守卫误报（“不能据此断言资源不足”“不能断言该替换普遍更优”），已修正并以保存的模型原文重放，0 次新模型调用；重放前备份 `p3-real-v6-before-guardrail-replay.json`（SHA-256 `9055f5ec0c40f41dc32e74804c7cf96c19d710a106cb424d3414c1c4782b0710`）。
+
+边界：4/4 schema 通过不等于质量通过；v6 四项仍待所有者判定；v5b 仍为 `not_passed`；G6 未发布。

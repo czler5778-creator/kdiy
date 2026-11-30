@@ -91,6 +91,23 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["confidence"], "medium")
         self.assertTrue(any("资源不足" in item for item in result["unverified"]))
 
+    def test_negated_resource_claim_is_not_flagged(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        review = final_review()
+        review["verdict"] = "资源本身并不薄，不能据此断言资源不足。"
+        review["summary"] = "跳费槽存在，不应称为资源支撑薄。"
+        result = ai_review._guardrails(review, code, "standard", "",
+                                       resource=packet["resource_context"])
+        self.assertFalse(result.get("resource_claim_conflict"))
+        self.assertFalse(any("AI 称资源不足" in item for item in result["unverified"]))
+
+    def test_negated_absolute_claim_is_not_flagged(self):
+        review = final_review()
+        review["verdict"] = "不能断言该替换普遍更优。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertFalse(any("绝对结论" in item for item in result["unverified"]))
+
     def test_vague_swap_environment_is_filtered(self):
         review = final_review()
         review["proposed_changes"] = [{
@@ -258,10 +275,13 @@ class AIReviewTest(unittest.TestCase):
         review["proposed_changes"] = [{"remove": present, "add": other,
                                        "reason": "测试换卡", "when": "需要低费曲线时",
                                        "keep_when": "需要原卡后期作用时", "validated": False}]
-        review["unverified"] = ["未执行改动后的 validate_deck，无法确认是否合法。"]
+        review["unverified"] = ["未执行改动后的 validate_deck，无法确认是否合法。",
+                                "换卡后的卡组未重新运行 validator，validated=false。"]
         result = ai_review._guardrails(review, SAMPLE, "standard", "")
         self.assertTrue(result["proposed_changes"][0]["validated"])
         self.assertNotIn("未执行改动后的 validate_deck，无法确认是否合法。",
+                         result["unverified"])
+        self.assertNotIn("换卡后的卡组未重新运行 validator，validated=false。",
                          result["unverified"])
         self.assertIn("已由程序执行 validate_deck", result["validation_note"])
 

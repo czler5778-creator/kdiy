@@ -445,11 +445,31 @@ _RESOURCE_CLAIM_PHRASES = ("资源不足", "资源支撑薄", "资源薄", "缺�
 _VAGUE_ENVIRONMENTS = {"任何情况", "任何环境", "任何对局", "所有情况", "所有环境",
                        "所有对局", "普遍适用", "无条件", "无", "不需要", "always",
                        "any", "all"}
+_NEGATION_MARKERS = ("不能", "不可", "不应", "不是", "并非", "未曾", "未",
+                     "无法", "没有")
+_STALE_VALIDATION_RE = re.compile(
+    r"(未.{0,12}(?:validator|validate_deck)|validated\s*=\s*false|未重新.{0,8}校验)",
+    re.IGNORECASE)
+
+
+def _has_unnegated_claim(text, phrases):
+    """A phrase in a negated sentence ("不能断言……普遍更优") is not a claim."""
+    for phrase in phrases:
+        start = 0
+        while True:
+            index = text.find(phrase, start)
+            if index < 0:
+                break
+            prefix = text[max(0, index - 12):index]
+            if not any(marker in prefix for marker in _NEGATION_MARKERS):
+                return True
+            start = index + len(phrase)
+    return False
 
 
 def _resource_claim_conflict(text, resource):
     """A blanket shortage claim is unsupported when the packet lists real supply."""
-    if not resource or not any(phrase in text for phrase in _RESOURCE_CLAIM_PHRASES):
+    if not resource or not _has_unnegated_claim(text, _RESOURCE_CLAIM_PHRASES):
         return False
     status = str((resource.get("draw_package") or {}).get("status") or "")
     support = 2 if status == "充足" else 1 if status == "可用" else 0
@@ -495,7 +515,8 @@ def _guardrails(review, code, mode, goal, resource=None):
         review["resource_claim_conflict"] = True
         if str(review.get("confidence") or "").lower() == "high":
             review["confidence"] = "medium"
-    if re.search(r"(普遍更优|一定更好|无论如何都|总是更好|无条件更优)", text):
+    if _has_unnegated_claim(text, ("普遍更优", "一定更好", "无论如何都",
+                                   "总是更好", "无条件更优")):
         unverified.append("AI 把换卡写成绝对结论；未证明适用于所有对局")
     negative = ("没有可靠证据", "无可靠证据", "证据不足", "不建议", "不应换",
                 "无法支持", "会加重", "不推荐")
@@ -533,7 +554,8 @@ def _guardrails(review, code, mode, goal, resource=None):
             # Do not display the model's stale "not validated" caveat as current state.
             review["unverified"] = [item for item in unverified
                                     if not (isinstance(item, str)
-                                            and "未执行改动后的 validate_deck" in item)]
+                                            and ("未执行改动后的 validate_deck" in item
+                                                 or _STALE_VALIDATION_RE.search(item)))]
             review["validation_note"] = "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。"
         except AIConfigError as exc:
             unverified.append("组合换卡被过滤：%s" % exc)
