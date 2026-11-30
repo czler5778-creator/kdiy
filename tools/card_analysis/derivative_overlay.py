@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
 DEFAULT_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json"
+DEFAULT_SAFE_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-safe-writeback-preview-20261201.json"
 
 
 def _sha(path):
@@ -69,7 +70,7 @@ def build():
     }
 
 
-def build_diff():
+def build_diff(safe_only=False):
     overlay = build()
     occupancy = json.loads(OCCUPANCY.read_text(encoding="utf-8"))
     cards = {card["id"]: card for card in occupancy.get("cards") or []}
@@ -87,6 +88,8 @@ def build_diff():
             "total_points": item["combined_value"] if item["combined_value"] is not None
             else card.get("total_points"),
         }
+        if safe_only and after["combined_value"] is None:
+            continue
         items.append({"card_id": item["card_id"], "before": before, "after": after,
                       "changed": before != after, "applied": False})
     changed = [item for item in items if item["changed"]]
@@ -95,9 +98,10 @@ def build_diff():
         "base": overlay["base"],
         "base_sha256": overlay["base_sha256"],
         "preview_sha256": _sha(DEFAULT_OUT) if DEFAULT_OUT.is_file() else None,
-        "source_cards": overlay["source_cards"],
+        "source_cards": len(items),
         "events": overlay["events"],
         "changed_cards": len(changed),
+        "safe_only": safe_only,
         "writeback": False,
         "note": "diff preview only; card-occupancy-v0.json is not modified",
         "items": items,
@@ -120,10 +124,17 @@ def main(argv=None):
     diff_out.parent.mkdir(parents=True, exist_ok=True)
     diff_out.write_text(json.dumps(diff, ensure_ascii=False, indent=1) + "\n",
                         encoding="utf-8")
+    safe_diff = build_diff(safe_only=True)
+    safe_out = Path(DEFAULT_SAFE_DIFF)
+    safe_out.parent.mkdir(parents=True, exist_ok=True)
+    safe_out.write_text(json.dumps(safe_diff, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
     print("DERIVATIVE_OVERLAY_PREVIEW cards=%d events=%d violations=%d out=%s"
           % (data["source_cards"], data["events"], len(data["violations"]), out))
     print("DERIVATIVE_WRITEBACK_PREVIEW changed=%d writeback=false out=%s"
           % (diff["changed_cards"], diff_out))
+    print("DERIVATIVE_SAFE_WRITEBACK_PREVIEW changed=%d cards=%d out=%s"
+          % (safe_diff["changed_cards"], safe_diff["source_cards"], safe_out))
     return 0 if not data["violations"] else 1
 
 

@@ -34,6 +34,14 @@ class DerivativeOverlayTests(unittest.TestCase):
         self.assertTrue(all(not item["applied"] for item in diff["items"]))
         self.assertTrue(any(item["changed"] for item in diff["items"]))
 
+    def test_safe_writeback_preview_excludes_null_combined(self):
+        safe = derivative_overlay.build_diff(safe_only=True)
+        self.assertEqual(safe["changed_cards"], 123)
+        self.assertEqual(safe["source_cards"], 123)
+        self.assertTrue(safe["safe_only"])
+        self.assertTrue(all(item["after"]["combined_value"] is not None
+                            for item in safe["items"]))
+
 
 if __name__ == "__main__":
     unittest.main()
