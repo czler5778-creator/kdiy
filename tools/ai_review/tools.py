@@ -19,8 +19,10 @@ from desktop.theory_review import evaluate as evaluate_theory
 
 OCCUPANCY = common.LOCAL / "card-occupancy-v0.json"
 OVERLAY = common.LOCAL / "prior-overlay-v1.json"
+CARD_NOTES = common.ROOT / "tools" / "card_analysis" / "card_notes.json"
 MAX_TEXT = 500
 UNITS = {"infantry", "tank", "artillery", "fighter", "bomber"}
+_NOTES = None
 
 
 class ToolError(Exception):
@@ -43,6 +45,19 @@ def _records():
 
 def _catalog():
     return common.load_catalog()
+
+
+def _notes():
+    global _NOTES
+    if _NOTES is None:
+        data = common.read_json(CARD_NOTES, {})
+        _NOTES = data.get("notes") if isinstance(data, dict) else {}
+    return _NOTES or {}
+
+
+def owner_note(card_id):
+    """Owner ruling attached to a card, or None. Read-only."""
+    return _notes().get(str(card_id or ""))
 
 
 def _require_text(value, name, limit=20000):
@@ -77,6 +92,9 @@ def _compact_card(card, record=None):
         "keywords": list(details.get("attributes") or []),
         "text": text[:MAX_TEXT],
     }
+    note = owner_note(card_id)
+    if note:
+        out["owner_note"] = note
     if record:
         theory = evaluate_theory(record)
         out.update({

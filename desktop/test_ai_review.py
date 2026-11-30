@@ -45,9 +45,10 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/6")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/7")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
+        self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
@@ -58,6 +59,24 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("暂避锋芒", names)
         self.assertIn("虎式坦克 H 型", names)
         self.assertTrue(all(card["card_id"] for card in packet["mentioned_cards"]))
+        self.assertTrue(any(card.get("owner_note", {}).get("verdict") == "not_qualified"
+                            for card in packet["mentioned_cards"]))
+
+    def test_owner_note_filters_tiger_h_as_slow_finisher(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        review = final_review()
+        review["proposed_changes"] = [{
+            "remove": "tactical_retreat", "add": "tiger_ih", "reason": "慢速高费终结",
+            "when": "慢速环境", "keep_when": "快攻压力大时保留", "validated": False,
+        }]
+        result = ai_review._guardrails(review, code, "standard", "控制慢速")
+        self.assertEqual(result["proposed_changes"], [])
+        self.assertTrue(any("不适合慢速大件" in item for item in result["unverified"]))
+
+    def test_owner_note_is_exposed_on_get_card(self):
+        from tools.ai_review import tools as ai_tools
+        card = ai_tools.get_card("tiger_ih")["data"]
+        self.assertEqual(card["owner_note"]["verdict"], "not_qualified")
 
     def test_resource_packet_lists_all_relevant_supply_channels(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

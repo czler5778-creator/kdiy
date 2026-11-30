@@ -17,6 +17,7 @@ OUTPUT = ROOT / "artifacts/ai-review/coverage-matrix-v2.json"
 P3_REPORT = ROOT / "artifacts/ai-review/p3-real-v5b.json"
 P3_REPORT_V6 = ROOT / "artifacts/ai-review/p3-real-v6.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
+P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -139,11 +140,17 @@ def build():
                  and 0 < int(p3_v6.get("model_calls") or 0) <= 4)
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
+    owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
+    owner_v6_verdict = owner_v6.get("overall") if p3_v6_run else None
     latest_report = P3_REPORT_V6 if p3_v6_run else P3_REPORT
     latest_run = p3_v6_run or p3_run
     latest_rows = p3_v6_rows if p3_v6_run else p3_rows
-    latest_verdict = ("owner_review_pending" if p3_v6_run
-                      else owner_verdict or ("owner_review_pending" if p3_run else "not_run"))
+    latest_verdict = (owner_v6_verdict or "owner_review_pending") if p3_v6_run else (
+        owner_verdict or ("owner_review_pending" if p3_run else "not_run"))
+    owner_path = (P3_OWNER_V6 if owner_v6_verdict else None) if p3_v6_run else (
+        P3_OWNER if owner_verdict else None)
+    owner_sha = (hashlib.sha256(owner_path.read_bytes()).hexdigest()
+                 if owner_path is not None else None)
     return {"schema": "kdiy.ai-review-coverage/2",
             "scope": "30 existing reference decks; name-based archetype classification; no quality score",
             "source_sha256": hashlib.sha256(context_value.OCCUPANCY.read_bytes()).hexdigest(),
@@ -164,9 +171,9 @@ def build():
                 "model_calls": p3_v6.get("model_calls") if p3_v6_run else None,
                 "wall_seconds": p3_v6.get("wall_seconds") if p3_v6_run else None,
                 "quality_verdict": latest_verdict,
-                "owner_review_path": "docs/ai-review/p3-owner-v5b.json" if owner_verdict else None,
-                "owner_review_sha256": hashlib.sha256(P3_OWNER.read_bytes()).hexdigest()
-                if owner_verdict else None,
+                "owner_review_path": str(owner_path.relative_to(ROOT)).replace("\\", "/")
+                if owner_path is not None else None,
+                "owner_review_sha256": owner_sha,
                 "v5b": {"path": "artifacts/ai-review/p3-real-v5b.json" if p3_run else None,
                         "quality_verdict": owner_verdict or
                         ("owner_review_pending" if p3_run else "not_run")}},

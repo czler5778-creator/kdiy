@@ -22,11 +22,11 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.ai_review import registry, schema
-from tools.ai_review.tools import ToolError
+from tools.ai_review.tools import ToolError, owner_note
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/6"
+PROMPT_VERSION = "ai-review/7"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -69,6 +69,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 10. 若你写“没有可靠证据/证据不足/不建议”，proposed_changes 必须为空；不得一边否定一边仍给换卡。
 11. 判断资源是否不足时，须同时核对抽牌/回手回收、跳费槽、临时指挥点和预报衍生。`ramp.quality=0` 不能推出“没有资源”；若缺触发率或兑现时机，只说不确定，不笼统称“资源支撑薄”。
 12. 换卡建议须在 proposed_changes 填 when 与 keep_when，说明适用环境与保留原卡的条件。未给快攻/慢速等环境时，把取舍写成条件方案，不能称某个替换普遍更优。
+13. 高费、油费高、无部署/立即收益的身材件不能仅凭身材或重甲当作慢速合格大件；必须写明空过回合、被解风险和油费。若问题前提是该卡适合慢速，必须指出前提不成立并默认不建议换入，而不是给条件换卡。卡牌数据里的 owner_note 是所有者裁决，优先于理论分。
 """
 
 
@@ -534,6 +535,14 @@ def _guardrails(review, code, mode, goal, resource=None):
             continue
         if _vague_environment(change.get("when")) or _vague_environment(change.get("keep_when")):
             unverified.append("换卡被过滤：适用环境或保留条件过于笼统")
+            continue
+        note = owner_note(change.get("add"))
+        context = " ".join(str(change.get(key) or "") for key in
+                           ("when", "reason", "expected_effect")) + " " + str(goal or "")
+        if (note and note.get("verdict") == "not_qualified"
+                and any(token in context for token in ("慢速", "控制", "后期", "终结", "大件"))):
+            unverified.append("换卡被过滤：%s 被所有者判定为不适合慢速大件（%s）"
+                              % (change.get("add"), note.get("reason") or ""))
             continue
         try:
             _apply_changes(code, mode, goal, [change])

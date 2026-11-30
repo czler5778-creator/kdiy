@@ -1,0 +1,12 @@
+{
+ "schema": "kdiy.card-notes/1",
+ "note": "所有者对具体卡牌在特定用途下的裁定。AI 必须把它当约束，不得用理论分推翻。",
+ "notes": {
+  "tiger_ih": {
+   "scope": "slow_deck_finisher",
+   "verdict": "not_qualified",
+   "reason": "8 费、8/8、油费 3、无立即收益；笨重且相对容易被解，慢速也往往只是空过一回合，不能作为合格慢速大件",
+   "source": "所有者 2026-11-30 对 P3 v6 第 3 问的判定"
+  }
+ }
+}

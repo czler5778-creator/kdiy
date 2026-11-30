@@ -108,9 +108,9 @@
   "prompt_version": "ai-review/6",
   "model_calls": 4,
   "wall_seconds": 98.062,
-  "quality_verdict": "owner_review_pending",
-  "owner_review_path": "docs/ai-review/p3-owner-v5b.json",
-  "owner_review_sha256": "a93ce90c66fd9d4db594e63ceb6898e869a70b6f748bca92202e957b00d374f7",
+  "quality_verdict": "not_passed",
+  "owner_review_path": "docs/ai-review/p3-owner-v6.json",
+  "owner_review_sha256": "bd57d2e09e1f659cb99e1264931d999edf08ad986a9cc09a4a8a328cb219b5c5",
   "v5b": {
    "path": "artifacts/ai-review/p3-real-v5b.json",
    "quality_verdict": "not_passed"
@@ -123,7 +123,7 @@
   ],
   "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "owner_review_pending"
+  "four_decision_tasks": "not_passed"
  },
  "rows": [
   {
