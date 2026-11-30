@@ -27,7 +27,7 @@ from tools.card_analysis import context_notes, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/9"
+PROMPT_VERSION = "ai-review/10"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -73,6 +73,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 13. 高费、油费高、无部署/立即收益的身材件不能仅凭身材或重甲当作慢速合格大件；必须写明空过回合、被解风险和油费。若问题前提是该卡适合慢速，必须指出前提不成立并默认不建议换入，而不是给条件换卡。卡牌数据里的 owner_note 是所有者裁决，优先于理论分。
 14. 评价任何 7+ 费单位时，先用 unit_viability 的 cost/operation_cost/immediate_impact/meaningful_effect/tempo_risk/removal_risk 解释它如何立即影响场面；不要只复述 owner_note。纯身材、无立即收益、油费高的大单位在慢速也常空过，默认不推荐换入；有立即效果或正向静态功能的卡要单独说明其功能与代价。owner_note 是约束，不是唯一判据。
 15. 评价高费单位还必须结合上下文：看 combo_context 的组合件是否在场/接近成立，看 nation_context 的主国倾向，看卡组里的德国单位数、跳费、回手再部署与闪击来源。组合技成立或接近成立时，不能只凭“高费/纯身材”一刀切，要说明它在组合中的角色、缺口与代价；主国倾向只是先验，不是硬规则。
+16. 组合技里的“铺场”必须先看 board_width：单位数、低费单位数、低费占比、铺场产出/群体增益共同决定。ramp/control 卡组即使德国单位数量够，也可能不能稳定铺场（如德澳大跳）；参考卡组里苏澳进攻、日苏、日澳、美苏、苏美快攻属于宽卡组。board_width 是启发式，不是胜负预测。
 """
 
 
@@ -210,6 +211,7 @@ def _evidence_packet(payload):
     deck_counts = (reviewed.get("context_state") or {}).get("deck_counts") or {}
     deck = catalog.parse(code)
     packet["nation_context"] = context_notes.nation_context(deck.get("main"), deck.get("ally"))
+    packet["board_width"] = context_notes.board_width_context(deck_counts)
     for card in packet.get("mentioned_cards") or []:
         combo = context_notes.combo_context(card.get("card_id"), deck_counts)
         if combo:

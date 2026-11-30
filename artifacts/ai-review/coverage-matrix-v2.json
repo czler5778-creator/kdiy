@@ -134,7 +134,8 @@
    "owner_review_sha256": "66045f6e65b68c905a23c0419f2297abb2335ac146a0566a42b5594be7becb7f"
   },
   "high_cost_unit_generalization": "accepted_context_followup",
-  "combo_nation_context": "implemented_local_untested"
+  "combo_nation_context": "implemented_local_untested",
+  "board_width_context": "implemented_local_untested"
  },
  "gaps": {
   "archetypes": [],

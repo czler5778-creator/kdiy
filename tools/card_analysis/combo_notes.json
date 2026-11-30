@@ -7,7 +7,7 @@
    "card_id": "king_tiger",
    "name": "德国铺场虎王",
    "role": "terminal_core",
-   "requires": {"german_units_min": 3},
+   "requires": {"german_units_min": 3, "board_width": "strong"},
    "reason": "虎王部署/行动后按友方德国单位数获得指挥点；德国铺场把 12 费转化成回费，高费缺点被抵消",
    "source": "owner 2026-11-30"
   },

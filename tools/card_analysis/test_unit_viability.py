@@ -2,6 +2,7 @@
 """General high-cost unit viability tests (heuristic, not a strength score)."""
 import unittest
 
+from tools.ai_review.multi_deck_eval import load_decks
 from tools.card_analysis import common, context_notes, unit_viability
 
 DECK = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
@@ -35,10 +36,34 @@ class UnitViabilityTest(unittest.TestCase):
         deck = catalog.parse(DECK)
         counts = {entry["card_id"]: entry["count"] for entry in deck["cards"]}
         ctx = context_notes.combo_context("king_tiger", counts)
+        self.assertEqual(ctx["board_width"]["category"], "weak")
         self.assertGreaterEqual(ctx["german_units_in_deck"], 3)
         combos = {item["id"]: item["status"] for item in ctx["combos"]}
-        self.assertEqual(combos["king_tiger_german_wide"], "active")
+        self.assertEqual(combos["king_tiger_german_wide"], "not_active")
         self.assertEqual(combos["king_tiger_otk"], "not_active")
+
+    def test_wide_reference_decks_are_strong_and_ramp_is_weak(self):
+        catalog = common.load_catalog()
+        decks = {deck["id"]: deck for deck in load_decks(30)}
+        for deck_id in ("su-au-aggro", "jp-su-aggro", "jp-au-aggro",
+                        "su-us-aggro", "us-su-aggro"):
+            with self.subTest(deck_id=deck_id):
+                parsed = catalog.parse(decks[deck_id]["code"])
+                counts = {entry["card_id"]: entry["count"] for entry in parsed["cards"]}
+                self.assertEqual(context_notes.board_width_context(counts)["category"],
+                                 "strong")
+        parsed = catalog.parse(decks["de-au-ramp"]["code"])
+        counts = {entry["card_id"]: entry["count"] for entry in parsed["cards"]}
+        self.assertEqual(context_notes.board_width_context(counts)["category"], "weak")
+
+    def test_wide_german_deck_makes_king_tiger_combo_active(self):
+        catalog = common.load_catalog()
+        deck = next(deck for deck in load_decks(30) if deck["name"] == "德苏老兵")
+        parsed = catalog.parse(deck["code"])
+        counts = {entry["card_id"]: entry["count"] for entry in parsed["cards"]}
+        ctx = context_notes.combo_context("king_tiger", counts)
+        combos = {item["id"]: item["status"] for item in ctx["combos"]}
+        self.assertEqual(combos["king_tiger_german_wide"], "active")
 
     def test_nation_context_has_owner_priors(self):
         ctx = context_notes.nation_context("Germany", "Anzac")

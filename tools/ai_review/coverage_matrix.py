@@ -229,7 +229,8 @@ def build():
                 "high_cost_unit_generalization": "accepted_context_followup"
                 if owner_v8_ok else ("real_run_pending_owner" if p3_v8_run else
                                      "implemented_local_untested"),
-                "combo_nation_context": "implemented_local_untested"},
+                "combo_nation_context": "implemented_local_untested",
+                "board_width_context": "implemented_local_untested"},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),

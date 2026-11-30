@@ -37,6 +37,7 @@ class CoverageMatrixTest(unittest.TestCase):
                          "docs/ai-review/p3-owner-v8.json")
         self.assertEqual(evidence["high_cost_unit_generalization"], "accepted_context_followup")
         self.assertEqual(evidence["combo_nation_context"], "implemented_local_untested")
+        self.assertEqual(evidence["board_width_context"], "implemented_local_untested")
 
 
 if __name__ == "__main__":
