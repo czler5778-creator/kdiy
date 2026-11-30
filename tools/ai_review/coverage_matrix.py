@@ -22,6 +22,7 @@ P3_REPORT_V10 = ROOT / "artifacts/ai-review/p3-real-v10-boardwidth.json"
 P3_REPORT_V10_FOUR = ROOT / "artifacts/ai-review/p3-real-v10-four.json"
 P3_REPORT_V11_FOUR = ROOT / "artifacts/ai-review/p3-real-v11-four.json"
 P3_OWNER_V11 = ROOT / "docs/ai-review/p3-owner-v11.json"
+P3_REPORT_V14_TASK4 = ROOT / "artifacts/ai-review/p3-real-v14-task4.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -187,6 +188,12 @@ def build():
     owner_v11 = json.loads(P3_OWNER_V11.read_text(encoding="utf-8")) \
         if P3_OWNER_V11.is_file() else {}
     owner_v11_overall = owner_v11.get("overall") if p3_v11_four_run else None
+    p3_v14_task4 = json.loads(P3_REPORT_V14_TASK4.read_text(encoding="utf-8")) \
+        if P3_REPORT_V14_TASK4.is_file() else {}
+    p3_v14_task4_rows = p3_v14_task4.get("results") if isinstance(p3_v14_task4, dict) else []
+    p3_v14_task4_run = (isinstance(p3_v14_task4_rows, list) and len(p3_v14_task4_rows) == 1
+                        and p3_v14_task4_rows[0].get("status") == "ok"
+                        and int(p3_v14_task4.get("model_calls") or 0) == 1)
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -308,12 +315,23 @@ def build():
                     "owner_review_path": str(P3_OWNER_V11.relative_to(ROOT)).replace("\\", "/")
                     if owner_v11_overall else None,
                     "owner_review_sha256": hashlib.sha256(P3_OWNER_V11.read_bytes()).hexdigest()
-                    if owner_v11_overall else None}},
+                    if owner_v11_overall else None},
+                "v14_task4": {
+                    "path": str(P3_REPORT_V14_TASK4.relative_to(ROOT)).replace("\\", "/")
+                    if p3_v14_task4_run else None,
+                    "sha256": hashlib.sha256(P3_REPORT_V14_TASK4.read_bytes()).hexdigest()
+                    if p3_v14_task4_run else None,
+                    "prompt_version": p3_v14_task4.get("prompt_version")
+                    if p3_v14_task4_run else None,
+                    "model_calls": p3_v14_task4.get("model_calls")
+                    if p3_v14_task4_run else None,
+                    "quality_verdict": "owner_review_pending" if p3_v14_task4_run else "not_run"}},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),
                      "owner_blind_review": "not_run",
-                     "four_decision_tasks": owner_v11_overall or
+                     "four_decision_tasks": "v14_task4_owner_review_pending"
+                     if p3_v14_task4_run else owner_v11_overall or
                      ("v11_owner_review_pending" if p3_v11_four_run else
                       owner_v10_four_overall or
                       ("owner_review_pending" if p3_v10_four_run else latest_verdict))},

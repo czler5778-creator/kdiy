@@ -1,0 +1,73 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T15:53:18+0800",
+ "prompt_version": "ai-review/14",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 28.406,
+ "results": [
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 28406,
+   "verdict": "建议将 He 115 换成第 3 张“暂避锋芒”，用低费回手复制来重复触发第 957 国民掷弹兵团的部署生产，同时降低高费曲线；这是低置信先验提案。",
+   "summary": "资源证据显示，第 957 国民掷弹兵团有 4 张，其卡文为“部署：将 1 张‘生产’加入手中”，而“暂避锋芒”可把不大于 4 费的友方德国单位撤退并复制一张，二者能形成明确复用链。评审同时给出“HIGH_CURVE_5：5 费以上 10 张；费用重心偏高”，He 115 则需要先攻击才能生成战利品，兑现较慢。该换卡不增加副本上限：暂避锋芒当前 2 张、copy_limit=4，加到 3 张合法。代价是少一张可攻击的空中战利品来源，收益依赖场上有德国低费单位；证据覆盖仅 38.6%，不能视为实测结论。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "957_volksgrenadier",
+     "field": "effect",
+     "quote": "部署：将 1 张“生产”加入手中。"
+    },
+    {
+     "kind": "card",
+     "card_id": "tactical_retreat",
+     "field": "effect/copy_limit",
+     "quote": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。copy_limit=4，当前 2 张。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "HIGH_CURVE_5：5 费以上 10 张；费用重心偏高。证据覆盖率 0.386，低置信 35/39。"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "heinkel_he_115",
+     "add": "tactical_retreat",
+     "reason": "He 115 需攻击后才生成战利品，缺少立即收益；暂避锋芒可回手并复制 957 等低费德国单位，重复部署生产，并把曲线从 2 费降到 1 费。",
+     "expected_effect": "提高 957 部署生产的重复触发率，增加回手复用与低费行动密度；不保证胜率提升。",
+     "when": "中速/控制环境，且你需要靠 957 的生产与回手复制滚资源、同时想压低 5+ 费曲线时。",
+     "keep_when": "若对手空军压力大、你需要 He 115 持续攻击获取战利品，或场上难以保留可被撤退的德国低费单位时，保留 He 115。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "未调用 optimize_deck 实测该换卡的节奏与兑现率；本结论仅是低置信先验提案。",
+    "He 115 的身材与“战利品”具体价值未定价，无法量化与暂避锋芒的收益差。"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}
