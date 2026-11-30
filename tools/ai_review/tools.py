@@ -251,6 +251,8 @@ def review_deck(code, mode="standard", goal=""):
         if any(meta.get("source_template") == "remove_self_until_next_friendly_turn"
                for meta in (record.get("meta_effects") or [])):
             entry["temporary_return"] = "next_friendly_turn"
+            entry["recurring_attack"] = True
+            entry["recurring_note"] = "攻击后离场，下个友方回合回来，可反复攻击/触发"
         events = (record.get("derivatives") or {}).get("events") or []
         if events:
             entry["derivatives"] = [

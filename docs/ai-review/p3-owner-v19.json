@@ -1,0 +1,17 @@
+{
+ "schema": "kdiy.ai-review-owner-verdict/1",
+ "date": "2026-11-30",
+ "source": "owner correction after v19 task4",
+ "reviewed_artifact": "artifacts/ai-review/p3-real-v19-task4.json",
+ "tasks": [
+  {
+   "index": 4,
+   "verdict": "rejected",
+   "owner_reply": "哪来的fw190；蝾螈本身是无限资源，可以一直飞，敌方难以反制",
+   "reason": "主方案蝾螈→抑制把回场循环当一次性单位；备选Fw190→抑制也削弱5费回手解场。"
+  }
+ ],
+ "overall": "rejected_task4",
+ "reason": "v19 任务4仍不成立：蝾螈是每回合攻击后回场的持续资源，不能用1费抑制替换；Fw190是卡组内的5费5/4回手单位，也不应作为该替换候选。",
+ "follow_up": "v20 已加 temporary_return/recurring_attack 标记与规则24；任务4需在 v20 重跑。"
+}

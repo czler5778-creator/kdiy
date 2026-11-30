@@ -28,7 +28,7 @@ from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/19"
+PROMPT_VERSION = "ai-review/20"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -79,6 +79,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 21. 带 derivatives 的卡，删除/替换前必须看 derivatives[].text 与 value。`select_from_deck_top` 是“看卡组顶 N 张选 1 张抽取”，属于过牌/选牌，不是单纯生成；不得把战利品这类产物当“没有过牌价值”。研发链（研发→扩展→合成机油/高级）必须按 derivatives 的递归价值看；合成机油是 0 费下回合 10 指挥点 + 抽 1，不能把 3 费研发当“没有收益/空过”。
 22. 如果不存在单一最佳替换，proposed_changes 可以为空，并在 alternatives 给 2-3 个候选；如果已有明确主方案，alternatives 给 1-2 个备选。每个候选必须写 pros/cons/when/keep_when，不能只写“可以换”。没有 optimize_deck 证据时，不得称任一候选“最佳”。
 23. “移除本单位，直到下个友方回合开始”是临时回场，不是永久消灭；不得把它当成单位永久损失、空军数量永久减少。评价这类卡要按回场后的持续攻击/站场计算；cards[].temporary_return 是直接标记。
+24. 带 `temporary_return` / `recurring_attack` 的单位是回场循环：每回合攻击后离场、下回合回来，可反复攻击和触发。不得按一次性单位估值，也不得用低费拖延牌换掉而不计算持续压力；除非明确说明卡组需要降速/抗快且这是有意的代价。
 """
 
 
