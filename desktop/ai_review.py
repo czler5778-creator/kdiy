@@ -7,6 +7,7 @@ No shell, file write, network tool, or prior writeback is allowed.
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -160,6 +161,41 @@ def _http_chat(messages):
         return str(payload["choices"][0]["message"]["content"] or "")
     except (KeyError, IndexError, TypeError):
         raise AIConfigError("AI_CALL_FAILED", "模型响应缺少 choices[0].message.content")
+
+
+def _model_packet(packet):
+    """Evidence variant that stays valid JSON under the 24k prompt budget.
+
+    The previous code did ``json.dumps(packet)[:24000]``; after card texts were
+    added the packet crossed 24k and the cut landed mid-object. The model then
+    received malformed evidence and could return non-JSON. Keep a compact,
+    valid packet instead of a byte cut.
+    """
+    data = copy.deepcopy(packet)
+    # resource_context is already prepended as a separate block.
+    data.pop("resource_context", None)
+    # get_deck_signals duplicates review_deck summary/packages.
+    data["get_deck_signals"] = {"ok": True,
+                                "data": {"note": "duplicate omitted; use review_deck"}}
+    review = (data.get("review_deck") or {}).get("data") or {}
+    # context_state duplicates top-level resource/weather/board/nation context.
+    review.pop("context_state", None)
+    for card in review.get("cards") or []:
+        card["effect"] = str(card.get("effect") or "")[:160]
+        card["meta_effects"] = [
+            {"verb": meta.get("verb"), "source_template": meta.get("source_template")}
+            for meta in (card.get("meta_effects") or [])[:6]
+        ]
+        card.pop("role_detail", None)
+    return data
+
+
+def _evidence_text(packet):
+    text = json.dumps(_model_packet(packet), ensure_ascii=False)
+    if len(text) > 24000:
+        raise AIConfigError("AI_EVIDENCE_TOO_LARGE",
+                            "证据包超过 24000 字符，拒绝发送被截断的 JSON")
+    return text
 
 
 def _parse_json(text):
@@ -701,7 +737,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": "资源与环境证据：\n"
          + json.dumps(packet["resource_context"], ensure_ascii=False)[:4000]
-         + "\n确定性证据包：\n" + json.dumps(packet, ensure_ascii=False)[:24000]
+         + "\n确定性证据包：\n" + _evidence_text(packet)
          + "\n\n用户问题：" + str(payload.get("question") or "请评审这套卡组。")},
     ]
     tool_calls = []

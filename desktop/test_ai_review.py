@@ -97,6 +97,18 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["proposed_changes"], [])
         self.assertTrue(any("纯身材" in item for item in result["unverified"]))
 
+    def test_model_packet_is_valid_json_under_budget(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        text = ai_review._evidence_text(packet)
+        self.assertLessEqual(len(text), 24000)
+        json.loads(text)
+        compact = json.loads(text)
+        cards = {row["card_id"]: row for row in
+                 compact["review_deck"]["data"]["cards"]}
+        self.assertEqual(cards["henschel_hs_129"]["roles"], ["pressure"])
+        self.assertIn("对抗陆军", cards["henschel_hs_129"]["effect"])
+
     def test_review_deck_recognizes_slot_cards_as_ramp(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
         packet = ai_review._evidence_packet({"code": code})

@@ -197,7 +197,9 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 ### 续轮 11：v11 四问整体复跑（2026-11-30）
 
-4 次授权调用 / 110.1s / 4 schema ok，结果 `p3-real-v11-four.json`（SHA-256 `14230b4aae1d1c888799860b07cd98a84c9d343d7562befb260b49667fe78dcd`）。任务 1 改判最大短板为“宽场/低费站场不足”，明确不是补牌/跳费资源不够，写出 5 跳费槽、1 临时 CP、4 张生产、6 预报，天气 27 变体 19/7 不再用 payoff 判弱；任务 2 正确区分临时 CP 与跳费；任务 3 再次拒绝虎 H；任务 4 给 Hs 129→抑制的条件方案。所有者判定：任务 1/2/3 **accepted**，任务 4 **rejected**（`p3-owner-v11.json`）。根因：KDIY/DSH 会话只拿到角色/包摘要，`review_deck.cards` 没有 `effect`/`meta_effects`，看不到 Hs 129 的自身 +2 与部署战斗，只能信 `buff` 标签。已修：证据返回 `effect`/`meta_effects`/`role_detail`；self-buff 归 `pressure`，Hs 129 不再进 buff 包；prompt v12 规则 19。待 1 次任务 4 重跑。
+4 次授权调用 / 110.1s / 4 schema ok，结果 `p3-real-v11-four.json`（SHA-256 `14230b4aae1d1c888799860b07cd98a84c9d343d7562befb260b49667fe78dcd`）。任务 1 改判最大短板为“宽场/低费站场不足”，明确不是补牌/跳费资源不够，写出 5 跳费槽、1 临时 CP、4 张生产、6 预报，天气 27 变体 19/7 不再用 payoff 判弱；任务 2 正确区分临时 CP 与跳费；任务 3 再次拒绝虎 H；任务 4 给 Hs 129→抑制的条件方案。所有者判定：任务 1/2/3 **accepted**，任务 4 **rejected**（`p3-owner-v11.json`）。根因：KDIY/DSH 会话只拿到角色/包摘要，`review_deck.cards` 没有 `effect`/`meta_effects`，看不到 Hs 129 的自身 +2 与部署战斗，只能信 `buff` 标签。已修：证据返回 `effect`/`meta_effects`/`role_detail`；self-buff 归 `pressure`，Hs 129 不再进 buff 包；prompt v12 规则 19。
+
+v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。复查证据包 **30,937 字符**，旧 `json.dumps(packet)[:24000]` 截断在 `package_graph` 中间，模型收到非法 JSON；不是任务 4 判断。已改 `_model_packet` 去重压缩、`_evidence_text` 超限报错而不截断，并加测试锁定合法 JSON ≤24000。任务 4 仍需再 1 次调用。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 
