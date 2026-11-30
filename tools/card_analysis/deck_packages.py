@@ -24,6 +24,21 @@ def _by_primary(cards, role):
     return [card for card in cards if card.get("primary_role") == role]
 
 
+def _is_ramp(card):
+    """A card is a ramp enabler if it adds a command-point slot.
+
+    ``primary_role`` is a single slot and often picks defense/draw first
+    (e.g. nzans=defense, the_anzac_spirit=draw), so relying on it alone reports
+    a false "ramp package incomplete". This checks the card text for an explicit
+    slot gain as well.
+    """
+    text = str(card.get("effect") or "")
+    roles = card.get("roles") or []
+    return (card.get("primary_role") == "ramp"
+            or "ramp" in roles
+            or ("指挥点槽" in text and any(token in text for token in ("获得", "额外"))))
+
+
 def _status(enablers, payoffs):
     if enablers and payoffs:
         return "完整"
@@ -56,7 +71,7 @@ def build(cards):
         "note": "增益需要足够单位/铺场兑现",
     })
 
-    ramp = _by_primary(cards, "ramp")
+    ramp = [card for card in cards if _is_ramp(card)]
     high = [card for card in cards if isinstance(card.get("cost"), int) and card["cost"] >= 6]
     graph.append({
         "axis": "ramp_high", "label": "跳费/高费",

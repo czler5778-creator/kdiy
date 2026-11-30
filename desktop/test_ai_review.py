@@ -96,6 +96,17 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["proposed_changes"], [])
         self.assertTrue(any("纯身材" in item for item in result["unverified"]))
 
+    def test_review_deck_recognizes_slot_cards_as_ramp(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        graph = {row["axis"]: row for row in
+                 packet["review_deck"]["data"]["package_graph"]}
+        ramp = graph["ramp_high"]
+        self.assertEqual(ramp["status"], "完整")
+        ids = {entry["card_id"] for entry in ramp["enablers"]}
+        self.assertIn("nzans", ids)
+        self.assertIn("the_anzac_spirit", ids)
+
     def test_combo_and_nation_context_reach_the_packet(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
         packet = ai_review._evidence_packet({"code": code, "question": "虎王坦克适合慢速吗？"})
@@ -122,6 +133,8 @@ class AIReviewTest(unittest.TestCase):
                       {x["card_id"] for x in resource["production_sources"]})
         self.assertEqual(packet["weather_context"]["explicit_payoff"], 0)
         self.assertEqual(packet["weather_context"]["forecast"], 6)
+        self.assertEqual(packet["weather_context"]["variant_utility"]["total"], 27)
+        self.assertEqual(packet["weather_context"]["variant_utility"]["priced"], 19)
         self.assertIn("不是天气弱", packet["weather_context"]["caution"])
         self.assertIn("tactical_retreat", {x["card_id"] for x in
                                           resource["friendly_return_reuse_text_candidates"]})

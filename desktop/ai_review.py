@@ -23,7 +23,7 @@ if str(ROOT) not in sys.path:
 
 from tools.ai_review import registry, schema
 from tools.ai_review.tools import ToolError, owner_note
-from tools.card_analysis import context_notes, unit_viability
+from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
@@ -74,7 +74,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 14. 评价任何 7+ 费单位时，先用 unit_viability 的 cost/operation_cost/immediate_impact/meaningful_effect/tempo_risk/removal_risk 解释它如何立即影响场面；不要只复述 owner_note。纯身材、无立即收益、油费高的大单位在慢速也常空过，默认不推荐换入；有立即效果或正向静态功能的卡要单独说明其功能与代价。owner_note 是约束，不是唯一判据。
 15. 评价高费单位还必须结合上下文：看 combo_context 的组合件是否在场/接近成立，看 nation_context 的主国倾向，看卡组里的德国单位数、跳费、回手再部署与闪击来源。组合技成立或接近成立时，不能只凭“高费/纯身材”一刀切，要说明它在组合中的角色、缺口与代价；主国倾向只是先验，不是硬规则。
 16. 组合技里的“铺场”必须先看 board_width：单位数、低费单位数、低费占比、铺场产出/群体增益共同决定。ramp/control 卡组即使德国单位数量够，也可能不能稳定铺场（如德澳大跳）；参考卡组里苏澳进攻、日苏、日澳、美苏、苏美快攻属于宽卡组。board_width 是启发式，不是胜负预测。
-17. weather.payoff 只统计卡文显式提到天气牌/晴天/降雨/风暴的卡，不是天气价值的前提；预报本身会生成天气，变体收益需局面。不得仅凭 payoff=0 或“天气包不完整”断言天气轴弱；无法定价时写无法判断。
+17. weather.payoff 只统计卡文显式提到天气牌/晴天/降雨/风暴的卡，不是天气价值的前提；预报本身会生成天气，变体收益需局面。优先用 weather_context.variant_utility 的 27 张变体理论值（19 有值/8 缺局面，未校准），不得仅凭 payoff=0 或“天气包不完整”断言天气轴弱；无法定价时写无法判断。
 18. PACKAGE_INCOMPLETE 和 ramp.quality=0 是按 primary_role 的归类结果；必须交叉核对 resource_context 的 ramp_slots / temporary_command_points / production_sources。有跳费槽或“生产”牌时，不能写成“没有跳费”；应写成“按主角色归类未识别到跳费启动，但资源证据显示……”。
 """
 
@@ -240,12 +240,33 @@ def _evidence_packet(payload):
                 "potential_cp": count,
             })
     weather_summary = (reviewed.get("summary") or {}).get("weather") or {}
+    try:
+        _, generated_cards = context_value.load()
+        variant_rows = [
+            context_value.weather_utility(card)
+            for card in generated_cards.values()
+            if (card.get("source") or {}).get("kind") == "weather_variant"
+        ]
+        variant_values = [row["value"] for row in variant_rows
+                          if isinstance(row.get("value"), (int, float))]
+        variant_utility = {
+            "total": len(variant_rows),
+            "priced": len(variant_values),
+            "unpriced": len(variant_rows) - len(variant_values),
+            "min": min(variant_values) if variant_values else None,
+            "max": max(variant_values) if variant_values else None,
+            "mean": round(sum(variant_values) / len(variant_values), 3)
+            if variant_values else None,
+            "scope": "theoretical_uncalibrated; requires board state",
+        }
+    except Exception:  # noqa: BLE001 - optional context must not break review
+        variant_utility = {"status": "unavailable"}
     packet["weather_context"] = {
         "forecast_cards": weather_summary.get("forecast_cards") or [],
         "forecast": weather_summary.get("forecast"),
         "explicit_payoff": weather_summary.get("payoff"),
         "payoff_scope": weather_summary.get("payoff_scope") or "explicit_text_only",
-        "variant_utility": "requires_board_state",
+        "variant_utility": variant_utility,
         "caution": "payoff=0 只表示卡文没有显式提到天气；预报本身会生成天气，不是天气弱",
     }
     ramp_total = sum(int(row.get("count") or 0) for row in ramp.get("direct_supply") or [])

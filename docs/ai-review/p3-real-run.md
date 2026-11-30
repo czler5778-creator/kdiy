@@ -216,14 +216,14 @@ v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：
 
 守卫误报：任务 3 的“换成 8 费虎式会…”和卡文引文“加入手中”被旧规则误判为文字换卡；已收窄为动作词（去掉/移除/删除/补入），本地重放 0 次新调用，备份 `p3-real-v10-four-before-guardrail-replay.json`（SHA-256 `e362a41603d4f53a3e1f47a62242b2359d168b65e308bac1896d7c7390144d4a`）。
 
-所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，已交付答疑（`docs/ai-review/task1-weather-ramp-explanation.md`），待确认：
+所有者判定：任务 1 选 **A**（高费是事实，但必须结合跳费/爆费判断，不能单独当短板）；任务 2/4 **认**，任务 3 已 accepted。任务 1 的答疑与修正：
 
-- ① 显式 payoff 不是必要：`payoff_scope=explicit_text_only`，预报本身生成天气；`payoff=0` 不能单独判天气弱。
+- ① 显式 payoff 不是必要：`payoff_scope=explicit_text_only`，预报本身生成天气；已接 `weather_context.variant_utility`（27 变体，19 有值/8 缺局面，未校准）。`payoff=0` 不能单独判天气弱。
 - ② 原 ② 是费用曲线（5 费以上 10 张、均费 3.41），不是跳费/爆费；高费是事实，但要结合跳费 5 槽、158 临时 CP、957×4 生产（4 指挥点）判断是否兑现，不能单独判短板。上一版把 ② 写成资源项是答错项，已更正。
-- ③ `PACKAGE_INCOMPLETE` 是 `primary_role` 归类：nzans 主角色 defense、the_anzac_spirit 主角色 draw，`ramp_high.enablers=[]`，不是没有跳费。
+- ③ **已修正**：`deck_packages._is_ramp` 现在按卡文“指挥点槽”识别；nzans、the_anzac_spirit 已进入 `ramp_high.enablers`，`ramp_high=完整`，`PACKAGE_INCOMPLETE` 不再出现。
 
-prompt v11 已修正：`weather_context`、`production_sources/burst_resource_summary`，规则 17/18 禁止用 payoff=0 或 PACKAGE_INCOMPLETE 单独判弱；尚无 v11 真实复跑。
+prompt v11 已修正：`weather_context`（含 27 变体）、`production_sources/burst_resource_summary`、`_is_ramp`；尚无 v11 真实复跑。
 
 v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
 
-边界：4/4 schema 通过不等于质量通过；v5b/v6 整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9 组合技/主国上下文仅本地验证，待 1 次复测；G6 未发布。
+边界：4/4 schema 通过不等于质量通过；v5b/v6 整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v10 四问任务 1 选 A、任务 2/3/4 accepted；①/③ 产品修正待确认；G6 未发布。

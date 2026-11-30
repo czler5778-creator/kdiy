@@ -37,27 +37,27 @@
 
 | 卡组 | t 级 | 地面 | 空军 | 指令 | 宽场 | 重甲 | 反制 | 关键 findings |
 |---|---|---|---|---|---|---|---|---|
-| `de-au-ramp` | t0.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
-| `su-au-aggro` | t0.5 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `de-jp-removal` | t1 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `jp-su-otk` | t1 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, PARTIAL_THEORY |
-| `uk-au-meteor` | t1 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
+| `de-au-ramp` | t0.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
+| `su-au-aggro` | t0.5 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `de-jp-removal` | t1 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `jp-su-otk` | t1 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
+| `uk-au-meteor` | t1 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
 | `jp-au-aggro` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
 | `jp-su-aggro` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `su-fr-control` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, OPENING_RISK, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `su-us-aggro` | t1.5 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
-| `uk-de-control` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, ARCHETYPE_GAP |
-| `us-su-aggro` | t1.5 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
-| `de-fi-cars` | t2 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_REMOVAL, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `su-fr-control` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, OPENING_RISK, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `su-us-aggro` | t1.5 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
+| `uk-de-control` | t1.5 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, ARCHETYPE_GAP |
+| `us-su-aggro` | t1.5 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
+| `de-fi-cars` | t2 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_REMOVAL, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
 | `jp-fr-resist` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `jp-pl-bomb` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PARTIAL_THEORY |
-| `jp-us-death-otk` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, LOW_UNITS, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `uk-pl-mill` | t2 | 有候选答案 | 未识别 | 有候选答案 | 有候选答案 | 未识别 | 有候选答案 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
-| `de-fr-miracle` | t3 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
+| `jp-pl-bomb` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
+| `jp-us-death-otk` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, LOW_UNITS, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `uk-pl-mill` | t2 | 有候选答案 | 未识别 | 有候选答案 | 有候选答案 | 未识别 | 有候选答案 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `de-fr-miracle` | t3 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
 | `de-it-burn` | t3 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
 | `de-pl-walk` | t3 | - | - | - | - | - | - | `parse_error` |
-| `su-pl-mid` | t3 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, ARCHETYPE_GAP |
-| `us-au-empty` | t3 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_REMOVAL, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `su-pl-mid` | t3 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, ARCHETYPE_GAP |
+| `us-au-empty` | t3 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_REMOVAL, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
 
 ## t 级 × 宽度
 
@@ -78,7 +78,7 @@
 5. 威胁覆盖普遍只对地面/宽场有候选，空军/指令/重甲/反制多为“未识别”；这是筛选缺口，不是无解，也不能用它单独给卡组定强弱。
 6. 一致性/证据覆盖大多 low，说明所有结论仍只适合筛查；tier 是所有者标记，不是本地校准结果。
 7. 原型列按**卡组名**归类；`deck_review` 另按曲线推断 `review_archetype`，两者可能不一致（例如苏澳进攻按名称是 aggro），报告不把任一启发式当结论。
-8. `de-au-ramp` 的 `PACKAGE_INCOMPLETE` 是 **primary_role 归类**：`nzans` 主角色是 defense、`the_anzac_spirit` 主角色是 draw，`package_graph.ramp_high.enablers=[]` 才判不完整；实际资源层有 5 个跳费槽、158 的临时指挥点、957×4 的“生产”（每张 1 指挥点）。所以不能把“包不完整”写成“没有跳费”；要看 resource 证据。
+8. **已修正**：旧版报告把 `de-au-ramp` 的跳费包标为“不完整”，是因为 `deck_packages` 只认 `primary_role`；现在 `_is_ramp` 按卡文“指挥点槽”识别，`nzans` 与 `the_anzac_spirit` 已进入 `ramp_high.enablers`，该包状态为“完整”，`PACKAGE_INCOMPLETE` 不再出现。`ramp.quality=0` 仍是旧占模权重，不是没有跳费。
 
 ## 解析失败
 

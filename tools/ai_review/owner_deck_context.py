@@ -277,8 +277,9 @@ def main():
         "这是筛选缺口，不是无解，也不能用它单独给卡组定强弱。",
         "6. 一致性/证据覆盖大多 low，说明所有结论仍只适合筛查；tier 是所有者标记，不是本地校准结果。",
         "7. 原型列按**卡组名**归类；`deck_review` 另按曲线推断 `review_archetype`，两者可能不一致（例如苏澳进攻按名称是 aggro），报告不把任一启发式当结论。",
-        "8. `de-au-ramp` 的 `PACKAGE_INCOMPLETE` 是 **primary_role 归类**：`nzans` 主角色是 defense、`the_anzac_spirit` 主角色是 draw，`package_graph.ramp_high.enablers=[]` 才判不完整；"
-        "实际资源层有 5 个跳费槽、158 的临时指挥点、957×4 的“生产”（每张 1 指挥点）。所以不能把“包不完整”写成“没有跳费”；要看 resource 证据。",
+        "8. **已修正**：旧版报告把 `de-au-ramp` 的跳费包标为“不完整”，是因为 `deck_packages` 只认 `primary_role`；"
+        "现在 `_is_ramp` 按卡文“指挥点槽”识别，`nzans` 与 `the_anzac_spirit` 已进入 `ramp_high.enablers`，"
+        "该包状态为“完整”，`PACKAGE_INCOMPLETE` 不再出现。`ramp.quality=0` 仍是旧占模权重，不是没有跳费。",
         "",
         "## 解析失败",
         "",

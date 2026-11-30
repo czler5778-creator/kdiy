@@ -16,7 +16,7 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(result["gaps"]["derivative_types_in_reference"], ["random"])
         self.assertEqual(result["gaps"]["derivative_types"], [])
         self.assertEqual(result["gaps"]["four_decision_tasks"],
-                         "partial_task1_needs_clarification")
+                         "accepted_task1_context_fixes_pending_ack")
         evidence = result["four_decision_task_evidence"]
         self.assertEqual(evidence["path"], "artifacts/ai-review/p3-real-v6.json")
         self.assertEqual(evidence["prompt_version"], "ai-review/6")
@@ -51,7 +51,7 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(evidence["v10_four_tasks"]["prompt_version"], "ai-review/10")
         self.assertEqual(evidence["v10_four_tasks"]["model_calls"], 4)
         self.assertEqual(evidence["v10_four_tasks"]["quality_verdict"],
-                         "partial_task1_needs_clarification")
+                         "accepted_task1_context_fixes_pending_ack")
         self.assertEqual(evidence["v10_four_tasks"]["owner_review_path"],
                          "docs/ai-review/p3-owner-v10-four.json")
 
