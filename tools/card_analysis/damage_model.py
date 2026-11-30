@@ -12,6 +12,8 @@ import json
 import re
 from pathlib import Path
 
+from tools.card_analysis.damage_pending_ledger import classify as classify_pending
+
 ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / "artifacts/card-analysis/damage-card-inventory-20261201.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/damage-card-model-20261201.json"
@@ -247,6 +249,25 @@ def build():
                      "unit_value": unit, "floor": round(floor, 6),
                      "expected": round(expected, 6), "ceiling": round(ceiling, 6)})
         counts["modeled"] += 1
+    for row in rows:
+        if row.get("status") != "conditional_pending":
+            continue
+        category = classify_pending(row)
+        if category == "non_damage_effect":
+            row["status"] = "not_damage_instance"
+            row["reason"] = "non_damage_effect"
+            continue
+        if category == "trigger_rate":
+            damage = _fixed_damage(row["text"])
+            scope = _infer_scope(row["text"])
+            value = _value_for_scope(scope, damage) if damage else None
+            if value is not None:
+                row.update({"status": "per_trigger", "damage": damage,
+                            "subscope": scope, "per_trigger_value": round(value, 6),
+                            "note": "value per trigger; occurrence rate not modeled"})
+    keys = ["modeled", "random_pending", "conditional_pending",
+            "not_damage_instance", "per_trigger", "conditional_value"]
+    counts = {key: sum(1 for row in rows if row.get("status") == key) for key in keys}
     return {
         "schema": "kdiy.damage-card-model/1",
         "phase": "fixed_scopes",
