@@ -48,6 +48,7 @@ v9：combo_notes（虎王德国铺场/OTK）+ nation_profiles + context_notes
 v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻 strong）；卡组宽度 accepted
 v10 四问：4 次复跑 / 117.8s / 4 schema ok；任务 1 选 A、任务 2/3/4 accepted
 v11 四问：4 次复跑 / 110.1s / 4 schema ok；任务 1 改判宽场短板，资源/天气口径修正；待所有者判定
+全量回归：571 套件 / 5473 测试 / 0 skip / source_unchanged / gates 11/11 PASS
 多轴上下文：最新 20 套已分析宽度/曲线/资源/交互/包/一致性/原型/主国/tier
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1381 文件；zip 12.2 MB；包内 54/54）
 ```
