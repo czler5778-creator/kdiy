@@ -45,10 +45,11 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/7")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/8")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
+        self.assertIn("unit_viability", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
@@ -77,6 +78,18 @@ class AIReviewTest(unittest.TestCase):
         from tools.ai_review import tools as ai_tools
         card = ai_tools.get_card("tiger_ih")["data"]
         self.assertEqual(card["owner_note"]["verdict"], "not_qualified")
+        self.assertEqual(card["unit_viability"]["slow_deck_fit"], "not_qualified")
+
+    def test_general_pure_stat_big_unit_is_filtered(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        review = final_review()
+        review["proposed_changes"] = [{
+            "remove": "tactical_retreat", "add": "lancaster_mk_i", "reason": "慢速大件",
+            "when": "慢速环境", "keep_when": "快攻压力大时保留", "validated": False,
+        }]
+        result = ai_review._guardrails(review, code, "standard", "控制慢速")
+        self.assertEqual(result["proposed_changes"], [])
+        self.assertTrue(any("纯身材" in item for item in result["unverified"]))
 
     def test_resource_packet_lists_all_relevant_supply_channels(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

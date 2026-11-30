@@ -23,10 +23,11 @@ if str(ROOT) not in sys.path:
 
 from tools.ai_review import registry, schema
 from tools.ai_review.tools import ToolError, owner_note
+from tools.card_analysis import unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/7"
+PROMPT_VERSION = "ai-review/8"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -70,6 +71,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 11. 判断资源是否不足时，须同时核对抽牌/回手回收、跳费槽、临时指挥点和预报衍生。`ramp.quality=0` 不能推出“没有资源”；若缺触发率或兑现时机，只说不确定，不笼统称“资源支撑薄”。
 12. 换卡建议须在 proposed_changes 填 when 与 keep_when，说明适用环境与保留原卡的条件。未给快攻/慢速等环境时，把取舍写成条件方案，不能称某个替换普遍更优。
 13. 高费、油费高、无部署/立即收益的身材件不能仅凭身材或重甲当作慢速合格大件；必须写明空过回合、被解风险和油费。若问题前提是该卡适合慢速，必须指出前提不成立并默认不建议换入，而不是给条件换卡。卡牌数据里的 owner_note 是所有者裁决，优先于理论分。
+14. 评价任何 7+ 费单位时，先用 unit_viability 的 cost/operation_cost/immediate_impact/meaningful_effect/tempo_risk/removal_risk 解释它如何立即影响场面；不要只复述 owner_note。纯身材、无立即收益、油费高的大单位在慢速也常空过，默认不推荐换入；有立即效果或正向静态功能的卡要单独说明其功能与代价。owner_note 是约束，不是唯一判据。
 """
 
 
@@ -204,12 +206,19 @@ def _evidence_packet(payload):
     ramp = axes.get("ramp_high") or {}
     weather = axes.get("weather") or {}
     catalog = common.load_catalog()
+    deck_counts = (reviewed.get("context_state") or {}).get("deck_counts") or {}
     reuse = []
-    for card_id, count in ((reviewed.get("context_state") or {}).get("deck_counts") or {}).items():
+    for card_id, count in deck_counts.items():
         card = catalog.cards.get(card_id) or {}
         effect = str(card.get("effect") or "")
         if "友方" in effect and "单位" in effect and ("返回手牌" in effect or "撤退" in effect):
             reuse.append({"card_id": card_id, "count": count, "effect": effect})
+    big_units = {}
+    for card_id, count in deck_counts.items():
+        profile = unit_viability.profile(card_id)
+        if profile:
+            big_units[card_id] = {"count": count, **profile}
+    packet["big_unit_profiles"] = big_units
     packet["resource_context"] = {
         "draw_package": {key: packages.get("draw", {}).get(key)
                          for key in ("count", "status", "quality")},
@@ -546,13 +555,19 @@ def _guardrails(review, code, mode, goal, resource=None):
         if _vague_environment(change.get("when")) or _vague_environment(change.get("keep_when")):
             unverified.append("换卡被过滤：适用环境或保留条件过于笼统")
             continue
-        note = owner_note(change.get("add"))
         context = " ".join(str(change.get(key) or "") for key in
                            ("when", "reason", "expected_effect")) + " " + str(goal or "")
-        if (note and note.get("verdict") == "not_qualified"
-                and any(token in context for token in ("慢速", "控制", "后期", "终结", "大件"))):
+        slow_context = any(token in context for token in
+                           ("慢速", "控制", "后期", "终结", "大件"))
+        note = owner_note(change.get("add"))
+        if note and note.get("verdict") == "not_qualified" and slow_context:
             unverified.append("换卡被过滤：%s 被所有者判定为不适合慢速大件（%s）"
                               % (change.get("add"), note.get("reason") or ""))
+            continue
+        profile = unit_viability.profile(change.get("add"))
+        if profile and profile.get("slow_deck_fit") == "not_qualified" and slow_context:
+            unverified.append("换卡被过滤：%s 为高费纯身材单位（%s），不能作为慢速大件"
+                              % (change.get("add"), profile.get("reason") or ""))
             continue
         try:
             _apply_changes(code, mode, goal, [change])

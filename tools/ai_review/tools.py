@@ -14,7 +14,8 @@ import json
 import re
 from pathlib import Path
 
-from tools.card_analysis import common, context_value, deck_optimizer, deck_review, deck_service
+from tools.card_analysis import (common, context_value, deck_optimizer, deck_review,
+                                 deck_service, unit_viability)
 from desktop.theory_review import evaluate as evaluate_theory
 
 OCCUPANCY = common.LOCAL / "card-occupancy-v0.json"
@@ -95,6 +96,9 @@ def _compact_card(card, record=None):
     note = owner_note(card_id)
     if note:
         out["owner_note"] = note
+    unit_profile = unit_viability.profile(card_id, card=card, record=record)
+    if unit_profile:
+        out["unit_viability"] = unit_profile
     if record:
         theory = evaluate_theory(record)
         out.update({

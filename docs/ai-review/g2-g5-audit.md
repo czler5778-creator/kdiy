@@ -142,14 +142,24 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` 28/28；tiger H 慢速换入被过滤；coverage matrix 将 v6 记为 `not_passed`。
 - **真实复测（1 次授权调用，2026-11-30 09:04）**：`p3-real-v7-task3.json`（SHA-256 `1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716`，37.8s）。回答明确“**不建议把暂避锋芒换成虎式坦克 H 型**”，引用 owner_note、8 费/8/8/油费 3/无立即收益、理论分低置信、曲线偏高、buff 薄弱、资源不薄；`proposed_changes=[]`。
 - 该拒绝文本曾误触发“文字给出具体换卡”，已改为否定语境感知（`_has_unnegated_swap_text`）并本地重放，0 次新模型调用；备份 `p3-real-v7-task3-before-guardrail-replay.json`（SHA-256 `45b6a0d3d06a78cff7871f0a9b874847f63fcb42b602ca46fc88f72283a19c7f`）。
-- **未做**：所有者尚未对 v7 第 3 问判定；v7 其余三问未复跑；不能宣称 P3 整体通过。
+- **所有者判定**：v7 第 3 问 accepted（算通过），但指出回答本质是重复 owner_note，没有让 AI 理解其他大单位/卡牌；原文 `docs/ai-review/p3-owner-v7.json`。v7 其余三问未复跑，不能宣称 P3 整体通过。
+
+### 续轮 7：v8 高费单位泛化（2026-11-30）
+
+所有者要求把“虎 H 不合格”从单卡裁决升级为可泛化理解。新增 `tools/card_analysis/unit_viability.py`，对所有 7+ 费单位输出 cost/operation_cost/attack/defense/immediate_impact/meaningful_effect/pure_stat/tempo_risk/removal_risk/slow_deck_fit/reason；明确是启发式、未校准，owner_note 只是约束不是唯一判据。
+
+- `get_card`、`mentioned_cards` 与新增 `big_unit_profiles` 返回该画像，模型能看到卡组内及其他高费候选。
+- prompt 升到 `ai-review/8`，规则 14 要求用 unit_viability 解释任何 7+ 费单位靠什么立即影响场面，不要只复述 owner_note。
+- 守卫泛化：`slow_deck_fit=not_qualified` 且语境涉及慢速/控制/后期/终结/大件时过滤，不再只认 `tiger_ih`。`lancaster_mk_i`（8 费纯身材轰炸机）同样被拦；`big_red_one`、`m26_pershing` 有正向静态功能，只标 conditional，不一刀切。
+- 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` + `test_unit_viability` 33/33；tiger/lancaster 均 `not_qualified`。
+- **未做**：v8 尚无真实模型复跑；需用非虎式大单位做 1 次授权复测，验证模型会主动解释通用理由。
 
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 1 次复测为明确拒绝、待所有者判定；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted，但所有者要求泛化其他大单位；v8 已加 unit_viability，待 1 次授权复测；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

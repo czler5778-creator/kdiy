@@ -26,7 +26,9 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(evidence["v7_task3"]["path"], "artifacts/ai-review/p3-real-v7-task3.json")
         self.assertEqual(evidence["v7_task3"]["prompt_version"], "ai-review/7")
         self.assertEqual(evidence["v7_task3"]["model_calls"], 1)
-        self.assertEqual(evidence["v7_task3"]["quality_verdict"], "owner_review_pending")
+        self.assertEqual(evidence["v7_task3"]["quality_verdict"], "accepted")
+        self.assertEqual(evidence["v7_task3"]["owner_review_path"], "docs/ai-review/p3-owner-v7.json")
+        self.assertEqual(evidence["high_cost_unit_generalization"], "implemented_local_untested")
 
 
 if __name__ == "__main__":
