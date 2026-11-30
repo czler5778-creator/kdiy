@@ -48,6 +48,14 @@ TARGETED_OVERRIDES = {
                          "reason": "trigger_on_damage"},
     "panzer_ib": {"status": "not_damage_instance",
                   "reason": "trigger_on_damage"},
+    "shelling": {"status": "modeled", "scope": "all_units", "damage": 1},
+    "naval_operation": {"status": "modeled", "scope": "all_units", "damage": 1},
+    "maelstrom": {"status": "modeled", "scope": "all_units", "damage": 4},
+    "enemy_at_the_gates": {"status": "modeled", "scope": "all_units", "damage": 2},
+    "strategic_bombing": {"status": "modeled", "scope": "all_units", "damage": 3},
+    "surazh_gate": {"status": "modeled", "scope": "multi_target", "damage": 2},
+    "through_the_ice": {"status": "modeled", "scope": "multi_target", "damage": 2},
+    "under_fire": {"status": "modeled", "scope": "multi_target", "damage": 1},
 }
 
 
@@ -164,6 +172,13 @@ def build():
                              "model": "two_adjacent_targets",
                              "floor": 0.0, "expected": round(2 * unit, 6),
                              "ceiling": round(2 * UNIT_VALUE, 6)})
+                counts["modeled"] += 1
+            elif override["scope"] == "all_units":
+                rows.append({**item, "status": "modeled", "damage": damage,
+                             "model": "all_units",
+                             "floor": 0.0,
+                             "expected": round(EXPECTED_UNITS * unit, 6),
+                             "ceiling": round(MAX_UNITS * unit, 6)})
                 counts["modeled"] += 1
             else:
                 rows.append({**item, "status": "modeled", "damage": damage,

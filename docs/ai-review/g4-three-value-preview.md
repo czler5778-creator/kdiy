@@ -92,7 +92,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：e1d2540cdc1b05822b2d518094071c7d9d6c9c78bca7da795b47ca998a6b6b85
+SHA-256：bedb8d4617e2e0b95a8bd6c6a6ce7d4a5a4571143177ae7670b1b3572ef37552
 ```
 
 重跑：

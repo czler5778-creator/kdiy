@@ -6,13 +6,13 @@
 
 ```text
 伤害文本卡：306
-已建模：151
+已建模：159
 按触发/条件给单次值：27
   per_trigger：23
   conditional_value：4
 待补：
   random variable：5
-  conditional/variable/target：65
+  conditional/variable/target：57
   not a damage instance：58
 ```
 
@@ -62,6 +62,7 @@ hq 58
   - `125th_rifle`：敌方抽牌触发总部 1 伤害 → 1.135
 - 定向补丁：A6M2 部署 1 伤害、气动雪橇双目标 2 伤害、新发田总部 1 点按触发值；
 - 伤害修正/自伤/触发效果共 58 张已排除出独立伤害实例；
+- 目标不明确的 8 张已按全单位/相邻双目标建模：炮击、海军行动、大混战、兵临城下、战略轰炸、苏拉日之门、步履薄冰、枪林弹雨；
 - 54 张预览的 pending 依赖只剩 `yank`（本身因重复开发未定价），其余 53 张的伤害依赖已闭合。
 - 随机变量伤害（信浓、终焉之行等）仍显式 pending；
 - 46 张是伤害修正/自伤，不是独立伤害实例，已单独分类。
@@ -77,5 +78,5 @@ hq 58
 
 ```text
 artifacts/card-analysis/damage-card-model-20261201.json
-SHA-256：0d1f8558dd8252b1b1900fdae302dd7cd5bba3e67f29589bed2eb529293a887a
+SHA-256：0cccbd485b2e06d787da74294ea0018047a651eda40431fc421c4b0aaa60a4dd
 ```

@@ -5,15 +5,15 @@
 ## 总账
 
 ```text
-pending：70
+pending：62
   variable_expression：34
-  target_ambiguous：14
+  target_ambiguous：6
   other：13
   random_variable：5
   trigger_rate：4
 ```
 
-对应 `65 conditional + 5 random variable`；另有 9 张 non-damage effect 已从 pending 移出。
+对应 `57 conditional + 5 random variable`；另有 8 张目标不明确卡已按全单位/相邻双目标建模。
 
 ## 分类与动作
 
@@ -36,5 +36,5 @@ pending：70
 
 ```text
 artifacts/card-analysis/damage-pending-ledger-20261201.json
-SHA-256：2ebdcbf391081c30097b51f764505b69a9a2ffc04bbab192040c0e21e09aacdf
+SHA-256：3077d137e53330f46693694ad1ccef5fe8a324bf1aa3c155cb8f5b99a14e3a7a
 ```
