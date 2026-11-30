@@ -37,8 +37,8 @@ class ThreeValuePreviewTests(unittest.TestCase):
                           if item["card_id"] == "production_order")
         advanced_us = next(item for item in data["items"]
                            if item["card_id"] == "advanced_us_research")
-        self.assertEqual(production["expected"], 19.4)
-        self.assertEqual(advanced_us["expected"], 25.0)
+        self.assertEqual(production["expected"], 7.84)
+        self.assertEqual(advanced_us["expected"], 26.302354)
 
     def test_repeatable_develop_is_explicitly_unpriced(self):
         data = derivative_three_value_preview.build()

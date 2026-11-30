@@ -25,6 +25,26 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-202
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
                      "named_pool", "choose_direction_then_one_of_three_shown_tiers"}
 RANDOM_SELECTIONS = {"random_one"}
+CP_VALUE = 1.0
+HAND_ACCESS_FACTOR = 0.6
+BOARD_ACCESS_FACTOR = 0.9
+DAMAGE_CARD_VALUES = {
+    "manhattan_project": 27.085295,
+    "air_blitz": 3.155,
+    "km_bismarck": 8.85,
+}
+
+
+def _delivered_value(value, event):
+    if value is None:
+        return None
+    value = float(value)
+    if event.get("destination") == "hand":
+        cost = float(event.get("output_play_cost") or 0)
+        return max(0.0, value - cost * CP_VALUE) * HAND_ACCESS_FACTOR
+    if event.get("destination") == "board":
+        return value * BOARD_ACCESS_FACTOR
+    return value
 
 
 def _quantity_for_event(event, card_text):
@@ -60,13 +80,17 @@ def _event_bounds(event, records, generated, fallback_value=None):
                 "ceiling": 0.0, "method": "transform_optional_loss"}
     values = []
     for card_id in candidates:
-        value = _base_value(card_id, records, generated)
+        value = DAMAGE_CARD_VALUES.get(card_id)
+        if value is None:
+            value = _base_value(card_id, records, generated)
+        value = _delivered_value(value, event)
         if value is not None:
             values.append(float(value))
     if not values:
         value = event.get("value")
         if value is None:
             value = fallback_value
+        value = _delivered_value(value, event)
         if value is None:
             return None
         values = [float(value)]
@@ -156,6 +180,9 @@ def build():
         "schema": "kdiy.derivative-three-value-preview/1",
         "depth": 1,
         "portfolio_discount": 0.85,
+        "access_model": {"cp_value": CP_VALUE, "hand_factor": HAND_ACCESS_FACTOR,
+                         "board_factor": BOARD_ACCESS_FACTOR},
+        "damage_card_values": DAMAGE_CARD_VALUES,
         "cards": len(rows),
         "ok": sum(1 for row in rows if row["status"] == "ok"),
         "unpriced": sum(1 for row in rows if row["status"] != "ok"),
