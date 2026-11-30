@@ -1,0 +1,21 @@
+{
+ "schema": "kdiy.nation-profiles/1",
+ "note": "主国倾向是先验，不是硬规则；具体以卡组与组合件为准。",
+ "profiles": {
+  "Germany": {
+   "tendency": "board_flood_midrange_otk",
+   "description": "德国更常见铺场中速/组合技；高费单位要结合德国单位数量与回费组合看",
+   "source": "owner 2026-11-30"
+  },
+  "USA": {
+   "tendency": "ramp_slow",
+   "description": "美国更倾向跳费慢速；高费单位要结合跳费与后期兑现看",
+   "source": "owner 2026-11-30"
+  },
+  "Anzac": {
+   "tendency": "resource_forecast_flex",
+   "description": "澳新以资源/预报/灵活件为主；本项为当前卡组观察，未校准",
+   "source": "deck_observation_uncalibrated"
+  }
+ }
+}

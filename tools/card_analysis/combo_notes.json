@@ -1,0 +1,26 @@
+{
+ "schema": "kdiy.combo-notes/1",
+ "note": "所有者报告的组合技线索；机制未逐项模拟，只用于识别组合件与上下文，不替代实测。",
+ "combos": [
+  {
+   "id": "king_tiger_german_wide",
+   "card_id": "king_tiger",
+   "name": "德国铺场虎王",
+   "role": "terminal_core",
+   "requires": {"german_units_min": 3},
+   "reason": "虎王部署/行动后按友方德国单位数获得指挥点；德国铺场把 12 费转化成回费，高费缺点被抵消",
+   "source": "owner 2026-11-30"
+  },
+  {
+   "id": "king_tiger_otk",
+   "card_id": "king_tiger",
+   "name": "虎王 OTK",
+   "role": "terminal_core",
+   "requires": {"cards": ["second_front", "panzer_iiif"]},
+   "optional": ["shifting_doctrine", "redeployment"],
+   "reason": "第二战线/回手再部署反复触发虎王回费，3 号 F 给德国坦克闪击；转变战法/重新部署用于换手找件",
+   "note": "转变战法(shifting_doctrine)/重新部署(redeployment)是日本卡，需要日本盟国；机制未逐项模拟",
+   "source": "owner 2026-11-30"
+  }
+ ]
+}

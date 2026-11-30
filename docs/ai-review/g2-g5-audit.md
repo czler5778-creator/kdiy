@@ -153,14 +153,26 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - 守卫泛化：`slow_deck_fit=not_qualified` 且语境涉及慢速/控制/后期/终结/大件时过滤，不再只认 `tiger_ih`。`lancaster_mk_i`（8 费纯身材轰炸机）同样被拦；`big_red_one`、`m26_pershing` 有正向静态功能，只标 conditional，不一刀切。
 - 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` + `test_unit_viability` 33/33；tiger/lancaster 均 `not_qualified`。
 - **真实复测（1 次授权调用，2026-11-30 09:17）**：`p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`，39.9s，`ai-review/8`）。对比题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、无立即影响、纯身材）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，因此不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`。
-- **未做**：所有者尚未判定 v8 对比题；v8 只跑这一题，P3 其余问题未复跑；虎王条件换入是否被接受待判定。
+- **所有者判定**：v8 对比题 accepted_with_followup——算是理解了，但要结合卡组搭配/组合技与主国特征（美国更跳费慢速），并指出虎王在德国铺场/虎王 OTK 中的终端核心作用；原文 `docs/ai-review/p3-owner-v8.json`。
+
+### 续轮 8：v9 组合技与主国上下文（2026-11-30）
+
+已有 `context_value.deck_context`（轴/天气/跳费/配对边）与 `deck_review`（包/曲线/威胁），但 AI 证据包没有显式给具名组合技和主国倾向；v8 仍是单卡画像。v9 新增：
+
+- `combo_notes.json`：虎王德国铺场（德国单位≥3）、虎王 OTK（第二战线 + 3 号 F；转变战法/重新部署为可选日本件），来源 owner 2026-11-30，机制未模拟。
+- `nation_profiles.json`：德国 `board_flood_midrange_otk`、美国 `ramp_slow`、澳新为观察项；主国倾向只是先验。
+- `context_notes.py`：按卡组计算 combo `active/near/not_active`、缺失件、德国单位数；`nation_context`。
+- 证据包增加 `nation_context`、`mentioned_cards[*].combo_context`、`big_unit_profiles[*].combo_context`；prompt 升到 `ai-review/9`，规则 15 要求组合技成立/接近时不能只凭高费一刀切。
+- 当前 `de-au-ramp`：德国单位≥3 → 德国铺场 `active`；虎王 OTK `not_active`（缺 `second_front`、`panzer_iiif`）。
+- 验证：定向 36/36、桌面自检 54/54、docs links 9/9、coverage matrix `--check` 通过。
+- **未做**：v9 尚无真实模型复跑；需 1 次授权调用验证组合技/主国语境是否真的被使用。
 
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted，但所有者要求泛化其他大单位；v8 已加 unit_viability，待 1 次授权复测；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted 但要求组合技/主国上下文；v9 已实现上下文层，待 1 次授权复测；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

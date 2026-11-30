@@ -129,9 +129,12 @@
    "sha256": "6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59",
    "prompt_version": "ai-review/8",
    "model_calls": 1,
-   "quality_verdict": "owner_review_pending"
+   "quality_verdict": "accepted_with_followup",
+   "owner_review_path": "docs/ai-review/p3-owner-v8.json",
+   "owner_review_sha256": "66045f6e65b68c905a23c0419f2297abb2335ac146a0566a42b5594be7becb7f"
   },
-  "high_cost_unit_generalization": "real_run_pending_owner"
+  "high_cost_unit_generalization": "accepted_context_followup",
+  "combo_nation_context": "implemented_local_untested"
  },
  "gaps": {
   "archetypes": [],

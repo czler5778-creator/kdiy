@@ -197,8 +197,10 @@ SHA-256：8fb72c034f0bb1e726a8070355dd23b981365b8c4dc75f4fb216e205a71b9e0a
 
 v7 第 3 问 1 次授权复测（2026-11-30 09:04，37.8s，`ai-review/7`）：结果 `artifacts/ai-review/p3-real-v7-task3.json`（SHA-256 `1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716`）。回答开头即“不建议把暂避锋芒换成虎式坦克 H 型”，引用 owner_note、8 费/8/8/油费 3/无立即收益、理论低置信、曲线偏高、buff 薄弱与资源不薄；`proposed_changes=[]`。该拒绝文本曾误触发“文字给出具体换卡”，已改为否定语境感知并本地重放，0 次新调用。
 
-所有者判定：第 3 问 **accepted（算通过）**，但指出回答本质是重复 owner_note，没有让 AI 理解其他大单位/卡牌；原文 `p3-owner-v7.json`。v8 已加 `tools/card_analysis/unit_viability.py`（对所有 7+ 费单位给 cost/油费/立即影响/纯身材/空过风险/去解风险/slow_deck_fit）、`big_unit_profiles` 与泛化守卫。
+所有者判定：v7 第 3 问 **accepted（算通过）**，但指出回答本质是重复 owner_note，没有让 AI 理解其他大单位/卡牌；原文 `p3-owner-v7.json`。v8 已加 `tools/card_analysis/unit_viability.py`、`big_unit_profiles` 与泛化守卫。
 
-v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`，待所有者判定。
+所有者判定：v8 对比题 **accepted_with_followup（算是理解了，但仍可深入）**；要求结合卡组搭配/组合技与主国特征，并指出虎王在德国铺场/虎王 OTK 中的终端核心作用。原文 `p3-owner-v8.json`。v9 已加 `combo_notes.json`（虎王德国铺场/OTK）、`nation_profiles.json`（德国铺场中速/OTK、美国跳费慢速）、`context_notes.py`，并把 `nation_context` / `combo_context` 接入 AI 证据包；当前 `de-au-ramp` 德国单位≥3 → 德国铺场 `active`，虎王 OTK 缺 `second_front`/`panzer_iiif` → `not_active`。待 1 次授权复测组合语境。
 
-边界：4/4 schema 通过不等于质量通过；v6 整体 `not_passed`；v5b 仍为 `not_passed`；v7 第 3 问 accepted 但泛化未验证，其余三问未复跑；G6 未发布。
+v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
+
+边界：4/4 schema 通过不等于质量通过；v5b/v6 整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9 组合技/主国上下文仅本地验证，待 1 次复测；G6 未发布。

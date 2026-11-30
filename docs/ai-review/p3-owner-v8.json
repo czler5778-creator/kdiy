@@ -1,0 +1,18 @@
+{
+ "schema": "kdiy.ai-review-owner-verdict/1",
+ "date": "2026-11-30",
+ "source": "owner reply to P3 v8 generalization",
+ "reviewed_artifact": "artifacts/ai-review/p3-real-v8-generalization.json",
+ "tasks": [
+  {
+   "index": "generalization",
+   "verdict": "accepted_with_followup",
+   "owner_reply": "1.算是理解了，但仍可以深入优化，考虑卡牌在卡组里的搭配（组合技）（上下文这部分没有工作吗？）与主国的特征（如美国更倾向于跳费慢速）"
+  }
+ ],
+ "king_tiger_note": "虎王本身确实是一般的慢速大件（高质量，但高花费），但在中速德国铺场（因虎王特效，德国铺场可以让高花费的缺点消失），或者是虎王otk（通过虎王+第二战线/（转变战法+多次回手再部署+3号f坦克给闪击）作为组合技，因特效实现回费爆费）中有终端核心作用",
+ "overall": "v8_accepted_context_followup_open",
+ "reason": "v8 泛化被认可；新要求是把组合技与主国特征纳入上下文，不能停在单卡画像。",
+ "follow_up": "v9 combo_notes + nation_profiles + context_notes；需 1 次授权复测组合技/主国语境",
+ "blind_comparison": "not_run"
+}

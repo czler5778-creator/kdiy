@@ -45,11 +45,13 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/8")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/9")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
         self.assertIn("unit_viability", ai_review.SYSTEM_PROMPT)
+        self.assertIn("combo_context", ai_review.SYSTEM_PROMPT)
+        self.assertIn("nation_context", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
@@ -90,6 +92,17 @@ class AIReviewTest(unittest.TestCase):
         result = ai_review._guardrails(review, code, "standard", "控制慢速")
         self.assertEqual(result["proposed_changes"], [])
         self.assertTrue(any("纯身材" in item for item in result["unverified"]))
+
+    def test_combo_and_nation_context_reach_the_packet(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code, "question": "虎王坦克适合慢速吗？"})
+        self.assertEqual(packet["nation_context"]["main"]["tendency"],
+                         "board_flood_midrange_otk")
+        king = next(card for card in packet["mentioned_cards"]
+                    if card["card_id"] == "king_tiger")
+        combos = {item["id"]: item["status"] for item in king["combo_context"]["combos"]}
+        self.assertEqual(combos["king_tiger_german_wide"], "active")
+        self.assertEqual(combos["king_tiger_otk"], "not_active")
 
     def test_resource_packet_lists_all_relevant_supply_channels(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

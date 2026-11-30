@@ -21,6 +21,7 @@ P3_REPORT_V8 = ROOT / "artifacts/ai-review/p3-real-v8-generalization.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
+P3_OWNER_V8 = ROOT / "docs/ai-review/p3-owner-v8.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -160,6 +161,10 @@ def build():
     owner_v7 = json.loads(P3_OWNER_V7.read_text(encoding="utf-8")) if P3_OWNER_V7.is_file() else {}
     owner_v7_ok = bool(owner_v7.get("tasks") and
                        owner_v7["tasks"][0].get("verdict") == "accepted") if p3_v7_run else False
+    owner_v8 = json.loads(P3_OWNER_V8.read_text(encoding="utf-8")) if P3_OWNER_V8.is_file() else {}
+    owner_v8_ok = bool(owner_v8.get("tasks") and
+                       owner_v8["tasks"][0].get("verdict") in
+                       ("accepted", "accepted_with_followup")) if p3_v8_run else False
     latest_report = P3_REPORT_V6 if p3_v6_run else P3_REPORT
     latest_run = p3_v6_run or p3_run
     latest_rows = p3_v6_rows if p3_v6_run else p3_rows
@@ -215,9 +220,16 @@ def build():
                     if p3_v8_run else None,
                     "prompt_version": p3_v8.get("prompt_version") if p3_v8_run else None,
                     "model_calls": p3_v8.get("model_calls") if p3_v8_run else None,
-                    "quality_verdict": "owner_review_pending" if p3_v8_run else "not_run"},
-                "high_cost_unit_generalization": "real_run_pending_owner"
-                if p3_v8_run else "implemented_local_untested"},
+                    "quality_verdict": "accepted_with_followup" if owner_v8_ok else
+                    ("owner_review_pending" if p3_v8_run else "not_run"),
+                    "owner_review_path": str(P3_OWNER_V8.relative_to(ROOT)).replace("\\", "/")
+                    if owner_v8_ok else None,
+                    "owner_review_sha256": hashlib.sha256(P3_OWNER_V8.read_bytes()).hexdigest()
+                    if owner_v8_ok else None},
+                "high_cost_unit_generalization": "accepted_context_followup"
+                if owner_v8_ok else ("real_run_pending_owner" if p3_v8_run else
+                                     "implemented_local_untested"),
+                "combo_nation_context": "implemented_local_untested"},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),

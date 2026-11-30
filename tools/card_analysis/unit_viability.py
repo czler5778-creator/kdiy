@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import re
 
-from . import common
+from . import common, context_notes
 
 UNIT_TYPES = {"infantry", "tank", "artillery", "fighter", "bomber"}
 IMMEDIATE_TOKENS = ("部署", "进场", "入场", "打出", "立即", "开发", "抽牌",
@@ -28,7 +28,7 @@ POSITIVE_EFFECT_TOKENS = ("获得", "具有", "+", "抽", "造成", "消灭", "�
 NEGATIVE_STATIC_RE = re.compile(r"(无法[^。；]*|不能[^。；]*|不受[^。；]*)")
 
 
-def profile(card_id, card=None, record=None):
+def profile(card_id, card=None, record=None, deck_counts=None):
     """Return a JSON-serializable profile, or None for cheap/non-unit cards."""
     card_id = str(card_id or "")
     try:
@@ -104,6 +104,8 @@ def profile(card_id, card=None, record=None):
         "removal_risk": removal_risk,
         "slow_deck_fit": slow_deck_fit,
         "reason": reason,
+        "combo_context": context_notes.combo_context(card_id, deck_counts)
+        if deck_counts is not None else None,
         "scope": "high_cost_unit_screening; not a strength score; owner_note overrides",
         "source": "heuristic_unit_viability_v1",
         "uncalibrated": True,
