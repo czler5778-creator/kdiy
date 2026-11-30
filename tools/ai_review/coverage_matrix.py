@@ -25,6 +25,8 @@ P3_OWNER_V11 = ROOT / "docs/ai-review/p3-owner-v11.json"
 P3_REPORT_V14_TASK4 = ROOT / "artifacts/ai-review/p3-real-v14-task4.json"
 P3_REPORT_V15_TASK4 = ROOT / "artifacts/ai-review/p3-real-v15-task4.json"
 P3_REPORT_V16_TASK4 = ROOT / "artifacts/ai-review/p3-real-v16-task4.json"
+P3_REPORT_V20_TASK4 = ROOT / "artifacts/ai-review/p3-real-v20-task4.json"
+P3_OWNER_V20 = ROOT / "docs/ai-review/p3-owner-v20.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -208,6 +210,16 @@ def build():
     p3_v16_task4_run = (isinstance(p3_v16_task4_rows, list) and len(p3_v16_task4_rows) == 1
                         and p3_v16_task4_rows[0].get("status") == "ok"
                         and int(p3_v16_task4.get("model_calls") or 0) == 1)
+    p3_v20_task4 = json.loads(P3_REPORT_V20_TASK4.read_text(encoding="utf-8")) \
+        if P3_REPORT_V20_TASK4.is_file() else {}
+    p3_v20_task4_rows = p3_v20_task4.get("results") if isinstance(p3_v20_task4, dict) else []
+    p3_v20_task4_run = (isinstance(p3_v20_task4_rows, list) and len(p3_v20_task4_rows) == 1
+                        and p3_v20_task4_rows[0].get("status") == "ok"
+                        and int(p3_v20_task4.get("model_calls") or 0) == 1)
+    owner_v20 = json.loads(P3_OWNER_V20.read_text(encoding="utf-8")) \
+        if P3_OWNER_V20.is_file() else {}
+    owner_v20_ok = bool(owner_v20.get("tasks") and
+                        owner_v20["tasks"][0].get("verdict") == "accepted") if p3_v20_task4_run else False
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -359,18 +371,36 @@ def build():
                     if p3_v16_task4_run else None,
                     "model_calls": p3_v16_task4.get("model_calls")
                     if p3_v16_task4_run else None,
-                    "quality_verdict": "owner_review_pending" if p3_v16_task4_run else "not_run"}},
+                    "quality_verdict": "owner_review_pending" if p3_v16_task4_run else "not_run"},
+                "v20_task4": {
+                    "path": str(P3_REPORT_V20_TASK4.relative_to(ROOT)).replace("\\", "/")
+                    if p3_v20_task4_run else None,
+                    "sha256": hashlib.sha256(P3_REPORT_V20_TASK4.read_bytes()).hexdigest()
+                    if p3_v20_task4_run else None,
+                    "prompt_version": p3_v20_task4.get("prompt_version")
+                    if p3_v20_task4_run else None,
+                    "model_calls": p3_v20_task4.get("model_calls")
+                    if p3_v20_task4_run else None,
+                    "quality_verdict": "accepted" if owner_v20_ok else
+                    ("owner_review_pending" if p3_v20_task4_run else "not_run"),
+                    "owner_review_path": str(P3_OWNER_V20.relative_to(ROOT)).replace("\\", "/")
+                    if owner_v20_ok else None,
+                    "owner_review_sha256": hashlib.sha256(P3_OWNER_V20.read_bytes()).hexdigest()
+                    if owner_v20_ok else None}},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),
                      "owner_blind_review": "not_run",
-                     "four_decision_tasks": "v16_task4_owner_review_pending"
-                     if p3_v16_task4_run else "v15_task4_owner_review_pending"
-                     if p3_v15_task4_run else "v14_task4_owner_review_pending"
-                     if p3_v14_task4_run else owner_v11_overall or
-                     ("v11_owner_review_pending" if p3_v11_four_run else
-                      owner_v10_four_overall or
-                      ("owner_review_pending" if p3_v10_four_run else latest_verdict))},
+                     "four_decision_tasks": (
+                         "accepted" if owner_v20_ok else
+                         "v20_task4_owner_review_pending" if p3_v20_task4_run else
+                         "v16_task4_owner_review_pending" if p3_v16_task4_run else
+                         "v15_task4_owner_review_pending" if p3_v15_task4_run else
+                         "v14_task4_owner_review_pending" if p3_v14_task4_run else
+                         owner_v11_overall or
+                         ("v11_owner_review_pending" if p3_v11_four_run else
+                          owner_v10_four_overall or
+                          ("owner_review_pending" if p3_v10_four_run else latest_verdict)))},
             "rows": rows}
 
 

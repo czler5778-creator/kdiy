@@ -183,6 +183,15 @@
    "prompt_version": "ai-review/16",
    "model_calls": 1,
    "quality_verdict": "owner_review_pending"
+  },
+  "v20_task4": {
+   "path": "artifacts/ai-review/p3-real-v20-task4.json",
+   "sha256": "6621c3c23f78c4d0e4c7553217260649e1256d7fffd0501da2674acc2adda919",
+   "prompt_version": "ai-review/20",
+   "model_calls": 1,
+   "quality_verdict": "accepted",
+   "owner_review_path": "docs/ai-review/p3-owner-v20.json",
+   "owner_review_sha256": "3373bee8e99b094210e99199775ad57f1d00ca12009b09bf7bfface0af715e13"
   }
  },
  "gaps": {
@@ -192,7 +201,7 @@
   ],
   "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "v16_task4_owner_review_pending"
+  "four_decision_tasks": "accepted"
  },
  "rows": [
   {
