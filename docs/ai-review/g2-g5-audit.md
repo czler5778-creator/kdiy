@@ -191,16 +191,16 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 守卫误报：任务 3 的“换成 8 费虎式会…”与卡文引文“加入手中”被旧规则误判为文字换卡；已收窄为动作词（去掉/移除/删除/补入），本地重放 0 次新调用，备份 `p3-real-v10-four-before-guardrail-replay.json`（SHA-256 `e362a41603d4f53a3e1f47a62242b2359d168b65e308bac1896d7c7390144d4a`）。
 
-所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，记为 `clarification_requested`。任务 1 的直白重问：AI 认为最大短板不是缺抽牌（draw 10 充足），而是①天气 6 预报但显式收益 0；②5 费以上 10 张、均费 3.41 偏高；③跳费/高费包不完整。待所有者重新判定。
+所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，记为 `clarification_requested`。任务 1 的答疑见 `docs/ai-review/task1-weather-ramp-explanation.md`：① 显式 payoff 不是必要，`payoff_scope=explicit_text_only`；② 跳费 5 槽、158 临时指挥点、957×4 生产（4 指挥点）都要计入；③ `PACKAGE_INCOMPLETE` 是 `primary_role` 归类（nzans=defense、anzac=draw），不是没有跳费。prompt v11 已修正该口径，尚无真实复跑。
 
-上下文分析增强：最新 20 套报告已从单一 `board_width` 扩展到宽度、曲线、资源、交互/威胁、包完整性、一致性/证据覆盖、原型/主国/tier 多轴；见 `docs/ai-review/owner-decks-context-20261129.md`，`de-pl-walk` 代码不合法。
+上下文分析增强：最新 20 套报告已从单一 `board_width` 扩展到宽度、曲线、资源（补牌/跳费/生产/天气）、交互/威胁、包完整性、一致性/证据覆盖、原型/主国/tier 多轴；见 `docs/ai-review/owner-decks-context-20261129.md`，`de-pl-walk` 代码不合法。
 
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度 accepted；v10 四问任务 2/3/4 accepted，任务 1 待重述后判定；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度 accepted；v10 四问任务 2/3/4 accepted，任务 1 答疑已交付、待确认；prompt v11 尚无真实复跑；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

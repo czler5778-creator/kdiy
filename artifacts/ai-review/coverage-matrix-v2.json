@@ -152,7 +152,7 @@
    "model_calls": 4,
    "quality_verdict": "partial_task1_needs_clarification",
    "owner_review_path": "docs/ai-review/p3-owner-v10-four.json",
-   "owner_review_sha256": "e5f715408c6181299b49fd273a436af46d651b934430e26ab29546bd45961e17"
+   "owner_review_sha256": "fa53b13840bc0d3a70ac830d9a800873a2550502182e8d29a1889073c1b73a2e"
   }
  },
  "gaps": {

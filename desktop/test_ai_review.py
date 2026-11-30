@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/10")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/11")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -53,6 +53,8 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("combo_context", ai_review.SYSTEM_PROMPT)
         self.assertIn("nation_context", ai_review.SYSTEM_PROMPT)
         self.assertIn("board_width", ai_review.SYSTEM_PROMPT)
+        self.assertIn("weather.payoff", ai_review.SYSTEM_PROMPT)
+        self.assertIn("PACKAGE_INCOMPLETE", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
@@ -113,6 +115,14 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(resource["draw_package"]["status"], "充足")
         self.assertEqual(sum(x["count"] for x in resource["ramp_slots"]), 5)
         self.assertEqual(sum(x["count"] for x in resource["forecast_sources"]), 6)
+        self.assertEqual(resource["burst_resource_summary"]["production_cards"], 4)
+        self.assertEqual(resource["burst_resource_summary"]["temporary_command_points"], 1)
+        self.assertEqual(resource["burst_resource_summary"]["ramp_slots"], 5)
+        self.assertIn("957_volksgrenadier",
+                      {x["card_id"] for x in resource["production_sources"]})
+        self.assertEqual(packet["weather_context"]["explicit_payoff"], 0)
+        self.assertEqual(packet["weather_context"]["forecast"], 6)
+        self.assertIn("不是天气弱", packet["weather_context"]["caution"])
         self.assertIn("tactical_retreat", {x["card_id"] for x in
                                           resource["friendly_return_reuse_text_candidates"]})
         fake = FakeChat([json.dumps(final_review(), ensure_ascii=False)])

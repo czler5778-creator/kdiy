@@ -90,6 +90,11 @@ def main():
             threat_matrix = (review.get("threat_coverage") or {}).get("matrix") or []
             threat_status = {item.get("threat"): item.get("status")
                              for item in threat_matrix}
+            production_sources = []
+            for card_id, count in counts.items():
+                facts = common.card_facts(catalog, card_id)
+                if "生产" in str(facts.get("text") or ""):
+                    production_sources.append({"card_id": card_id, "count": count})
             row.update({
                 "main": parsed.get("main"), "ally": parsed.get("ally"),
                 "hq": parsed.get("hq"),
@@ -112,6 +117,10 @@ def main():
                     "weather": {"forecast": weather.get("forecast"),
                                 "payoff": weather.get("payoff")},
                     "generation": package(review, "generation"),
+                    "production": {
+                        "count": sum(item["count"] for item in production_sources),
+                        "sources": production_sources,
+                    },
                 },
                 "interaction": {
                     "removal": package(review, "removal"),
@@ -198,8 +207,8 @@ def main():
         "",
         "## 结构与节奏",
         "",
-        "| 卡组 | t 级 | 主国/盟国 | 原型（名称） | 宽度 | 均费/≥5 | 补牌 | 去除 | 跳费 | 增益 | 一致性 |",
-        "|---|---|---|---|---|---|---|---|---|---|---|",
+        "| 卡组 | t 级 | 主国/盟国 | 原型（名称） | 宽度 | 均费/≥5 | 补牌 | 去除 | 跳费 | 生产 | 增益 | 一致性 |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in sorted(rows, key=lambda item: (str(item.get("tier")), item.get("id"))):
         if row.get("parse_error"):
@@ -211,7 +220,7 @@ def main():
         inter = row.get("interaction") or {}
         grade = row.get("grade") or {}
         lines.append(
-            "| `%s` %s | %s | %s/%s | %s | **%s** | %s / %d | %s(%s) | %s(%s) | %s(%s) | %s(%s) | %s / %.2f |"
+            "| `%s` %s | %s | %s/%s | %s | **%s** | %s / %d | %s(%s) | %s(%s) | %s(%s) | %s | %s(%s) | %s / %.2f |"
             % (row["id"], row.get("name"), row.get("tier"), row.get("main"),
                row.get("ally"), row.get("name_archetype"),
                row["board_width"], curve.get("mean_cost"), curve.get("high_5"),
@@ -219,6 +228,7 @@ def main():
                inter.get("removal", {}).get("status"),
                inter.get("removal", {}).get("count"),
                res.get("ramp", {}).get("status"), res.get("ramp", {}).get("count"),
+               (res.get("production") or {}).get("count", 0),
                inter.get("buff", {}).get("status"), inter.get("buff", {}).get("count"),
                grade.get("consistency"), grade.get("evidence_coverage") or 0))
     lines += [
@@ -267,6 +277,8 @@ def main():
         "这是筛选缺口，不是无解，也不能用它单独给卡组定强弱。",
         "6. 一致性/证据覆盖大多 low，说明所有结论仍只适合筛查；tier 是所有者标记，不是本地校准结果。",
         "7. 原型列按**卡组名**归类；`deck_review` 另按曲线推断 `review_archetype`，两者可能不一致（例如苏澳进攻按名称是 aggro），报告不把任一启发式当结论。",
+        "8. `de-au-ramp` 的 `PACKAGE_INCOMPLETE` 是 **primary_role 归类**：`nzans` 主角色是 defense、`the_anzac_spirit` 主角色是 draw，`package_graph.ramp_high.enablers=[]` 才判不完整；"
+        "实际资源层有 5 个跳费槽、158 的临时指挥点、957×4 的“生产”（每张 1 指挥点）。所以不能把“包不完整”写成“没有跳费”；要看 resource 证据。",
         "",
         "## 解析失败",
         "",

@@ -28,6 +28,7 @@
  ],
  "overall": "partial_task1_needs_clarification",
  "reason": "任务 2/3/4 已认可；任务 1 的提问表述不清，需要重新解释后再判定。",
+ "explanation": "docs/ai-review/task1-weather-ramp-explanation.md",
  "follow_up": "用直白语言重问任务 1；同时把上下文分析从单一 board_width 扩展到曲线/资源/交互/包/一致性/原型/主国/tier 多轴",
  "blind_comparison": "not_run"
 }

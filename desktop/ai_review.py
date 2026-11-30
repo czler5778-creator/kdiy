@@ -27,7 +27,7 @@ from tools.card_analysis import context_notes, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/10"
+PROMPT_VERSION = "ai-review/11"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -74,6 +74,8 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 14. 评价任何 7+ 费单位时，先用 unit_viability 的 cost/operation_cost/immediate_impact/meaningful_effect/tempo_risk/removal_risk 解释它如何立即影响场面；不要只复述 owner_note。纯身材、无立即收益、油费高的大单位在慢速也常空过，默认不推荐换入；有立即效果或正向静态功能的卡要单独说明其功能与代价。owner_note 是约束，不是唯一判据。
 15. 评价高费单位还必须结合上下文：看 combo_context 的组合件是否在场/接近成立，看 nation_context 的主国倾向，看卡组里的德国单位数、跳费、回手再部署与闪击来源。组合技成立或接近成立时，不能只凭“高费/纯身材”一刀切，要说明它在组合中的角色、缺口与代价；主国倾向只是先验，不是硬规则。
 16. 组合技里的“铺场”必须先看 board_width：单位数、低费单位数、低费占比、铺场产出/群体增益共同决定。ramp/control 卡组即使德国单位数量够，也可能不能稳定铺场（如德澳大跳）；参考卡组里苏澳进攻、日苏、日澳、美苏、苏美快攻属于宽卡组。board_width 是启发式，不是胜负预测。
+17. weather.payoff 只统计卡文显式提到天气牌/晴天/降雨/风暴的卡，不是天气价值的前提；预报本身会生成天气，变体收益需局面。不得仅凭 payoff=0 或“天气包不完整”断言天气轴弱；无法定价时写无法判断。
+18. PACKAGE_INCOMPLETE 和 ramp.quality=0 是按 primary_role 的归类结果；必须交叉核对 resource_context 的 ramp_slots / temporary_command_points / production_sources。有跳费槽或“生产”牌时，不能写成“没有跳费”；应写成“按主角色归类未识别到跳费启动，但资源证据显示……”。
 """
 
 
@@ -228,17 +230,49 @@ def _evidence_packet(payload):
         if profile:
             big_units[card_id] = {"count": count, **profile}
     packet["big_unit_profiles"] = big_units
+    production_sources = []
+    for card_id, count in deck_counts.items():
+        card = catalog.cards.get(card_id) or {}
+        effect = str(card.get("effect") or "")
+        if "生产" in effect:
+            production_sources.append({
+                "card_id": card_id, "count": count, "effect": effect,
+                "potential_cp": count,
+            })
+    weather_summary = (reviewed.get("summary") or {}).get("weather") or {}
+    packet["weather_context"] = {
+        "forecast_cards": weather_summary.get("forecast_cards") or [],
+        "forecast": weather_summary.get("forecast"),
+        "explicit_payoff": weather_summary.get("payoff"),
+        "payoff_scope": weather_summary.get("payoff_scope") or "explicit_text_only",
+        "variant_utility": "requires_board_state",
+        "caution": "payoff=0 只表示卡文没有显式提到天气；预报本身会生成天气，不是天气弱",
+    }
+    ramp_total = sum(int(row.get("count") or 0) for row in ramp.get("direct_supply") or [])
+    temp_total = sum(int(row.get("count") or 0) for row in ramp.get("command_points") or [])
+    production_total = sum(int(row.get("count") or 0) for row in production_sources)
     packet["resource_context"] = {
         "draw_package": {key: packages.get("draw", {}).get(key)
                          for key in ("count", "status", "quality")},
         "ramp_slots": ramp.get("direct_supply") or [],
         "temporary_command_points": ramp.get("command_points") or [],
         "forecast_sources": weather.get("derivative_sources") or [],
+        "production_sources": production_sources,
+        "burst_resource_summary": {
+            "ramp_slots": ramp_total,
+            "temporary_command_points": temp_total,
+            "production_cards": production_total,
+            "production_potential_cp": production_total,
+            "forecast_sources": sum(int(row.get("count") or 0)
+                                    for row in weather.get("derivative_sources") or []),
+            "note": "生产牌为 0 费获得 1 指挥点；按张数上限估算，实际看抽到/打出时机",
+        },
         "friendly_return_reuse_text_candidates": reuse,
         "labels": {
             "draw_package": "补牌/续航包；status=充足/可用/薄弱",
             "ramp_slots": "永久增加指挥点槽（跳费）",
             "temporary_command_points": "临时指挥点，不是跳费槽",
+            "production_sources": "给“生产”的牌；每张生产=0 费获得 1 指挥点",
             "forecast_sources": "预报来源，生成天气衍生牌",
             "friendly_return_reuse_text_candidates": "把友方单位返回手牌/撤退以复用的卡文候选",
         },

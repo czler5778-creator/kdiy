@@ -139,6 +139,15 @@
      "count": 7,
      "status": "充足",
      "quality": 2.5
+    },
+    "production": {
+     "count": 4,
+     "sources": [
+      {
+       "card_id": "957_volksgrenadier",
+       "count": 4
+      }
+     ]
     }
    },
    "interaction": {
@@ -225,6 +234,10 @@
      "count": 7,
      "status": "充足",
      "quality": 2.4
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -312,6 +325,10 @@
      "count": 4,
      "status": "可用",
      "quality": 1.4
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -399,6 +416,15 @@
      "count": 9,
      "status": "充足",
      "quality": 3.1
+    },
+    "production": {
+     "count": 1,
+     "sources": [
+      {
+       "card_id": "bpf",
+       "count": 1
+      }
+     ]
     }
    },
    "interaction": {
@@ -486,6 +512,15 @@
      "count": 9,
      "status": "充足",
      "quality": 3.1
+    },
+    "production": {
+     "count": 2,
+     "sources": [
+      {
+       "card_id": "do_or_die",
+       "count": 2
+      }
+     ]
     }
    },
    "interaction": {
@@ -570,6 +605,15 @@
      "count": 9,
      "status": "充足",
      "quality": 3.1
+    },
+    "production": {
+     "count": 1,
+     "sources": [
+      {
+       "card_id": "km_prinz_eugen",
+       "count": 1
+      }
+     ]
     }
    },
    "interaction": {
@@ -657,6 +701,10 @@
      "count": 5,
      "status": "可用",
      "quality": 1.7
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -744,6 +792,10 @@
      "count": 1,
      "status": "薄弱",
      "quality": 0.3
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -830,6 +882,10 @@
      "count": 6,
      "status": "充足",
      "quality": 2.1
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -917,6 +973,10 @@
      "count": 9,
      "status": "充足",
      "quality": 3.1
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1006,6 +1066,10 @@
      "count": 8,
      "status": "充足",
      "quality": 2.8
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1093,6 +1157,10 @@
      "count": 0,
      "status": "缺失",
      "quality": 0
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1180,6 +1248,10 @@
      "count": 13,
      "status": "充足",
      "quality": 4.5
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1267,6 +1339,10 @@
      "count": 4,
      "status": "可用",
      "quality": 1.4
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1356,6 +1432,10 @@
      "count": 4,
      "status": "可用",
      "quality": 1.4
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1445,6 +1525,10 @@
      "count": 4,
      "status": "可用",
      "quality": 1.4
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1530,6 +1614,15 @@
      "count": 5,
      "status": "可用",
      "quality": 1.8
+    },
+    "production": {
+     "count": 3,
+     "sources": [
+      {
+       "card_id": "fw_189",
+       "count": 3
+      }
+     ]
     }
    },
    "interaction": {
@@ -1617,6 +1710,10 @@
      "count": 3,
      "status": "可用",
      "quality": 1.0
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1719,6 +1816,10 @@
      "count": 0,
      "status": "缺失",
      "quality": 0
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
@@ -1806,6 +1907,10 @@
      "count": 12,
      "status": "充足",
      "quality": 4.2
+    },
+    "production": {
+     "count": 0,
+     "sources": []
     }
    },
    "interaction": {
