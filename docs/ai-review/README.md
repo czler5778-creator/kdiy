@@ -1,6 +1,6 @@
 # KDIY AI Review Assistant V1 — 计划
 
-状态：Phase 0–5 / V1.3 主体已落地；G1 完成，G2–G5 部分；P3 v20 四问 accepted；G5.1 衍生物契约 PASS；G5 四任务盲评通过；v22 全量 571/5473 PASS；G4 overlay preview_ready（未写回）；G3/G6 未完成  
+状态：Phase 0–5 / V1.3 主体已落地；G1 完成，G2–G5 部分；P3 v20 四问 accepted；G5.1 衍生物契约 PASS；G5 四任务盲评通过；v24 全量 571/5473 PASS；G4 overlay preview_ready（未写回）；G3 权重 owner_pairwise_recorded；G6 未发布  
 日期：2026-11-29（2026-11-30 续作）  
 目标：让 AI 在事实/工具/验证约束下，对卡组和单卡做真实综合评审，而不是让固定规则树承担全部判断。
 
