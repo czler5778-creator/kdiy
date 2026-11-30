@@ -1,0 +1,90 @@
+{
+ "schema": "kdiy.ai-review-p3-blind/1",
+ "date": "2026-11-30T21:16:20+0800",
+ "prompt_version": "ai-review/22",
+ "model_calls": 2,
+ "wall_seconds": 58.495,
+ "rows": [
+  {
+   "id": "uk-au-meteor",
+   "question": "为什么带第 46 突击队（no_46_commando）？",
+   "code": "%%2a|0d0m19DSgvoosQsRsTtXw2w8y7yJyO;1VDLeFqYyc;wbyHyd;y9",
+   "status": "error",
+   "error": {
+    "code": "DECK_INVALID",
+    "message": "普通卡数量必须为39，总部隐含1张"
+   }
+  },
+  {
+   "id": "de-jp-removal",
+   "question": "给我 1 个主换卡方案和 1-2 个备选，并写优点、缺点、适用场景。",
+   "code": "%%13|3N4zE1eYgUmaoKvgwCwNxr;3f3Xq9vhwAwJzd;x8xo;7awM",
+   "status": "ok",
+   "verdict": "主方案用 1 张岛屿防御替换 1 张新发田联队，偏防御与过牌；备选分别走抑制过牌和降 5 费曲线，均属结构先验而非实测最优。",
+   "summary": "卡组已通过规则校验，39 张、22 种；结构评级 B 但置信低、证据覆盖 42%，不能当胜率。当前 1 费 16 张、5 费以上 9 张，review_deck 明确标注 HIGH_CURVE_5，费用重心偏高。新发田联队有 4 张，卡文只在敌方使用指令时对总部造成 1 点伤害，功能偏环境依赖；岛屿防御当前 1 张、上限 4，卡文提供低总部时抽 1 与 +8 防御。由于没有 optimize_deck 候选评分与对局验证，主方案只作结构先验提案，不声称最佳；若环境指令多或需要更多 1 费宽场，应保留新发田。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "shibata_regiment",
+     "field": "effect",
+     "quote": "敌方使用指令时，对其总部造成 1 点伤害。"
+    },
+    {
+     "kind": "card",
+     "card_id": "island_defense",
+     "field": "effect",
+     "quote": "若友方总部防御力不大于 10，抽 1 张牌。使友方总部获得 +8 防御力。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 9 张；费用重心偏高"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "shibata_regiment",
+     "add": "island_defense",
+     "reason": "新发田联队已有 4 张且效果依赖敌方使用指令，砍 1 张副本；岛屿防御当前 1 张、上限 4，补第 2 张提高低总部时的防御与抽牌稳定性。",
+     "expected_effect": "对快攻、直伤局更容易在总部不大于 10 时获得 +8 防御并抽 1；代价是失去 1 张对指令的延迟总部伤害和 1 个 1 费站场单位。",
+     "when": "快攻、直伤或需要提高防御与过牌稳定性的环境。",
+     "keep_when": "若环境指令密集、需要新发田压低敌方总部，或卡组需要更多 1 费单位维持宽场，则保留 4 张新发田。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "alternatives": [
+    {
+     "remove": "shibata_regiment",
+     "add": "suppression",
+     "pros": "同为 1 费，不抬高曲线；抑制可拖节奏，且卡组有 8 张空军，满足抽 1 条件。",
+     "cons": "抑制不是硬解，需空军在场；会失去 1 张新发田对敌方指令的总部伤害。",
+     "when": "中速、组合技较多，需要低费节奏与过牌时。",
+     "keep_when": "若对手指令密集、需要新发田压低总部，或空军难以站场，则保留新发田。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    },
+    {
+     "remove": "henschel_hs_129",
+     "add": "island_defense",
+     "pros": "减少 1 张 5 费牌，降低费用重心，同时增加防御与低总部抽牌。",
+     "cons": "失去 Hs 129 部署即与敌方单位战斗的即时场面压力及对陆军/总部的 +2 攻击力。",
+     "when": "快攻较多且 5 费牌容易卡手，需要优先稳住总部时。",
+     "keep_when": "若需要 Hs 129 即时换掉敌方地面单位或维持空中压力，则保留 Hs 129。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    }
+   ],
+   "unverified": [
+    "未调用 optimize_deck 获取候选评分与替换验证；主方案仅为结构先验提案，不能称为最佳。",
+    "岛屿防御第二张的实战收益与卡手率未实测，未做环境对局采样。",
+    "缺少可核对的跳费候选卡 ID，因此没有把“补跳费”写成具体换卡。"
+   ]
+  }
+ ]
+}
