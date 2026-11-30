@@ -139,7 +139,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - `tools/card_analysis/card_notes.json` 记录 `tiger_ih: scope=slow_deck_finisher, verdict=not_qualified`，来源为 owner 2026-11-30 判定。
 - `get_card` 与 `mentioned_cards` 返回 `owner_note`；prompt 升到 `ai-review/7`，规则 13 要求高费、高油费、无立即收益的身材件不能仅凭身材/重甲当慢速合格大件。
 - 守卫在换入卡带 `owner_note.verdict=not_qualified` 且理由/环境涉及慢速、控制、后期、终结、大件时过滤换卡并写未核实；不再允许条件换卡绕过。
-- 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` 27/27；tiger H 慢速换入被过滤；coverage matrix 将 v6 记为 `not_passed`。
+- 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` 28/28；tiger H 慢速换入被过滤；coverage matrix 将 v6 记为 `not_passed`。
 - **真实复测（1 次授权调用，2026-11-30 09:04）**：`p3-real-v7-task3.json`（SHA-256 `1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716`，37.8s）。回答明确“**不建议把暂避锋芒换成虎式坦克 H 型**”，引用 owner_note、8 费/8/8/油费 3/无立即收益、理论分低置信、曲线偏高、buff 薄弱、资源不薄；`proposed_changes=[]`。
 - 该拒绝文本曾误触发“文字给出具体换卡”，已改为否定语境感知（`_has_unnegated_swap_text`）并本地重放，0 次新模型调用；备份 `p3-real-v7-task3-before-guardrail-replay.json`（SHA-256 `45b6a0d3d06a78cff7871f0a9b874847f63fcb42b602ca46fc88f72283a19c7f`）。
 - **未做**：所有者尚未对 v7 第 3 问判定；v7 其余三问未复跑；不能宣称 P3 整体通过。
