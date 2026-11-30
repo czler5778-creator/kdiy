@@ -6,8 +6,8 @@
 
 ```text
 变量表达式：34
-已给情景值：28
-未解析：6
+已给情景值：31
+未解析：3
 writeback：false
 ```
 
@@ -37,11 +37,19 @@ writeback：false
 | a24_banshee | 剩余 CP | 0 | 6.203 | 6.3 |
 | act_on_the_intel | 敌方明牌 | 0 | 3.848 | 15.0 |
 | brute_force | 单位差 | 0 | 5.189 | 18.0 |
+| 1re_bfl | 非法国单位 | 0 | 3.408 | 18.0 |
+| stars_stripes | 前线单位 | 0 | 13.434 | 55.826 |
 | convoy_attack | 0–2 | 0 | 2.019 | 5.0 |
 
-## 未解析 6 张
+## 未解析 3 张
 
-主要是“攻击时造成等同于防御力”“对所有单位造成等同于行动花费”“友方空军攻击力之和”等复合表达式；仍显式 pending。
+```text
+cyclone：对友方总部造成伤害（自伤，不是敌方威胁）
+overrun：使陆军攻击伤害等于防御力（伤害修正，不是独立伤害）
+push：先对友方总部 3 点，再对敌方目标造成等量伤害（复合自伤+敌方伤害）
+```
+
+仍显式 pending。
 
 ## 边界
 
@@ -54,5 +62,5 @@ writeback：false
 
 ```text
 artifacts/card-analysis/damage-variable-scenarios-20261201.json
-SHA-256：71c36e9634009f629f2691b4b5562084296176d872f5d1ead4f0559a298f89ba
+SHA-256：9e8af1706ecb1bbf9440e28c6f49dc84d488147bd3e836e03dc5b79f0cd92428
 ```

@@ -35,6 +35,10 @@ VARIABLES = {
     "navy": {"min": 0, "expected": 2, "max": 8, "source": "navy_cards_assumption"},
     "explicit_0_2": {"min": 0, "expected": 1, "max": 2, "source": "card_text_range"},
     "explicit_0_1": {"min": 0, "expected": 0.5, "max": 1, "source": "card_text_range"},
+    "frontline_units": {"min": 0, "expected": 2.5, "max": 5,
+                        "source": "frontline_width_assumption"},
+    "hq_damage_taken": {"min": 0, "expected": 3, "max": 10,
+                        "source": "friendly_hq_damage_assumption"},
 }
 
 
@@ -42,6 +46,14 @@ def _key(text):
     if re.search(r"造成\s*0\s*-\s*2\s*点", text):
         return "explicit_0_2"
     if re.search(r"造成\s*0\s*-\s*1\s*点", text):
+        return "explicit_0_1"
+    if "此前友方总部所受伤害" in text:
+        return "hq_damage_taken"
+    if "该阵线单位数" in text:
+        return "frontline_units"
+    if "非法国单位数" in text:
+        return "units"
+    if "额外造成 0-1" in text:
         return "explicit_0_1"
     if "单位类型数" in text:
         return "unit_types"
@@ -90,6 +102,8 @@ def _bounds(scope, damage):
         f = hf
         e = he + damage_model.EXPECTED_UNITS * unit
         c = hc + damage_model.MAX_UNITS * unit
+    elif scope == "trigger_damage":
+        f, e, c = 0.0, unit, unit
     else:
         return None
     return f, e, c
@@ -101,6 +115,10 @@ def build():
     counts = Counter()
     for item in model["items"]:
         if item["status"] != "conditional_pending":
+            continue
+        if "友方总部" in item["text"]:
+            continue
+        if "陆军攻击时" in item["text"]:
             continue
         key = _key(item["text"])
         if key is None:
