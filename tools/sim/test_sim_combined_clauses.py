@@ -26,6 +26,9 @@ COMBINED = {
     'surazh_gate': 'suppress_target_damage_adjacent',
     'monty': 'suppress_target_and_adjacent_draw',
     'vicious_salvo': 'damage_target_inhibit_adjacent',
+    'deadly_duty': 'destroy_filtered_then_draw',
+    'enemy_sighted': 'destroy_filtered_then_draw',
+    'sky_barons': 'destroy_filtered_then_draw',
 }
 
 
@@ -56,6 +59,47 @@ class CombinedClauseTests(unittest.TestCase):
         self.assertEqual(compile_effect('对 1 个敌方单位造成 2 点伤害。')['name'],
                          'damage_enemy_unit')
         self.assertEqual(compile_effect('压制 1 个单位。')['name'], 'suppress')
+        self.assertEqual(self._plan('honorable_death')['name'], 'destroy_by_filter')
+        self.assertEqual(self._plan('long_lance')['name'], 'destroy_target')
+
+    def test_destroy_then_draw_resolves_both_clauses(self):
+        fixtures = (
+            ('deadly_duty', 'self', 'frontline', '10th_recon', 2),
+            ('enemy_sighted', 'opp', 'frontline', '102nd_rifles', 1),
+            ('sky_barons', 'opp', 'support', 'a20_havoc', 1),
+        )
+        for card_id, side, zone, target_id, drawn in fixtures:
+            with self.subTest(card_id=card_id):
+                spec = {'self': {'cp': 30, 'hand': [card_id],
+                                 'deck': ['production_order'] * 6},
+                        'opp': {'cp': 30}}
+                spec[side][zone] = [target_id]
+                gs, actions = self._setup(spec)
+                gs.active = 'self'
+                target = next(x for x in gs.players[side].units_on_board()
+                              if x.card_id == target_id)
+                before = len(gs.players['self'].deck)
+                result = actions.play_order('self', gs.players['self'].hand[0],
+                                            target=target, choice=0)
+                self.assertTrue(result['ok'], result)
+                self.assertEqual(result['template'], 'destroy_filtered_then_draw')
+                self.assertEqual(before - len(gs.players['self'].deck), drawn)
+                self.assertFalse(any(x.card_id == target_id
+                                     for x in gs.players[side].units_on_board()))
+
+    def test_destroy_then_draw_invalid_target_has_no_card_draw(self):
+        gs, actions = self._setup({'self': {'cp': 30, 'hand': ['deadly_duty'],
+                                            'deck': ['production_order'] * 6},
+                                   'opp': {'cp': 30, 'frontline': ['10th_recon']}})
+        gs.active = 'self'
+        target = next(iter(gs.players['opp'].units_on_board()))
+        before = len(gs.players['self'].deck)
+        result = actions.play_order('self', gs.players['self'].hand[0],
+                                    target=target, choice=0)
+        self.assertFalse(result['ok'])
+        self.assertEqual(len(gs.players['self'].deck), before)
+        self.assertTrue(any(x.card_id == '10th_recon'
+                            for x in gs.players['opp'].units_on_board()))
 
     def test_bombing_raid_hits_target_and_neighbors(self):
         gs, actions = self._setup({'self': {'cp': 30, 'hand': ['bombing_raid']},

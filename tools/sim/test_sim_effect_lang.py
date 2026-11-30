@@ -396,7 +396,8 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(compile_effect('抽 1 张牌。')['name'], 'draw')
         self.assertEqual(compile_effect('友方抽 1 张牌。')['name'], 'draw')
         names = [item['name'] for item in compile_all('消灭 1 个敌方单位，抽 1 张牌。')]
-        self.assertIn('draw', names, '同一句里的"敌方"不得把本方抽牌一起否掉')
+        self.assertIn('destroy_filtered_then_draw', names,
+                      '整句模板必须同时执行消灭和本方抽牌，不能把“敌方”误读为抽牌主体')
 
     def test_draw_named_searches_the_deck_and_reports_missing(self):
         gs = build_state(self.facts, {'self': {'support': [self.infantry, None, None, None]}})

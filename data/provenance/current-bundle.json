@@ -7,9 +7,9 @@
   "semantics_version": "25b41e03633e",
   "files": {
     "artifacts/item-0003/official-verification.json": "a80e23baf3a17add6e7d776cacd5056df481766f044831f647f0574d5085779a",
-    "artifacts/kb/ckb-coverage-v1.json": "b5f5da93343b64f3264b47b9cd00fd5742c0499a4d453e6d1ea286a4ab091664",
-    "artifacts/kb/ckb-meta.json": "74159039d6fd766072fbae3db220201f5d46907e60a783ee7ca3e6d7b206959b",
-    "artifacts/kb/ckb-v1.sqlite3": "33a90bcd46bf9fd81b4ba2d9105fadbaf621bf928aa314e762d16b0511e97267",
+    "artifacts/kb/ckb-coverage-v1.json": "2fda27df905501274fd70027b854d424a01cb7f556123163bea0c7c2b5f83ba8",
+    "artifacts/kb/ckb-meta.json": "2f1f629732861ef3f9e0633a1ea082872076ee8f04311ea5a9a832b71ca1907d",
+    "artifacts/kb/ckb-v1.sqlite3": "d99add50a407cdab5af243800ba797bf42afa879c8c5e92aaffd848809d30585",
     "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
     "data/cards/official-context.json": "2ef5b29082f37d29b0ad9121d2371a80bfbd6dee1696dd1553c220be074db7ca",
     "data/mechanics/card-semantics-v219/LATEST": "a87e9aad7c4900758beb22cf9199db1954a866b1c26381d360f0353cc84b3189",

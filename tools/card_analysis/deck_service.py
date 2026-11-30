@@ -25,9 +25,12 @@ def _ensure_l1(card_ids, catalog):
     missing = []
     for card_id in card_ids:
         row = store.get("cards", {}).get(str(card_id))
+        current = {"text_sha": common.card_text_sha(catalog, card_id),
+                   "sim_version": common.sim_version(),
+                   "analysis_version": common.analysis_version()}
         if (row is None
-                or row.get("version", {}).get("text_sha") != common.card_text_sha(catalog, card_id)
-                or not row.get("revisions")):
+                or row.get("version") != current
+                or not _latest_live(row, "compile")):
             missing.append(card_id)
     if not missing:
         return 0

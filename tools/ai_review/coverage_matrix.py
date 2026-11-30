@@ -9,12 +9,13 @@ from pathlib import Path
 
 from desktop.theory_review import evaluate as evaluate_theory
 from tools.ai_review.multi_deck_eval import load_decks
-from tools.card_analysis import context_value, deck_service
+from tools.card_analysis import common, context_value, deck_service
 
 
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts/ai-review/coverage-matrix-v2.json"
 P3_REPORT = ROOT / "artifacts/ai-review/p3-real-v5b.json"
+P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -47,23 +48,53 @@ def _kind(event):
     return kind
 
 
+def _random_generation_probe(decks, records):
+    """One legal synthetic swap supplements, but does not inflate, the 30 reference decks."""
+    source = next(deck for deck in decks if deck["id"] == "uk-de-control")
+    catalog = common.load_catalog()
+    parsed = catalog.parse(source["code"])
+    counts = {entry["card_id"]: entry["count"] for entry in parsed["cards"]}
+    removed, added = "85_pioneer_company", "atlantic_convoy"
+    if counts.get(removed, 0) < 1 or counts.get(added, 0):
+        raise ValueError("random generation fixture drift")
+    counts[removed] -= 1
+    if not counts[removed]:
+        counts.pop(removed)
+    counts[added] = 1
+    candidate = {"main": parsed["main"], "ally": parsed["ally"], "hq": parsed["hq"],
+                 "cards": [{"card_id": card_id, "count": count}
+                           for card_id, count in sorted(counts.items())]}
+    code = catalog.export(candidate)
+    valid = bool(deck_service._validation_payload(catalog, catalog.parse(code),
+                                                   "standard").get("valid"))
+    kinds = sorted({_kind(event) for event in
+                    (records[added].get("derivatives") or {}).get("events") or []})
+    if not valid or "random" not in kinds:
+        raise ValueError("random generation fixture invalid")
+    return {"id": "synthetic-random-add", "source_reference": source["id"],
+            "sample_kind": "one_card_swap_not_user_reference",
+            "remove": removed, "add": added,
+            "code_sha256": hashlib.sha256(code.encode("utf-8")).hexdigest(),
+            "standard_legal": valid, "derivative_types": kinds}
+
+
 def build():
     records, generated = context_value.load()
     decks = load_decks(30)
     if len(decks) != 30:
         raise ValueError("expected 30 reference decks")
     rows = []
+    catalog = common.load_catalog()
     card_ids = set()
     nations = Counter()
     archetypes = Counter()
     legality = Counter()
     for deck in decks:
-        analyzed = deck_service.analyze(deck["code"], "standard", "")
-        profile = analyzed["deck"]
+        profile = catalog.parse(deck["code"])
         combo = profile["main"] + "/" + profile["ally"]
         arch = _archetype(deck["name"])
-        legal = bool(analyzed["validation"]["valid"])
-        ids = [card["card_id"] for card in analyzed["cards"]]
+        legal = bool(deck_service._validation_payload(catalog, profile, "standard")["valid"])
+        ids = [card["card_id"] for card in profile["cards"]]
         card_ids.update(ids)
         nations[combo] += 1
         archetypes[arch] += 1
@@ -94,9 +125,13 @@ def build():
     all_events = context_value.coverage(records=records, generated=generated)
     theoretical_events = context_value.coverage(records=records, generated=generated,
                                                 theoretical=True)
+    random_probe = _random_generation_probe(decks, records)
+    covered_with_probe = set(event_types) | set(random_probe["derivative_types"])
     p3_rows = json.loads(P3_REPORT.read_text(encoding="utf-8")) if P3_REPORT.is_file() else []
     p3_run = isinstance(p3_rows, list) and len(p3_rows) == 4 and all(
         isinstance(row, dict) and row.get("status") == "ok" for row in p3_rows)
+    owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
+    owner_verdict = owner.get("overall") if p3_run else None
     return {"schema": "kdiy.ai-review-coverage/2",
             "scope": "30 existing reference decks; name-based archetype classification; no quality score",
             "source_sha256": hashlib.sha256(context_value.OCCUPANCY.read_bytes()).hexdigest(),
@@ -106,17 +141,23 @@ def build():
             "legality": dict(sorted(legality.items())),
             "card_complexity": dict(sorted(complexity.items())),
             "derivative_types_in_decks": dict(sorted(event_types.items())),
+            "supplemental_probes": [random_probe],
             "derivative_event_pool": all_events,
             "derivative_event_theory": theoretical_events,
             "four_decision_task_evidence": {
                 "path": "artifacts/ai-review/p3-real-v5b.json" if p3_run else None,
                 "sha256": hashlib.sha256(P3_REPORT.read_bytes()).hexdigest() if p3_run else None,
                 "runs": len(p3_rows) if isinstance(p3_rows, list) else 0,
-                "quality_verdict": "owner_review_pending" if p3_run else "not_run"},
+                "quality_verdict": owner_verdict or ("owner_review_pending" if p3_run else "not_run"),
+                "owner_review_path": "docs/ai-review/p3-owner-v5b.json" if owner_verdict else None,
+                "owner_review_sha256": hashlib.sha256(P3_OWNER.read_bytes()).hexdigest()
+                if owner_verdict else None},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
-                     "derivative_types": sorted(KINDS - set(event_types)),
+                     "derivative_types_in_reference": sorted(KINDS - set(event_types)),
+                     "derivative_types": sorted(KINDS - covered_with_probe),
                      "owner_blind_review": "not_run",
-                     "four_decision_tasks": "owner_review_pending" if p3_run else "not_run"},
+                     "four_decision_tasks": owner_verdict or
+                     ("owner_review_pending" if p3_run else "not_run")},
             "rows": rows}
 
 

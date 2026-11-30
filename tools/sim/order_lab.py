@@ -109,9 +109,11 @@ def probe_order_combo(card_id):
                 attempts.append((mode, choice))
     best = {'card_id': card_id, 'ok': False, 'changes': []}
     for mode, choice in attempts:
+        # 条件抽牌必须在满足牌文前提的场景下点验；默认苏联单位不满足“友方日本单位”。
+        friendly_frontline = '10th_recon' if '前线有友方日本单位' in text else '102nd_rifles'
         gs = build_state(FACTS, {'self': {'cp': 60, 'slots': 12, 'hand': [card_id],
                                           'deck': ['102nd_rifles'] * 12,
-                                          'frontline': ['102nd_rifles'],
+                                          'frontline': [friendly_frontline],
                                           'support': ['102nd_rifles']},
                                  'opp': {'cp': 10, 'slots': 12, 'hq': 20,
                                          'support': ['102nd_rifles'], 'frontline': ['102nd_rifles']}})

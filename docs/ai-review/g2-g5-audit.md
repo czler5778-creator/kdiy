@@ -3,6 +3,8 @@
 性质：源码与程序抽查，**不是所有者盲评**，也不是准确率/胜率测试。现阶段不满足正式 Release 门槛。
 
 > **现行更正（2026-11-30）**：下文 214/248 和 27 张天气全有理论值是上一轮读数。独立复核发现 8 张天气的双方效果或手牌代价可能产生负收益，缺局面时改为明确弃权。现为 19/27 天气有未校准理论值、204/248 衍生事件有条件值，44 项有具体拒绝原因。德澳大跳 5 张事件卡中 2 张可合并、1 张部分贡献、2 张未定价。四任务 v5b 已实跑，仍待所有者判定；矩阵及原始结果见 `artifacts/ai-review/coverage-matrix-v2.json`、`p3-real-v5b.json`。
+>
+> **续轮 4（2026-11-30）**：所有者已判定 v5b **整体未通过**：任务 1 只认可“高费终端偏多”，不认可“资源支撑薄”；任务 2/3 接受；任务 4 仅在快攻多时可换交叉火力、慢速多时保留鼠式。对应本地修正已入 prompt v6 与确定性证据包；尚无 v6 真实复跑。覆盖矩阵补 1 条合法 random 补充探针（不冒充参考卡组），random 类型缺口归零；参考 30 副本身仍无 random。门禁 11/11、CKB 版本包自洽。
 
 ## 可重跑证据
 
@@ -85,12 +87,42 @@ RAAF 海象：derivative_value 3.622222；combined 9.722222
 
 这是把衍生收益接回卡组证据层的第一步；仍未写入旧 occupancy，也未用未校准值替代生产评分。
 
+## 续轮 4：v6 资源/换卡守卫与覆盖补充（2026-11-30）
+
+所有者对 v5b 的判定原文见 `docs/ai-review/p3-owner-v5b.json`：任务 1 `partial`（只认可高费偏多，不认可资源支撑薄）、任务 2/3 `accepted`、任务 4 `conditional`（快攻多时可换、慢速多时保留），整体 `not_passed`。这不是待判定；v6 尚无真实模型复跑，不能声称修复后通过。
+
+本轮只做确定性合同与覆盖补充：
+
+- `_evidence_packet` 新增 `resource_context`，分列补牌包、永久指挥点槽（跳费）、临时指挥点、预报来源、友方回手/撤退复用卡文，并为每类加标签；明确“临时指挥点不是跳费槽”。
+- 守卫新增两类拒绝：① 文字称“资源不足/资源支撑薄”而证据包存在上述资源通道时，写 `resource_claim_conflict` 并把 high 降为 medium；② 换卡 `when`/`keep_when` 为空或过于笼统（“任何情况/不需要”等）时过滤。
+- 换卡仍逐条走 `_apply_changes` 的副本上限与构筑校验；`validation_scope=deck_legality_only`，不证明效果收益。
+- 覆盖矩阵补 `synthetic-random-add`：从 `uk-de-control` 换入 1 张 `atlantic_convoy`（合法），只作 random 衍生类型补充探针，不冒充第 31 副参考卡组。矩阵现记录 `derivative_types_in_reference=["random"]`、`derivative_types=[]`。
+- 理论覆盖口径仍是 204/248 有条件值、44 项明确拒绝（19 partial + 10 天气局面 + 15 身份/状态/交付）；无静默 null。旧 occupancy 未写回。
+
+复跑（本轮实测）：
+
+```text
+定向 182 项 OK（context_value / derivative_value / derived_cards / ai_review tools /
+desktop ai_review / coverage_matrix / sim combined clauses / sim effect lang）
+desktop/app.py --selftest：SELFTEST OK (54 checks)
+tools/mvp/test_corrections.py：PASS（14 项，1 skip）
+tools/mvp/test_radar.py：PASS（14 项）
+tools/mechanics/test_current_rules.py：5/5 OK
+tools/sim/test_sim_fast_pins_extends_423.py：4/4 OK
+coverage_matrix --check：COVERAGE_MATRIX_PASS decks=30 cards=291
+version_bundle --check：VERSION_BUNDLE_OK 219 26
+round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / source_unchanged=true / 848.6s；
+全步骤 exit 0；全池 1646 complete=1646；gates 11/11；green snapshot e9da9f50aff434da
+```
+
+全量轮次只证明本轮源码回归与门禁稳定，不改变 P3 未通过、G3 未标定、G6 未发布的事实。
+
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建；四类决策任务 v5b 已实跑但待所有者判定，随机生成卡组样本与独立人工/所有者盲评未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 所有者判定整体未通过；独立人工/所有者盲评仍未执行；v6 需新一轮真实复评。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

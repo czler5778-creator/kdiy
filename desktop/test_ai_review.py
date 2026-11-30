@@ -44,6 +44,11 @@ def final_review():
 
 
 class AIReviewTest(unittest.TestCase):
+    def test_prompt_requires_resource_and_matchup_context(self):
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/6")
+        self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
+        self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
+
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
             "code": SAMPLE,
@@ -53,6 +58,48 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("暂避锋芒", names)
         self.assertIn("虎式坦克 H 型", names)
         self.assertTrue(all(card["card_id"] for card in packet["mentioned_cards"]))
+
+    def test_resource_packet_lists_all_relevant_supply_channels(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        resource = packet["resource_context"]
+        self.assertEqual(resource["draw_package"]["status"], "充足")
+        self.assertEqual(sum(x["count"] for x in resource["ramp_slots"]), 5)
+        self.assertEqual(sum(x["count"] for x in resource["forecast_sources"]), 6)
+        self.assertIn("tactical_retreat", {x["card_id"] for x in
+                                          resource["friendly_return_reuse_text_candidates"]})
+        fake = FakeChat([json.dumps(final_review(), ensure_ascii=False)])
+        with tempfile.TemporaryDirectory() as tmp:
+            ai_review.review({"code": code, "question": "最大短板？"}, chat=fake,
+                             use_cache=False, queue_path=Path(tmp) / "queue.json")
+        sent = fake.calls[0][1]["content"]
+        self.assertIn("资源与环境证据", sent)
+        self.assertIn("tactical_retreat", sent)
+
+    def test_resource_shortage_claim_conflicts_with_supply_evidence(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        self.assertIn("临时指挥点", packet["resource_context"]["labels"]
+                      ["temporary_command_points"])
+        review = final_review()
+        review["verdict"] = "最大短板是资源支撑薄。"
+        review["summary"] = "卡组资源不足，缺少续航。"
+        review["confidence"] = "high"
+        result = ai_review._guardrails(review, code, "standard", "",
+                                       resource=packet["resource_context"])
+        self.assertTrue(result["resource_claim_conflict"])
+        self.assertEqual(result["confidence"], "medium")
+        self.assertTrue(any("资源不足" in item for item in result["unverified"]))
+
+    def test_vague_swap_environment_is_filtered(self):
+        review = final_review()
+        review["proposed_changes"] = [{
+            "remove": "tactical_retreat", "add": "tiger_ih", "reason": "测试换卡",
+            "when": "任何情况", "keep_when": "不需要", "validated": False,
+        }]
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertEqual(result["proposed_changes"], [])
+        self.assertTrue(any("过于笼统" in item for item in result["unverified"]))
 
     def test_tool_loop_and_final_schema(self):
         fake = FakeChat([
@@ -193,6 +240,14 @@ class AIReviewTest(unittest.TestCase):
         review = final_review()
         review["proposed_changes"] = [{"remove": present, "add": other,
                                        "reason": "测试换卡", "validated": False}]
+        review["unverified"] = ["未执行改动后的 validate_deck，无法确认是否合法。"]
+        filtered = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertEqual(filtered["proposed_changes"], [])
+        self.assertTrue(any("缺少适用环境" in x for x in filtered["unverified"]))
+        review = final_review()
+        review["proposed_changes"] = [{"remove": present, "add": other,
+                                       "reason": "测试换卡", "when": "需要低费曲线时",
+                                       "keep_when": "需要原卡后期作用时", "validated": False}]
         review["unverified"] = ["未执行改动后的 validate_deck，无法确认是否合法。"]
         result = ai_review._guardrails(review, SAMPLE, "standard", "")
         self.assertTrue(result["proposed_changes"][0]["validated"])

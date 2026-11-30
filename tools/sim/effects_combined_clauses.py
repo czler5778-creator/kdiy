@@ -18,12 +18,12 @@
 """
 import re
 
-from effect_registry import declare_combined, declare_priority, pattern
+from effect_registry import build, declare_combined, declare_priority, pattern
 from facts import FRONTLINE, SUPPORT
 
 COMBINED = ('damage_target_and_adjacent_by_value', 'suppress_target_damage_adjacent',
             'suppress_target_and_adjacent_draw', 'damage_target_inhibit_adjacent',
-            'damage_adjacent_of_source_and_buff')
+            'damage_adjacent_of_source_and_buff', 'destroy_filtered_then_draw')
 declare_priority(COMBINED)
 # 这四条都**锚定整句**（两个子句都写在同一句里）⇒ 声明为"整句形态"，编译器据此丢弃子句命中
 declare_combined(COMBINED)
@@ -45,6 +45,32 @@ DAMAGE_INHIBIT_ADJACENT_RE = re.compile(
 DAMAGE_ADJACENT_SELF_BUFF_RE = re.compile(
     r'^(?:部署：)?对相邻单位造成 *(?P<damage>\d+) *点伤害[，,] *'
     r'使其获得 *\+(?P<attack>\d+)(?:\+(?P<defense>\d+))? *(?:点)?攻击力。?$')
+DESTROY_THEN_DRAW_RE = re.compile(
+    r'^消灭 *1 *个(?P<object>[^，。]{1,30})[，,] *抽 *(?P<draw>[1-9]\d*) *张(?:牌|卡牌)。?$')
+
+
+@pattern('destroy_filtered_then_draw')
+def _destroy_filtered_then_draw(actions, side, text, card_id):
+    """仅接整句的“消灭 1 个对象，抽 N 张牌”，复用已有目标筛选与抽牌原语。"""
+    match = DESTROY_THEN_DRAW_RE.fullmatch((text or '').strip())
+    if match is None:
+        return None
+    destroy = build('destroy_by_filter', actions, side,
+                    '消灭 1 个%s。' % match.group('object'), card_id)
+    if destroy is None or not destroy.get('requires_target'):
+        return None
+    count = int(match.group('draw'))
+
+    def run(actions_, side_, target=None):
+        removed = destroy['run'](actions_, side_, target=target)
+        if not removed.get('ok'):
+            return removed
+        drawn = actions_.deck.draw(side_, count, actions_)
+        return {'ok': True, 'destroy': removed, 'drawn': drawn,
+                'draw_count': count}
+
+    return {'name': 'destroy_filtered_then_draw', 'run': run,
+            'requires_target': True, 'player_target': True}
 
 
 def _neighbors(gs, target):

@@ -26,7 +26,7 @@ from tools.ai_review.tools import ToolError
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/5"
+PROMPT_VERSION = "ai-review/6"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -50,7 +50,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
  "evidence":[{"kind":"card|tool","card_id":"...","tool":"...","field":"...","quote":"..."}],
  "disagreements":[],
  "confidence":"low|medium|high",
- "proposed_changes":[{"remove":"card_id","add":"card_id","reason":"...","expected_effect":"...","validated":false}],
+ "proposed_changes":[{"remove":"card_id","add":"card_id","reason":"...","expected_effect":"...","when":"适用环境","keep_when":"保留原卡的条件","validated":false}],
  "prior_audit":[{"card_id":"...","status":"accepted|challenged|supplemented","base_prior":{},"ai_reading":{},"evidence":[],"proposed_changes":[],"writeback":false,"confidence":"low|medium|high"}],
  "unverified":[],
  "tool_calls":[]
@@ -67,6 +67,8 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 8. 任何具体换卡都必须写入 proposed_changes；不要只在 verdict/summary 里写“去掉 X 补 Y”。没有结构化变更就不算可执行建议。
 9. 建议增加副本数量前，必须核对 copy_limit；不得建议超过上限的张数。
 10. 若你写“没有可靠证据/证据不足/不建议”，proposed_changes 必须为空；不得一边否定一边仍给换卡。
+11. 判断资源是否不足时，须同时核对抽牌/回手回收、跳费槽、临时指挥点和预报衍生。`ramp.quality=0` 不能推出“没有资源”；若缺触发率或兑现时机，只说不确定，不笼统称“资源支撑薄”。
+12. 换卡建议须在 proposed_changes 填 when 与 keep_when，说明适用环境与保留原卡的条件。未给快攻/慢速等环境时，把取舍写成条件方案，不能称某个替换普遍更优。
 """
 
 
@@ -169,13 +171,13 @@ def _parse_json(text):
 
 
 def _evidence_packet(payload):
+    from tools.card_analysis import common
     code = str(payload.get("code") or "").strip()
     mode = str(payload.get("mode") or "standard")
     goal = str(payload.get("goal") or "")
     packet = {"mentioned_cards": []}
     question = str(payload.get("question") or "").casefold()
     if question:
-        from tools.card_analysis import common
         catalog = common.load_catalog()
         found = sorted((card for card in catalog.cards.values()
                         if len(str(card.get("name") or "")) >= 4
@@ -195,6 +197,33 @@ def _evidence_packet(payload):
         packet[name] = result
         if not result["ok"]:
             raise AIConfigError(result["error"]["code"], result["error"]["message"])
+    reviewed = packet["review_deck"]["data"]
+    packages = {row.get("axis"): row for row in reviewed.get("packages") or []}
+    axes = (reviewed.get("context_state") or {}).get("axes") or {}
+    ramp = axes.get("ramp_high") or {}
+    weather = axes.get("weather") or {}
+    catalog = common.load_catalog()
+    reuse = []
+    for card_id, count in ((reviewed.get("context_state") or {}).get("deck_counts") or {}).items():
+        card = catalog.cards.get(card_id) or {}
+        effect = str(card.get("effect") or "")
+        if "友方" in effect and "单位" in effect and ("返回手牌" in effect or "撤退" in effect):
+            reuse.append({"card_id": card_id, "count": count, "effect": effect})
+    packet["resource_context"] = {
+        "draw_package": {key: packages.get("draw", {}).get(key)
+                         for key in ("count", "status", "quality")},
+        "ramp_slots": ramp.get("direct_supply") or [],
+        "temporary_command_points": ramp.get("command_points") or [],
+        "forecast_sources": weather.get("derivative_sources") or [],
+        "friendly_return_reuse_text_candidates": reuse,
+        "labels": {
+            "draw_package": "补牌/续航包；status=充足/可用/薄弱",
+            "ramp_slots": "永久增加指挥点槽（跳费）",
+            "temporary_command_points": "临时指挥点，不是跳费槽",
+            "forecast_sources": "预报来源，生成天气衍生牌",
+            "friendly_return_reuse_text_candidates": "把友方单位返回手牌/撤退以复用的卡文候选",
+        },
+        "scope": "structural_evidence_only; timing_and_realized_value_unverified"}
     return packet
 
 
@@ -410,7 +439,32 @@ def _apply_changes(code, mode, goal, changes):
     return new_code
 
 
-def _guardrails(review, code, mode, goal):
+_RESOURCE_CLAIM_PHRASES = ("资源不足", "资源支撑薄", "资源薄", "缺乏资源",
+                            "没有资源", "缺资源")
+_VAGUE_ENVIRONMENTS = {"任何情况", "任何环境", "任何对局", "所有情况", "所有环境",
+                       "所有对局", "普遍适用", "无条件", "无", "不需要", "always",
+                       "any", "all"}
+
+
+def _resource_claim_conflict(text, resource):
+    """A blanket shortage claim is unsupported when the packet lists real supply."""
+    if not resource or not any(phrase in text for phrase in _RESOURCE_CLAIM_PHRASES):
+        return False
+    status = str((resource.get("draw_package") or {}).get("status") or "")
+    support = 2 if status == "充足" else 1 if status == "可用" else 0
+    for key in ("ramp_slots", "temporary_command_points", "forecast_sources"):
+        support += min(2, sum(int(row.get("count") or 0)
+                              for row in resource.get(key) or []))
+    if resource.get("friendly_return_reuse_text_candidates"):
+        support += 1
+    return support >= 3
+
+
+def _vague_environment(value):
+    return str(value or "").strip().casefold() in _VAGUE_ENVIRONMENTS
+
+
+def _guardrails(review, code, mode, goal, resource=None):
     ok, message = schema.validate_final(review)
     if not ok:
         raise AIConfigError("AI_SCHEMA_INVALID", message)
@@ -434,6 +488,14 @@ def _guardrails(review, code, mode, goal):
     valid_changes = []
     unverified = review.setdefault("unverified", [])
     text = " ".join(str(review.get(field) or "") for field in ("verdict", "summary"))
+    if _resource_claim_conflict(text, resource):
+        unverified.append("AI 称资源不足，但证据包显示存在抽牌/跳费槽/临时指挥点/预报/"
+                          "回手回收资源；该结论未核实")
+        review["resource_claim_conflict"] = True
+        if str(review.get("confidence") or "").lower() == "high":
+            review["confidence"] = "medium"
+    if re.search(r"(普遍更优|一定更好|无论如何都|总是更好|无条件更优)", text):
+        unverified.append("AI 把换卡写成绝对结论；未证明适用于所有对局")
     negative = ("没有可靠证据", "无可靠证据", "证据不足", "不建议", "不应换",
                 "无法支持", "会加重", "不推荐")
     if changes and any(phrase in text for phrase in negative):
@@ -445,6 +507,12 @@ def _guardrails(review, code, mode, goal):
     if re.search(r"第\s*[4-9]\s*张", text):
         unverified.append("AI 文字出现第 4 张以上加卡；未经过副本上限校验")
     for change in changes:
+        if not str(change.get("when") or "").strip() or not str(change.get("keep_when") or "").strip():
+            unverified.append("换卡被过滤：缺少适用环境或保留原卡条件")
+            continue
+        if _vague_environment(change.get("when")) or _vague_environment(change.get("keep_when")):
+            unverified.append("换卡被过滤：适用环境或保留条件过于笼统")
+            continue
         try:
             _apply_changes(code, mode, goal, [change])
             valid_changes.append(change)
@@ -505,7 +573,9 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
     goal = str(payload.get("goal") or "")
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": "确定性证据包：\n" + json.dumps(packet, ensure_ascii=False)[:24000]
+        {"role": "user", "content": "资源与环境证据：\n"
+         + json.dumps(packet["resource_context"], ensure_ascii=False)[:4000]
+         + "\n确定性证据包：\n" + json.dumps(packet, ensure_ascii=False)[:24000]
          + "\n\n用户问题：" + str(payload.get("question") or "请评审这套卡组。")},
     ]
     tool_calls = []
@@ -530,7 +600,7 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
                 if not isinstance(parsed, dict):
                     raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
                 parsed["tool_calls"] = tool_calls
-                _guardrails(parsed, code, mode, goal)
+                _guardrails(parsed, code, mode, goal, resource=packet.get("resource_context"))
             except AIConfigError as exc:
                 if retries < 1 and schema_retry and exc.code in ("AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID"):
                     retries += 1

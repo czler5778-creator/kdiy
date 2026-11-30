@@ -1556,22 +1556,21 @@ class Actions:
             except Exception:                            # noqa: BLE001
                 pass
             kwargs = {}
-            if target is not None:
-                kwargs['target'] = target
-            if choice is not None:
-                kwargs['choice'] = choice
             # goal 第 36 批：把**正在结算的这张指令**告诉**接受它**的模板（`resolving`）。
             # 起因：`redeployment` 的「将所有手牌洗入卡组」把正在结算的牌一起洗走，随后本函数
             # `player.hand.remove(inst)` 抛 ValueError（族批实测）。
-            # **只按签名传**：固定签名的模板收到未知关键字会 TypeError（首版回归）。
+            # **只按签名传**：固定签名的模板收到未知关键字会 TypeError。
             try:
                 import inspect as _inspect
                 _params = _inspect.signature(compiled['run']).parameters
-                _accepts = ('resolving' in _params
-                            or any(param.kind == param.VAR_KEYWORD for param in _params.values()))
+                _variadic = any(param.kind == param.VAR_KEYWORD for param in _params.values())
             except (TypeError, ValueError):
-                _accepts = False
-            if _accepts:
+                _params, _variadic = {}, False
+            if target is not None and ('target' in _params or _variadic):
+                kwargs['target'] = target
+            if choice is not None and ('choice' in _params or _variadic):
+                kwargs['choice'] = choice
+            if 'resolving' in _params or _variadic:
                 kwargs['resolving'] = inst
             try:
                 # goal 轮 90：暴露"正在打出的实例"⇒ 模板（如 `the_tide_turns` 洗手牌）可排除它，

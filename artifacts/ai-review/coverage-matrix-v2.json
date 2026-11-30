@@ -58,6 +58,20 @@
   "shuffle": 1,
   "transform": 7
  },
+ "supplemental_probes": [
+  {
+   "id": "synthetic-random-add",
+   "source_reference": "uk-de-control",
+   "sample_kind": "one_card_swap_not_user_reference",
+   "remove": "85_pioneer_company",
+   "add": "atlantic_convoy",
+   "code_sha256": "411c3cdcef3264b73e5f8ef52957490997cd6f81eaee7caf6b6e0fe7c81e5683",
+   "standard_legal": true,
+   "derivative_types": [
+    "random"
+   ]
+  }
+ ],
  "derivative_event_pool": {
   "schema": "kdiy.derivative-coverage/1",
   "source_cards": 216,
@@ -91,15 +105,18 @@
   "path": "artifacts/ai-review/p3-real-v5b.json",
   "sha256": "fc2e5b439258b026006d8f5a5c95aa6e638baf190e0de4ea7ed10500b01c473d",
   "runs": 4,
-  "quality_verdict": "owner_review_pending"
+  "quality_verdict": "not_passed",
+  "owner_review_path": "docs/ai-review/p3-owner-v5b.json",
+  "owner_review_sha256": "a93ce90c66fd9d4db594e63ceb6898e869a70b6f748bca92202e957b00d374f7"
  },
  "gaps": {
   "archetypes": [],
-  "derivative_types": [
+  "derivative_types_in_reference": [
    "random"
   ],
+  "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "owner_review_pending"
+  "four_decision_tasks": "not_passed"
  },
  "rows": [
   {

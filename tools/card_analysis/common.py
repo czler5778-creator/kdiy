@@ -110,13 +110,16 @@ def sim_version():
     if _SIM_VERSION is not None:
         return _SIM_VERSION
     parts = []
-    for rel in ("tools/sim/effect_lang.py", "tools/sim/match_session.py",
-                "tools/sim/actions.py", "tools/sim/effect_registry.py"):
-        path = ROOT / rel
+    paths = [ROOT / rel for rel in
+             ("tools/sim/effect_lang.py", "tools/sim/match_session.py",
+              "tools/sim/actions.py", "tools/sim/effect_registry.py")]
+    paths.extend(sorted((ROOT / "tools/sim").glob("effects_*.py")))
+    for path in paths:
         try:
+            parts.append(str(path.relative_to(ROOT)).encode("utf-8"))
             parts.append(path.read_bytes())
         except OSError:
-            parts.append(rel.encode("utf-8"))
+            parts.append(str(path).encode("utf-8"))
     _SIM_VERSION = sha256_bytes(b"".join(parts))
     return _SIM_VERSION
 
