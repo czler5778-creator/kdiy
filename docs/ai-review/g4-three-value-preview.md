@@ -61,7 +61,7 @@ ceiling  最好合法情景：choice/random 取最大
 
 ## 统一 damage lookup
 
-三值预览不再只硬编码曼哈顿/空中闪击/俾斯麦；现在读取 `damage-card-model` 中 87 张 **order** 伤害卡的 expected：
+三值预览不再只硬编码曼哈顿/空中闪击/俾斯麦；现在读取 merged damage model 中 116 张 order 伤害卡的 expected（含 31 张变量情景值）：
 
 ```text
 曼哈顿、战略重心、地毯式轰炸、交叉火力、斯大林管风琴等
@@ -92,7 +92,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：bedb8d4617e2e0b95a8bd6c6a6ce7d4a5a4571143177ae7670b1b3572ef37552
+SHA-256：efd57c9191bfa47631e19140b6973f6f31c2ff972e1bc8e5df81b1df29b2143b
 ```
 
 重跑：

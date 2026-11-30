@@ -20,7 +20,7 @@ from tools.card_analysis import common, context_value
 ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
-DAMAGE_MODEL = ROOT / "artifacts/card-analysis/damage-card-model-20261201.json"
+DAMAGE_MODEL = ROOT / "artifacts/card-analysis/damage-card-model-merged-20261201.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
@@ -38,7 +38,7 @@ if DAMAGE_MODEL.is_file():
     catalog = common.load_catalog()
     damage_data = json.loads(DAMAGE_MODEL.read_text(encoding="utf-8"))
     for item in damage_data.get("items") or []:
-        if item.get("status") != "modeled":
+        if item.get("status") not in ("modeled", "variable_scenario"):
             continue
         card_type = (catalog.cards.get(item["card_id"]) or {}).get("type")
         if card_type == "order":

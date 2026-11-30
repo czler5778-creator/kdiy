@@ -67,6 +67,23 @@ hq 58
 - 随机变量伤害（信浓、终焉之行等）仍显式 pending；
 - 46 张是伤害修正/自伤，不是独立伤害实例，已单独分类。
 
+## 合并变量情景
+
+```text
+variable_scenario：31
+conditional_pending：14
+random_pending：5
+```
+
+合并后总账：
+
+```text
+modeled 159 + per_trigger 23 + conditional 4 + variable 31
++ pending 14 + random 5 + non-damage 70 = 306
+```
+
+54 张预览的 damage lookup 已扩到 116 张 order 卡。
+
 ## 下一步
 
 1. `all_type_choice`：陆军/空军筛选；
@@ -77,6 +94,6 @@ hq 58
 ## 证据
 
 ```text
-artifacts/card-analysis/damage-card-model-20261201.json
-SHA-256：cfa6dadcbe23aceab5412d926c0d92a60f25213a2d2743ad8f8e4e7fa40b290b
+artifacts/card-analysis/damage-card-model-merged-20261201.json
+SHA-256：a5dd684a431a67f183a50d63a2e251c925aaef660a5868154b0285e6f5985cf6
 ```
