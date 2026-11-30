@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "artifacts/ai-review/coverage-matrix-v2.json"
 P3_REPORT = ROOT / "artifacts/ai-review/p3-real-v5b.json"
 P3_REPORT_V6 = ROOT / "artifacts/ai-review/p3-real-v6.json"
+P3_REPORT_V7_TASK3 = ROOT / "artifacts/ai-review/p3-real-v7-task3.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
@@ -138,6 +139,12 @@ def build():
                  and all(isinstance(row, dict) and row.get("status") == "ok"
                          for row in p3_v6_rows)
                  and 0 < int(p3_v6.get("model_calls") or 0) <= 4)
+    p3_v7 = json.loads(P3_REPORT_V7_TASK3.read_text(encoding="utf-8")) \
+        if P3_REPORT_V7_TASK3.is_file() else {}
+    p3_v7_rows = p3_v7.get("results") if isinstance(p3_v7, dict) else []
+    p3_v7_run = (isinstance(p3_v7_rows, list) and len(p3_v7_rows) == 1
+                 and p3_v7_rows[0].get("status") == "ok"
+                 and int(p3_v7.get("model_calls") or 0) == 1)
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -176,7 +183,15 @@ def build():
                 "owner_review_sha256": owner_sha,
                 "v5b": {"path": "artifacts/ai-review/p3-real-v5b.json" if p3_run else None,
                         "quality_verdict": owner_verdict or
-                        ("owner_review_pending" if p3_run else "not_run")}},
+                        ("owner_review_pending" if p3_run else "not_run")},
+                "v7_task3": {
+                    "path": str(P3_REPORT_V7_TASK3.relative_to(ROOT)).replace("\\", "/")
+                    if p3_v7_run else None,
+                    "sha256": hashlib.sha256(P3_REPORT_V7_TASK3.read_bytes()).hexdigest()
+                    if p3_v7_run else None,
+                    "prompt_version": p3_v7.get("prompt_version") if p3_v7_run else None,
+                    "model_calls": p3_v7.get("model_calls") if p3_v7_run else None,
+                    "quality_verdict": "owner_review_pending" if p3_v7_run else "not_run"}},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),

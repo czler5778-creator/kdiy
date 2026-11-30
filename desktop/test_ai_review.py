@@ -127,6 +127,13 @@ class AIReviewTest(unittest.TestCase):
         result = ai_review._guardrails(review, SAMPLE, "standard", "")
         self.assertFalse(any("绝对结论" in item for item in result["unverified"]))
 
+    def test_negated_swap_text_does_not_claim_unapplied_change(self):
+        review = final_review()
+        review["verdict"] = "不建议把暂避锋芒换成虎式坦克 H 型：前提不成立。"
+        review["summary"] = "虎式 H 不适合作为慢速大件。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertFalse(any("文字给出具体换卡" in item for item in result["unverified"]))
+
     def test_vague_swap_environment_is_filtered(self):
         review = final_review()
         review["proposed_changes"] = [{

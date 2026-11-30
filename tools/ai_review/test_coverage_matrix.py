@@ -23,6 +23,10 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(evidence["quality_verdict"], "not_passed")
         self.assertEqual(evidence["owner_review_path"], "docs/ai-review/p3-owner-v6.json")
         self.assertEqual(evidence["v5b"]["quality_verdict"], "not_passed")
+        self.assertEqual(evidence["v7_task3"]["path"], "artifacts/ai-review/p3-real-v7-task3.json")
+        self.assertEqual(evidence["v7_task3"]["prompt_version"], "ai-review/7")
+        self.assertEqual(evidence["v7_task3"]["model_calls"], 1)
+        self.assertEqual(evidence["v7_task3"]["quality_verdict"], "owner_review_pending")
 
 
 if __name__ == "__main__":

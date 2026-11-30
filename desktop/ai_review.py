@@ -486,6 +486,17 @@ def _vague_environment(value):
     return str(value or "").strip().casefold() in _VAGUE_ENVIRONMENTS
 
 
+def _has_unnegated_swap_text(text):
+    """Text-only swap is a problem only when it is not a refusal."""
+    for match in re.finditer(r"(去掉|移除|删除|补入|加入|换成|替换)", text):
+        prefix = text[max(0, match.start() - 12):match.start()]
+        if any(marker in prefix for marker in ("不", "没", "未", "无", "并非")):
+            continue
+        if re.search(r"(张|个|→|->)", text[match.end():match.end() + 30]):
+            return True
+    return False
+
+
 def _guardrails(review, code, mode, goal, resource=None):
     ok, message = schema.validate_final(review)
     if not ok:
@@ -524,8 +535,7 @@ def _guardrails(review, code, mode, goal, resource=None):
     if changes and any(phrase in text for phrase in negative):
         unverified.append("AI 文字否定换卡，但结构化输出仍提案；已过滤，避免自相矛盾")
         changes = []
-    if not changes and re.search(r"(去掉|移除|删除|补入|加入|换成|替换).{0,30}(张|个|→|->)",
-                                 text):
+    if not changes and _has_unnegated_swap_text(text):
         unverified.append("AI 文字给出具体换卡，但 proposed_changes 为空；未应用")
     if re.search(r"第\s*[4-9]\s*张", text):
         unverified.append("AI 文字出现第 4 张以上加卡；未经过副本上限校验")

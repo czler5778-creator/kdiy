@@ -140,14 +140,16 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - `get_card` 与 `mentioned_cards` 返回 `owner_note`；prompt 升到 `ai-review/7`，规则 13 要求高费、高油费、无立即收益的身材件不能仅凭身材/重甲当慢速合格大件。
 - 守卫在换入卡带 `owner_note.verdict=not_qualified` 且理由/环境涉及慢速、控制、后期、终结、大件时过滤换卡并写未核实；不再允许条件换卡绕过。
 - 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` 27/27；tiger H 慢速换入被过滤；coverage matrix 将 v6 记为 `not_passed`。
-- **未做**：v7 尚无真实模型复跑；任务 3 需 1 次新授权调用来验证模型是否真的先否定前提，而不是只靠守卫过滤。
+- **真实复测（1 次授权调用，2026-11-30 09:04）**：`p3-real-v7-task3.json`（SHA-256 `1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716`，37.8s）。回答明确“**不建议把暂避锋芒换成虎式坦克 H 型**”，引用 owner_note、8 费/8/8/油费 3/无立即收益、理论分低置信、曲线偏高、buff 薄弱、资源不薄；`proposed_changes=[]`。
+- 该拒绝文本曾误触发“文字给出具体换卡”，已改为否定语境感知（`_has_unnegated_swap_text`）并本地重放，0 次新模型调用；备份 `p3-real-v7-task3-before-guardrail-replay.json`（SHA-256 `45b6a0d3d06a78cff7871f0a9b874847f63fcb42b602ca46fc88f72283a19c7f`）。
+- **未做**：所有者尚未对 v7 第 3 问判定；v7 其余三问未复跑；不能宣称 P3 整体通过。
 
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 待 1 次授权复测；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 1 次复测为明确拒绝、待所有者判定；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

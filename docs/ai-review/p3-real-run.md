@@ -193,6 +193,8 @@ SHA-256：8fb72c034f0bb1e726a8070355dd23b981365b8c4dc75f4fb216e205a71b9e0a
 
 两处换卡均为 `validated=true / deck_legality_only`，只证明构筑合法，不证明效果收益。真实结果还暴露两处否定句守卫误报（“不能据此断言资源不足”“不能断言该替换普遍更优”），已修正并以保存的模型原文重放，0 次新模型调用；重放前备份 `p3-real-v6-before-guardrail-replay.json`（SHA-256 `9055f5ec0c40f41dc32e74804c7cf96c19d710a106cb424d3414c1c4782b0710`）。
 
-所有者判定（2026-11-30）：第 3 问不通过，原文 `p3-owner-v6.json`；任务 1/2/4 本轮未逐项判定；**v6 整体 not_passed**。v7 修正：`tools/card_analysis/card_notes.json` 记录 owner 裁决，`get_card`/`mentioned_cards` 返回 `owner_note`，prompt 规则 13 要求先否定“虎 H 适合慢速”的前提，守卫在慢速/控制语境下过滤该换入；待 1 次授权真实复测。
+所有者判定（2026-11-30）：第 3 问不通过，原文 `p3-owner-v6.json`；任务 1/2/4 本轮未逐项判定；**v6 整体 not_passed**。v7 修正：`tools/card_analysis/card_notes.json` 记录 owner 裁决，`get_card`/`mentioned_cards` 返回 `owner_note`，prompt 规则 13 要求先否定“虎 H 适合慢速”的前提，守卫在慢速/控制语境下过滤该换入。
 
-边界：4/4 schema 通过不等于质量通过；v6 整体 `not_passed`；v5b 仍为 `not_passed`；v7 只是本地修正，未经真实模型复测；G6 未发布。
+v7 第 3 问 1 次授权复测（2026-11-30 09:04，37.8s，`ai-review/7`）：结果 `artifacts/ai-review/p3-real-v7-task3.json`（SHA-256 `1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716`）。回答开头即“不建议把暂避锋芒换成虎式坦克 H 型”，引用 owner_note、8 费/8/8/油费 3/无立即收益、理论低置信、曲线偏高、buff 薄弱与资源不薄；`proposed_changes=[]`。该拒绝文本曾误触发“文字给出具体换卡”，已改为否定语境感知并本地重放，0 次新调用；待所有者判定。
+
+边界：4/4 schema 通过不等于质量通过；v6 整体 `not_passed`；v5b 仍为 `not_passed`；v7 第 3 问内容已改为拒绝，但未经所有者判定，其余三问未复跑；G6 未发布。

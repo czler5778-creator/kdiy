@@ -114,6 +114,13 @@
   "v5b": {
    "path": "artifacts/ai-review/p3-real-v5b.json",
    "quality_verdict": "not_passed"
+  },
+  "v7_task3": {
+   "path": "artifacts/ai-review/p3-real-v7-task3.json",
+   "sha256": "1e8dc4ce4a7e83a9115a2829f51679345dc25a3824dca807a540cf0bef917716",
+   "prompt_version": "ai-review/7",
+   "model_calls": 1,
+   "quality_verdict": "owner_review_pending"
   }
  },
  "gaps": {

@@ -1,0 +1,102 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T09:04:06+0800",
+ "prompt_version": "ai-review/7",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  3
+ ],
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 37.829,
+ "results": [
+  {
+   "question": "为什么把暂避锋芒换成虎式坦克 H 型？",
+   "status": "ok",
+   "elapsed_ms": 37829,
+   "verdict": "不建议把暂避锋芒换成虎式坦克 H 型：owner_note 已判定虎式不适合作为慢速大件，且该换卡缺少结构化的先验依据。",
+   "summary": "虎式坦克 H 型的基础数据是 8 费 8/8、油费 3，只有重甲 2，没有部署或立即收益；owner_note 明确判为 slow_deck_finisher not_qualified，理由正是空过回合与被解风险。它的 theory 仅有 status=assumed、band=数据不足、confidence=low、points=18.1，不能压过所有者裁决。暂避锋芒是 1 费指令，可将 1 个花费不大于 4 的友方德国单位撤退并生成 1 张复制，属于低成本复用组件；配合已有的 40_panzergrenadier、shifting_attack 等回手线索时，保留它更有结构价值。review_deck 已警告“5 费以上 10 张；费用重心偏高”，再换入 8 费虎式会进一步推高曲线；同时 buff/站场 package 只有 2 张、quality=0.7、状态薄弱，补强方向也不该是再添一个高费身材件。资源侧有补牌 10（充足）、跳费 nzans 3 与 the_anzac_spirit 2、临时指挥点 158_nachschub 1、预报来源 raaf_walrus 2 与 task_force_44 4，不能推出资源不足；但该换卡仍不成立。get_prior_overlay 返回 items=[]、count=0，未发现提出该替换的结构化 prior，因此这个说法目前无法审计为已成立提案。",
+   "confidence": "high",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "owner_note.reason",
+     "quote": "8 费、8/8、油费 3、无立即收益；笨重且相对容易被解，慢速也往往只是空过一回合，不能作为合格慢速大件"
+    },
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "theory",
+     "quote": "status=assumed, band=数据不足, confidence=low, points=18.1"
+    },
+    {
+     "kind": "card",
+     "card_id": "tactical_retreat",
+     "field": "text",
+     "quote": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "packages.buff",
+     "quote": "count: 2, unique: 1, quality: 0.7, status: 薄弱"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_prior_overlay",
+     "field": "items",
+     "quote": "items: [], count: 0, occupancy_modified: false"
+    },
+    {
+     "kind": "tool",
+     "tool": "validate_deck",
+     "field": "validation",
+     "quote": "valid: true, non_hq_count: 39, issues: []"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "packages.draw/ramp/context",
+     "quote": "draw count 10 status 充足; ramp nzans 3 + the_anzac_spirit 2; temporary 158_nachschub 1; forecast raaf_walrus 2 + task_force_44 4"
+    }
+   ],
+   "proposed_changes": [],
+   "unverified": [
+    "未找到提出“暂避锋芒换成虎式坦克 H 型”的结构化 prior 或 optimize_deck 候选输出；该说法来源未验证。",
+    "虎式 H 型在具体环境中的被解概率、抽到时机与后续兑现未验证。",
+    "暂避锋芒复制件的实际节奏收益未实测；本结论只否定该特定换卡，不评价其所有可能对局表现。"
+   ],
+   "validation_note": null,
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "guardrail_replay": {
+    "removed_model_unverified": [],
+    "added": []
+   }
+  }
+ ],
+ "guardrail_replay": {
+  "note": "本地重放修正后的守卫；未新增模型调用；verdict/summary/换卡原文未改",
+  "model_calls": 0,
+  "replayed_rows": 1,
+  "backup": "artifacts\\ai-review\\p3-real-v7-task3-before-guardrail-replay.json",
+  "false_positive_reason": "否定句中的“资源不足/普遍更优/不建议换成”被旧守卫当成肯定主张"
+ }
+}
