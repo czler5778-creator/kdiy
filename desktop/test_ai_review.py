@@ -274,6 +274,12 @@ class AIReviewTest(unittest.TestCase):
         result = ai_review._guardrails(review, SAMPLE, "standard", "")
         self.assertFalse(any("文字给出具体换卡" in item for item in result["unverified"]))
 
+    def test_card_text_removal_is_not_a_swap(self):
+        review = final_review()
+        review["summary"] = "蝾螈卡文：攻击后移除本单位，直到下个友方回合开始。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "控制慢速")
+        self.assertFalse(any("文字给出具体换卡" in item for item in result["unverified"]))
+
     def test_action_verb_text_only_swap_is_still_flagged(self):
         review = final_review()
         review["verdict"] = "去掉 1 张鼠式，补入 1 张交叉火力。"

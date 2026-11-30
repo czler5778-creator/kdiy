@@ -624,7 +624,7 @@ def _has_unnegated_swap_text(text):
     ``换成``/``替换`` are deliberately excluded: they also appear in hypotheses
     such as "换成 8 费虎式会砍掉低费交互", which is an argument, not a proposal.
     """
-    for match in re.finditer(r"(去掉|移除|删除|补入)", text):
+    for match in re.finditer(r"(去掉|删除|补入)", text):
         prefix = text[max(0, match.start() - 12):match.start()]
         if any(marker in prefix for marker in ("不", "没", "未", "无", "并非")):
             continue

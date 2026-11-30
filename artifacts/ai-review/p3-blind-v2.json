@@ -1,0 +1,219 @@
+{
+ "schema": "kdiy.ai-review-p3-blind/1",
+ "date": "2026-11-30T18:50:43+0800",
+ "prompt_version": "ai-review/20",
+ "model_calls": 4,
+ "wall_seconds": 105.337,
+ "rows": [
+  {
+   "id": "su-fr-control",
+   "name": "苏法控制",
+   "tier": "t1.5",
+   "question": "这套牌最大短板是什么？",
+   "elapsed_ms": 27101,
+   "status": "ok",
+   "verdict": "最大短板是前期稳定性：低费动作偏少、费用重心偏高，起手容易空过；资源量不是首要问题。",
+   "summary": "这套牌均值 4.18 费，5 费以上 12 张，按 4 张起手估算无≤2 费动作概率 43.7%，前期节奏风险是明确的结构证据。控制目标下解场仅 5 张（目标 6–12），补牌 6 张、跳费归类 0，但资源证据显示抽牌包 6 张且 status=充足，另有步兵第 55 团×3 提供临时指挥点，因此不应笼统判定为资源枯竭。当前更准确的问题是早期可打出的动作与去除覆盖不足，高费牌兑现前容易失去场面。证据覆盖仅 44%、30/39 张低置信，结论只作筛查。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.OPENING_RISK",
+     "quote": "起手无≤2费动作概率 43.7%（按 4 张起手估算）"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "curve",
+     "quote": "mean_cost 4.18；hist 5 费以上 12 张；early_le2 7"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "archetype.checks",
+     "quote": "解场/去除 5，目标 6–12，低于目标；补牌/资源 6；跳费 0；资源证据另见 draw_package 6 张、55th_rifles×3 临时指挥点"
+    }
+   ],
+   "proposed_changes": [],
+   "alternatives": [
+    {
+     "remove": "4th_guards_rifles",
+     "add": "178th_guard_rifles",
+     "pros": "降低曲线，增加 2 费早期动作；178th_guard_rifles 现有 2 张、copy_limit=4，加到 3 张不超限，亡计还能生成步兵第 89 团。",
+     "cons": "失去 9 费 9/9 守卫与手牌减费的长局上限；4th_guards_rifles 的 combo_context 缺失，无法确认其在当前组合中的实际角色。",
+     "when": "环境偏快、起手空过是主要败因时，作为降曲线条件方案。",
+     "keep_when": "环境偏慢且敌方抽牌频繁，9 费减费与守卫站场更值得保留时。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    },
+    {
+     "remove": "4th_guards_rifles",
+     "add": "845th_rifles",
+     "pros": "增加 2 费防御动作；845th_rifles 现有 2 张、copy_limit=3，加到 3 张合规，受伤时可转化总部防御。",
+     "cons": "失去高费终结与减费潜力，845th_rifles 本身不提供去除或过牌，不能直接补足解场缺口。",
+     "when": "快攻/直伤环境需要更低曲线和总部防御时。",
+     "keep_when": "需要保留高费制胜点或对局普遍拖到 9 费以后时。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    }
+   ],
+   "unverified": [
+    "未调用 optimize_deck/search_cards，以上仅为结构条件备选，不称最佳替换。",
+    "27 张卡未实测、30/39 张低置信；起手风险与费用结构只作筛查，不是胜率预测。",
+    "主国倾向为空，且 4th_guards_rifles 的 combo_context 缺失，无法确认其组合价值。"
+   ]
+  },
+  {
+   "id": "uk-pl-mill",
+   "name": "英波断水",
+   "tier": "t2",
+   "question": "为什么带第 2 西非旅（2nd_west_africa）？",
+   "elapsed_ms": 14425,
+   "status": "ok",
+   "verdict": "它更像 2 费 1/3 的定向过牌/滤牌件，而不是跳费件；带它的理由是用低费身材补足补牌与指令检索，但实际收益依赖牌库中低费指令的分布，当前证据不足以确认。",
+   "summary": "卡文显示其部署效果为“抽取花费最低的指令”，因此核心价值是低成本抽牌/找指令，并附带 1/3 的早期站场。卡组结构审计显示补牌/资源为 6 张、低于控制原型 8–15 的目标，所以放入它有补资源缺口的功能性理由。资源证据中的 ramp_slots 为空，不能把该卡说成跳费启动；它属于按主角色归类的 draw/ramp 标签，实际仍是过牌。该卡理论分“略低”、置信 low，且深度未实测，因此只能确认卡文功能，无法确认它稳定抽到关键指令或触发重复效果。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "2nd_west_africa",
+     "field": "text",
+     "quote": "部署：抽取花费最低的指令。若是构筑之外的牌，重复此效果。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "archetype.checks.draw",
+     "quote": "补牌/资源 count 6，target [8,15]，status 低于目标"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "22 张卡尚未实测（深度<L2），其作用只来自模板/卡文"
+    }
+   ],
+   "proposed_changes": [],
+   "alternatives": [],
+   "unverified": [
+    "“若是构筑之外的牌，重复此效果”的实际触发条件与频率未实测",
+    "当前牌库中最低费指令是否正是卡组所需关键牌未验证",
+    "该卡的过牌兑现时机与对局实际收益未校准"
+   ]
+  },
+  {
+   "id": "de-it-burn",
+   "name": "德意直伤",
+   "tier": "t3",
+   "question": "如果建议把 He 162 蝾螈换成虎式坦克 H 型，为什么不应采纳？",
+   "elapsed_ms": 18040,
+   "status": "ok",
+   "verdict": "不应采纳：虎式 H 型是 8 费、油费 3、无立即收益的纯身材单位，而蝾螈是 4 费可反复回场的攻击单位，替换会让卡组多一个可能空过的回合并失去持续压力。",
+   "summary": "证据直接不支持该换法：虎式 H 型的 owner_note 明确判定其不适合作为慢速合格大件，理由是“8 费、8/8、油费 3、无立即收益；笨重且相对容易被解，慢速也往往只是空过一回合”。其 unit_viability 同时给出 immediate_impact=false、pure_stat=true、tempo_risk=high、removal_risk=medium_high、slow_deck_fit=not_qualified。蝾螈卡文写明攻击后移除直到下个友方回合开始，并带有 temporary_return 与 recurring_attack，不能按一次性单位估值；用虎式换掉它会牺牲 4 费回场循环。卡组当前平均费用 2.49、18 张 1 费牌，按主角色归类未识别到跳费启动，ramp_slots=[]，虽有 Fw 189 的 3 张“生产”资源，仍不足以证明 8 费虎式能稳定兑现。结构评级 B+ 只是低置信先验，不是胜率，因此该替换不应作为可执行建议。",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "owner_note",
+     "quote": "8 费、8/8、油费 3、无立即收益；笨重且相对容易被解，慢速也往往只是空过一回合，不能作为合格慢速大件"
+    },
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "unit_viability",
+     "quote": "immediate_impact=false；meaningful_effect=false；pure_stat=true；tempo_risk=high；removal_risk=medium_high；slow_deck_fit=not_qualified"
+    },
+    {
+     "kind": "card",
+     "card_id": "salamander",
+     "field": "text/temporary_return/recurring_attack",
+     "quote": "本单位攻击后，移除本单位，直到下个友方回合开始；temporary_return=next_friendly_turn，recurring_attack=true"
+    }
+   ],
+   "proposed_changes": [],
+   "alternatives": [],
+   "unverified": [
+    "蝾螈回场循环在具体对局中的实际触发频率与兑现时机未实测",
+    "虎式 H 型在特定慢速环境中的实战表现未验证；当前结论基于卡牌数据与结构先验",
+    "AI 文字给出具体换卡，但 proposed_changes 为空；未应用"
+   ]
+  },
+  {
+   "id": "jp-fr-resist",
+   "name": "日法抵抗",
+   "tier": "t2",
+   "question": "给我 1 个主换卡方案和 1-2 个备选，并写优点、缺点、适用场景。",
+   "elapsed_ms": 45769,
+   "status": "ok",
+   "verdict": "主方案将缺少即时影响的 Ki-61 换为第 2 张 0 费万能解 Sally，另给两个针对高费空过问题的条件备选。",
+   "summary": "卡组合法，39 张/22 种；review_deck 结构评级 B/67 但置信低，5 费以上 9 张、费用重心偏高。按 primary_role 未识别到跳费启动，但资源证据显示 1 张临时指挥点与 6 个预报来源，不能据此写成完全没有资源。Ki-61 仅有亡计直伤与总部防御，没有部署即影响场面；Sally 卡文可直接压制坦克、抑制步兵、消灭炮兵或使空军撤退，以 0 费补足即时互动面。主方案属于降曲线与提高灵活度的先验提案，不是胜率结论；替代方案按快攻/中速或慢速控制环境取舍。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "ki61itei",
+     "field": "effect",
+     "quote": "亡计：对敌方总部造成 2 点伤害，使友方总部获得 +2 防御力。"
+    },
+    {
+     "kind": "card",
+     "card_id": "sally",
+     "field": "effect",
+     "quote": "指向 1 个单位。若是坦克，将其压制；若是步兵，将其抑制；若是炮兵，将其消灭；若是空军，使其撤退。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "5 费以上 9 张；费用重心偏高；未识别跳费角色。"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "ki61itei",
+     "add": "sally",
+     "reason": "Ki-61 的 6 费身材与亡计不提供部署即时场面影响，而 Sally 现仅 1 张、上限 3 张，可低成本增加对四类单位的即时互动。",
+     "expected_effect": "降低一张中高费牌的卡手概率，并把互动手段提前到 0 费；不声称提升胜率。",
+     "when": "快攻/中速较多，或需要更多空军、炮兵与铺场即时答案时。",
+     "keep_when": "慢速环境需要 6 费战斗机站场，且更看重亡计对总部的直伤与 +2 防御时保留 Ki-61。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "alternatives": [
+    {
+     "remove": "empire_of_the_sun",
+     "add": "cruiser_scouts",
+     "pros": "把 9 费硬解换成 3 费情报、压制与预报，降低空过风险，并可与 H8K 的预报抽牌联动。",
+     "cons": "放弃无条件消灭与按攻击力抽牌；天气变体价值需局面，当前无法精确定价。",
+     "when": "对局偏中速/快攻、9 费难以稳定兑现时。",
+     "keep_when": "慢速控制内战且能稳定活到 9 费，需要硬解大单位并补牌时保留太阳帝国。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    },
+    {
+     "remove": "to_the_last_man",
+     "add": "77th_regiment",
+     "pros": "去掉 10 费清场，改用上限 2 张的第 2 张 77 联队，配合 21 张解场牌争取击杀触发衍生单位。",
+     "cons": "77 联队部署当回合没有即时清场，需先击杀才能生成衍生单位；会失去极端铺场的重置手段。",
+     "when": "中速、单位交换频繁且需要增加场面来源时。",
+     "keep_when": "环境存在大量铺场，必须保留 10 费全场消灭作为兜底时保留至死方休。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "applied": false
+    }
+   ],
+   "unverified": [
+    "未获得 optimize_deck 候选排序与针对换卡方案的 validator 复核，三个方案均未验证，不能称最优。",
+    "天气变体 utility 为 19/27 有值的理论未校准估算，需按实际局面判断；预报本身仍会产生天气。",
+    "Ki-61 与 77 联队的实际价值依赖其身材、交换与触发时机，当前仅有卡文与低置信模板证据。"
+   ]
+  }
+ ]
+}
