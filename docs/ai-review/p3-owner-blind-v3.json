@@ -20,7 +20,8 @@
    "scores": [2, 2, 2, 2],
    "total": 8,
    "verdict": "accepted",
-   "note": "先砍4副本新发田，不砍利奥波德/清场；主方案+2备选。"
+   "note": "先砍4副本新发田，不砍利奥波德/清场；主方案+2备选。",
+   "owner_followup": "保留 accepted。岛屿防御是4费回血+抽牌，功能上是保命/过牌，符合度过前期的逻辑；承认1费新发田→4费岛屿防御会抬高曲线，不把它称为低费抗快。"
   }
  ],
  "prior_round": {
@@ -31,5 +32,5 @@
   "task4": {"total": null, "verdict": "rejected"}
  },
  "overall": "accepted",
- "note": "任务1/3沿用 v2 accepted；任务2/4在 v3 用新卡组重测并 accepted。G5 四任务盲评通过。"
+ "note": "任务1/3沿用 v2 accepted；任务2/4在 v3 用新卡组重测并 accepted。G5 四任务盲评通过。任务4保留 accepted，但记录岛屿防御为4费防守/过牌，不是低费抗快。"
 }
