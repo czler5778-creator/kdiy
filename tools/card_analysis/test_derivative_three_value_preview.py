@@ -14,10 +14,12 @@ class ThreeValuePreviewTests(unittest.TestCase):
         after = hashlib.sha256(derivative_three_value_preview.OCCUPANCY.read_bytes()).hexdigest()
         self.assertEqual(before, after)
         self.assertEqual(data["cards"], 54)
-        self.assertEqual(data["ok"], 54)
-        self.assertEqual(data["unpriced"], 0)
+        self.assertEqual(data["ok"], 53)
+        self.assertEqual(data["unpriced"], 1)
         self.assertFalse(data["writeback"])
         for item in data["items"]:
+            if item["status"] != "ok":
+                continue
             self.assertLessEqual(item["floor"], item["expected"])
             self.assertLessEqual(item["expected"], item["ceiling"])
 
@@ -25,8 +27,25 @@ class ThreeValuePreviewTests(unittest.TestCase):
         data = derivative_three_value_preview.build()
         row = next(item for item in data["items"]
                    if item["card_id"] == "advanced_soviet_research")
-        self.assertLess(row["expected"], 20)
+        self.assertLess(row["expected"], 40)
+        self.assertEqual(row["method"], "choice_max")
         self.assertGreater(row["expected"], row["legacy_total"])
+
+    def test_choice_cards_are_max_not_sum(self):
+        data = derivative_three_value_preview.build()
+        production = next(item for item in data["items"]
+                          if item["card_id"] == "production_order")
+        advanced_us = next(item for item in data["items"]
+                           if item["card_id"] == "advanced_us_research")
+        self.assertEqual(production["expected"], 19.4)
+        self.assertEqual(advanced_us["expected"], 25.0)
+
+    def test_repeatable_develop_is_explicitly_unpriced(self):
+        data = derivative_three_value_preview.build()
+        yank = next(item for item in data["items"] if item["card_id"] == "yank")
+        self.assertEqual(yank["status"], "unpriced")
+        self.assertEqual(yank["events"][0]["reason"],
+                         "repeatable_each_turn_duration_required")
 
     def test_transform_does_not_go_negative(self):
         data = derivative_three_value_preview.build()

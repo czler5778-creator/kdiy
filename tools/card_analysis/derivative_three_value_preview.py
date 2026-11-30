@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 from tools.card_analysis import context_value
@@ -24,6 +25,16 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-202
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
                      "named_pool", "choose_direction_then_one_of_three_shown_tiers"}
 RANDOM_SELECTIONS = {"random_one"}
+
+
+def _quantity_for_event(event, card_text):
+    quantity = int(event.get("quantity") or 1)
+    name = str(event.get("output_name") or "")
+    if name:
+        match = re.search(r"(\d+)\s*张[“\"]?" + re.escape(name), card_text)
+        if match:
+            quantity = max(quantity, int(match.group(1)))
+    return quantity
 
 
 def _base_value(card_id, records, generated):
@@ -80,14 +91,27 @@ def build():
             continue
         card = cards[item["card_id"]]
         source_events = (records[item["card_id"]].get("derivatives") or {}).get("events") or []
+        card_text = str((cards[item["card_id"]] or {}).get("effect") or "")
+        choice_mode = "抉择" in card_text or "或" in card_text
         details = card.get("effects_detail") or []
         generation_prior = sum(float(detail.get("points") or 0) for detail in details
                                if detail.get("class") == "summon")
         event_rows = []
         for index, event in enumerate(source_events):
             overlay_event = (item.get("events") or [])[index]
+            if (event.get("kind") == "granted_develop"
+                    and "each_turn" in str(event.get("timing") or "")):
+                event_rows.append({"index": index, "kind": event.get("kind"),
+                                   "status": "repeatable_unpriced",
+                                   "reason": "repeatable_each_turn_duration_required"})
+                continue
             bounds = _event_bounds(event, records, generated,
                                    fallback_value=overlay_event.get("value"))
+            if bounds is not None:
+                quantity = _quantity_for_event(event, card_text)
+                for key in ("floor", "expected", "ceiling"):
+                    bounds[key] = round(bounds[key] * quantity, 6)
+                bounds["quantity"] = quantity
             if bounds is None:
                 event_rows.append({"index": index, "kind": event.get("kind"),
                                    "status": "unpriced"})
@@ -101,13 +125,20 @@ def build():
             continue
         # Additional outputs compete for hand/play resources.
         event_rows.sort(key=lambda row: row["expected"], reverse=True)
-        discounts = [0.85 ** rank for rank in range(len(event_rows))]
-        expected = sum(row["expected"] * discount
-                       for row, discount in zip(event_rows, discounts))
-        floor = sum(row["floor"] * discount
-                    for row, discount in zip(event_rows, discounts))
-        ceiling = sum(row["ceiling"] * discount
-                      for row, discount in zip(event_rows, discounts))
+        if choice_mode and len(event_rows) > 1:
+            expected = max(row["expected"] for row in event_rows)
+            floor = min(row["floor"] for row in event_rows)
+            ceiling = max(row["ceiling"] for row in event_rows)
+            method = "choice_max"
+        else:
+            discounts = [0.85 ** rank for rank in range(len(event_rows))]
+            expected = sum(row["expected"] * discount
+                           for row, discount in zip(event_rows, discounts))
+            floor = sum(row["floor"] * discount
+                        for row, discount in zip(event_rows, discounts))
+            ceiling = sum(row["ceiling"] * discount
+                          for row, discount in zip(event_rows, discounts))
+            method = "depth1_portfolio_0.85"
         base = float(card.get("total_points") or 0) - generation_prior
         rows.append({
             "card_id": item["card_id"],
@@ -117,7 +148,7 @@ def build():
             "expected": round(max(0.0, base + expected), 6),
             "floor": round(max(0.0, base + floor), 6),
             "ceiling": round(max(0.0, base + ceiling), 6),
-            "method": "depth1_portfolio_0.85",
+            "method": method,
             "events": event_rows,
             "writeback": False,
         })
