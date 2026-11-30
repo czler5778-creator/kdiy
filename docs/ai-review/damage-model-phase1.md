@@ -6,13 +6,14 @@
 
 ```text
 伤害文本卡：306
-已建模：135
-  fixed scopes：128
+已建模：149
+  固定范围：128
   all_type_choice：1
-  random_all_targets（固定伤害）：6
+  扩展单体/阵线/空军等：14
+  固定随机分配：6
 待补：
   random variable：5（造成等同于……）
-  conditional/variable/trigger：120
+  conditional/variable/trigger：106
   not a damage instance（伤害修正/自伤）：46
 ```
 
@@ -55,6 +56,7 @@ hq 58
 
 - 曼哈顿、地毯式轰炸、交叉火力现在都用同一套 HP/目标数/总部权重；
 - 战略重心按“陆军 78.5% / 空军 21.5%”取较多的一侧，expected 15.825；
+- 扩展了“对 1 个敌方空军/陆军/坦克/阵线单位”和“对前线所有单位”等直接范围；
 - 随机变量伤害（信浓、终焉之行等）仍显式 pending；
 - 46 张是伤害修正/自伤，不是独立伤害实例，已单独分类。
 
@@ -69,5 +71,5 @@ hq 58
 
 ```text
 artifacts/card-analysis/damage-card-model-20261201.json
-SHA-256：10b5d6c8ce1b29480bb5bdf90228bd1137f6c00a1c2c01e81e3b61c00a80f367
+SHA-256：1e3b3f5365a7a36daa00aaa7bec2f1f475f6fb946b69e9ed4d19fa417734df84
 ```
