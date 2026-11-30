@@ -23,6 +23,17 @@ class DerivativeOverlayTests(unittest.TestCase):
             for item in data["items"] for event in item["events"]
         ))
 
+    def test_writeback_preview_is_diff_only(self):
+        before = hashlib.sha256(derivative_overlay.OCCUPANCY.read_bytes()).hexdigest()
+        diff = derivative_overlay.build_diff()
+        after = hashlib.sha256(derivative_overlay.OCCUPANCY.read_bytes()).hexdigest()
+        self.assertEqual(before, after)
+        self.assertFalse(diff["writeback"])
+        self.assertEqual(diff["changed_cards"], 177)
+        self.assertEqual(diff["source_cards"], 216)
+        self.assertTrue(all(not item["applied"] for item in diff["items"]))
+        self.assertTrue(any(item["changed"] for item in diff["items"]))
+
 
 if __name__ == "__main__":
     unittest.main()

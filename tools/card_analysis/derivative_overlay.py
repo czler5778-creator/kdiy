@@ -17,6 +17,7 @@ from tools.card_analysis import common, context_value
 ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
+DEFAULT_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json"
 
 
 def _sha(path):
@@ -68,9 +69,45 @@ def build():
     }
 
 
+def build_diff():
+    overlay = build()
+    occupancy = json.loads(OCCUPANCY.read_text(encoding="utf-8"))
+    cards = {card["id"]: card for card in occupancy.get("cards") or []}
+    items = []
+    for item in overlay["items"]:
+        card = cards.get(item["card_id"]) or {}
+        before = {
+            "derivative_contribution": card.get("derivative_contribution"),
+            "combined_value": card.get("combined_value"),
+            "total_points": card.get("total_points"),
+        }
+        after = {
+            "derivative_contribution": item["derivative_contribution"],
+            "combined_value": item["combined_value"],
+            "total_points": item["combined_value"] if item["combined_value"] is not None
+            else card.get("total_points"),
+        }
+        items.append({"card_id": item["card_id"], "before": before, "after": after,
+                      "changed": before != after, "applied": False})
+    changed = [item for item in items if item["changed"]]
+    return {
+        "schema": "kdiy.derivative-overlay-writeback-preview/1",
+        "base": overlay["base"],
+        "base_sha256": overlay["base_sha256"],
+        "preview_sha256": _sha(DEFAULT_OUT) if DEFAULT_OUT.is_file() else None,
+        "source_cards": overlay["source_cards"],
+        "events": overlay["events"],
+        "changed_cards": len(changed),
+        "writeback": False,
+        "note": "diff preview only; card-occupancy-v0.json is not modified",
+        "items": items,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--diff-out", default=str(DEFAULT_DIFF))
     parser.add_argument("--preview", action="store_true", default=True)
     args = parser.parse_args(argv)
     data = build()
@@ -78,8 +115,15 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
                    encoding="utf-8")
+    diff = build_diff()
+    diff_out = Path(args.diff_out)
+    diff_out.parent.mkdir(parents=True, exist_ok=True)
+    diff_out.write_text(json.dumps(diff, ensure_ascii=False, indent=1) + "\n",
+                        encoding="utf-8")
     print("DERIVATIVE_OVERLAY_PREVIEW cards=%d events=%d violations=%d out=%s"
           % (data["source_cards"], data["events"], len(data["violations"]), out))
+    print("DERIVATIVE_WRITEBACK_PREVIEW changed=%d writeback=false out=%s"
+          % (diff["changed_cards"], diff_out))
     return 0 if not data["violations"] else 1
 
 

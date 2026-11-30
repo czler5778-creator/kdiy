@@ -1,6 +1,6 @@
 # G4 衍生估值 overlay 预览
 
-状态：**preview_ready；未写回**（2026-12-01）
+状态：**writeback_preview_ready；未写回**（2026-12-01）
 
 ## 结果
 
@@ -25,6 +25,25 @@ priced_events = 1
 applied = false
 ```
 
+## 写回 diff 预览
+
+```text
+changed_cards：177 / 216
+before：derivative_contribution=null, combined_value=null, total_points=旧值
+after：derivative_contribution/combined_value=overlay 值；total_points=combined_value
+writeback：false
+diff SHA-256：4951c360a846914d41ba5f12be00704960b3af616675c2a0e24c7a5bc6117a28
+```
+
+样例：
+
+```text
+102nd_rifles_vet
+before: derivative_contribution=null, combined_value=null, total_points=13.1
+after:  derivative_contribution=3.0, combined_value=14.6, total_points=14.6
+changed: true, applied: false
+```
+
 ## 边界
 
 - 这是**预览**：不修改 `card-occupancy-v0.json`；
@@ -39,4 +58,5 @@ python -B -X utf8 -m tools.card_analysis.derivative_overlay
 python -B -X utf8 -m unittest tools.card_analysis.test_derivative_overlay
 ```
 
-产物：`artifacts/card-analysis/derivative-overlay-preview-20261201.json`
+产物：`artifacts/card-analysis/derivative-overlay-preview-20261201.json`  
+写回 diff：`artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json`

@@ -29,6 +29,7 @@ P3_REPORT_V20_TASK4 = ROOT / "artifacts/ai-review/p3-real-v20-task4.json"
 P3_OWNER_V20 = ROOT / "docs/ai-review/p3-owner-v20.json"
 P3_OWNER_BLIND_V3 = ROOT / "docs/ai-review/p3-owner-blind-v3.json"
 G4_OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
+G4_DIFF = ROOT / "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json"
 G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
@@ -402,11 +403,14 @@ def build():
                 "warnings": len(contract_report["warnings"]),
             },
             "g4_derivative_overlay": {
-                "status": "preview_ready" if G4_OVERLAY.is_file() else "not_run",
+                "status": "writeback_preview_ready" if G4_DIFF.is_file() else
+                ("preview_ready" if G4_OVERLAY.is_file() else "not_run"),
                 "path": str(G4_OVERLAY.relative_to(ROOT)).replace("\\", "/")
                 if G4_OVERLAY.is_file() else None,
                 "sha256": hashlib.sha256(G4_OVERLAY.read_bytes()).hexdigest()
                 if G4_OVERLAY.is_file() else None,
+                "writeback_preview": str(G4_DIFF.relative_to(ROOT)).replace("\\", "/")
+                if G4_DIFF.is_file() else None,
                 "writeback": False,
             },
             "g3_axis_weights": {
