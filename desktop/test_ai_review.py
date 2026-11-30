@@ -106,6 +106,11 @@ class AIReviewTest(unittest.TestCase):
         ids = {entry["card_id"] for entry in ramp["enablers"]}
         self.assertIn("nzans", ids)
         self.assertIn("the_anzac_spirit", ids)
+        cards = {row["card_id"]: row["roles"] for row in
+                 packet["review_deck"]["data"]["cards"]}
+        self.assertIn("ramp", cards["nzans"])
+        self.assertIn("ramp", cards["the_anzac_spirit"])
+        self.assertNotIn("ramp", cards["158_nachschub"])
 
     def test_combo_and_nation_context_reach_the_packet(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

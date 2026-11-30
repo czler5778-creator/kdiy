@@ -51,7 +51,7 @@
 | `de-fi-cars` | t2 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | NOT_SIMULATED, NO_REMOVAL, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
 | `jp-fr-resist` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, HIGH_CURVE_5, PACKAGE_INCOMPLETE, PACKAGE_INCOMPLETE, PARTIAL_THEORY, ARCHETYPE_GAP |
 | `jp-pl-bomb` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |
-| `jp-us-death-otk` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, LOW_UNITS, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
+| `jp-us-death-otk` | t2 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | NOT_SIMULATED, LOW_CONFIDENCE, LOW_UNITS, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
 | `uk-pl-mill` | t2 | 有候选答案 | 未识别 | 有候选答案 | 有候选答案 | 未识别 | 有候选答案 | NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY, ARCHETYPE_GAP |
 | `de-fr-miracle` | t3 | 有候选答案 | 未识别 | 未识别 | 有候选答案 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, LOW_CONFIDENCE, HIGH_CURVE_5, PARTIAL_THEORY |
 | `de-it-burn` | t3 | 有候选答案 | 未识别 | 未识别 | 未识别 | 未识别 | 未识别 | TEMPLATE_UNMATCHED, NOT_SIMULATED, NO_RAMP, LOW_CONFIDENCE, PACKAGE_INCOMPLETE, PARTIAL_THEORY |

@@ -55,6 +55,11 @@ def _role_profile(record):
     scores = Counter()
     for meta in (record or {}).get("meta_effects") or []:
         role = ROLE_BY_VERB.get(meta.get("verb"))
+        if (meta.get("verb") == "grant_cp"
+                and meta.get("source_template") == "grant_cp_slot"):
+            # Permanent command-point slot is ramp; temporary grant_cp stays
+            # "resource". The verb alone cannot distinguish them.
+            role = "ramp"
         if not role:
             continue
         if role == "ramp" and meta.get("fallback"):

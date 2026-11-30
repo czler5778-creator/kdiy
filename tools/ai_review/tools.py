@@ -238,6 +238,7 @@ def review_deck(code, mode="standard", goal=""):
                  "type": card.get("type"), "rarity": rarity,
                  "copy_limit": copy_limits.get(rarity, 4),
                  "primary_role": card.get("primary_role"),
+                 "roles": card.get("roles"),
                  "band": card.get("band"), "confidence": card.get("confidence")}
         record = records.get(card_id) or {}
         if (record.get("derivatives") or {}).get("events"):

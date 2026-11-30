@@ -1322,7 +1322,7 @@
     "ramp": {
      "count": 11,
      "status": "充足",
-     "quality": 0
+     "quality": 4.9
     },
     "weather": {
      "forecast": 4,
@@ -1371,7 +1371,6 @@
    },
    "flags": [
     "NOT_SIMULATED",
-    "NO_RAMP",
     "LOW_CONFIDENCE",
     "LOW_UNITS",
     "HIGH_CURVE_5",

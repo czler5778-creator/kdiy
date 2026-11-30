@@ -23,6 +23,20 @@
 | 一致性 | `grade`/`evidence_coverage` | B+/C/0.39 | 已使用 |
 | 覆盖矩阵 | `coverage_matrix.py` | 30 副/291 卡 | 已生成 |
 
+## nzans/澳新军团精神漏识别：属于哪类错误
+
+**不是元功能错误**：`meta_effects` 已正确标 `grant_cp` + `source_template=grant_cp_slot`（跳费）与
+`grant_cp`（临时指挥点）。
+
+是**角色映射与跨层契约错误**：
+
+1. `_role_profile` 只看 verb，`grant_cp → resource`，丢掉 `source_template`，卡级 `roles` 没有 ramp。
+2. `deck_review` 聚合层用 `slot_ramp_count` 补 `role_primary_counts["ramp"]`，但只补计数、不补卡级角色。
+3. `deck_packages` 只读 `primary_role`，所以 nzans=defense、anzac=draw 被漏掉，误报 `PACKAGE_INCOMPLETE`。
+4. AI 工具此前不返回 `package_graph`，prompt 也没要求交叉核对。
+
+一句话：**元功能有 source_template，角色层没有沿用，包层又只看 primary_role**；属于单源语义未贯穿，不是元功能没做。
+
 ## 根因
 
 - 分析层是后续几轮逐步加的；AI 证据包是早期 Phase 2 的契约，没有随分析层升级而更新。

@@ -58,6 +58,23 @@ hist：1费8 / 2费11 / 3费6 / 4费4 / 5费5 / 6费1 / 8费2 / 10费1 / 12费1
 `nzans` 与 `the_anzac_spirit` 已进入 `ramp_high.enablers`，该包状态为“完整”，
 `de-au-ramp` 的 `PACKAGE_INCOMPLETE` 不再出现。`ramp.quality=0` 仍是旧占模权重，不是没有跳费。
 
+### 这属于哪类错误
+
+**不是元功能识别错误。** `meta_effects` 已经正确区分：
+`nzans` / `the_anzac_spirit` 是 `grant_cp` + `source_template=grant_cp_slot`；
+`158_nachschub` 是 `grant_cp` + `source_template=grant_cp`（临时指挥点）。
+
+错误出在**角色映射与跨层契约**：
+
+1. `_role_profile` 只看 verb：`grant_cp → resource`，把 `source_template` 丢了，卡级 `roles` 没有 ramp。
+2. `deck_review` 在聚合层用 `slot_ramp_count` 补了 `role_primary_counts["ramp"]`，但只补计数，没补卡级角色（半实现）。
+3. `deck_packages` 只读 `primary_role`（nzans=defense、anzac=draw），所以 `enablers=[]`，误报“不完整”。
+4. AI 工具此前不返回 `package_graph`，prompt 也没有要求交叉核对。
+
+所以这是**角色语义的单源不一致（meta 有 source_template，role 只看 verb，package 只看 primary_role）**，属于 schema/契约错误，不是元功能没识别。
+
+**已修**：`_role_profile` 现在把 `grant_cp_slot` 映射为 `ramp`，nzans/澳新军团精神卡级 `roles` 含 `ramp`；158 仍是 `resource`；`review_deck` 暴露 `roles` 与 `package_graph`。
+
 ## 产品修正
 
 - `resource_context` 新增 `production_sources` 与 `burst_resource_summary`
