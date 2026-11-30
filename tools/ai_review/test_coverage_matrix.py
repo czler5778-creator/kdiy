@@ -22,6 +22,8 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(len(result["g5_1_derivative_contract"]["kinds"]), 11)
         self.assertEqual(result["g4_derivative_overlay"]["status"], "preview_ready")
         self.assertFalse(result["g4_derivative_overlay"]["writeback"])
+        self.assertEqual(result["g3_axis_weights"]["status"],
+                         "owner_pairwise_recorded")
         evidence = result["four_decision_task_evidence"]
         self.assertEqual(evidence["path"], "artifacts/ai-review/p3-real-v6.json")
         self.assertEqual(evidence["prompt_version"], "ai-review/6")

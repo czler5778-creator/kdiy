@@ -29,6 +29,7 @@ P3_REPORT_V20_TASK4 = ROOT / "artifacts/ai-review/p3-real-v20-task4.json"
 P3_OWNER_V20 = ROOT / "docs/ai-review/p3-owner-v20.json"
 P3_OWNER_BLIND_V3 = ROOT / "docs/ai-review/p3-owner-blind-v3.json"
 G4_OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
+G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -407,6 +408,12 @@ def build():
                 "sha256": hashlib.sha256(G4_OVERLAY.read_bytes()).hexdigest()
                 if G4_OVERLAY.is_file() else None,
                 "writeback": False,
+            },
+            "g3_axis_weights": {
+                "status": "owner_pairwise_recorded" if G3_WEIGHTS.is_file() else "not_run",
+                "path": str(G3_WEIGHTS.relative_to(ROOT)).replace("\\", "/")
+                if G3_WEIGHTS.is_file() else None,
+                "calibration": "ordinal_and_conditional_not_numeric",
             },
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),

@@ -219,6 +219,11 @@
   "sha256": "5d854bb04b7161b07f582a7accf6c8db09d403cb48cc2232ffda602a3cbbc489",
   "writeback": false
  },
+ "g3_axis_weights": {
+  "status": "owner_pairwise_recorded",
+  "path": "docs/ai-review/g3-axis-weights-v1.md",
+  "calibration": "ordinal_and_conditional_not_numeric"
+ },
  "gaps": {
   "archetypes": [],
   "derivative_types_in_reference": [
