@@ -45,11 +45,11 @@ P3 v6：4 次授权调用 / 98.1s / 4 个 schema ok；第 3 问被所有者否�
 v7：第 3 问 1 次复测明确拒绝，accepted；但只复述 owner_note，未泛化
 v8：unit_viability 泛化 accepted_with_followup；要求组合技/主国上下文
 v9：combo_notes（虎王德国铺场/OTK）+ nation_profiles + context_notes
-v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻 strong）；待 1 次复测
+v10 加 board_width（德澳大跳不能稳定铺场）；1 次复测已用 board_width 区分三种情况，待所有者判定
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1380 文件；zip 12.2 MB；包内 54/54）
 ```
 
-仍未完成：P3 v10 卡组宽度/组合技真实复测、G3 权重标定、独立盲评、G6 正式 Release。  
+仍未完成：P3 v10 复测结果所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
 详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---
@@ -607,4 +607,4 @@ G6 打包/Release
 
 在此之前，不宣称“AI 评审已完成”。
 
-当前（2026-11-30）：G1 完成；G2–G4 部分（204/44，未校准）；G5 覆盖矩阵完成但 P3 v5b/v6 未通过、v7/v8 第 3 问与泛化 accepted、v9/v10 组合技/主国/宽度待复测、独立盲评未做；G6 未发布。
+当前（2026-11-30）：G1 完成；G2–G4 部分（204/44，未校准）；G5 覆盖矩阵完成但 P3 v5b/v6 未通过、v7/v8 第 3 问与泛化 accepted、v9/v10 组合技/主国/宽度已实现且 v10 已复测待判定、独立盲评未做；G6 未发布。

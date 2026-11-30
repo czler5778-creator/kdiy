@@ -134,8 +134,15 @@
    "owner_review_sha256": "66045f6e65b68c905a23c0419f2297abb2335ac146a0566a42b5594be7becb7f"
   },
   "high_cost_unit_generalization": "accepted_context_followup",
-  "combo_nation_context": "implemented_local_untested",
-  "board_width_context": "implemented_local_untested"
+  "combo_nation_context": "real_run_pending_owner",
+  "board_width_context": "real_run_pending_owner",
+  "v10_board_width": {
+   "path": "artifacts/ai-review/p3-real-v10-boardwidth.json",
+   "sha256": "46433e524dcdd815ff378c29a6d93e5ebe9acf0225375ce6e01dd942235aab1f",
+   "prompt_version": "ai-review/10",
+   "model_calls": 1,
+   "quality_verdict": "owner_review_pending"
+  }
  },
  "gaps": {
   "archetypes": [],

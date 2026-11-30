@@ -176,14 +176,15 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - `combo_notes` 的“德国铺场虎王”增加 `board_width=strong` 条件：德澳大跳为 `not_active`，`德苏老兵` 为 `active`；虎王 OTK 仍缺 `second_front`/`panzer_iiif`。
 - 证据包新增顶层 `board_width`；prompt 升到 `ai-review/10`，规则 16 要求 ramp/control 不能假设能铺场。
 - 验证：定向 38/38、桌面自检 54/54、docs links 9/9、coverage matrix `--check` 通过。
-- **未做**：v10 尚无真实模型复跑；需 1 次授权调用验证模型会用 board_width 区分德澳大跳与宽卡组。
+- **真实复测（1 次授权调用，2026-11-30 09:40）**：`p3-real-v10-boardwidth.json`（SHA-256 `46433e524dcdd815ff378c29a6d93e5ebe9acf0225375ce6e01dd942235aab1f`，47.9s，`ai-review/10`）。回答按三种情况：普通慢速条件终端；德国铺场是最合理形态但本套 `board_width=weak`（19 单位/10 低费/0.526/score1），组合 `not_active`；OTK `not_active` 缺 `second_front`/`panzer_iiif`，可选日本件与 Anzac 不匹配。`proposed_changes=[]`。
+- **未做**：所有者尚未判定 v10 这题；v10 只跑这一题，P3 其余问题未复跑。
 
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted；v9/v10 组合技、主国与卡组宽度层已实现，待 1 次授权复测；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted；v9/v10 组合技/主国/卡组宽度已实现并做 1 次 v10 复测，待所有者判定；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

@@ -1,0 +1,88 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T09:40:23+0800",
+ "prompt_version": "ai-review/10",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  "custom"
+ ],
+ "custom_question": "虎王坦克在德澳大跳里能当终端吗？请按普通慢速、德国铺场、虎王 OTK 三种情况说，并说明这套牌的 board_width 是否支持铺场、缺哪些组合件。",
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 47.905,
+ "results": [
+  {
+   "question": "虎王坦克在德澳大跳里能当终端吗？请按普通慢速、德国铺场、虎王 OTK 三种情况说，并说明这套牌的 board_width 是否支持铺场、缺哪些组合件。",
+   "status": "ok",
+   "elapsed_ms": 47905,
+   "verdict": "虎王坦克在普通慢速只能算条件终端，德国铺场才可能让它兑现回费雪球；本套德澳大跳当前 board_width=weak，且虎王 OTK 组件缺失，不能把它当稳定终端。",
+   "summary": "虎王坦克卡文为 12 费 10/10、油费 4，部署或行动后每有 1 个友方德国单位获得 2 个指挥点；unit_viability 记录 immediate_impact=true、meaningful_effect=true、tempo_risk=low、removal_risk=medium，但重甲 2 只降低部分去除风险，不等于免疫。普通慢速里它不是无条件稳定终端：需要先有德国单位承接回费，否则 12 费 4 油的回合容易空过，默认只算条件终端。德国铺场线才是它最合理的终端形态，但本套 combo_context 的 board_width 只有 weak（19 个单位、10 个低费、低费占比 0.526、score 1/4），且 king_tiger_german_wide 为 not_active，不能稳定兑现铺场回费。OTK 线 king_tiger_otk 同样为 not_active，缺 second_front、panzer_iiif，可选件 shifting_doctrine、redeployment 也缺且属于日本卡，而当前盟国是 Anzac。资源侧有 10 张补牌、nzans×3 与 the_anzac_spirit×2 的跳费槽，以及若干回手和 6 张预报来源，但这只说明到达高费的结构基础，不能证明虎王落地后的实际兑现；结论置信度 low。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "king_tiger",
+     "field": "text",
+     "quote": "本单位部署或行动后，每有 1 个友方德国单位，获得 2 个指挥点。"
+    },
+    {
+     "kind": "card",
+     "card_id": "king_tiger",
+     "field": "unit_viability.reason",
+     "quote": "12 费 10/10，油费 4；有立即影响；有正向效果；高费风险较低；重甲降低部分去除风险但不等于免疫"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "combo_context.board_width",
+     "quote": "category=weak, score=1/4, units=19, cheap_units=10, cheap_ratio=0.526；reason=单位数不足、低费单位不足、低费单位占比不足"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "combo_context.combos.king_tiger_german_wide",
+     "quote": "status=not_active；requires.german_units_min=3；requires.board_width=strong；当前卡组宽度=weak，不能稳定铺场"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "combo_context.combos.king_tiger_otk",
+     "quote": "missing=[second_front, panzer_iiif]；optional_missing=[shifting_doctrine, redeployment]；转变战法/重新部署是日本卡，需要日本盟国"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "resource_context",
+     "quote": "draw_package.count=10, status=充足, quality=3.5；ramp_slots=[nzans×3, the_anzac_spirit×2]；forecast_sources=[raaf_walrus×2, task_force_44×4]"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "HIGH_CURVE_5：5 费以上 10 张；DIRECTION_MISMATCH：目标偏控制/慢速，当前曲线偏中速；LOW_CONFIDENCE：低置信 35/39"
+    }
+   ],
+   "proposed_changes": [],
+   "unverified": [
+    "虎王坦克“部署或行动后”的回费触发次数与操作时机未经逐项模拟，combo_context.unverified_mechanics=true。",
+    "board_width、unit_viability 和 review_deck 评级均为未校准启发式筛查，不是胜率或对局实测结论。",
+    "second_front、panzer_iiif、shifting_doctrine、redeployment 的完整卡文未在本轮逐张核对，当前只采用 combo_context 的所有者报告。",
+    "补牌、跳费、回手、临时指挥点和预报来源仅按结构证据分析，实际抽到率与兑现时机未验证。",
+    "当前卡组 context_state.deck_counts 中未出现 king_tiger，因此本次不输出具体换入换出方案。"
+   ],
+   "validation_note": null,
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}
