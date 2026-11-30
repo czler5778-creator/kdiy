@@ -37,8 +37,13 @@
   "medium": 9
  },
  "archetype_counts": {
-  "中速": 11,
-  "快攻/节奏": 9
+  "ramp": 1,
+  "aggro": 5,
+  "unclassified": 5,
+  "otk": 2,
+  "control": 2,
+  "combo_or_burn": 4,
+  "midrange": 1
  },
  "tier_width_matrix": {
   "t0.5": {

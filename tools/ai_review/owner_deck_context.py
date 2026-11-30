@@ -144,8 +144,7 @@ def main():
         rows.append(row)
     parseable = [row for row in rows if not row.get("parse_error")]
     counts = Counter(row["board_width"] for row in parseable)
-    archetypes = Counter(str((row.get("review_archetype") or row.get("name_archetype")))
-                         for row in parseable)
+    archetypes = Counter(str(row.get("name_archetype")) for row in parseable)
     tiers = sorted({str(row.get("tier")) for row in parseable},
                    key=lambda value: float(str(value).lstrip("tT")) if
                    str(value).lstrip("tT").replace(".", "", 1).isdigit() else 99)
@@ -199,7 +198,7 @@ def main():
         "",
         "## 结构与节奏",
         "",
-        "| 卡组 | t 级 | 主国/盟国 | 原型 | 宽度 | 均费/≥5 | 补牌 | 去除 | 跳费 | 增益 | 一致性 |",
+        "| 卡组 | t 级 | 主国/盟国 | 原型（名称） | 宽度 | 均费/≥5 | 补牌 | 去除 | 跳费 | 增益 | 一致性 |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in sorted(rows, key=lambda item: (str(item.get("tier")), item.get("id"))):
@@ -214,7 +213,7 @@ def main():
         lines.append(
             "| `%s` %s | %s | %s/%s | %s | **%s** | %s / %d | %s(%s) | %s(%s) | %s(%s) | %s(%s) | %s / %.2f |"
             % (row["id"], row.get("name"), row.get("tier"), row.get("main"),
-               row.get("ally"), row.get("review_archetype"),
+               row.get("ally"), row.get("name_archetype"),
                row["board_width"], curve.get("mean_cost"), curve.get("high_5"),
                res.get("draw", {}).get("status"), res.get("draw", {}).get("count"),
                inter.get("removal", {}).get("status"),
@@ -267,6 +266,7 @@ def main():
         "5. 威胁覆盖普遍只对地面/宽场有候选，空军/指令/重甲/反制多为“未识别”；"
         "这是筛选缺口，不是无解，也不能用它单独给卡组定强弱。",
         "6. 一致性/证据覆盖大多 low，说明所有结论仍只适合筛查；tier 是所有者标记，不是本地校准结果。",
+        "7. 原型列按**卡组名**归类；`deck_review` 另按曲线推断 `review_archetype`，两者可能不一致（例如苏澳进攻按名称是 aggro），报告不把任一启发式当结论。",
         "",
         "## 解析失败",
         "",
