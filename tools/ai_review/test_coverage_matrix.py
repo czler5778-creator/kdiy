@@ -26,6 +26,9 @@ class CoverageMatrixTest(unittest.TestCase):
                          "partial_123_of_216")
         self.assertEqual(result["g4_derivative_overlay"]["unpriced"], 93)
         self.assertEqual(result["g4_derivative_overlay"]["silent_null"], 0)
+        self.assertEqual(
+            result["g4_derivative_overlay"]["prior_decomposition_preview"]["status"],
+            "preview_not_safe")
         self.assertEqual(result["g3_axis_weights"]["status"],
                          "owner_pairwise_recorded")
         evidence = result["four_decision_task_evidence"]
