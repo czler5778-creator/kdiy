@@ -203,7 +203,7 @@ v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。�
 
 v17 任务4复跑给出蝾螈→抑制，但没有 alternatives；v17 只在 prompt 要求、schema 未强制。已加硬门禁：换卡类问题必须至少 1 个 alternatives；同时修“资源不支持笼统称资源薄”的误报。prompt v18，任务4待重跑。
 
-G5 盲评 v2（4 套未参与规则开发卡组）：任务1 苏法控制 8/8 accepted；任务2 英波断水 4/8 rejected（第46突击队→“计划”、汉普郡团→“护航队”等衍生过牌未计入，AI 说补牌少）；任务3 德意直伤 8/8 accepted；任务4 日法抵抗 rejected（主方案/备选所有者认为不行，未给分）。总分 20/32，G5 **not_passed**。v21 已加 `derivative_draw_sources`/`draw_bundle` 与规则25；任务4需重做。
+G5 盲评 v2（4 套未参与规则开发卡组）：任务1 苏法控制 8/8 accepted；任务2 英波断水 4/8 rejected（第46突击队→“计划”、汉普郡团→“护航队”等衍生过牌未计入，AI 说补牌少）；任务3 德意直伤 8/8 accepted；任务4 日法抵抗 rejected（主方案/备选所有者认为不行，未给分）。总分 20/32，G5 **not_passed**。v21 已加 `derivative_draw_sources`/`draw_bundle` 与规则25；在 uk-pl-mill 上复验，回答改为“直接 6 张、衍生 21 个，补牌不薄”，但这是修复验证、不是新盲评样本。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 

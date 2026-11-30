@@ -1,0 +1,2332 @@
+{
+ "status": "ok",
+ "review": {
+  "schema": "kdiy.ai-review/1",
+  "status": "ok",
+  "verdict": "第 2 西非旅是低费过牌与站场兼得的筛选件，但当前只有低置信的结构性理由，不能据此断言强度或胜率。",
+  "summary": "带它的直接理由是：2 费 1/3 部署时抽取花费最低的指令，若抽到构筑之外的牌还会重复，属于低费站场加选牌/补牌，能提高找到 1–2 费指令（如蒙哥马利、严惩、计划/爆破）的概率。卡组直接补牌 6 张、衍生抽牌来源 21 个，补牌本身不薄；它不是唯一引擎，但以 2 费换早期单位与筛选，符合当前中速偏控曲线。证据上 review_deck 给它的 band 是“略低”、confidence 为 low、理论分 5.6，且触发与兑现未实测，只能作为结构性理由。若环境更偏快攻，需权衡其 1/3 身材与更直接解牌；当前没有足够证据给出具体替换。",
+  "confidence": "low",
+  "evidence": [
+   {
+    "kind": "card",
+    "card_id": "2nd_west_africa",
+    "field": "text",
+    "quote": "部署：抽取花费最低的指令。若是构筑之外的牌，重复此效果。"
+   },
+   {
+    "kind": "tool",
+    "tool": "review_deck",
+    "field": "cards.2nd_west_africa.band/confidence",
+    "quote": "band：“略低”；confidence：“low”；theory.points：5.6"
+   },
+   {
+    "kind": "tool",
+    "tool": "get_deck_signals",
+    "field": "draw_bundle",
+    "quote": "direct_count：6；derivative_source_count：21"
+   }
+  ],
+  "proposed_changes": [],
+  "alternatives": [],
+  "unverified": [
+   "第 2 西非旅实际重复抽取的触发频率、抽到牌的质量与时机收益未实测。",
+   "整体证据覆盖仅 35.9%，38/39 张低置信；本结论只用于筛查，不代表胜率。"
+  ],
+  "tool_calls": []
+ },
+ "tool_calls": [],
+ "evidence_packet": {
+  "mentioned_cards": [
+   {
+    "card_id": "2nd_west_africa",
+    "name": "第 2 西非旅",
+    "cost": 2,
+    "type": "infantry",
+    "nation": "Britain",
+    "rarity": "Standard",
+    "collectible": true,
+    "copy_limit": 4,
+    "attack": 1,
+    "defense": 3,
+    "operation_cost": 1,
+    "keywords": [],
+    "text": "部署：抽取花费最低的指令。若是构筑之外的牌，重复此效果。",
+    "theory": {
+     "status": "assumed",
+     "band": "略低",
+     "confidence": "low",
+     "points": 5.6,
+     "included_points": 5.6,
+     "interval": [
+      3.64,
+      7.56
+     ],
+     "assumptions": [
+      "conditional_or_variable_trigger"
+     ],
+     "unpriced": [],
+     "assumed": [
+      "draw_extreme_cost_from_deck"
+     ]
+    },
+    "components": {
+     "stats": 3.6,
+     "keywords": 0.0,
+     "effects": 2.0
+    },
+    "meta": [
+     {
+      "template": "draw_extreme_cost_from_deck",
+      "class": "draw",
+      "value": 1.0,
+      "points": 2.0,
+      "confidence": "high",
+      "note": "每抽 1 张",
+      "default": true
+     }
+    ],
+    "derivatives": {
+     "events": []
+    }
+   }
+  ],
+  "validate_deck": {
+   "ok": true,
+   "data": {
+    "valid": true,
+    "validation": {
+     "valid": true,
+     "status": "valid",
+     "issues": [],
+     "metrics": {
+      "non_hq_count": 39,
+      "ally_count": 12,
+      "reserve_count": 0,
+      "removed": {},
+      "added": {},
+      "replacements": 0,
+      "missing_cards": null,
+      "wildcards_required": null
+     },
+     "checked": [
+      "game_rules",
+      "deck_diff"
+     ],
+     "skipped": [
+      "locked_cards",
+      "max_replacements",
+      "inventory",
+      "wildcards"
+     ],
+     "provenance": {
+      "game_version": 219,
+      "game_version_label": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）",
+      "catalog_version": "679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d",
+      "profile_version": "0ff55807de467d6f2a117ae203f3bdc7e8a747994f51bd5782358b1ab7cf84ac",
+      "verified_at": "2026-10-25T16:28:53.859627+00:00"
+     },
+     "scope": "结构化卡组的本地规则校验；不是客户端导入成功、可发布许可或实时版本查询。"
+    }
+   },
+   "error": null
+  },
+  "review_deck": {
+   "ok": true,
+   "data": {
+    "summary": {
+     "total": 39,
+     "distinct": 23,
+     "bands": {
+      "同组正常": 10,
+      "略低": 4,
+      "明显低于同组": 9,
+      "明显高于同组": 8,
+      "数据不足": 6,
+      "略高": 2
+     },
+     "low_confidence": 38,
+     "known": 39,
+     "unknown": 0,
+     "partial_theory": 2,
+     "evidence_coverage": 0.359,
+     "avg_deck_value": null,
+     "avg_consistency": 0.661,
+     "slot_total": 3.0,
+     "weather": {
+      "forecast": 0,
+      "payoff": 0,
+      "forecast_cards": [],
+      "payoff_cards": [],
+      "payoff_scope": "explicit_text_only",
+      "note": "payoff 只统计显式提到天气牌/晴天/降雨/风暴的卡；预报本身仍会产生天气，不等于无效"
+     },
+     "research_tax": 0.0
+    },
+    "grade": {
+     "letter": "B",
+     "score": 66,
+     "dimensions": {
+      "legality": {
+       "score": 100,
+       "letter": "通过"
+      },
+      "structure": {
+       "score": 70,
+       "letter": "B+"
+      },
+      "synergy": {
+       "score": 60,
+       "letter": "B-"
+      },
+      "consistency": {
+       "score": 47,
+       "letter": "C"
+      },
+      "direction": {
+       "score": 55.0,
+       "letter": "B-"
+      }
+     },
+     "confidence": "low",
+     "note": "结构评级，不是胜率；低置信/未收录会降低结论置信；低置信，分数仅作筛查",
+     "evidence_coverage": 0.359,
+     "stability": "low"
+    },
+    "confidence": {
+     "level": "low",
+     "label": "低",
+     "evidence_coverage": 0.359,
+     "known": 39,
+     "unknown": 0,
+     "low_confidence": 38,
+     "reason": "证据覆盖 36%；未收录 0 张；低置信 38 张"
+    },
+    "findings": [
+     {
+      "code": "NOT_SIMULATED",
+      "severity": "warn",
+      "message": "22 张卡尚未实测（深度<L2），其作用只来自模板/卡文",
+      "evidence": [
+       "15th_wolves_regiment",
+       "2nd_west_africa",
+       "3rd_carpathian",
+       "85_pioneer_company",
+       "dowding_system",
+       "fog_of_war",
+       "fortification",
+       "forward_observers",
+       "hampshire_regiment",
+       "m3a3_honey"
+      ]
+     },
+     {
+      "code": "LOW_CONFIDENCE",
+      "severity": "warn",
+      "message": "低置信卡占比 38/39；结论只用于筛查"
+     },
+     {
+      "code": "HIGH_CURVE_5",
+      "severity": "warn",
+      "message": "5 费以上 7 张；费用重心偏高"
+     },
+     {
+      "code": "PARTIAL_THEORY",
+      "severity": "warn",
+      "message": "2 张卡只有部分理论估值；不计算完整卡组平均价值"
+     },
+     {
+      "code": "DIRECTION_MISMATCH",
+      "severity": "warn",
+      "message": "目标偏控制/慢速，当前曲线偏中速"
+     },
+     {
+      "code": "ARCHETYPE_GAP",
+      "severity": "warn",
+      "message": "控制原型低于目标：补牌/资源 6（目标 8–15）、跳费 0（目标 3–10）"
+     }
+    ],
+    "top_changes": [
+     {
+      "priority": 78,
+      "action": "补跳费",
+      "reason": "主角色缺失",
+      "severity": "warn"
+     },
+     {
+      "priority": 72,
+      "action": "按目标调整曲线",
+      "reason": "目标控制/慢速，当前中速",
+      "severity": "warn"
+     },
+     {
+      "priority": 68,
+      "action": "增益/站场补到 3+",
+      "reason": "主角色偏薄（当前 1）",
+      "severity": "warn"
+     }
+    ],
+    "role_primary_counts": {
+     "draw": 6,
+     "generation": 13,
+     "resource": 1,
+     "removal": 9,
+     "denial": 3,
+     "defense": 4,
+     "buff": 1,
+     "flex": 1
+    },
+    "packages": [
+     {
+      "axis": "removal",
+      "label": "解场/去除",
+      "count": 9,
+      "unique": 5,
+      "raw_count": 9,
+      "raw_unique": 5,
+      "quality": 3.1,
+      "status": "充足"
+     },
+     {
+      "axis": "draw",
+      "label": "补牌/资源",
+      "count": 6,
+      "unique": 4,
+      "raw_count": 10,
+      "raw_unique": 6,
+      "quality": 2.1,
+      "status": "充足"
+     },
+     {
+      "axis": "ramp",
+      "label": "跳费",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 3,
+      "raw_unique": 3,
+      "quality": 0,
+      "status": "仅副角色"
+     },
+     {
+      "axis": "buff",
+      "label": "增益/站场",
+      "count": 1,
+      "unique": 1,
+      "raw_count": 3,
+      "raw_unique": 2,
+      "quality": 0.3,
+      "status": "薄弱"
+     },
+     {
+      "axis": "generation",
+      "label": "铺场/生成",
+      "count": 13,
+      "unique": 6,
+      "raw_count": 13,
+      "raw_unique": 6,
+      "quality": 4.5,
+      "status": "充足"
+     },
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     }
+    ],
+    "package_graph": [
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "status": "缺失",
+      "enablers": [],
+      "payoffs": [],
+      "note": "预报生成的天气牌本身有效果；具体收益需按变体、目标与使用机会核算"
+     },
+     {
+      "axis": "buff_wide",
+      "label": "增益/宽场",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "meteor",
+        "name": "流星",
+        "count": 1,
+        "cost": 4
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "3rd_carpathian",
+        "name": "喀尔巴阡第 3 步兵营",
+        "count": 4,
+        "cost": 4
+       },
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "middlesex_regiment",
+        "name": "米德尔塞克斯团",
+        "count": 2,
+        "cost": 1
+       },
+       {
+        "card_id": "mosquito_b_mk_iv",
+        "name": "蚊式 B Mk IV",
+        "count": 1,
+        "cost": 4
+       },
+       {
+        "card_id": "no_46_commando",
+        "name": "第 46 突击队",
+        "count": 4,
+        "cost": 1
+       },
+       {
+        "card_id": "universal_carrier",
+        "name": "通用载具",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "note": "增益需要足够单位/铺场兑现"
+     },
+     {
+      "axis": "ramp_high",
+      "label": "跳费/高费",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "2nd_west_africa",
+        "name": "第 2 西非旅",
+        "count": 1,
+        "cost": 2
+       },
+       {
+        "card_id": "85_pioneer_company",
+        "name": "第 85 先锋连",
+        "count": 1,
+        "cost": 1
+       },
+       {
+        "card_id": "universal_carrier",
+        "name": "通用载具",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "queens_own",
+        "name": "女王直属卡梅伦高地人团",
+        "count": 1,
+        "cost": 7
+       },
+       {
+        "card_id": "wave_after_wave",
+        "name": "高潮迭起",
+        "count": 1,
+        "cost": 6
+       }
+      ],
+      "note": "跳费需要有值得提前打出的高费牌"
+     },
+     {
+      "axis": "draw_key",
+      "label": "补牌/关键卡",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "15th_wolves_regiment",
+        "name": "第 15 狼步兵团",
+        "count": 2,
+        "cost": 5
+       },
+       {
+        "card_id": "2nd_west_africa",
+        "name": "第 2 西非旅",
+        "count": 1,
+        "cost": 2
+       },
+       {
+        "card_id": "mi5",
+        "name": "军情五处",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "monty",
+        "name": "蒙哥马利",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "queens_own",
+        "name": "女王直属卡梅伦高地人团",
+        "count": 1,
+        "cost": 7
+       },
+       {
+        "card_id": "danuta",
+        "name": "达努塔装甲列车",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "15th_wolves_regiment",
+        "name": "第 15 狼步兵团",
+        "count": 2,
+        "cost": 5
+       }
+      ],
+      "note": "补牌需要可兑现的关键卡；不是越多越好"
+     },
+     {
+      "axis": "research",
+      "label": "研发/衍生",
+      "status": "有额外成本",
+      "enablers": [
+       {
+        "card_id": "royal_research",
+        "name": "皇家研发",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "研发链按有效费用计入额外获取成本"
+     }
+    ],
+    "threat_coverage": {
+     "matrix": [
+      {
+       "threat": "ground",
+       "label": "地面单位",
+       "status": "有候选答案",
+       "count": 5,
+       "answers": [
+        {
+         "card_id": "forward_observers",
+         "name": "前进观察员",
+         "count": 2
+        },
+        {
+         "card_id": "uprising",
+         "name": "起义",
+         "count": 2
+        },
+        {
+         "card_id": "wave_after_wave",
+         "name": "高潮迭起",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "air",
+       "label": "空军/轰炸",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "order",
+       "label": "指令/反制",
+       "status": "有候选答案",
+       "count": 1,
+       "answers": [
+        {
+         "card_id": "dowding_system",
+         "name": "道丁系统",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "wide",
+       "label": "铺场/宽场",
+       "status": "有候选答案",
+       "count": 5,
+       "answers": [
+        {
+         "card_id": "forward_observers",
+         "name": "前进观察员",
+         "count": 2
+        },
+        {
+         "card_id": "uprising",
+         "name": "起义",
+         "count": 2
+        },
+        {
+         "card_id": "wave_after_wave",
+         "name": "高潮迭起",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "heavy",
+       "label": "重甲/高防",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "counter",
+       "label": "反制",
+       "status": "有候选答案",
+       "count": 1,
+       "answers": [
+        {
+         "card_id": "dowding_system",
+         "name": "道丁系统",
+         "count": 1
+        }
+       ]
+      }
+     ],
+     "confidence": "low",
+     "note": "按明确单位/敌方目标动作筛候选；未做完整规则与局面合法性验证，未识别不等于无解"
+    },
+    "curve": {
+     "hist": {
+      "1": 9,
+      "2": 6,
+      "3": 7,
+      "4": 10,
+      "5": 4,
+      "6": 2,
+      "7": 1
+     },
+     "mean_cost": 3.1,
+     "early_le2": 15
+    },
+    "validation": {
+     "valid": true,
+     "status": "valid",
+     "issues": [],
+     "metrics": {
+      "non_hq_count": 39,
+      "ally_count": 12,
+      "reserve_count": 0,
+      "removed": {},
+      "added": {},
+      "replacements": 0,
+      "missing_cards": null,
+      "wildcards_required": null
+     },
+     "checked": [
+      "game_rules",
+      "deck_diff"
+     ],
+     "skipped": [
+      "locked_cards",
+      "max_replacements",
+      "inventory",
+      "wildcards"
+     ],
+     "provenance": {
+      "game_version": 219,
+      "game_version_label": "v53 - Ring of fire ＋ 2026-10 平衡性调整（本仓按补丁数据升级）",
+      "catalog_version": "679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d",
+      "profile_version": "0ff55807de467d6f2a117ae203f3bdc7e8a747994f51bd5782358b1ab7cf84ac",
+      "verified_at": "2026-10-25T16:28:53.859627+00:00"
+     },
+     "scope": "结构化卡组的本地规则校验；不是客户端导入成功、可发布许可或实时版本查询。"
+    },
+    "archetype": {
+     "key": "control",
+     "label": "控制",
+     "early_min": 3,
+     "early": 15,
+     "early_status": "达标",
+     "checks": [
+      {
+       "axis": "removal",
+       "label": "解场/去除",
+       "count": 9,
+       "target": [
+        6,
+        12
+       ],
+       "status": "区间内"
+      },
+      {
+       "axis": "draw",
+       "label": "补牌/资源",
+       "count": 6,
+       "target": [
+        8,
+        15
+       ],
+       "status": "低于目标"
+      },
+      {
+       "axis": "ramp",
+       "label": "跳费",
+       "count": 0,
+       "target": [
+        3,
+        10
+       ],
+       "status": "低于目标"
+      }
+     ],
+     "note": "启发式目标区间，不是胜率；版本/环境变化后需校准",
+     "source": "目标关键词"
+    },
+    "context_state": {
+     "schema": "kdiy.deck-context/1",
+     "deck_counts": {
+      "15th_wolves_regiment": 2,
+      "2nd_west_africa": 1,
+      "3rd_carpathian": 4,
+      "85_pioneer_company": 1,
+      "danuta": 2,
+      "dowding_system": 1,
+      "fog_of_war": 2,
+      "fortification": 1,
+      "forward_observers": 2,
+      "hampshire_regiment": 1,
+      "m3a3_honey": 3,
+      "meteor": 1,
+      "mi5": 2,
+      "middlesex_regiment": 2,
+      "monty": 1,
+      "mosquito_b_mk_iv": 1,
+      "no_46_commando": 4,
+      "punish": 2,
+      "queens_own": 1,
+      "royal_research": 1,
+      "universal_carrier": 1,
+      "uprising": 2,
+      "wave_after_wave": 1
+     },
+     "axes": {
+      "weather": {
+       "derivative_sources": [],
+       "payoffs": [],
+       "generated_candidate_ids": [],
+       "target_group_in_deck": {
+        "infantry": 16,
+        "tank": 6,
+        "fighter": 1,
+        "bomber": 1
+       },
+       "saturation_rule": "at_most_one_weather_play_per_turn",
+       "value": null,
+       "unpriced_reason": "variant_utility_and_game_state_missing"
+      },
+      "ramp_high": {
+       "direct_supply": [],
+       "payoffs": [
+        {
+         "card_id": "hampshire_regiment",
+         "count": 1
+        },
+        {
+         "card_id": "queens_own",
+         "count": 1
+        },
+        {
+         "card_id": "wave_after_wave",
+         "count": 1
+        }
+       ],
+       "command_points": [
+        {
+         "card_id": "85_pioneer_company",
+         "count": 1
+        },
+        {
+         "card_id": "universal_carrier",
+         "count": 1
+        }
+       ],
+       "value": null,
+       "unpriced_reason": "timing_and_draw_state_missing"
+      }
+     },
+     "pair_accounting": "one_edge_one_weight; axis/package are labels",
+     "calibration": "未校准"
+    },
+    "derivative_summary": {
+     "cards_with_events": 9,
+     "priced_cards": 6,
+     "partial_cards": 3,
+     "unpriced_cards": 0,
+     "scope": "theoretical_uncalibrated"
+    },
+    "cards": [
+     {
+      "card_id": "15th_wolves_regiment",
+      "name": "第 15 狼步兵团",
+      "count": 2,
+      "cost": 5,
+      "type": "infantry",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "部署：将 1 个单位转换为“溃军”。若是友方，抽 2 张牌。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw",
+        "points": 3.2
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 3.2
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "溃军",
+        "card_id": "routed_troops",
+        "candidate_ids": [
+         "routed_troops"
+        ],
+        "destination": "board",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": ""
+       }
+      ],
+      "derivative_value": -10.0,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "legacy_generation_prior_not_decomposed",
+      "derivative_events": 1
+     },
+     {
+      "card_id": "2nd_west_africa",
+      "name": "第 2 西非旅",
+      "count": 1,
+      "cost": 2,
+      "type": "infantry",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "draw",
+      "roles": [
+       "draw",
+       "ramp"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "部署：抽取花费最低的指令。若是构筑之外的牌，重复此效果。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw_extreme_cost_from_deck",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       },
+       {
+        "role": "ramp",
+        "label": "跳费",
+        "points": 0.0
+       }
+      ]
+     },
+     {
+      "card_id": "3rd_carpathian",
+      "name": "喀尔巴阡第 3 步兵营",
+      "count": 4,
+      "cost": 4,
+      "type": "infantry",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "明显低于同组",
+      "confidence": "low",
+      "effect": "部署：将 1 个友方单位转换为“钢铁师”。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "convert_unit_to_named",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "钢铁师",
+        "card_id": "iron_division",
+        "candidate_ids": [
+         "iron_division"
+        ],
+        "destination": "board",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "友方回合开始时，抽 1 张牌。第三次后，消灭本单位。"
+       }
+      ],
+      "derivative_value": 5.3,
+      "derivative_combined_value": 12.9,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "85_pioneer_company",
+      "name": "第 85 先锋连",
+      "count": 1,
+      "cost": 1,
+      "type": "infantry",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "resource",
+      "roles": [
+       "ramp",
+       "resource"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "每回合，友方使用的第一张指令具有 -1 花费。",
+      "meta_effects": [
+       {
+        "verb": "grant_cp",
+        "source_template": "cost_delta",
+        "points": 1.2
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "resource",
+        "label": "指挥点/爆费",
+        "points": 1.2
+       },
+       {
+        "role": "ramp",
+        "label": "跳费",
+        "points": 0.0
+       }
+      ]
+     },
+     {
+      "card_id": "danuta",
+      "name": "达努塔装甲列车",
+      "count": 2,
+      "cost": 3,
+      "type": "tank",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "buff",
+       "removal"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "友方回合开始时，将 1 个具有闪击的“4TP”加入支援阵线。回合结束时，将其消灭。",
+      "meta_effects": [
+       {
+        "verb": "grant_keyword",
+        "source_template": "grant_keyword",
+        "points": 2.0
+       },
+       {
+        "verb": "destroy",
+        "source_template": "destroy_target",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "buff",
+        "label": "增益/站场",
+        "points": 2.0
+       },
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "4TP",
+        "card_id": "4tp",
+        "candidate_ids": [
+         "4tp"
+        ],
+        "destination": "board",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "本单位攻击敌方总部后，消灭本单位。"
+       }
+      ],
+      "derivative_value": 3.8,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "legacy_generation_prior_not_decomposed",
+      "derivative_events": 1
+     },
+     {
+      "card_id": "dowding_system",
+      "name": "道丁系统",
+      "count": 1,
+      "cost": 3,
+      "type": "countermeasure",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "denial",
+      "roles": [
+       "denial"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "敌方使用花费不小于 4 的指令时，将其反制。",
+      "meta_effects": [
+       {
+        "verb": "discard",
+        "source_template": "counter",
+        "points": 1.3
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "denial",
+        "label": "断水/干扰",
+        "points": 1.3
+       }
+      ]
+     },
+     {
+      "card_id": "fog_of_war",
+      "name": "战争迷雾",
+      "count": 2,
+      "cost": 4,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "mobility",
+       "removal"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "移除 1 个单位。将 2 张复制置于所有者卡组顶。",
+      "meta_effects": [
+       {
+        "verb": "destroy",
+        "source_template": "remove_unit_copy_two_onto_owner_deck_top",
+        "points": 3.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 3.0
+       },
+       {
+        "role": "mobility",
+        "label": "机动/回场",
+        "points": 0.0
+       }
+      ]
+     },
+     {
+      "card_id": "fortification",
+      "name": "防御工事",
+      "count": 1,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "defense",
+      "roles": [
+       "defense"
+      ],
+      "band": "明显高于同组",
+      "confidence": "medium",
+      "effect": "使友方总部获得 +7 防御力。",
+      "meta_effects": [
+       {
+        "verb": "heal",
+        "source_template": "hq_defense",
+        "points": 4.9
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "defense",
+        "label": "防守/恢复",
+        "points": 4.9
+       }
+      ]
+     },
+     {
+      "card_id": "forward_observers",
+      "name": "前进观察员",
+      "count": 2,
+      "cost": 4,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "draw",
+       "removal"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "对所有敌方单位造成 2 点伤害。若上回合友方部署过英国步兵，抽 1 张牌。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw",
+        "points": 1.8
+       },
+       {
+        "verb": "damage",
+        "source_template": "aoe_damage_all",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       },
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "hampshire_regiment",
+      "name": "汉普郡团",
+      "count": 1,
+      "cost": 6,
+      "type": "infantry",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "部署：从“HX 175 护航队”、“沙漠之鼠”和“防御工事”中开发 1 张。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "develop_named",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "HX 175 护航队／沙漠之鼠／防御工事",
+        "card_id": null,
+        "candidate_ids": [
+         "convoy_hx_175",
+         "the_desert_rats",
+         "fortification"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "text": ""
+       }
+      ],
+      "derivative_value": 2.6,
+      "derivative_combined_value": 13.4,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "m3a3_honey",
+      "name": "M3A3 甜心",
+      "count": 3,
+      "cost": 2,
+      "type": "tank",
+      "rarity": "Limited",
+      "copy_limit": 3,
+      "primary_role": "defense",
+      "roles": [
+       "defense"
+      ],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "友方抽 1 张牌时，使友方总部获得 +1 防御力。",
+      "meta_effects": [
+       {
+        "verb": "heal",
+        "source_template": "hq_defense",
+        "points": 0.7
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "defense",
+        "label": "防守/恢复",
+        "points": 0.7
+       }
+      ]
+     },
+     {
+      "card_id": "meteor",
+      "name": "流星",
+      "count": 1,
+      "cost": 4,
+      "type": "fighter",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "buff",
+      "roles": [
+       "buff"
+      ],
+      "band": "明显低于同组",
+      "confidence": "low",
+      "effect": "本单位攻击后，移除本单位。将 1 张具有双倍攻击力和防御力的复制加入卡组。",
+      "meta_effects": [
+       {
+        "verb": "buff",
+        "source_template": "observer_attack_after_exile_double_copy",
+        "points": 0.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "buff",
+        "label": "增益/站场",
+        "points": 0.5
+       }
+      ]
+     },
+     {
+      "card_id": "mi5",
+      "name": "军情五处",
+      "count": 2,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "敌方随机将 1 张手牌放回卡组顶，友方抽 1 张牌。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "draw",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "middlesex_regiment",
+      "name": "米德尔塞克斯团",
+      "count": 2,
+      "cost": 1,
+      "type": "infantry",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "略高",
+      "confidence": "low",
+      "effect": "部署：将 1 张“卫戍”加入手牌。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "add_named_to_hand",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "卫戍",
+        "card_id": "garrison",
+        "candidate_ids": [
+         "garrison"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "text": "友方回合开始时，若上回合没有被攻击，对敌方总部造成 1 点伤害。"
+       }
+      ],
+      "derivative_value": 4.0,
+      "derivative_combined_value": 9.3,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "monty",
+      "name": "蒙哥马利",
+      "count": 1,
+      "cost": 1,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "draw",
+      "roles": [
+       "draw"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "压制 1 个单位和其相邻单位。抽 1 张牌。",
+      "meta_effects": [
+       {
+        "verb": "draw",
+        "source_template": "suppress_target_and_adjacent_draw",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 1.8
+       }
+      ]
+     },
+     {
+      "card_id": "mosquito_b_mk_iv",
+      "name": "蚊式 B Mk IV",
+      "count": 1,
+      "cost": 4,
+      "type": "bomber",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "回合结束时，转换为“蚊式 F Mk II”。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "convert_self_to_named",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "蚊式 F Mk II",
+        "card_id": "mosquito_f_mk_ii",
+        "candidate_ids": [
+         "mosquito_f_mk_ii"
+        ],
+        "destination": "board",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "回合结束时，转换为“蚊式 B Mk IV”。"
+       }
+      ],
+      "derivative_value": -1.5,
+      "derivative_combined_value": 6.9,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 1
+     },
+     {
+      "card_id": "no_46_commando",
+      "name": "第 46 突击队",
+      "count": 4,
+      "cost": 1,
+      "type": "infantry",
+      "rarity": "Standard",
+      "copy_limit": 4,
+      "primary_role": "generation",
+      "roles": [
+       "generation"
+      ],
+      "band": "明显低于同组",
+      "confidence": "low",
+      "effect": "部署：将 1 张“爆破”和 1 张“计划”加入手中。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "add_named_to_hand",
+        "points": 1.5
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "爆破",
+        "card_id": "blast",
+        "candidate_ids": [
+         "blast"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "text": "对 1 个单位造成 1 点伤害。"
+       },
+       {
+        "output_name": "计划",
+        "card_id": "plan",
+        "candidate_ids": [
+         "plan"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "抽 1 张牌。"
+       }
+      ],
+      "derivative_value": 1.0,
+      "derivative_combined_value": 2.6,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 2
+     },
+     {
+      "card_id": "punish",
+      "name": "严惩",
+      "count": 2,
+      "cost": 2,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "denial",
+      "roles": [
+       "denial",
+       "draw"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "敌方随机弃 1 张牌。若是明牌，友方抽 1 张牌。",
+      "meta_effects": [
+       {
+        "verb": "discard",
+        "source_template": "discard_random_enemy_then_draw_if_revealed",
+        "points": 1.3
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "denial",
+        "label": "断水/干扰",
+        "points": 1.3
+       },
+       {
+        "role": "draw",
+        "label": "补牌/资源",
+        "points": 0.0
+       }
+      ]
+     },
+     {
+      "card_id": "queens_own",
+      "name": "女王直属卡梅伦高地人团",
+      "count": 1,
+      "cost": 7,
+      "type": "infantry",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "",
+      "roles": [],
+      "band": "数据不足",
+      "confidence": "low",
+      "effect": "部署：将 1 个单位返回其所有者卡组顶。",
+      "meta_effects": [],
+      "role_detail": []
+     },
+     {
+      "card_id": "royal_research",
+      "name": "皇家研发",
+      "count": 1,
+      "cost": 3,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "flex",
+      "roles": [
+       "flex",
+       "research"
+      ],
+      "band": "略低",
+      "confidence": "low",
+      "effect": "抉择：将 1 张“雷达” 或 1 张“扩展皇家研发”加入手牌。",
+      "meta_effects": [
+       {
+        "verb": "choice",
+        "source_template": "choice",
+        "points": 1.0
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "flex",
+        "label": "flex",
+        "points": 1.0
+       },
+       {
+        "role": "research",
+        "label": "研发/产物",
+        "points": 0.0
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "雷达",
+        "card_id": "radar",
+        "candidate_ids": [
+         "radar"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "text": "抽 1 张牌。使友方总部获得 +4 防御力。"
+       },
+       {
+        "output_name": "扩展皇家研发",
+        "card_id": "expanded_royal_research",
+        "candidate_ids": [
+         "expanded_royal_research"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "抉择：将 1 张“合成橡胶” 或 1 张“高级皇家研发”加入手牌。"
+       }
+      ],
+      "derivative_value": 5.2,
+      "derivative_combined_value": null,
+      "derivative_unpriced_reason": "legacy_generation_prior_not_decomposed",
+      "derivative_events": 2
+     },
+     {
+      "card_id": "universal_carrier",
+      "name": "通用载具",
+      "count": 1,
+      "cost": 1,
+      "type": "tank",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "generation",
+      "roles": [
+       "generation",
+       "ramp",
+       "resource"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "友方“计划”具有 -1 花费。友方使用“计划”时，将 1 张“爆破”加入手中。",
+      "meta_effects": [
+       {
+        "verb": "summon",
+        "source_template": "add_named_to_hand",
+        "points": 1.5
+       },
+       {
+        "verb": "grant_cp",
+        "source_template": "cost_delta",
+        "points": 1.2
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "generation",
+        "label": "铺场/生成",
+        "points": 1.5
+       },
+       {
+        "role": "resource",
+        "label": "指挥点/爆费",
+        "points": 1.2
+       },
+       {
+        "role": "ramp",
+        "label": "跳费",
+        "points": 0.0
+       }
+      ],
+      "derivatives": [
+       {
+        "output_name": "计划",
+        "card_id": "plan",
+        "candidate_ids": [
+         "plan"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": null,
+        "value": null,
+        "status": null,
+        "text": "抽 1 张牌。"
+       },
+       {
+        "output_name": "爆破",
+        "card_id": "blast",
+        "candidate_ids": [
+         "blast"
+        ],
+        "destination": "hand",
+        "timing": "on_trigger",
+        "quantity": 1,
+        "value": null,
+        "status": null,
+        "text": "对 1 个单位造成 1 点伤害。"
+       }
+      ],
+      "derivative_value": 1.0,
+      "derivative_combined_value": 6.3,
+      "derivative_unpriced_reason": null,
+      "derivative_events": 2
+     },
+     {
+      "card_id": "uprising",
+      "name": "起义",
+      "count": 2,
+      "cost": 5,
+      "type": "order",
+      "rarity": "Special",
+      "copy_limit": 2,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "同组正常",
+      "confidence": "low",
+      "effect": "对所有单位造成等同于本局对战此前被消灭的波兰单位数的伤害。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "aoe_damage_all_by_dead_count",
+        "points": 0.9
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 0.9
+       }
+      ]
+     },
+     {
+      "card_id": "wave_after_wave",
+      "name": "高潮迭起",
+      "count": 1,
+      "cost": 6,
+      "type": "order",
+      "rarity": "Elite",
+      "copy_limit": 1,
+      "primary_role": "removal",
+      "roles": [
+       "removal"
+      ],
+      "band": "明显高于同组",
+      "confidence": "low",
+      "effect": "对所有敌方单位造成 2 点伤害。若是本回合使用的第二张指令，改为造成 4 点伤害。",
+      "meta_effects": [
+       {
+        "verb": "damage",
+        "source_template": "aoe_damage_all",
+        "points": 1.8
+       }
+      ],
+      "role_detail": [
+       {
+        "role": "removal",
+        "label": "解场/去除",
+        "points": 1.8
+       }
+      ]
+     }
+    ]
+   },
+   "error": null
+  },
+  "get_deck_signals": {
+   "ok": true,
+   "data": {
+    "summary": {
+     "total": 39,
+     "distinct": 23,
+     "bands": {
+      "同组正常": 10,
+      "略低": 4,
+      "明显低于同组": 9,
+      "明显高于同组": 8,
+      "数据不足": 6,
+      "略高": 2
+     },
+     "low_confidence": 38,
+     "known": 39,
+     "unknown": 0,
+     "partial_theory": 2,
+     "evidence_coverage": 0.359,
+     "avg_deck_value": null,
+     "avg_consistency": 0.661,
+     "slot_total": 3.0,
+     "weather": {
+      "forecast": 0,
+      "payoff": 0,
+      "forecast_cards": [],
+      "payoff_cards": [],
+      "payoff_scope": "explicit_text_only",
+      "note": "payoff 只统计显式提到天气牌/晴天/降雨/风暴的卡；预报本身仍会产生天气，不等于无效"
+     },
+     "research_tax": 0.0
+    },
+    "role_primary_counts": {
+     "draw": 6,
+     "generation": 13,
+     "resource": 1,
+     "removal": 9,
+     "denial": 3,
+     "defense": 4,
+     "buff": 1,
+     "flex": 1
+    },
+    "packages": [
+     {
+      "axis": "removal",
+      "label": "解场/去除",
+      "count": 9,
+      "unique": 5,
+      "raw_count": 9,
+      "raw_unique": 5,
+      "quality": 3.1,
+      "status": "充足"
+     },
+     {
+      "axis": "draw",
+      "label": "补牌/资源",
+      "count": 6,
+      "unique": 4,
+      "raw_count": 10,
+      "raw_unique": 6,
+      "quality": 2.1,
+      "status": "充足"
+     },
+     {
+      "axis": "ramp",
+      "label": "跳费",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 3,
+      "raw_unique": 3,
+      "quality": 0,
+      "status": "仅副角色"
+     },
+     {
+      "axis": "buff",
+      "label": "增益/站场",
+      "count": 1,
+      "unique": 1,
+      "raw_count": 3,
+      "raw_unique": 2,
+      "quality": 0.3,
+      "status": "薄弱"
+     },
+     {
+      "axis": "generation",
+      "label": "铺场/生成",
+      "count": 13,
+      "unique": 6,
+      "raw_count": 13,
+      "raw_unique": 6,
+      "quality": 4.5,
+      "status": "充足"
+     },
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "count": 0,
+      "unique": 0,
+      "raw_count": 0,
+      "raw_unique": 0,
+      "quality": 0,
+      "status": "缺失"
+     }
+    ],
+    "package_graph": [
+     {
+      "axis": "weather",
+      "label": "天气/预报",
+      "status": "缺失",
+      "enablers": [],
+      "payoffs": [],
+      "note": "预报生成的天气牌本身有效果；具体收益需按变体、目标与使用机会核算"
+     },
+     {
+      "axis": "buff_wide",
+      "label": "增益/宽场",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "meteor",
+        "name": "流星",
+        "count": 1,
+        "cost": 4
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "3rd_carpathian",
+        "name": "喀尔巴阡第 3 步兵营",
+        "count": 4,
+        "cost": 4
+       },
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "middlesex_regiment",
+        "name": "米德尔塞克斯团",
+        "count": 2,
+        "cost": 1
+       },
+       {
+        "card_id": "mosquito_b_mk_iv",
+        "name": "蚊式 B Mk IV",
+        "count": 1,
+        "cost": 4
+       },
+       {
+        "card_id": "no_46_commando",
+        "name": "第 46 突击队",
+        "count": 4,
+        "cost": 1
+       },
+       {
+        "card_id": "universal_carrier",
+        "name": "通用载具",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "note": "增益需要足够单位/铺场兑现"
+     },
+     {
+      "axis": "ramp_high",
+      "label": "跳费/高费",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "2nd_west_africa",
+        "name": "第 2 西非旅",
+        "count": 1,
+        "cost": 2
+       },
+       {
+        "card_id": "85_pioneer_company",
+        "name": "第 85 先锋连",
+        "count": 1,
+        "cost": 1
+       },
+       {
+        "card_id": "universal_carrier",
+        "name": "通用载具",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "queens_own",
+        "name": "女王直属卡梅伦高地人团",
+        "count": 1,
+        "cost": 7
+       },
+       {
+        "card_id": "wave_after_wave",
+        "name": "高潮迭起",
+        "count": 1,
+        "cost": 6
+       }
+      ],
+      "note": "跳费需要有值得提前打出的高费牌"
+     },
+     {
+      "axis": "draw_key",
+      "label": "补牌/关键卡",
+      "status": "完整",
+      "enablers": [
+       {
+        "card_id": "15th_wolves_regiment",
+        "name": "第 15 狼步兵团",
+        "count": 2,
+        "cost": 5
+       },
+       {
+        "card_id": "2nd_west_africa",
+        "name": "第 2 西非旅",
+        "count": 1,
+        "cost": 2
+       },
+       {
+        "card_id": "mi5",
+        "name": "军情五处",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "monty",
+        "name": "蒙哥马利",
+        "count": 1,
+        "cost": 1
+       }
+      ],
+      "payoffs": [
+       {
+        "card_id": "queens_own",
+        "name": "女王直属卡梅伦高地人团",
+        "count": 1,
+        "cost": 7
+       },
+       {
+        "card_id": "danuta",
+        "name": "达努塔装甲列车",
+        "count": 2,
+        "cost": 3
+       },
+       {
+        "card_id": "hampshire_regiment",
+        "name": "汉普郡团",
+        "count": 1,
+        "cost": 6
+       },
+       {
+        "card_id": "15th_wolves_regiment",
+        "name": "第 15 狼步兵团",
+        "count": 2,
+        "cost": 5
+       }
+      ],
+      "note": "补牌需要可兑现的关键卡；不是越多越好"
+     },
+     {
+      "axis": "research",
+      "label": "研发/衍生",
+      "status": "有额外成本",
+      "enablers": [
+       {
+        "card_id": "royal_research",
+        "name": "皇家研发",
+        "count": 1,
+        "cost": 3
+       }
+      ],
+      "payoffs": [],
+      "note": "研发链按有效费用计入额外获取成本"
+     }
+    ],
+    "threat_coverage": {
+     "matrix": [
+      {
+       "threat": "ground",
+       "label": "地面单位",
+       "status": "有候选答案",
+       "count": 5,
+       "answers": [
+        {
+         "card_id": "forward_observers",
+         "name": "前进观察员",
+         "count": 2
+        },
+        {
+         "card_id": "uprising",
+         "name": "起义",
+         "count": 2
+        },
+        {
+         "card_id": "wave_after_wave",
+         "name": "高潮迭起",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "air",
+       "label": "空军/轰炸",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "order",
+       "label": "指令/反制",
+       "status": "有候选答案",
+       "count": 1,
+       "answers": [
+        {
+         "card_id": "dowding_system",
+         "name": "道丁系统",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "wide",
+       "label": "铺场/宽场",
+       "status": "有候选答案",
+       "count": 5,
+       "answers": [
+        {
+         "card_id": "forward_observers",
+         "name": "前进观察员",
+         "count": 2
+        },
+        {
+         "card_id": "uprising",
+         "name": "起义",
+         "count": 2
+        },
+        {
+         "card_id": "wave_after_wave",
+         "name": "高潮迭起",
+         "count": 1
+        }
+       ]
+      },
+      {
+       "threat": "heavy",
+       "label": "重甲/高防",
+       "status": "未识别",
+       "count": 0,
+       "answers": []
+      },
+      {
+       "threat": "counter",
+       "label": "反制",
+       "status": "有候选答案",
+       "count": 1,
+       "answers": [
+        {
+         "card_id": "dowding_system",
+         "name": "道丁系统",
+         "count": 1
+        }
+       ]
+      }
+     ],
+     "confidence": "low",
+     "note": "按明确单位/敌方目标动作筛候选；未做完整规则与局面合法性验证，未识别不等于无解"
+    },
+    "findings": [
+     "NOT_SIMULATED",
+     "LOW_CONFIDENCE",
+     "HIGH_CURVE_5",
+     "PARTIAL_THEORY",
+     "DIRECTION_MISMATCH",
+     "ARCHETYPE_GAP"
+    ],
+    "confidence": {
+     "level": "low",
+     "label": "低",
+     "evidence_coverage": 0.359,
+     "known": 39,
+     "unknown": 0,
+     "low_confidence": 38,
+     "reason": "证据覆盖 36%；未收录 0 张；低置信 38 张"
+    }
+   },
+   "error": null
+  },
+  "get_prior_overlay": {
+   "ok": true,
+   "data": {
+    "version": "",
+    "items": [],
+    "count": 0,
+    "occupancy_modified": false
+   },
+   "error": null
+  },
+  "nation_context": {
+   "schema": "kdiy.nation-context/1",
+   "main": null,
+   "ally": null,
+   "caution": "主国倾向只是先验；以卡组证据和组合件为准，不按国籍一刀切"
+  },
+  "board_width": {
+   "schema": "kdiy.board-width/1",
+   "category": "medium",
+   "score": 2,
+   "max_score": 4,
+   "units": 24,
+   "cheap_units": 14,
+   "cheap_ratio": 0.583,
+   "token_sources": 14,
+   "buff_sources": 3,
+   "reason": "低费单位不足、低费单位占比不足",
+   "scope": "heuristic board-width screening; not a win rate",
+   "uncalibrated": true
+  },
+  "big_unit_profiles": {
+   "queens_own": {
+    "count": 1,
+    "applicable": true,
+    "card_id": "queens_own",
+    "name": "女王直属卡梅伦高地人团",
+    "cost": 7,
+    "operation_cost": 2,
+    "attack": 7,
+    "defense": 7,
+    "keywords": [
+     "blitz",
+     "fury"
+    ],
+    "immediate_impact": true,
+    "meaningful_effect": true,
+    "pure_stat": false,
+    "tempo_risk": "low",
+    "removal_risk": "medium_high",
+    "slow_deck_fit": "neutral",
+    "reason": "7 费 7/7，油费 2；有立即影响；有正向效果；高费风险较低",
+    "combo_context": null,
+    "scope": "high_cost_unit_screening; not a strength score; owner_note overrides",
+    "source": "heuristic_unit_viability_v1",
+    "uncalibrated": true
+   }
+  },
+  "weather_context": {
+   "forecast_cards": [],
+   "forecast": 0,
+   "explicit_payoff": 0,
+   "payoff_scope": "explicit_text_only",
+   "variant_utility": {
+    "total": 27,
+    "priced": 19,
+    "unpriced": 8,
+    "min": 1.6,
+    "max": 10.0,
+    "mean": 4.637,
+    "scope": "theoretical_uncalibrated; requires board state"
+   },
+   "caution": "payoff=0 只表示卡文没有显式提到天气；预报本身会生成天气，不是天气弱"
+  },
+  "resource_context": {
+   "draw_package": {
+    "count": 6,
+    "status": "充足",
+    "quality": 2.1
+   },
+   "ramp_slots": [],
+   "temporary_command_points": [
+    {
+     "card_id": "85_pioneer_company",
+     "count": 1
+    },
+    {
+     "card_id": "universal_carrier",
+     "count": 1
+    }
+   ],
+   "forecast_sources": [],
+   "production_sources": [],
+   "derivative_draw_sources": [
+    {
+     "source_card_id": "3rd_carpathian",
+     "source_count": 4,
+     "output_card_id": "iron_division",
+     "output_name": "钢铁师",
+     "text": "友方回合开始时，抽 1 张牌。第三次后，消灭本单位。",
+     "pool": false
+    },
+    {
+     "source_card_id": "3rd_carpathian",
+     "source_count": 4,
+     "output_card_id": "iron_division",
+     "output_name": "钢铁师",
+     "text": "友方回合开始时，抽 1 张牌。第三次后，消灭本单位。",
+     "pool": false
+    },
+    {
+     "source_card_id": "hampshire_regiment",
+     "source_count": 1,
+     "output_card_id": "convoy_hx_175",
+     "output_name": "HX 175 护航队",
+     "text": "抽 2 张牌。",
+     "pool": true
+    },
+    {
+     "source_card_id": "no_46_commando",
+     "source_count": 4,
+     "output_card_id": "plan",
+     "output_name": "计划",
+     "text": "抽 1 张牌。",
+     "pool": false
+    },
+    {
+     "source_card_id": "no_46_commando",
+     "source_count": 4,
+     "output_card_id": "plan",
+     "output_name": "计划",
+     "text": "抽 1 张牌。",
+     "pool": false
+    },
+    {
+     "source_card_id": "royal_research",
+     "source_count": 1,
+     "output_card_id": "radar",
+     "output_name": "雷达",
+     "text": "抽 1 张牌。使友方总部获得 +4 防御力。",
+     "pool": false
+    },
+    {
+     "source_card_id": "royal_research",
+     "source_count": 1,
+     "output_card_id": "radar",
+     "output_name": "雷达",
+     "text": "抽 1 张牌。使友方总部获得 +4 防御力。",
+     "pool": false
+    },
+    {
+     "source_card_id": "universal_carrier",
+     "source_count": 1,
+     "output_card_id": "plan",
+     "output_name": "计划",
+     "text": "抽 1 张牌。",
+     "pool": false
+    },
+    {
+     "source_card_id": "universal_carrier",
+     "source_count": 1,
+     "output_card_id": "plan",
+     "output_name": "计划",
+     "text": "抽 1 张牌。",
+     "pool": false
+    }
+   ],
+   "draw_bundle": {
+    "direct_count": 6,
+    "derivative_source_count": 21,
+    "note": "补牌判断必须加 derivatives 产物里的抽牌/滤牌；如突击队给计划、汉普郡团开发护航队"
+   },
+   "burst_resource_summary": {
+    "ramp_slots": 0,
+    "temporary_command_points": 2,
+    "production_cards": 0,
+    "production_potential_cp": 0,
+    "forecast_sources": 0,
+    "note": "生产牌为 0 费获得 1 指挥点；按张数上限估算，实际看抽到/打出时机"
+   },
+   "friendly_return_reuse_text_candidates": [],
+   "labels": {
+    "draw_package": "补牌/续航包；status=充足/可用/薄弱",
+    "ramp_slots": "永久增加指挥点槽（跳费）",
+    "temporary_command_points": "临时指挥点，不是跳费槽",
+    "production_sources": "给“生产”的牌；每张生产=0 费获得 1 指挥点",
+    "forecast_sources": "预报来源，生成天气衍生牌",
+    "friendly_return_reuse_text_candidates": "把友方单位返回手牌/撤退以复用的卡文候选"
+   },
+   "scope": "structural_evidence_only; timing_and_realized_value_unverified"
+  }
+ }
+}
