@@ -222,8 +222,19 @@ v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：
 - ② 原 ② 是费用曲线（5 费以上 10 张、均费 3.41），不是跳费/爆费；高费是事实，但要结合跳费 5 槽、158 临时 CP、957×4 生产（4 指挥点）判断是否兑现，不能单独判短板。上一版把 ② 写成资源项是答错项，已更正。
 - ③ **已修正**：`deck_packages._is_ramp` 现在按卡文“指挥点槽”识别；nzans、the_anzac_spirit 已进入 `ramp_high.enablers`，`ramp_high=完整`，`PACKAGE_INCOMPLETE` 不再出现。
 
-prompt v11 已修正：`weather_context`（含 27 变体）、`production_sources/burst_resource_summary`、`_is_ramp`；尚无 v11 真实复跑。
+prompt v11 已修正：`weather_context`（含 27 变体）、`production_sources/burst_resource_summary`、`_is_ramp`；已有 v11 四问复跑，见下。
+
+## v11 四问整体复跑（4 次授权，2026-11-30 12:00）
+
+结果 `artifacts/ai-review/p3-real-v11-four.json`（SHA-256 `14230b4aae1d1c888799860b07cd98a84c9d343d7562befb260b49667fe78dcd`），4 次调用 / 110.1s / 4 个 schema ok：
+
+- 任务 1：最大短板改为“宽场与低费站场不足”，明确 **不是补牌/跳费资源不够**；写出 5 跳费槽、1 临时指挥点、4 张生产、6 预报；天气 27 变体 19 有值/8 缺局面，不再用 `payoff=0` 判弱；高费曲线只作为事实。`proposed_changes=[]`。
+- 任务 2：158 是击杀换爆发指挥点的资源牌，不是稳定跳费。
+- 任务 3：再次拒绝虎式 H；unit_viability + owner_note；`proposed_changes=[]`。
+- 任务 4：`henschel_hs_129→suppression` 条件方案，快攻/中速宽场、Hs 129 因 board_width weak 难兑现时换，保留条件明确；`validated=deck_legality_only`。
+
+所有者判定：**待定**。v11 只在最终代码上验证，不能替代所有者对任务 1 新答案的确认。
 
 v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
 
-边界：4/4 schema 通过不等于质量通过；v5b/v6 整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v10 四问任务 1 选 A、任务 2/3/4 accepted；①/③ 产品修正待确认；G6 未发布。
+边界：4/4 schema 通过不等于质量通过；v5b/v6 整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v10 四问任务 1 选 A、任务 2/3/4 accepted；v11 四问复跑待所有者判定；G6 未发布。
