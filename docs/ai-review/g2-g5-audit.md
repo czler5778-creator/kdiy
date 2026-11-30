@@ -191,7 +191,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 守卫误报：任务 3 的“换成 8 费虎式会…”与卡文引文“加入手中”被旧规则误判为文字换卡；已收窄为动作词（去掉/移除/删除/补入），本地重放 0 次新调用，备份 `p3-real-v10-four-before-guardrail-replay.json`（SHA-256 `e362a41603d4f53a3e1f47a62242b2359d168b65e308bac1896d7c7390144d4a`）。
 
-所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，记为 `clarification_requested`。任务 1 的答疑见 `docs/ai-review/task1-weather-ramp-explanation.md`：① 显式 payoff 不是必要，`payoff_scope=explicit_text_only`；② 跳费 5 槽、158 临时指挥点、957×4 生产（4 指挥点）都要计入；③ `PACKAGE_INCOMPLETE` 是 `primary_role` 归类（nzans=defense、anzac=draw），不是没有跳费。prompt v11 已修正该口径，尚无真实复跑。
+所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，记为 `clarification_requested`。任务 1 的答疑见 `docs/ai-review/task1-weather-ramp-explanation.md`：① 显式 payoff 不是必要，`payoff_scope=explicit_text_only`；② **原 ② 是费用曲线**（5 费以上 10 张、均费 3.41），高费是事实，但要结合跳费 5 槽、158 临时指挥点、957×4 生产（4 指挥点）判断兑现，不能单独判短板；上一版把 ② 写成资源项是答错项，已更正；③ `PACKAGE_INCOMPLETE` 是 `primary_role` 归类（nzans=defense、anzac=draw），不是没有跳费。prompt v11 已修正资源/天气口径，尚无真实复跑。
 
 上下文分析增强：最新 20 套报告已从单一 `board_width` 扩展到宽度、曲线、资源（补牌/跳费/生产/天气）、交互/威胁、包完整性、一致性/证据覆盖、原型/主国/tier 多轴；见 `docs/ai-review/owner-decks-context-20261129.md`，`de-pl-walk` 代码不合法。
 

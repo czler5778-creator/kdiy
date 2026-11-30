@@ -219,7 +219,7 @@ v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：
 所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，已交付答疑（`docs/ai-review/task1-weather-ramp-explanation.md`），待确认：
 
 - ① 显式 payoff 不是必要：`payoff_scope=explicit_text_only`，预报本身生成天气；`payoff=0` 不能单独判天气弱。
-- ② 跳费/爆费要计入：nzans×3 + the_anzac_spirit×2 = 5 槽；158 击杀→2 临时 CP；957×4 给“生产”（每张 0 费 1 指挥点）。
+- ② 原 ② 是费用曲线（5 费以上 10 张、均费 3.41），不是跳费/爆费；高费是事实，但要结合跳费 5 槽、158 临时 CP、957×4 生产（4 指挥点）判断是否兑现，不能单独判短板。上一版把 ② 写成资源项是答错项，已更正。
 - ③ `PACKAGE_INCOMPLETE` 是 `primary_role` 归类：nzans 主角色 defense、the_anzac_spirit 主角色 draw，`ramp_high.enablers=[]`，不是没有跳费。
 
 prompt v11 已修正：`weather_context`、`production_sources/burst_resource_summary`，规则 17/18 禁止用 payoff=0 或 PACKAGE_INCOMPLETE 单独判弱；尚无 v11 真实复跑。
