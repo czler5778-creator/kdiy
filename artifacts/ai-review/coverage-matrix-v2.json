@@ -144,6 +144,13 @@
    "quality_verdict": "accepted",
    "owner_review_path": "docs/ai-review/p3-owner-v10.json",
    "owner_review_sha256": "7f1d39f855519675c9882a77856c67d09ded35ee96164aabb59903c2f699e1e1"
+  },
+  "v10_four_tasks": {
+   "path": "artifacts/ai-review/p3-real-v10-four.json",
+   "sha256": "d5ee5fdf07f47213c7691b3498be21d323da0e5c7c8ae8fe8c20465f98c430a7",
+   "prompt_version": "ai-review/10",
+   "model_calls": 4,
+   "quality_verdict": "owner_review_pending"
   }
  },
  "gaps": {
@@ -153,7 +160,7 @@
   ],
   "derivative_types": [],
   "owner_blind_review": "not_run",
-  "four_decision_tasks": "not_passed"
+  "four_decision_tasks": "owner_review_pending"
  },
  "rows": [
   {

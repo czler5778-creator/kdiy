@@ -162,6 +162,19 @@ class AIReviewTest(unittest.TestCase):
         result = ai_review._guardrails(review, SAMPLE, "standard", "")
         self.assertFalse(any("文字给出具体换卡" in item for item in result["unverified"]))
 
+    def test_hypothetical_swap_wording_is_not_flagged(self):
+        review = final_review()
+        review["verdict"] = "换成 8 费虎式会砍掉低费交互，这个换法不成立。"
+        review["summary"] = "暂避锋芒可将 1 张复制加入手中，但换成虎式不成立。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertFalse(any("文字给出具体换卡" in item for item in result["unverified"]))
+
+    def test_action_verb_text_only_swap_is_still_flagged(self):
+        review = final_review()
+        review["verdict"] = "去掉 1 张鼠式，补入 1 张交叉火力。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "")
+        self.assertTrue(any("文字给出具体换卡" in item for item in result["unverified"]))
+
     def test_vague_swap_environment_is_filtered(self):
         review = final_review()
         review["proposed_changes"] = [{

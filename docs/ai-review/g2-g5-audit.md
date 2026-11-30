@@ -180,12 +180,25 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - **所有者判定**：v10 这题 **accepted（通过）**，原文 `docs/ai-review/p3-owner-v10.json`；`combo_nation_context`、`board_width_context`、`v10_board_width` 均记为 accepted。
 - **未做**：P3 四问在 v10 下未整体复跑；v10 只验证卡组宽度/虎王组合这一题。
 
+### 续轮 10：P3 v10 四问整体复跑（2026-11-30）
+
+4 次授权调用 / 117.8 秒 / 4 个 schema ok，结果 `p3-real-v10-four.json`（SHA-256 `d5ee5fdf07f47213c7691b3498be21d323da0e5c7c8ae8fe8c20465f98c430a7`）。
+
+- 任务 1：补牌充足，不归因缺牌；天气 forecast 6/payoff 0 只说明显式收益缺失；board_width weak、ramp/high-cost 不完整、高费曲线；不换卡。
+- 任务 2：158 是临时指挥点资源触发器，不是跳费槽；需其他去除完成击杀。
+- 任务 3：明确拒绝虎 H；unit_viability + owner_note；不换卡。
+- 任务 4：`maus→crossfire` 条件方案，快攻/中速宽场时换、慢速保留；`validated=deck_legality_only`。
+
+守卫误报：任务 3 的“换成 8 费虎式会…”与卡文引文“加入手中”被旧规则误判为文字换卡；已收窄为动作词（去掉/移除/删除/补入），本地重放 0 次新调用，备份 `p3-real-v10-four-before-guardrail-replay.json`（SHA-256 `e362a41603d4f53a3e1f47a62242b2359d168b65e308bac1896d7c7390144d4a`）。
+
+所有者尚未判定任务 1/2/4；任务 3 已 accepted。P3 整体仍不能标通过。
+
 ## 仍不能通过的发布项
 
 - G2：普通/衍生统一入口已运行；19 张天气变体有未校准理论值，8 张因双方局面或手牌代价缺失而明确弃权。其余理论值仍依赖固定目标数量。
 - G3：轴、目标群体、饱和与配对结构可见；边际计算仅接受显式权重，尚无可靠自动权重。
 - G4：新接口 248 事件无静默 null；现行理论情景下 204 项有值、44 项明确拒绝（19 partial/10 weather state/15 unresolved）；递归候选使用 base-only 回退并标记；旧 occupancy 不写回。
-- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决，整体 `not_passed`；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度/虎王组合 accepted；P3 四问整体 v10 复跑未做；独立人工/所有者盲评仍未执行。
+- G5：覆盖矩阵已建并补 random 补充探针；四类决策任务 v5b 整体未通过；v6 4/4 schema ok 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted；v10 卡组宽度 accepted；v10 四问已复跑，任务 1/2/4 待所有者判定；独立人工/所有者盲评仍未执行。
 - G6：正式 Release 受 P2/P3 门槛约束，当前不能标完成。
 
 ## 四任务真实抽查（本轮已获发送授权；模型原版 prompt v3）

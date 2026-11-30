@@ -1,0 +1,274 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T09:48:21+0800",
+ "prompt_version": "ai-review/10",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 4,
+ "selected_questions": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "custom_question": null,
+ "model_calls": 4,
+ "review_requests": 4,
+ "wall_seconds": 117.833,
+ "results": [
+  {
+   "question": "这套牌最大短板是什么？",
+   "status": "ok",
+   "elapsed_ms": 32157,
+   "verdict": "最大短板是缺少稳定的“兑现轴”：天气只铺预报、跳费与高费件未形成闭环，导致控制目标和中速曲线互相牵制。",
+   "summary": "补牌并非最薄弱环节：draw_package 有 10 张、质量 3.5，状态为“充足”。真正突出的问题是天气轴有 6 个预报来源却 0 张显式 payoff 卡，预报能生成天气，但这不等于已经形成可稳定兑现的胜利路线。与此同时，结构包提示 5 费以上有 10 张、5 费以上曲线偏高，且 ramp/high-cost 包显示“包不完整”。利奥波德与鼠式并非纯身材：利奥波德 10 费 6/4、油费 3，鼠式 12 费 12/10、油费 4，二者都有立即影响，但总费用和油费决定了它们更依赖跳费/减费能否按时落地。board_width 为 weak（1/4），德国主国虽有铺场中速/组合技倾向，但当前单位数与低费占比不足以支撑稳定铺场，进一步放大了中速曲线与控制目标的不一致。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "summary.packages.weather",
+     "quote": "forecast=6，payoff=0；forecast_cards 为 RAAF 海象×2、第 44 特混舰队×4，payoff_cards 为空"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "summary.grade.dimensions.consistency",
+     "quote": "score=42，letter=C；grade.note 明确“结构评级，不是胜率”"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "HIGH_CURVE_5：5 费以上 10 张；PACKAGE_INCOMPLETE：跳费/高费包不完整；DIRECTION_MISMATCH：目标偏控制/慢速，当前曲线偏中速"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "nation_context.board_width",
+     "quote": "category=weak，score=1/4，reason=单位数不足、低费单位不足、低费单位占比不足"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "big_unit_profiles",
+     "quote": "leopold：cost=10，operation_cost=3，immediate_impact=true，tempo_risk=low，removal_risk=medium_high；maus：cost=12，operation_cost=4，immediate_impact=true，meaningful_effect=true，removal_risk=medium"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "resource_context.draw_package",
+     "quote": "count=10，status=充足，quality=3.5；因此“最大短板”不应笼统归为补牌不足"
+    }
+   ],
+   "proposed_changes": [],
+   "unverified": [
+    "低置信卡占比 35/39，证据覆盖 0.386；评分只能用于筛查，不能当作事实或胜率。",
+    "未实测卡组实际抽牌序列、跳费落地时间、天气衍生牌在具体对局中的价值。",
+    "未查询候选替换卡池；缺少候选卡证据与 optimize_deck 结果，因此不生成具体换卡，避免编造卡 ID 或卡文。",
+    "未验证对空军、指令/反制、重甲/高防威胁的实际解场覆盖；未识别不等于无解。"
+   ],
+   "validation_note": null,
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "guardrail_replay": {
+    "removed_model_unverified": [],
+    "added": []
+   }
+  },
+  {
+   "question": "为什么带第 158 补给营？",
+   "status": "ok",
+   "elapsed_ms": 20300,
+   "verdict": "第 158 补给营是 1 费烟雾站场单位兼‘友方回合击杀→获得 2 个临时指挥点’的资源触发器，不是跳费核心；是否该带取决于能否稳定让它存活并完成击杀转化。",
+   "summary": "卡文明确写着：一回合一次，友方回合中消灭敌方单位时，获得 2 个指挥点，因此它的定位是把解场回合转化为额外指挥点，而不是永久增加指挥点槽。当前结构里解场/去除包有 9 张、补牌包有 10 张，确实给它提供了触发机会的候选条件。真正的跳费槽来自 nzans 3 张与 the_anzac_spirit 2 张；第 158 补给营在资源证据中被列为 temporary_command_points，不是 ramp_slots。它 1 费 0/4 带烟雾，自身可以低费站场并降低被直接攻击的风险，但 0 攻击意味着它不能自己完成击杀，依赖其他去除或单位交换。证据覆盖仅 0.386、低置信卡 35/39，实际触发率、存活率和兑现时机未经验证，因此只能判断结构上说得通，不能断言它稳定赚取资源。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "158_nachschub",
+     "field": "text",
+     "quote": "一回合一次，友方回合中消灭敌方单位时，获得 2 个指挥点。"
+    },
+    {
+     "kind": "card",
+     "card_id": "158_nachschub",
+     "field": "stats",
+     "quote": "cost=1，attack=0，defense=4，operation_cost=4，keywords=[\"smokescreen\"]，copy_limit=1"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "role_primary_counts",
+     "quote": "resource=1，removal=9，draw=10，ramp=5"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "resource_context.temporary_command_points",
+     "quote": "[{\"card_id\":\"158_nachschub\",\"count\":1}]"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "resource_context.ramp_slots",
+     "quote": "[{\"card_id\":\"nzans\",\"count\":3},{\"card_id\":\"the_anzac_spirit\",\"count\":2}]"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "confidence",
+     "quote": "证据覆盖 0.386；低置信 35/39；24 张卡尚未实测"
+    }
+   ],
+   "proposed_changes": [],
+   "unverified": [
+    "第 158 补给营在场时，友方回合稳定完成击杀的实际频率未验证。",
+    "0/4 烟雾身材能否在当前环境存活到触发回合未验证。",
+    "operation_cost=4 对实际回合节奏的影响未通过模拟验证。",
+    "临时指挥点的具体兑现时机和是否会被浪费未验证。"
+   ],
+   "validation_note": null,
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "guardrail_replay": {
+    "removed_model_unverified": [],
+    "added": []
+   }
+  },
+  {
+   "question": "为什么把暂避锋芒换成虎式坦克 H 型？",
+   "status": "ok",
+   "elapsed_ms": 30208,
+   "verdict": "暂避锋芒换虎式坦克 H 型不成立：8 费纯身材、无立即收益且油费 3，会放大空过与解场风险，并损失 1 费回手复制组件。",
+   "summary": "确定性证据显示，虎式坦克 H 型的 unit_viability 为 immediate_impact=false、meaningful_effect=false、pure_stat=true、tempo_risk=high、slow_deck_fit=not_qualified，owner_note 也明确判定其不是合格慢速大件。暂避锋芒只需 1 费，卡文为“使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。”，它能把低费德国单位回手以复用部署效果，并补充一张复制，换成 8 费虎式会直接砍掉这个低费交互与复用节点。review_deck 还提示“5 费以上 10 张；费用重心偏高”，在 board_width 已被判为 weak、卡组偏中速的情况下再加 8 费大件，空过回合和被解风险会进一步上升。跳费与补牌证据只能说明存在资源结构，不能证明虎式能按时兑现，而且虎式本身没有立即改变场面的效果。因此该换法没有可靠证据支持；结构评级只是先验筛查，不是胜率。",
+   "confidence": "medium",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "unit_viability",
+     "quote": "immediate_impact=false；meaningful_effect=false；pure_stat=true；tempo_risk=high；slow_deck_fit=not_qualified；reason=8 费 8/8，油费 3；无立即影响；纯身材/仅限制性文字；高费空过与解场风险高；重甲降低部分去除风险但不等于免疫"
+    },
+    {
+     "kind": "card",
+     "card_id": "tiger_ih",
+     "field": "owner_note.reason",
+     "quote": "8 费、8/8、油费 3、无立即收益；笨重且相对容易被解，慢速也往往只是空过一回合，不能作为合格慢速大件"
+    },
+    {
+     "kind": "card",
+     "card_id": "tactical_retreat",
+     "field": "text",
+     "quote": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "board_width.reason",
+     "quote": "单位数不足、低费单位不足、低费单位占比不足"
+    }
+   ],
+   "proposed_changes": [],
+   "unverified": [
+    "未获得用户原始换卡提案的完整上下文、目标环境与出牌时机，无法验证该换法在特定对局中的兑现率。",
+    "未进行实测对局；所有判断基于确定性卡文、unit_viability、owner_note 与结构信号，不是胜率预测。",
+    "本轮 get_card 工具返回 unknown tool，卡文与数值完全取自消息中的确定性证据包。"
+   ],
+   "validation_note": null,
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "guardrail_replay": {
+    "removed_model_unverified": [],
+    "added": []
+   }
+  },
+  {
+   "question": "给我一个可执行换卡。",
+   "status": "ok",
+   "elapsed_ms": 35166,
+   "verdict": "建议把1张鼠式坦克换成第2张交叉火力，降低费用重心并补强中前期地面/宽场去除；这是条件方案，不是普遍更优解。",
+   "summary": "确定性证据显示卡组合法，但费用重心偏高：5费以上10张，平均费用3.41，曲线峰值在2费与1费后仍堆叠高费；review_deck 同时给出“HIGH_CURVE_5”和“DIRECTION_MISMATCH（目标控制/慢速，当前偏中速）”。资源侧补牌包为10张/质量3.5、跳费槽为新西兰护理队3张加澳新军团精神2张、另有1张第158补给营提供临时指挥点，因此不能笼统说资源不足；真正不确定的是高费兑现时机。鼠式为12费、油费4、重甲3，unit_viability 标为有立即影响且非纯身材，但12费+4油仍存在空过回合与被解风险，组合上下文为空，卡组 board_width 为 weak，作为当前中速曲线的上限件代价偏高。交叉火力已带1张、副本上限2张，作为地面/宽场候选答案，补第2张可把一张高费上限换成更早可用的去除，同时保留原有解场轴；代价是失去12费重甲终结威胁，后期上限下降。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "curve.hist",
+     "quote": "5费以上共10张（5费5、6费1、8费2、10费1、12费1），mean_cost=3.41；findings 含 HIGH_CURVE_5。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings",
+     "quote": "DIRECTION_MISMATCH：目标偏控制/慢速，当前曲线偏中速。"
+    },
+    {
+     "kind": "card",
+     "card_id": "maus",
+     "field": "unit_viability",
+     "quote": "cost=12，operation_cost=4，keywords=[heavyArmor3]，immediate_impact=true，meaningful_effect=true，tempo_risk=low，removal_risk=medium，slow_deck_fit=neutral，combo_context=null。"
+    },
+    {
+     "kind": "card",
+     "card_id": "crossfire",
+     "field": "count/copy_limit/role",
+     "quote": "count=1，copy_limit=2，primary_role=removal；threat_coverage 中将交叉火力列为 ground 与 wide 的候选答案。"
+    },
+    {
+     "kind": "tool",
+     "tool": "get_deck_signals",
+     "field": "packages.draw/ramp",
+     "quote": "draw count=10 status=充足 quality=3.5；ramp count=5 status=可用；临时指挥点为158_nachschub 1张；预报来源为RAAF海象2张与第44特混舰队4张。"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "maus",
+     "add": "crossfire",
+     "reason": "用1张12费、油费4的重甲上限件换成第2张交叉火力，降低费用重心并增加中前期对地面/宽场的去除密度；交叉火力当前1张、副本上限2张，增加1张不超限。",
+     "expected_effect": "更早获得可用去除，减少12费大件卡手的结构风险；代价是失去后期重甲终结威胁，慢速对局上限下降。",
+     "when": "环境偏快攻/中速宽场，或你更常因高费卡手而缺少前期互动时。",
+     "keep_when": "环境偏慢且你的跳费、回手再部署与抽牌能稳定支撑12费，或卡组缺少其他后期终结手段时，保留鼠式坦克。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "本次未取得 optimize_deck 的候选排序结果；该换卡是基于现有结构证据的条件方案，未做候选评分复核。",
+    "交叉火力的逐字卡文与客户端实际导入未验证；仅依据现有卡表字段、角色与威胁覆盖证据。",
+    "鼠式坦克的“立即影响”具体来源未核对逐字卡文；高费兑现率、被解概率与对局节奏未实测。",
+    "天气衍生牌价值未定价，天气预报6张但显式payoff为0，不据此判定天气轴强弱。"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": [],
+   "guardrail_replay": {
+    "removed_model_unverified": [],
+    "added": []
+   }
+  }
+ ],
+ "guardrail_replay": {
+  "note": "本地重放修正后的守卫；未新增模型调用；verdict/summary/换卡原文未改",
+  "model_calls": 0,
+  "replayed_rows": 4,
+  "backup": "artifacts\\ai-review\\p3-real-v10-four-before-guardrail-replay.json",
+  "false_positive_reason": "否定句中的“资源不足/普遍更优/不建议换成”被旧守卫当成肯定主张"
+ }
+}
