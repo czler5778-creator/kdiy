@@ -1,6 +1,13 @@
 # G4 三值递归估值预览
 
-状态：**preview_only；未写回**（2026-12-01）
+状态：**preview_only；53 张 metadata 已回滚**（2026-12-01）
+
+## 回滚记录
+
+53 张三值 metadata 曾写入 `b9f8c4a3…`，随后发现群解模型只覆盖曼哈顿/空中闪击/俾斯麦，战略重心/地毯式轰炸/交叉火力等仍是旧口径，已回滚到 `5a529ca5…`。
+
+回滚报告：`artifacts/card-analysis/derivative-three-value-rollback-report-20261201.json`。  
+下一步先做全伤害卡统一模型，再重新写回。
 
 ## 模型
 
