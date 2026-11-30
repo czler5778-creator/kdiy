@@ -1,0 +1,40 @@
+{
+ "schema": "kdiy.ai-review-owner-verdict/1",
+ "date": "2026-11-30",
+ "reviewed_artifact": "artifacts/ai-review/p3-blind-v2.json",
+ "tasks": [
+  {
+   "index": 1,
+   "deck": "su-fr-control",
+   "scores": [2, 2, 2, 2],
+   "total": 8,
+   "verdict": "accepted"
+  },
+  {
+   "index": 2,
+   "deck": "uk-pl-mill",
+   "scores": [0, 0, 2, 2],
+   "total": 4,
+   "verdict": "rejected",
+   "reason": "源卡衍生牌的评价缺失：第46突击队给“计划”、汉普郡团开发“护航队”都能过牌，AI 却显示过牌少。"
+  },
+  {
+   "index": 3,
+   "deck": "de-it-burn",
+   "scores": [2, 2, 2, 2],
+   "total": 8,
+   "verdict": "accepted"
+  },
+  {
+   "index": 4,
+   "deck": "jp-fr-resist",
+   "scores": null,
+   "verdict": "rejected",
+   "reason": "所有者认为主方案和备选都改得不行；未给具体分数。"
+  }
+ ],
+ "total": 20,
+ "overall": "not_passed",
+ "reason": "任务2（4/8）与任务4（rejected）未通过；G5 未达到建议通过线 24/32。",
+ "follow_up": "补衍生牌过牌评价（v21 已加 derivative_draw_sources/draw_bundle）；任务4需所有者给具体理由或重做候选。"
+}

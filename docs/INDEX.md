@@ -98,6 +98,7 @@
 - [`ai-review/p3-owner-blind-template.md`](docs/ai-review/p3-owner-blind-template.md)
 - [`ai-review/p3-owner-blind-v2.md`](docs/ai-review/p3-owner-blind-v2.md)
 - [`ai-review/p3-owner-blind-v2-results.md`](docs/ai-review/p3-owner-blind-v2-results.md)
+- [`ai-review/p3-owner-blind-v2.json`](docs/ai-review/p3-owner-blind-v2.json)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)
 - [`ai-review/p3-real-run.md`](docs/ai-review/p3-real-run.md)
 - [`ai-review/followup.md`](docs/ai-review/followup.md)

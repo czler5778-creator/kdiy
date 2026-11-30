@@ -258,6 +258,7 @@ def review_deck(code, mode="standard", goal=""):
             entry["derivatives"] = [
                 {"output_name": event.get("output_name"),
                  "card_id": event.get("resolved_id"),
+                 "candidate_ids": event.get("candidate_ids") or [],
                  "destination": event.get("destination"),
                  "timing": event.get("timing"),
                  "quantity": event.get("quantity"),

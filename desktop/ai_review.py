@@ -28,7 +28,7 @@ from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/20"
+PROMPT_VERSION = "ai-review/21"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -80,6 +80,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 22. 如果不存在单一最佳替换，proposed_changes 可以为空，并在 alternatives 给 2-3 个候选；如果已有明确主方案，alternatives 给 1-2 个备选。每个候选必须写 pros/cons/when/keep_when，不能只写“可以换”。没有 optimize_deck 证据时，不得称任一候选“最佳”。
 23. “移除本单位，直到下个友方回合开始”是临时回场，不是永久消灭；不得把它当成单位永久损失、空军数量永久减少。评价这类卡要按回场后的持续攻击/站场计算；cards[].temporary_return 是直接标记。
 24. 带 `temporary_return` / `recurring_attack` 的单位是回场循环：每回合攻击后离场、下回合回来，可反复攻击和触发。不得按一次性单位估值，也不得用低费拖延牌换掉而不计算持续压力；除非明确说明卡组需要降速/抗快且这是有意的代价。
+25. 补牌/资源判断必须把 derivatives 产物里的抽牌/滤牌算进去：如第 46 突击队给“计划”（抽 1）、汉普郡团开发“HX 175 护航队”（抽 2）、第 2 西非旅抽最低费指令。不得只看 `draw_package` 的直接数量就说补牌少；`resource_context.derivative_draw_sources` / `draw_bundle` 是直接证据。
 """
 
 
@@ -298,6 +299,28 @@ def _evidence_packet(payload):
                 "card_id": card_id, "count": count, "effect": effect,
                 "potential_cp": count,
             })
+    derivative_draw = []
+    for card in reviewed.get("cards") or []:
+        source_id = card.get("card_id")
+        source_count = int(card.get("count") or 1)
+        for event in card.get("derivatives") or []:
+            candidates = []
+            if event.get("card_id") and event.get("text"):
+                candidates.append((event.get("card_id"), event.get("text")))
+            for candidate_id in event.get("candidate_ids") or []:
+                candidate_text = str((catalog.cards.get(candidate_id) or {}).get("effect") or "")
+                if candidate_text:
+                    candidates.append((candidate_id, candidate_text))
+            for candidate_id, candidate_text in candidates:
+                if "抽" not in candidate_text and "draw" not in candidate_text.lower():
+                    continue
+                derivative_draw.append({
+                    "source_card_id": source_id, "source_count": source_count,
+                    "output_card_id": candidate_id,
+                    "output_name": (catalog.cards.get(candidate_id) or {}).get("name"),
+                    "text": candidate_text[:120],
+                    "pool": len(event.get("candidate_ids") or []) > 1,
+                })
     weather_summary = (reviewed.get("summary") or {}).get("weather") or {}
     try:
         _, generated_cards = context_value.load()
@@ -338,6 +361,13 @@ def _evidence_packet(payload):
         "temporary_command_points": ramp.get("command_points") or [],
         "forecast_sources": weather.get("derivative_sources") or [],
         "production_sources": production_sources,
+        "derivative_draw_sources": derivative_draw,
+        "draw_bundle": {
+            "direct_count": packages.get("draw", {}).get("count"),
+            "derivative_source_count": sum(int(row.get("source_count") or 0)
+                                          for row in derivative_draw),
+            "note": "补牌判断必须加 derivatives 产物里的抽牌/滤牌；如突击队给计划、汉普郡团开发护航队",
+        },
         "burst_resource_summary": {
             "ramp_slots": ramp_total,
             "temporary_command_points": temp_total,

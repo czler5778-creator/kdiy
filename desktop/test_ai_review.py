@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/20")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/21")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -168,6 +168,15 @@ class AIReviewTest(unittest.TestCase):
         review["summary"] = "资源证据不支持笼统称资源薄；实际有 5 个跳费槽。"
         result = ai_review._guardrails(review, SAMPLE, "standard", "控制慢速")
         self.assertFalse(result.get("resource_claim_conflict"))
+
+    def test_derivative_draw_sources_are_exposed(self):
+        code = "%%28|0d0m19DRgvhDoosQsRw2yEyJ;0leFjophqYs0tyw8;1V;u5yH"
+        packet = ai_review._evidence_packet({"code": code})
+        resource = packet["resource_context"]
+        outputs = {row["output_card_id"] for row in resource["derivative_draw_sources"]}
+        self.assertIn("plan", outputs)
+        self.assertIn("convoy_hx_175", outputs)
+        self.assertGreaterEqual(resource["draw_bundle"]["derivative_source_count"], 4)
 
     def test_alternatives_are_validated_but_not_applied(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
