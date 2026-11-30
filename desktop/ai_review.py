@@ -123,7 +123,19 @@ def _dsh_chat(messages):
                                 event.get("message") or "DSH 调用失败")
     if not final or not final.get("response"):
         raise AIConfigError("AI_CALL_FAILED", "DSH 没有返回文本")
-    return str(final["response"])
+    response = str(final["response"])
+    try:
+        folder = ROOT / "artifacts" / "ai-review"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "last-model-raw.txt").write_text(response, encoding="utf-8")
+        (folder / "last-model-meta.json").write_text(
+            json.dumps({"chars": len(response),
+                        "finish_reason": final.get("finish_reason") or "",
+                        "session_id": final.get("session_id") or ""},
+                       ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return response
 
 
 def _model_chat(messages):
@@ -180,12 +192,20 @@ def _model_packet(packet):
     review = (data.get("review_deck") or {}).get("data") or {}
     # context_state duplicates top-level resource/weather/board/nation context.
     review.pop("context_state", None)
+    # packages/package_graph and validate_deck/review.validation are duplicates.
+    review.pop("packages", None)
+    review.pop("validation", None)
+    review.pop("top_changes", None)
     for card in review.get("cards") or []:
-        card["effect"] = str(card.get("effect") or "")[:160]
-        card["meta_effects"] = [
-            {"verb": meta.get("verb"), "source_template": meta.get("source_template")}
-            for meta in (card.get("meta_effects") or [])[:6]
-        ]
+        roles = card.get("roles") or []
+        card["effect"] = str(card.get("effect") or "")[:120]
+        if any(role in roles for role in ("pressure", "buff", "ramp", "resource")):
+            card["meta_effects"] = [
+                {"verb": meta.get("verb"), "source_template": meta.get("source_template")}
+                for meta in (card.get("meta_effects") or [])[:6]
+            ]
+        else:
+            card.pop("meta_effects", None)
         card.pop("role_detail", None)
     return data
 
