@@ -27,6 +27,7 @@ P3_REPORT_V15_TASK4 = ROOT / "artifacts/ai-review/p3-real-v15-task4.json"
 P3_REPORT_V16_TASK4 = ROOT / "artifacts/ai-review/p3-real-v16-task4.json"
 P3_REPORT_V20_TASK4 = ROOT / "artifacts/ai-review/p3-real-v20-task4.json"
 P3_OWNER_V20 = ROOT / "docs/ai-review/p3-owner-v20.json"
+P3_OWNER_BLIND_V3 = ROOT / "docs/ai-review/p3-owner-blind-v3.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -220,6 +221,9 @@ def build():
         if P3_OWNER_V20.is_file() else {}
     owner_v20_ok = bool(owner_v20.get("tasks") and
                         owner_v20["tasks"][0].get("verdict") == "accepted") if p3_v20_task4_run else False
+    owner_blind = json.loads(P3_OWNER_BLIND_V3.read_text(encoding="utf-8")) \
+        if P3_OWNER_BLIND_V3.is_file() else {}
+    owner_blind_ok = owner_blind.get("overall") == "accepted"
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -398,7 +402,9 @@ def build():
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),
-                     "owner_blind_review": "not_run",
+                     "owner_blind_review": "passed" if owner_blind_ok else "not_run",
+                     "owner_blind_review_path": str(P3_OWNER_BLIND_V3.relative_to(ROOT)).replace("\\", "/")
+                     if owner_blind_ok else None,
                      "four_decision_tasks": (
                          "accepted" if owner_v20_ok else
                          "v20_task4_owner_review_pending" if p3_v20_task4_run else

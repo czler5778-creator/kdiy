@@ -1,0 +1,35 @@
+{
+ "schema": "kdiy.ai-review-owner-verdict/1",
+ "date": "2026-11-30",
+ "source": "owner accepted the v3 blind retest",
+ "reviewed_artifact": "artifacts/ai-review/p3-blind-v3-task2-task4.json",
+ "retests": [
+  {
+   "index": 2,
+   "deck": "uk-de-control",
+   "artifact": "artifacts/ai-review/p3-v22-task2-uk-de-control.json",
+   "scores": [2, 2, 2, 2],
+   "total": 8,
+   "verdict": "accepted",
+   "note": "第46突击队按计划/爆破衍生过牌解释，直接9张+衍生来源，不再说补牌少。"
+  },
+  {
+   "index": 4,
+   "deck": "de-jp-removal",
+   "artifact": "artifacts/ai-review/p3-blind-v3-task2-task4.json",
+   "scores": [2, 2, 2, 2],
+   "total": 8,
+   "verdict": "accepted",
+   "note": "先砍4副本新发田，不砍利奥波德/清场；主方案+2备选。"
+  }
+ ],
+ "prior_round": {
+  "artifact": "artifacts/ai-review/p3-blind-v2.json",
+  "task1": {"total": 8, "verdict": "accepted"},
+  "task2": {"total": 4, "verdict": "rejected"},
+  "task3": {"total": 8, "verdict": "accepted"},
+  "task4": {"total": null, "verdict": "rejected"}
+ },
+ "overall": "accepted",
+ "note": "任务1/3沿用 v2 accepted；任务2/4在 v3 用新卡组重测并 accepted。G5 四任务盲评通过。"
+}

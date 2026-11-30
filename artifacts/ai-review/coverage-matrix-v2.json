@@ -219,7 +219,8 @@
    "random"
   ],
   "derivative_types": [],
-  "owner_blind_review": "not_run",
+  "owner_blind_review": "passed",
+  "owner_blind_review_path": "docs/ai-review/p3-owner-blind-v3.json",
   "four_decision_tasks": "accepted"
  },
  "rows": [
