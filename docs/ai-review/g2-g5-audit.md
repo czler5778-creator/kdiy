@@ -201,7 +201,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。复查证据包 **30,937 字符**，旧 `json.dumps(packet)[:24000]` 截断在 `package_graph` 中间，模型收到非法 JSON；不是任务 4 判断。已改 `_model_packet` 去重压缩、`_evidence_text` 超限报错而不截断，并加测试锁定合法 JSON ≤24000。第二次（1 次，68.7s）证据合法 20,047 字符仍 schema invalid。第三次（1 次，63.1s）原始输出 1,427 字符、`finish_reason=max-tokens`，在 evidence 中途截断，确认是**输出 token 上限**。已加 prompt 规则 20（总输出 ≤1200 字）并升到 v13；任务 4 仍需最后 1 次调用。
 
-v17 多候选：新增 `alternatives`（最多 3），每项含 `pros/cons/when/keep_when`，只校验构筑合法性、不应用；`proposed_changes` 最多 1 条主方案；UI 增加备选折叠区；prompt 规则 22 禁止无 optimize 证据称“最佳”。
+v17 任务4复跑给出蝾螈→抑制，但没有 alternatives；v17 只在 prompt 要求、schema 未强制。已加硬门禁：换卡类问题必须至少 1 个 alternatives；同时修“资源不支持笼统称资源薄”的误报。prompt v18，任务4待重跑。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 

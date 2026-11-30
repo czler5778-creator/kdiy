@@ -50,7 +50,7 @@ def validate_followup(payload):
     return True, ""
 
 
-def validate_final(payload):
+def validate_final(payload, require_alternatives=False):
     if not isinstance(payload, dict):
         return False, "review must be an object"
     if payload.get("schema") != "kdiy.ai-review/1":
@@ -69,6 +69,8 @@ def validate_final(payload):
     if not isinstance(payload.get("proposed_changes"), list):
         return False, "proposed_changes must be a list"
     alternatives = payload.get("alternatives")
+    if require_alternatives and payload.get("proposed_changes") and not alternatives:
+        return False, "concrete swap requires at least one alternative with pros/cons/scenarios"
     if alternatives is not None:
         if not isinstance(alternatives, list) or len(alternatives) > 3:
             return False, "alternatives must be a list of at most 3"

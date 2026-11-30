@@ -28,7 +28,7 @@ from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/17"
+PROMPT_VERSION = "ai-review/18"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -577,7 +577,7 @@ _VAGUE_ENVIRONMENTS = {"任何情况", "任何环境", "任何对局", "所有�
                        "所有对局", "普遍适用", "无条件", "无", "不需要", "always",
                        "any", "all"}
 _NEGATION_MARKERS = ("不能", "不可", "不应", "不是", "并非", "未曾", "未",
-                     "无法", "没有")
+                     "无法", "没有", "不支持")
 _STALE_VALIDATION_RE = re.compile(
     r"(未.{0,12}(?:validator|validate_deck)|validated\s*=\s*false|未重新.{0,8}校验)",
     re.IGNORECASE)
@@ -631,8 +631,10 @@ def _has_unnegated_swap_text(text):
     return False
 
 
-def _guardrails(review, code, mode, goal, resource=None):
-    ok, message = schema.validate_final(review)
+def _guardrails(review, code, mode, goal, resource=None, question=""):
+    ok, message = schema.validate_final(
+        review, require_alternatives=any(token in question for token in
+                                         ("换卡", "替换", "改卡", "优化")))
     if not ok:
         raise AIConfigError("AI_SCHEMA_INVALID", message)
     seen_cards = set()
@@ -795,7 +797,8 @@ def review(payload, chat: Callable | None = None, use_cache=True, cache_path=Non
                 if not isinstance(parsed, dict):
                     raise AIConfigError("AI_SCHEMA_INVALID", "最终输出不是对象")
                 parsed["tool_calls"] = tool_calls
-                _guardrails(parsed, code, mode, goal, resource=packet.get("resource_context"))
+                _guardrails(parsed, code, mode, goal, resource=packet.get("resource_context"),
+                            question=str(payload.get("question") or ""))
             except AIConfigError as exc:
                 if retries < 1 and schema_retry and exc.code in ("AI_SCHEMA_INVALID", "AI_EVIDENCE_INVALID"):
                     retries += 1

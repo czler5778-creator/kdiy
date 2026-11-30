@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/17")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/18")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -143,6 +143,25 @@ class AIReviewTest(unittest.TestCase):
             "reich_research", records=records, generated=_, theoretical=True)["value"], 10)
         reich_profile = deck_review._role_profile(records["reich_research"])
         self.assertIn("research", reich_profile)
+
+    def test_swap_requires_an_alternative(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        review = final_review()
+        review["proposed_changes"] = [{
+            "remove": "maus", "add": "crossfire", "reason": "test",
+            "expected_effect": "test", "when": "宽场", "keep_when": "慢速",
+            "validated": False,
+        }]
+        review["alternatives"] = []
+        with self.assertRaises(ai_review.AIConfigError):
+            ai_review._guardrails(review, code, "standard", "控制慢速",
+                                  question="给我一个可执行换卡")
+
+    def test_negated_resource_shortage_is_not_flagged(self):
+        review = final_review()
+        review["summary"] = "资源证据不支持笼统称资源薄；实际有 5 个跳费槽。"
+        result = ai_review._guardrails(review, SAMPLE, "standard", "控制慢速")
+        self.assertFalse(result.get("resource_claim_conflict"))
 
     def test_alternatives_are_validated_but_not_applied(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
