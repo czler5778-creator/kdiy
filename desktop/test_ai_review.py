@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/13")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/14")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -56,6 +56,8 @@ class AIReviewTest(unittest.TestCase):
         self.assertIn("weather.payoff", ai_review.SYSTEM_PROMPT)
         self.assertIn("PACKAGE_INCOMPLETE", ai_review.SYSTEM_PROMPT)
         self.assertIn("attack_delta", ai_review.SYSTEM_PROMPT)
+        self.assertNotIn('"dimensions":{}', ai_review.SYSTEM_PROMPT)
+        self.assertIn("不要输出 dimensions", ai_review.SYSTEM_PROMPT)
 
     def test_named_swap_candidates_enter_evidence_before_model(self):
         packet = ai_review._evidence_packet({
