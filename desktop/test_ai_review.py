@@ -101,6 +101,16 @@ class AIReviewTest(unittest.TestCase):
         self.assertEqual(result["proposed_changes"], [])
         self.assertTrue(any("过于笼统" in item for item in result["unverified"]))
 
+    def test_ramp_shortage_claim_is_flagged_when_ramp_slots_exist(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        packet = ai_review._evidence_packet({"code": code})
+        review = final_review()
+        review["verdict"] = "高费偏多，跳费支撑偏薄。"
+        review["summary"] = "曲线偏高，跳费不足。"
+        result = ai_review._guardrails(review, code, "standard", "",
+                                       resource=packet["resource_context"])
+        self.assertTrue(result["resource_claim_conflict"])
+
     def test_tool_loop_and_final_schema(self):
         fake = FakeChat([
             json.dumps({"action": "tool", "tool": "get_card", "args": {"card_id": "bpf"}}),
