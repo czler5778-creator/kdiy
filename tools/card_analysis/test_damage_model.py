@@ -12,8 +12,8 @@ class DamageModelTests(unittest.TestCase):
         self.assertEqual(data["writeback"], False)
         self.assertEqual(data["counts"]["modeled"], 159)
         self.assertEqual(data["counts"]["random_pending"], 5)
-        self.assertEqual(data["counts"]["conditional_pending"], 57)
-        self.assertEqual(data["counts"]["not_damage_instance"], 58)
+        self.assertEqual(data["counts"]["conditional_pending"], 45)
+        self.assertEqual(data["counts"]["not_damage_instance"], 70)
         self.assertEqual(data["counts"]["per_trigger"], 23)
         self.assertEqual(data["counts"]["conditional_value"], 4)
 
@@ -45,6 +45,7 @@ class DamageModelTests(unittest.TestCase):
         self.assertEqual(rows["type_92_jyushokosha"]["status"], "not_damage_instance")
         self.assertEqual(rows["125th_rifle_regiment"]["status"], "per_trigger")
         self.assertGreater(rows["shelling"]["expected"], 5)
+        self.assertEqual(rows["185th_brigade"]["status"], "not_damage_instance")
 
 
 if __name__ == "__main__":

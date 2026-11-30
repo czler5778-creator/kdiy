@@ -56,6 +56,18 @@ TARGETED_OVERRIDES = {
     "surazh_gate": {"status": "modeled", "scope": "multi_target", "damage": 2},
     "through_the_ice": {"status": "modeled", "scope": "multi_target", "damage": 2},
     "under_fire": {"status": "modeled", "scope": "multi_target", "damage": 1},
+    "185th_brigade": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "pak_38": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "the_rangers": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "turning_point": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "uusimaa_regiment": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "a34_comet": {"status": "not_damage_instance", "reason": "trigger_effect"},
+    "farman_f_222": {"status": "not_damage_instance", "reason": "trigger_effect"},
+    "ju_87_b_stuka": {"status": "not_damage_instance", "reason": "trigger_effect"},
+    "qf_40mm_mk_iii": {"status": "not_damage_instance", "reason": "trigger_effect"},
+    "stz5_katyusha": {"status": "not_damage_instance", "reason": "generation_effect"},
+    "24th_uan": {"status": "not_damage_instance", "reason": "self_damage"},
+    "cannone_da_47": {"status": "not_damage_instance", "reason": "self_damage"},
 }
 
 
