@@ -248,6 +248,19 @@ def review_deck(code, mode="standard", goal=""):
             for meta in (record.get("meta_effects") or [])[:8]
         ]
         entry["role_detail"] = card.get("role_detail")
+        events = (record.get("derivatives") or {}).get("events") or []
+        if events:
+            entry["derivatives"] = [
+                {"output_name": event.get("output_name"),
+                 "card_id": event.get("resolved_id"),
+                 "destination": event.get("destination"),
+                 "timing": event.get("timing"),
+                 "quantity": event.get("quantity"),
+                 "value": event.get("value"),
+                 "status": event.get("status"),
+                 "text": str((catalog.cards.get(event.get("resolved_id")) or {}).get("effect") or "")[:160]}
+                for event in events[:3]
+            ]
         if (record.get("derivatives") or {}).get("events"):
             ledger = context_value.source_value(card_id, records=records,
                                                 generated=generated, theoretical=True)

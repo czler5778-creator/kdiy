@@ -201,7 +201,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。复查证据包 **30,937 字符**，旧 `json.dumps(packet)[:24000]` 截断在 `package_graph` 中间，模型收到非法 JSON；不是任务 4 判断。已改 `_model_packet` 去重压缩、`_evidence_text` 超限报错而不截断，并加测试锁定合法 JSON ≤24000。第二次（1 次，68.7s）证据合法 20,047 字符仍 schema invalid。第三次（1 次，63.1s）原始输出 1,427 字符、`finish_reason=max-tokens`，在 evidence 中途截断，确认是**输出 token 上限**。已加 prompt 规则 20（总输出 ≤1200 字）并升到 v13；任务 4 仍需最后 1 次调用。
 
-v14 任务 4 成功（1 次，28.4s，`finish_reason=completed`，raw 1,246 字符）：方案 `He 115→第 3 张暂避锋芒`，用回手复制 957 重复生产、降低曲线；`when/keep_when` 完整，`validated=deck_legality_only`，低置信。所有者判定待定。
+v14 任务 4 成功（1 次，28.4s，`finish_reason=completed`，raw 1,246 字符）：方案 `He 115→第 3 张暂避锋芒`，用回手复制 957 重复生产、降低曲线；`when/keep_when` 完整，`validated=deck_legality_only`，低置信。随后发现 He 115 的“战利品”产物卡文没有传给 AI，且 `select_from_deck_top` 被归为 generation：已修 `spoils_of_war` 为 draw、`review_deck.cards` 暴露 `derivatives[].text/value`、prompt v15 规则 21；任务 4 需在 v15 上重跑。所有者判定待定。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 

@@ -66,6 +66,10 @@ def _role_profile(record):
                 and "友方" not in effect):
             # Self stat changes are pressure, not team-wide buff enablers.
             role = "pressure"
+        if meta.get("source_template") == "select_from_deck_top":
+            # "Look at top N, choose one, draw it" is card selection/draw,
+            # not generic summon/generation.
+            role = "draw"
         if not role:
             continue
         if role == "ramp" and meta.get("fallback"):
