@@ -34,6 +34,7 @@ G4_SAFE = ROOT / "artifacts/card-analysis/derivative-overlay-safe-writeback-prev
 G4_REPORT = ROOT / "artifacts/card-analysis/derivative-writeback-report-20261201.json"
 G4_UNPRICED = ROOT / "artifacts/card-analysis/derivative-unpriced-ledger-20261201.json"
 G4_PRIOR_PREVIEW = ROOT / "artifacts/card-analysis/derivative-prior-decomposition-preview-20261201.json"
+G4_THREE_VALUE = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
@@ -431,6 +432,13 @@ def build():
                     "path": str(G4_PRIOR_PREVIEW.relative_to(ROOT)).replace("\\", "/")
                     if G4_PRIOR_PREVIEW.is_file() else None,
                     "outliers": 15 if G4_PRIOR_PREVIEW.is_file() else 0,
+                },
+                "three_value_preview": {
+                    "status": "preview_ready" if G4_THREE_VALUE.is_file() else "not_run",
+                    "path": str(G4_THREE_VALUE.relative_to(ROOT)).replace("\\", "/")
+                    if G4_THREE_VALUE.is_file() else None,
+                    "cards": 54 if G4_THREE_VALUE.is_file() else 0,
+                    "writeback": False,
                 },
             },
             "g3_axis_weights": {

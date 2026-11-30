@@ -1,0 +1,152 @@
+# -*- coding: utf-8 -*-
+"""G4 read-only three-value preview for the 54 legacy-prior cards.
+
+Phase 1 model:
+- immediate outputs only (depth 1);
+- choice = max, random = mean, add-all = portfolio-discounted sum;
+- floor / expected / ceiling kept separately;
+- transform floor = 0, loss recorded separately;
+- no occupancy write.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from tools.card_analysis import context_value
+
+ROOT = Path(__file__).resolve().parents[2]
+OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
+OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
+DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
+
+CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
+                     "named_pool", "choose_direction_then_one_of_three_shown_tiers"}
+RANDOM_SELECTIONS = {"random_one"}
+
+
+def _base_value(card_id, records, generated):
+    result = context_value.card_value(card_id, records=records, generated=generated,
+                                      theoretical=True, ignore_derivatives=True)
+    return result.get("value")
+
+
+def _event_bounds(event, records, generated, fallback_value=None):
+    kind = event.get("kind")
+    selection = event.get("selection") or ""
+    candidates = event.get("candidate_ids") or []
+    if kind == "transform":
+        value = event.get("value")
+        if value is None:
+            value = fallback_value
+        if value is None:
+            return None
+        # A transform is a loss. Optional transform: worst/expected = loss,
+        # best = keep the original card. Never let floor exceed expected.
+        return {"floor": min(0.0, float(value)),
+                "expected": min(0.0, float(value)),
+                "ceiling": 0.0, "method": "transform_optional_loss"}
+    values = []
+    for card_id in candidates:
+        value = _base_value(card_id, records, generated)
+        if value is not None:
+            values.append(float(value))
+    if not values:
+        value = event.get("value")
+        if value is None:
+            value = fallback_value
+        if value is None:
+            return None
+        values = [float(value)]
+    if selection in CHOICE_SELECTIONS:
+        return {"floor": min(values), "expected": max(values),
+                "ceiling": max(values), "method": "choice_max"}
+    if selection in RANDOM_SELECTIONS:
+        return {"floor": min(values), "expected": sum(values) / len(values),
+                "ceiling": max(values), "method": "random_mean"}
+    return {"floor": min(values), "expected": sum(values),
+            "ceiling": sum(values), "method": "add_all_sum"}
+
+
+def build():
+    overlay = json.loads(OVERLAY.read_text(encoding="utf-8"))
+    occupancy = json.loads(OCCUPANCY.read_text(encoding="utf-8"))
+    cards = {card["id"]: card for card in occupancy.get("cards") or []}
+    records, generated = context_value.load()
+    rows = []
+    for item in overlay["items"]:
+        if item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed":
+            continue
+        card = cards[item["card_id"]]
+        source_events = (records[item["card_id"]].get("derivatives") or {}).get("events") or []
+        details = card.get("effects_detail") or []
+        generation_prior = sum(float(detail.get("points") or 0) for detail in details
+                               if detail.get("class") == "summon")
+        event_rows = []
+        for index, event in enumerate(source_events):
+            overlay_event = (item.get("events") or [])[index]
+            bounds = _event_bounds(event, records, generated,
+                                   fallback_value=overlay_event.get("value"))
+            if bounds is None:
+                event_rows.append({"index": index, "kind": event.get("kind"),
+                                   "status": "unpriced"})
+                continue
+            event_rows.append({"index": index, "kind": event.get("kind"),
+                               "selection": event.get("selection"),
+                               **bounds, "status": "ok"})
+        if any(row["status"] != "ok" for row in event_rows):
+            rows.append({"card_id": item["card_id"], "status": "unpriced",
+                         "events": event_rows})
+            continue
+        # Additional outputs compete for hand/play resources.
+        event_rows.sort(key=lambda row: row["expected"], reverse=True)
+        discounts = [0.85 ** rank for rank in range(len(event_rows))]
+        expected = sum(row["expected"] * discount
+                       for row, discount in zip(event_rows, discounts))
+        floor = sum(row["floor"] * discount
+                    for row, discount in zip(event_rows, discounts))
+        ceiling = sum(row["ceiling"] * discount
+                      for row, discount in zip(event_rows, discounts))
+        base = float(card.get("total_points") or 0) - generation_prior
+        rows.append({
+            "card_id": item["card_id"],
+            "status": "ok",
+            "legacy_total": card.get("total_points"),
+            "generation_prior": generation_prior,
+            "expected": round(max(0.0, base + expected), 6),
+            "floor": round(max(0.0, base + floor), 6),
+            "ceiling": round(max(0.0, base + ceiling), 6),
+            "method": "depth1_portfolio_0.85",
+            "events": event_rows,
+            "writeback": False,
+        })
+    return {
+        "schema": "kdiy.derivative-three-value-preview/1",
+        "depth": 1,
+        "portfolio_discount": 0.85,
+        "cards": len(rows),
+        "ok": sum(1 for row in rows if row["status"] == "ok"),
+        "unpriced": sum(1 for row in rows if row["status"] != "ok"),
+        "writeback": False,
+        "note": "read-only three-value preview; occupancy is not modified",
+        "items": rows,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(DEFAULT_OUT))
+    args = parser.parse_args(argv)
+    data = build()
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
+    print("DERIVATIVE_THREE_VALUE cards=%d ok=%d unpriced=%d writeback=false out=%s"
+          % (data["cards"], data["ok"], data["unpriced"], out))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

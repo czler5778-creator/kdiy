@@ -228,6 +228,12 @@
    "status": "preview_not_safe",
    "path": "artifacts/card-analysis/derivative-prior-decomposition-preview-20261201.json",
    "outliers": 15
+  },
+  "three_value_preview": {
+   "status": "preview_ready",
+   "path": "artifacts/card-analysis/derivative-three-value-preview-20261201.json",
+   "cards": 54,
+   "writeback": false
   }
  },
  "g3_axis_weights": {
