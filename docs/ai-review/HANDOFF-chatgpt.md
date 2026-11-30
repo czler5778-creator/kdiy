@@ -6,7 +6,7 @@
 最新提交：以 `git log -1 --oneline` 为准（本轮续作提交）  
 最新 Release：`v0.11.2-demo`（G6 正式 Release 仍未发布）
 
-> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；v6 4 次真实复跑 4/4 schema 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9/v10 加组合技/主国/board_width，v10 卡组宽度 accepted；v11 四问任务 1/2/3 accepted、任务 4 rejected（KDIY 证据缺卡文，Hs 129 self-buff 被当 team buff）；v12 补卡文/self-buff 后任务4两次 `AI_SCHEMA_INVALID`（截断已修，第二次证据合法 20,047 仍失败；现压到 16,741 并捕获原始输出，待第三次）。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
+> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；v6 4 次真实复跑 4/4 schema 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9/v10 加组合技/主国/board_width，v10 卡组宽度 accepted；v11 四问任务 1/2/3 accepted、任务 4 rejected（KDIY 证据缺卡文，Hs 129 self-buff 被当 team buff）；v12 补卡文/self-buff；任务4三次 `AI_SCHEMA_INVALID`，第三次确认 `finish_reason=max-tokens`，已加 v13 紧凑输出规则（≤1200 字），待最后 1 次调用。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
@@ -48,7 +48,7 @@ v9：combo_notes（虎王德国铺场/OTK）+ nation_profiles + context_notes
 v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻 strong）；卡组宽度 accepted
 v10 四问：4 次复跑 / 117.8s / 4 schema ok；任务 1 选 A、任务 2/3/4 accepted
 v11 四问：4 次复跑；任务 1/2/3 accepted、任务 4 rejected（证据缺卡文，Hs 129 self-buff 误判）
-v12：cards.effect/meta/role_detail + self-buff→pressure + prompt 19；证据包 30,937→20,047→16,741，两次 schema invalid，原始输出捕获待第三次
+v12/v13：cards.effect/meta/role_detail + self-buff→pressure；任务4三次 schema invalid，raw 1,427 字符 finish=max-tokens，v13 规则20 限 1200 字，待最后 1 次
 全量回归：571 套件 / 5473 测试 / 0 skip / source_unchanged / gates 11/11 PASS（v11 代码）
 多轴上下文：最新 20 套已分析宽度/曲线/资源/交互/包/一致性/原型/主国/tier
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1381 文件；zip 12.2 MB；包内 54/54）
