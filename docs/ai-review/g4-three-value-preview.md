@@ -48,7 +48,7 @@ ceiling  最好合法情景：choice/random 取最大
 | production_order | 1.0 | 5.26 | 7.84 | 7.84 | 1 费抉择：B-24D 18.4 或 B-24J 14.1；扣 7 费打出成本 ×0.6，取较优 6.84 + 基础 1 |
 | yank | 0.0 | — | — | — | 每回合首次开发再开发 1 张惩戒；缺持续回合数，显式未定价 |
 | advanced_us_research | 1.0 | 8.68 | 26.302 | 26.302 | 9 费抉择：青霉素 12.8 或 2×曼哈顿；曼哈顿 hand 12.651×2=25.302 + 基础 1 |
-| advanced_soviet_research | 1.0 | 1.9 | 13.96 | 13.96 | 3×斯大林管风琴：每张 hand (11.2-4)×0.6=4.32，合计 12.96 + 基础 1 |
+| advanced_soviet_research | 1.0 | 1.9 | 13.429 | 13.429 | 3×斯大林管风琴：随机分配模型后每张 hand 价值 ×0.6 |
 | c47_skytrain | 3.55 | 6.79 | 8.569 | 13.45 | 0/4 身材 3.55 + 随机 1 费美国步兵部署 ×0.9 |
 | 108_panzergrenadier | 12.1 | 1.6 | 1.6 | 12.1 | 可选转换：损失时 1.6，保留原卡上限 12.1 |
 
@@ -56,8 +56,18 @@ ceiling  最好合法情景：choice/random 取最大
 
 - production_order 从 19.4 降到 **7.84**：加入手牌还要付 7 费；
 - advanced_us 从 25.0 变为 **26.302**：曼哈顿按 HP 模型 27.085，但 hand 折扣后每张 12.651；
-- advanced_soviet 从 34.6 降到 **13.96**：3 张斯大林管风琴扣 4 费打出成本；
+- advanced_soviet 从 34.6 降到 **13.429**：3 张斯大林管风琴走随机分配模型；
 - yank 保持未定价：每回合重复开发，缺回合数。
+
+## 统一 damage lookup
+
+三值预览不再只硬编码曼哈顿/空中闪击/俾斯麦；现在读取 `damage-card-model` 中 87 张 **order** 伤害卡的 expected：
+
+```text
+曼哈顿、战略重心、地毯式轰炸、交叉火力、斯大林管风琴等
+```
+
+单位伤害卡暂不替换本体 total，避免与身材分重复。
 
 ## 仍需你确认的高值样本
 
@@ -81,7 +91,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：dfbbdc45f9a12a477d6f608b805c7635f0c66794b5a4818ef3612961a056458c
+SHA-256：32d76c0dc9ed2cb0591c54a2f38ec6f2671fedf568fba9d4ae423e90b76c0116
 ```
 
 重跑：

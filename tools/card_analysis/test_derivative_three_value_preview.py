@@ -31,6 +31,13 @@ class ThreeValuePreviewTests(unittest.TestCase):
         self.assertEqual(row["method"], "choice_max")
         self.assertGreater(row["expected"], row["legacy_total"])
 
+    def test_damage_lookup_is_shared(self):
+        data = derivative_three_value_preview.build()
+        lookup = data["damage_card_values"]
+        self.assertGreater(len(lookup), 80)
+        self.assertIn("strategic_focus", lookup)
+        self.assertIn("carpet_bombing", lookup)
+
     def test_choice_cards_are_max_not_sum(self):
         data = derivative_three_value_preview.build()
         production = next(item for item in data["items"]

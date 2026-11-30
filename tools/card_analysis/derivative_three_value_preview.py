@@ -15,11 +15,12 @@ import json
 import re
 from pathlib import Path
 
-from tools.card_analysis import context_value
+from tools.card_analysis import common, context_value
 
 ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
+DAMAGE_MODEL = ROOT / "artifacts/card-analysis/damage-card-model-20261201.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
@@ -33,6 +34,15 @@ DAMAGE_CARD_VALUES = {
     "air_blitz": 3.155,
     "km_bismarck": 8.85,
 }
+if DAMAGE_MODEL.is_file():
+    catalog = common.load_catalog()
+    damage_data = json.loads(DAMAGE_MODEL.read_text(encoding="utf-8"))
+    for item in damage_data.get("items") or []:
+        if item.get("status") != "modeled":
+            continue
+        card_type = (catalog.cards.get(item["card_id"]) or {}).get("type")
+        if card_type == "order":
+            DAMAGE_CARD_VALUES[item["card_id"]] = item["expected"]
 
 
 def _delivered_value(value, event):
@@ -182,8 +192,7 @@ def build():
         "portfolio_discount": 0.85,
         "access_model": {"cp_value": CP_VALUE, "hand_factor": HAND_ACCESS_FACTOR,
                          "board_factor": BOARD_ACCESS_FACTOR},
-        "damage_card_values": DAMAGE_CARD_VALUES,
-        "cards": len(rows),
+        "damage_card_values": DAMAGE_CARD_VALUES,        "cards": len(rows),
         "ok": sum(1 for row in rows if row["status"] == "ok"),
         "unpriced": sum(1 for row in rows if row["status"] != "ok"),
         "writeback": False,
