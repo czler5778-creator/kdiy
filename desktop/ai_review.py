@@ -28,7 +28,7 @@ from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/23"
+PROMPT_VERSION = "ai-review/24"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -81,7 +81,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 23. “移除本单位，直到下个友方回合开始”是临时回场，不是永久消灭；不得把它当成单位永久损失、空军数量永久减少。评价这类卡要按回场后的持续攻击/站场计算；cards[].temporary_return 是直接标记。
 24. 带 `temporary_return` / `recurring_attack` 的单位是回场循环：每回合攻击后离场、下回合回来，可反复攻击和触发。不得按一次性单位估值，也不得用低费拖延牌换掉而不计算持续压力；除非明确说明卡组需要降速/抗快且这是有意的代价。
 25. 补牌/资源判断必须把 derivatives 产物里的抽牌/滤牌算进去：如第 46 突击队给“计划”（抽 1）、汉普郡团开发“HX 175 护航队”（抽 2）、第 2 西非旅抽最低费指令。不得只看 `draw_package` 的直接数量就说补牌少；`resource_context.derivative_draw_sources` / `draw_bundle` 是直接证据。
-26. 换卡先看角色冗余与速度：慢速德国/前期弱卡组对快环境，低费互动是过渡资源，优先砍高费清场/终端，不要一刀切砍低费去除；只有慢环境或卡组本身快时，才优先砍冗余低费去除。`redundancy_context` 是证据；无论砍哪边都要写清失去什么。
+26. 换卡先看角色冗余与速度：慢速德国/前期弱卡组对快环境，低费互动是过渡资源，优先砍高费清场/终端，不要一刀切砍低费去除；只有慢环境或卡组本身快时，才优先砍冗余低费去除。`redundancy_context` 是证据；无论砍哪边都要写清失去什么。**低费互动指 ≤2 费；4 费岛屿防御是防守/过牌，不算低费抗快，换入会抬高曲线，必须写明。**
 """
 
 
@@ -312,7 +312,8 @@ def _evidence_packet(payload):
         "high_cost_core_cards": high_cost_core,
         "air_unit_cards": air_units,
         "guidance": ("低费去除副本多不等于先砍：慢速德国对快环境先保低费抗快、"
-                     "砍高费清场；慢环境才考虑砍冗余低费去除。"),
+                     "砍高费清场；慢环境才考虑砍冗余低费去除。低费互动指≤2费；"
+                     "4费岛屿防御是防守/过牌，不算低费抗快，换入会抬高曲线。"),
     }
     production_sources = []
     for card_id, count in deck_counts.items():
