@@ -109,6 +109,7 @@
 - [`ai-review/hq-segmented-preview.md`](docs/ai-review/hq-segmented-preview.md)
 - [`ai-review/damage-model-phase1.md`](docs/ai-review/damage-model-phase1.md)
 - [`ai-review/damage-pending-ledger.md`](docs/ai-review/damage-pending-ledger.md)
+- [`ai-review/damage-variable-scenarios.md`](docs/ai-review/damage-variable-scenarios.md)
 - [`ai-review/g3-pairwise-questions.md`](docs/ai-review/g3-pairwise-questions.md)
 - [`ai-review/g3-axis-weights-v1.md`](docs/ai-review/g3-axis-weights-v1.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)
