@@ -152,7 +152,8 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 - prompt 升到 `ai-review/8`，规则 14 要求用 unit_viability 解释任何 7+ 费单位靠什么立即影响场面，不要只复述 owner_note。
 - 守卫泛化：`slow_deck_fit=not_qualified` 且语境涉及慢速/控制/后期/终结/大件时过滤，不再只认 `tiger_ih`。`lancaster_mk_i`（8 费纯身材轰炸机）同样被拦；`big_red_one`、`m26_pershing` 有正向静态功能，只标 conditional，不一刀切。
 - 验证：`desktop.test_ai_review` + `tools.ai_review.test_tools` + `test_unit_viability` 33/33；tiger/lancaster 均 `not_qualified`。
-- **未做**：v8 尚无真实模型复跑；需用非虎式大单位做 1 次授权复测，验证模型会主动解释通用理由。
+- **真实复测（1 次授权调用，2026-11-30 09:17）**：`p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`，39.9s，`ai-review/8`）。对比题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、无立即影响、纯身材）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，因此不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`。
+- **未做**：所有者尚未判定 v8 对比题；v8 只跑这一题，P3 其余问题未复跑；虎王条件换入是否被接受待判定。
 
 ## 仍不能通过的发布项
 

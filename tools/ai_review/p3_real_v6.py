@@ -45,6 +45,8 @@ def main(argv=None):
     parser.add_argument("--out", default=str(OUTPUT))
     parser.add_argument("--only", default="",
                         help="1-based question indices, comma-separated (e.g. 3)")
+    parser.add_argument("--question", default="",
+                        help="自定义单个问题；与 --only 不能同时使用")
     args = parser.parse_args(argv)
     if not args.authorized:
         print("P3_V6_NOT_RUN: 需要所有者授权；加 --authorized 才会发起真实调用")
@@ -54,7 +56,11 @@ def main(argv=None):
     if not 1 <= args.max_calls <= HARD_CAP:
         raise SystemExit("max-calls 必须在 1..%d" % HARD_CAP)
     selected = list(QUESTIONS)
-    if args.only.strip():
+    if args.question.strip():
+        if args.only.strip():
+            raise SystemExit("--question 与 --only 不能同时使用")
+        selected = [args.question.strip()]
+    elif args.only.strip():
         try:
             indices = [int(item) for item in args.only.split(",") if item.strip()]
         except ValueError:
@@ -62,8 +68,8 @@ def main(argv=None):
         if not indices or any(index < 1 or index > len(QUESTIONS) for index in indices):
             raise SystemExit("--only 序号超出 1..%d" % len(QUESTIONS))
         selected = [QUESTIONS[index - 1] for index in indices]
-        if len(selected) > args.max_calls:
-            raise SystemExit("选中的问题数超过 max-calls；请提高上限或减少问题")
+    if len(selected) > args.max_calls:
+        raise SystemExit("选中的问题数超过 max-calls；请提高上限或减少问题")
     status = ai_review.status()
     if not status.get("ok"):
         raise SystemExit("AI_NOT_READY: %s" % json.dumps(status, ensure_ascii=False))
@@ -136,7 +142,10 @@ def main(argv=None):
         "code": CODE,
         "code_sha256": hashlib.sha256(CODE.encode("utf-8")).hexdigest(),
         "authorized_max_calls": args.max_calls,
-        "selected_questions": [QUESTIONS.index(question) + 1 for question in selected],
+        "selected_questions": [QUESTIONS.index(question) + 1
+                               if question in QUESTIONS else "custom"
+                               for question in selected],
+        "custom_question": args.question.strip() or None,
         "model_calls": counters["model"],
         "review_requests": counters["review"],
         "wall_seconds": round(time.time() - started, 3),

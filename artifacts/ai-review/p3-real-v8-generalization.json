@@ -1,0 +1,92 @@
+{
+ "schema": "kdiy.ai-review-p3-run/1",
+ "date": "2026-11-30T09:17:42+0800",
+ "prompt_version": "ai-review/8",
+ "model_status": {
+  "ok": true,
+  "configured": true,
+  "mode": "dsh",
+  "model": "deepseek-flash",
+  "code": "",
+  "message": ""
+ },
+ "code": "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9",
+ "code_sha256": "e0f68a0c30f81b21897b29b8c694b4da840b6605d8ed3361d064b9a3f5b9c54d",
+ "authorized_max_calls": 1,
+ "selected_questions": [
+  "custom"
+ ],
+ "custom_question": "如果把暂避锋芒换成虎式坦克 E 型（tiger_ie）或虎王坦克（king_tiger），哪个更适合慢速大件？为什么？",
+ "model_calls": 1,
+ "review_requests": 1,
+ "wall_seconds": 39.904,
+ "results": [
+  {
+   "question": "如果把暂避锋芒换成虎式坦克 E 型（tiger_ie）或虎王坦克（king_tiger），哪个更适合慢速大件？为什么？",
+   "status": "ok",
+   "elapsed_ms": 39903,
+   "verdict": "慢速大件方向应选虎王坦克（king_tiger）；虎式坦克 E 型（tiger_ie）是纯身材高费件，不适合作为慢速核心换入。",
+   "summary": "确定性证据显示，tiger_ie 为 8 费 7/7、油费 3，unit_viability 明确给出 immediate_impact=false、meaningful_effect=false、pure_stat=true、tempo_risk=high、slow_deck_fit=not_qualified。king_tiger 为 12 费 10/10、油费 4，部署或行动后每有 1 个友方德国单位获得 2 个指挥点，unit_viability 为 immediate_impact=true、meaningful_effect=true、slow_deck_fit=neutral。资源侧补牌包 count=10、quality=3.5，跳费列有 nzans×3 与 the_anzac_spirit×2，但 review_deck 的 ramp 包 quality=0，且 findings 标出 PACKAGE_INCOMPLETE 与 HIGH_CURVE_5，说明虎王能否按回合兑现仍取决于跳费和德国站场宽度。tactical_retreat 是 1 费撤退并复制不大于 4 费德国单位的复用牌，换入 12 费虎王会明显抬高曲线，因此只能作为条件方案，而不是普遍更优替换。",
+   "confidence": "low",
+   "evidence": [
+    {
+     "kind": "card",
+     "card_id": "tiger_ie",
+     "field": "unit_viability",
+     "quote": "8 费 7/7，油费 3；无立即影响；纯身材/仅限制性文字；高费空过与解场风险高；重甲降低部分去除风险但不等于免疫"
+    },
+    {
+     "kind": "card",
+     "card_id": "king_tiger",
+     "field": "text",
+     "quote": "本单位部署或行动后，每有 1 个友方德国单位，获得 2 个指挥点。"
+    },
+    {
+     "kind": "card",
+     "card_id": "king_tiger",
+     "field": "unit_viability",
+     "quote": "12 费 10/10，油费 4；有立即影响；有正向效果；高费风险较低；重甲降低部分去除风险但不等于免疫"
+    },
+    {
+     "kind": "card",
+     "card_id": "tactical_retreat",
+     "field": "text",
+     "quote": "使 1 个花费不大于 4 的友方德国单位撤退。将 1 张复制加入手中。"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.HIGH_CURVE_5",
+     "quote": "5 费以上 10 张；费用重心偏高"
+    },
+    {
+     "kind": "tool",
+     "tool": "review_deck",
+     "field": "findings.PACKAGE_INCOMPLETE",
+     "quote": "包不完整：跳费/高费（跳费需要有值得提前打出的高费牌）"
+    }
+   ],
+   "proposed_changes": [
+    {
+     "remove": "tactical_retreat",
+     "add": "king_tiger",
+     "reason": "同为慢速大件方向，king_tiger 有立即资源效果与 10/10 重甲 2；tiger_ie 无立即影响且被 unit_viability 判为不适合慢速。tactical_retreat 的 copy_limit=4、当前 2 张；king_tiger 的 copy_limit=1，替换 1 张不超上限。",
+     "expected_effect": "用 1 张低费撤退/复制牌换 1 张后期资源型大件，提升慢速后期上限与指挥点爆发；代价是中期更易空过、曲线更高，且虎王需要友方德国单位站场才能兑现效果。",
+     "when": "慢速控制环境，且已有稳定跳费与足够德国单位支撑虎王触发；对局速度偏慢、能接受前期让节奏。",
+     "keep_when": "若当前环境快攻多、需要低费撤退/复制维持节奏或复用部署效果，则保留 tactical_retreat，不换。",
+     "validated": true,
+     "validation_scope": "deck_legality_only",
+     "effect_applicability": "not_checked"
+    }
+   ],
+   "unverified": [
+    "未返回 optimize_deck 的具体候选池与排序，无法证明 king_tiger 是全局最优替换；本评审只比较用户点名的 tiger_ie 与 king_tiger。",
+    "虎王触发时实际友方德国单位数量、跳费兑现时点、天气衍生收益均未实测，12 费卡能否按回合打出未验证。",
+    "tactical_retreat 的复制与撤退在实战中的复用价值未模拟。"
+   ],
+   "validation_note": "换后卡组已由程序执行 validate_deck；仅校验构筑合法性，未验证效果收益。",
+   "resource_claim_conflict": null,
+   "tool_calls": []
+  }
+ ]
+}

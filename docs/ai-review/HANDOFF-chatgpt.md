@@ -6,7 +6,7 @@
 最新提交：以 `git log -1 --oneline` 为准（本轮续作提交）  
 最新 Release：`v0.11.2-demo`（G6 正式 Release 仍未发布）
 
-> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但**第 3 问被所有者否决**（虎式 H 不适合慢速大件），v6 整体 `not_passed`；v7 第 3 问已 1 次授权复测并 **accepted**，但所有者指出回答主要复述 owner_note，未泛化到其他大单位；v8 已加 `unit_viability` 通用画像，**待非虎式大单位复测**。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
+> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；prompt v6 已获授权 4 次真实复跑（4/4 schema ok，98.1s），但**第 3 问被所有者否决**（虎式 H 不适合慢速大件），v6 整体 `not_passed`；v7 第 3 问已 1 次授权复测并 **accepted**，但所有者指出回答主要复述 owner_note，未泛化到其他大单位；v8 已加 `unit_viability` 并用虎式 E vs 虎王做 1 次授权泛化复测，**待所有者判定**。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
@@ -43,11 +43,11 @@ CKB 版本包修复：version_bundle --check OK；gates 11/11
 全量 v7：571 套件 / 5473 测试 / 0 跳过 / source_unchanged=true；round kit 全步骤 exit 0
 P3 v6：4 次授权调用 / 98.1s / 4 个 schema ok；第 3 问被所有者否决，整体 not_passed
 v7：第 3 问 1 次复测明确拒绝，accepted；但只复述 owner_note，未泛化
-v8：unit_viability 通用画像 + big_unit_profiles + 泛化守卫；待非虎式大单位复测
+v8：unit_viability 通用画像 + big_unit_profiles + 泛化守卫；1 次复测用虎式 E vs 虎王验证泛化，待所有者判定
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1377 文件；zip 12.2 MB；包内 54/54）
 ```
 
-仍未完成：P3 v8 高费单位泛化真实复测、G3 权重标定、独立盲评、G6 正式 Release。  
+仍未完成：P3 v8 泛化结果所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
 详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---

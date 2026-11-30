@@ -17,6 +17,7 @@ OUTPUT = ROOT / "artifacts/ai-review/coverage-matrix-v2.json"
 P3_REPORT = ROOT / "artifacts/ai-review/p3-real-v5b.json"
 P3_REPORT_V6 = ROOT / "artifacts/ai-review/p3-real-v6.json"
 P3_REPORT_V7_TASK3 = ROOT / "artifacts/ai-review/p3-real-v7-task3.json"
+P3_REPORT_V8 = ROOT / "artifacts/ai-review/p3-real-v8-generalization.json"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -146,6 +147,12 @@ def build():
     p3_v7_run = (isinstance(p3_v7_rows, list) and len(p3_v7_rows) == 1
                  and p3_v7_rows[0].get("status") == "ok"
                  and int(p3_v7.get("model_calls") or 0) == 1)
+    p3_v8 = json.loads(P3_REPORT_V8.read_text(encoding="utf-8")) \
+        if P3_REPORT_V8.is_file() else {}
+    p3_v8_rows = p3_v8.get("results") if isinstance(p3_v8, dict) else []
+    p3_v8_run = (isinstance(p3_v8_rows, list) and len(p3_v8_rows) == 1
+                 and p3_v8_rows[0].get("status") == "ok"
+                 and int(p3_v8.get("model_calls") or 0) == 1)
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -201,7 +208,16 @@ def build():
                     if owner_v7_ok else None,
                     "owner_review_sha256": hashlib.sha256(P3_OWNER_V7.read_bytes()).hexdigest()
                     if owner_v7_ok else None},
-                "high_cost_unit_generalization": "implemented_local_untested"},
+                "v8_generalization": {
+                    "path": str(P3_REPORT_V8.relative_to(ROOT)).replace("\\", "/")
+                    if p3_v8_run else None,
+                    "sha256": hashlib.sha256(P3_REPORT_V8.read_bytes()).hexdigest()
+                    if p3_v8_run else None,
+                    "prompt_version": p3_v8.get("prompt_version") if p3_v8_run else None,
+                    "model_calls": p3_v8.get("model_calls") if p3_v8_run else None,
+                    "quality_verdict": "owner_review_pending" if p3_v8_run else "not_run"},
+                "high_cost_unit_generalization": "real_run_pending_owner"
+                if p3_v8_run else "implemented_local_untested"},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),
