@@ -28,7 +28,7 @@ from tools.card_analysis import context_notes, context_value, unit_viability
 
 MAX_STEPS = 6
 MAX_TOKENS = 8192
-PROMPT_VERSION = "ai-review/16"
+PROMPT_VERSION = "ai-review/17"
 CACHE_PATH = ROOT / "desktop" / ".ai-review-cache.json"
 QUEUE_PATH = ROOT / "desktop" / ".prior-review-queue.json"
 OVERLAY_PATH = ROOT / "platform" / "local" / "prior-overlay-v1.json"
@@ -51,6 +51,7 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
  "confidence":"low|medium|high",
  "evidence":[{"kind":"card|tool","card_id":"...","tool":"...","field":"...","quote":"..."}],
  "proposed_changes":[{"remove":"card_id","add":"card_id","reason":"...","expected_effect":"...","when":"适用环境","keep_when":"保留原卡的条件","validated":false}],
+ "alternatives":[{"remove":"card_id","add":"card_id","pros":"...","cons":"...","when":"...","keep_when":"..."}],
  "unverified":[]
 }
 
@@ -74,8 +75,9 @@ validate_deck, get_deck_signals, get_effect_ast, get_prior_overlay
 17. weather.payoff 只统计卡文显式提到天气牌/晴天/降雨/风暴的卡，不是天气价值的前提；预报本身会生成天气，变体收益需局面。优先用 weather_context.variant_utility 的 27 张变体理论值（19 有值/8 缺局面，未校准），不得仅凭 payoff=0 或“天气包不完整”断言天气轴弱；无法定价时写无法判断。
 18. PACKAGE_INCOMPLETE 和 ramp.quality=0 是按 primary_role 的归类结果；必须交叉核对 resource_context 的 ramp_slots / temporary_command_points / production_sources。有跳费槽或“生产”牌时，不能写成“没有跳费”；应写成“按主角色归类未识别到跳费启动，但资源证据显示……”。
 19. cards[].effect 与 meta_effects.source_template 是卡牌作用的直接证据；primary_role/packages 只是启发式。attack_delta/self_buff/defense_delta 且没有“友方”时是自身强化，不是团队 buff；不得把这种卡当成 buff enabler 或宽场增益件。判断卡牌作用前先读卡文；读不到就写“角色标签可能误分类”，不要补脑。
-20. 只输出上面列出的字段；不要输出 dimensions、disagreements、prior_audit、tool_calls。summary 3-5 句；evidence 2-3 条，关键 quote 可到 120 字；proposed_changes 最多 1 条且必须含 when/keep_when；不要复述证据包。总输出控制在 1200 字以内，避免被 max-tokens 截断。
+20. 只输出上面列出的字段；不要输出 dimensions、disagreements、prior_audit、tool_calls。summary 3-5 句；evidence 2-3 条，关键 quote 可到 120 字；proposed_changes 最多 1 条且必须含 when/keep_when；不要复述证据包。总输出控制在 1500 字以内，避免被 max-tokens 截断。
 21. 带 derivatives 的卡，删除/替换前必须看 derivatives[].text 与 value。`select_from_deck_top` 是“看卡组顶 N 张选 1 张抽取”，属于过牌/选牌，不是单纯生成；不得把战利品这类产物当“没有过牌价值”。研发链（研发→扩展→合成机油/高级）必须按 derivatives 的递归价值看；合成机油是 0 费下回合 10 指挥点 + 抽 1，不能把 3 费研发当“没有收益/空过”。
+22. 如果不存在单一最佳替换，proposed_changes 可以为空，并在 alternatives 给 2-3 个候选；如果已有明确主方案，alternatives 给 1-2 个备选。每个候选必须写 pros/cons/when/keep_when，不能只写“可以换”。没有 optimize_deck 证据时，不得称任一候选“最佳”。
 """
 
 
@@ -718,6 +720,19 @@ def _guardrails(review, code, mode, goal, resource=None):
             unverified.append("组合换卡被过滤：%s" % exc)
             valid_changes = []
     review["proposed_changes"] = valid_changes
+    alternatives = review.get("alternatives") or []
+    valid_alternatives = []
+    for alt in alternatives:
+        try:
+            _apply_changes(code, mode, goal, [alt])
+            alt["validated"] = True
+            alt["validation_scope"] = "deck_legality_only"
+            alt["applied"] = False
+            valid_alternatives.append(alt)
+        except AIConfigError as exc:
+            unverified.append("备选被过滤：%s→%s（%s）" % (
+                str(alt.get("remove") or "?"), str(alt.get("add") or "?"), str(exc)))
+    review["alternatives"] = valid_alternatives
     return review
 
 

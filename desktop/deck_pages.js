@@ -392,6 +392,7 @@
     var review = result.review || {};
     var evidence = review.evidence || [];
     var changes = review.proposed_changes || [];
+    var alternatives = review.alternatives || [];
     var audits = review.prior_audit || [];
     var disagreements = review.disagreements || [];
     return '<p class="rv-text"><b>' + esc(review.verdict || "") + "</b></p>"
@@ -416,6 +417,14 @@
         + '<button type="button" id="ai-apply-code" class="btn-primary">应用为优化后代码</button>'
         + '<button type="button" id="ai-apply-rereview" class="btn-ghost">应用并复评</button>'
         + '<span class="muted">仅卡组合法，效果适用性未校验</span>' : "</p>") : "")
+      + (alternatives.length ? '<details class="ai-alternatives"><summary>备选方案（'
+        + alternatives.length + "）</summary><ul>"
+        + alternatives.map(function (item) {
+          return "<li><b>" + esc(item.remove || "?") + "→" + esc(item.add || "?") + "</b>"
+            + " · 优点：" + esc(item.pros || "") + " · 缺点：" + esc(item.cons || "")
+            + " · 适用：" + esc(item.when || "") + " · 保留：" + esc(item.keep_when || "")
+            + (item.validated ? " · 构筑合法" : "") + "</li>";
+        }).join("") + "</ul></details>" : "")
       + (audits.length ? '<p class="muted">先验审计：' + audits.slice(0, 6).map(function (item) {
         return esc(item.card_id || "?") + "=" + esc(item.status || "?");
       }).join("、") + "（未写回）</p>" : "")

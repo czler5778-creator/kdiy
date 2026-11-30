@@ -68,6 +68,16 @@ def validate_final(payload):
         return False, "need at least two evidence entries"
     if not isinstance(payload.get("proposed_changes"), list):
         return False, "proposed_changes must be a list"
+    alternatives = payload.get("alternatives")
+    if alternatives is not None:
+        if not isinstance(alternatives, list) or len(alternatives) > 3:
+            return False, "alternatives must be a list of at most 3"
+        for alt in alternatives:
+            if not isinstance(alt, dict):
+                return False, "alternative must be an object"
+            for field in ("remove", "add", "pros", "cons", "when", "keep_when"):
+                if not isinstance(alt.get(field), str) or not alt[field].strip():
+                    return False, "alternative missing %s" % field
     for audit in payload.get("prior_audit") or []:
         if audit.get("writeback") is not False:
             return False, "prior_audit.writeback must be false"

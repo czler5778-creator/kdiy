@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/16")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/17")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -143,6 +143,26 @@ class AIReviewTest(unittest.TestCase):
             "reich_research", records=records, generated=_, theoretical=True)["value"], 10)
         reich_profile = deck_review._role_profile(records["reich_research"])
         self.assertIn("research", reich_profile)
+
+    def test_alternatives_are_validated_but_not_applied(self):
+        code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
+        review = final_review()
+        review["alternatives"] = [{
+            "remove": "maus", "add": "crossfire",
+            "pros": "更低费清场", "cons": "失去 12 费终结",
+            "when": "对手偏宽场", "keep_when": "需要高费终结时保留鼠式",
+        }]
+        result = ai_review._guardrails(review, code, "standard", "控制慢速")
+        self.assertEqual(result["proposed_changes"], [])
+        self.assertEqual(len(result["alternatives"]), 1)
+        self.assertFalse(result["alternatives"][0].get("applied"))
+        self.assertTrue(result["alternatives"][0].get("validated"))
+
+    def test_alternatives_require_pros_cons_and_scenarios(self):
+        bad = final_review()
+        bad["alternatives"] = [{"remove": "maus", "add": "crossfire"}]
+        ok, _ = ai_review.schema.validate_final(bad)
+        self.assertFalse(ok)
 
     def test_combo_and_nation_context_reach_the_packet(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"
