@@ -40,6 +40,7 @@ ROLE_LABELS = {
 ROLE_PRIORITY = {
     "removal": 0, "draw": 1, "ramp": 2, "resource": 3, "generation": 4,
     "buff": 5, "pressure": 5.5, "defense": 6, "denial": 7, "flex": 8,
+    "research": 8.5,
 }
 CONF_WEIGHT = {"high": 1.0, "medium": 0.7, "low": 0.35, "unknown": 0.0}
 CONF_LABEL = {"high": "高", "medium": "中", "low": "低", "unknown": "未知"}
@@ -82,6 +83,8 @@ def _role_profile(record):
     for role in (record or {}).get("roles") or []:
         if role in ROLE_LABELS:
             scores.setdefault(role, 0.0)
+    if str((record or {}).get("chain_role") or "").startswith("research"):
+        scores.setdefault("research", 0.0)
     return {
         role: {"role": role, "label": ROLE_LABELS.get(role, role), "points": round(points, 2)}
         for role, points in scores.items()

@@ -45,7 +45,7 @@ def final_review():
 
 class AIReviewTest(unittest.TestCase):
     def test_prompt_requires_resource_and_matchup_context(self):
-        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/15")
+        self.assertEqual(ai_review.PROMPT_VERSION, "ai-review/16")
         self.assertIn("抽牌/回手回收", ai_review.SYSTEM_PROMPT)
         self.assertIn("不能称某个替换普遍更优", ai_review.SYSTEM_PROMPT)
         self.assertIn("owner_note 是所有者裁决", ai_review.SYSTEM_PROMPT)
@@ -139,6 +139,10 @@ class AIReviewTest(unittest.TestCase):
         records, _ = context_value.load()
         spoil_profile = deck_review._role_profile(records["spoils_of_war"])
         self.assertIn("draw", spoil_profile)
+        self.assertGreater(context_value.card_value(
+            "reich_research", records=records, generated=_, theoretical=True)["value"], 10)
+        reich_profile = deck_review._role_profile(records["reich_research"])
+        self.assertIn("research", reich_profile)
 
     def test_combo_and_nation_context_reach_the_packet(self):
         code = "%%1a|3N4zDJeYgUiaoKq8q9qfu0vgwFxr;3f3XvhwJwMyczx;yd;tsy9"

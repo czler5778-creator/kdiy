@@ -201,7 +201,7 @@ round_kit check --batch ai-review-v7：571 套件 / 5473 测试 / 0 跳过 / sou
 
 v12 任务 4 首次真实尝试（1 次，59.5s）返回 `AI_SCHEMA_INVALID`。复查证据包 **30,937 字符**，旧 `json.dumps(packet)[:24000]` 截断在 `package_graph` 中间，模型收到非法 JSON；不是任务 4 判断。已改 `_model_packet` 去重压缩、`_evidence_text` 超限报错而不截断，并加测试锁定合法 JSON ≤24000。第二次（1 次，68.7s）证据合法 20,047 字符仍 schema invalid。第三次（1 次，63.1s）原始输出 1,427 字符、`finish_reason=max-tokens`，在 evidence 中途截断，确认是**输出 token 上限**。已加 prompt 规则 20（总输出 ≤1200 字）并升到 v13；任务 4 仍需最后 1 次调用。
 
-v15 任务 4（1 次，55.9s，`finish_reason=completed`）：改为 `德意志帝国研发→第 3 张抑制`；He 115 不再被移除，说明战利品卡文已进入判断。条件完整，`validated=deck_legality_only`，低置信；所有者判定待定。
+v16 研发递归估值：`expanded_reich_rd` 的 derivative 17.0 因 combined=null 被回退到 0；已改为 legacy+derivative 低置信估计，`reich_research` derivative 1.8→13.8、card_value≈14.8、roles 含 research；prompt v16 规则 21。任务 4 需重跑。
 
 全量回归：571 套件 / 5473 测试 / 0 skip / `source_unchanged=True` / gates 11/11 PASS / 947.9s；汇总 SHA-256 `acdac04d…`。首次失败为 task1 链接路径和工作池 seal 陈旧，已修正并重新封印。
 

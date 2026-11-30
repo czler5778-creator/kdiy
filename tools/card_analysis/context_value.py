@@ -295,6 +295,22 @@ def card_value(card_id, *, records, generated, context=None, theoretical=False,
                         "context_delta": marginal, "scope": "nested_theoretical_derivative",
                         "confidence": "low", "calibration": "未校准",
                         "source": "platform/local/card-occupancy-v0.json"}
+            contribution = nested.get("derivative_contribution")
+            if isinstance(contribution, (int, float)):
+                # The legacy prior may not be decomposable, but the explicit
+                # derivative ledger still gives a lower-bound estimate. Use it
+                # instead of falling back to 0 solely because the old generation
+                # prior was not split.
+                estimate = float(nested.get("legacy_included_points") or 0) + float(contribution)
+                marginal = marginal_edges(card_id, context) if context else 0
+                return {"card_id": card_id,
+                        "value": round(estimate + marginal, 6),
+                        "single_value": round(estimate, 6),
+                        "context_delta": marginal, "scope": "nested_derivative_estimate",
+                        "combined_estimate": True,
+                        "estimate_basis": "legacy_included_points+derivative_contribution",
+                        "confidence": "low", "calibration": "未校准",
+                        "source": "platform/local/card-occupancy-v0.json"}
         return {"card_id": card_id, "value": None,
                 "unpriced_reason": "recursive_derivative_prior",
                 "included_points": theory["included_points"], "calibration": "未校准"}
