@@ -216,7 +216,11 @@ v10 复测（1 次授权调用，2026-11-30 09:40，47.9s，`ai-review/10`）：
 
 守卫误报：任务 3 的“换成 8 费虎式会…”和卡文引文“加入手中”被旧规则误判为文字换卡；已收窄为动作词（去掉/移除/删除/补入），本地重放 0 次新调用，备份 `p3-real-v10-four-before-guardrail-replay.json`（SHA-256 `e362a41603d4f53a3e1f47a62242b2359d168b65e308bac1896d7c7390144d4a`）。
 
-所有者尚未判定任务 1/2/4；任务 3 已 accepted。P3 整体仍不能标通过。
+所有者判定：任务 2/4 **认**，任务 3 已 accepted；任务 1 回复“看不懂你的问题”，待用直白语言重述后判定。原文 `p3-owner-v10-four.json`。
+
+任务 1 直白重述：AI 认为最大短板**不是缺抽牌**（draw 10、充足），而是①天气 6 张预报、显式天气收益 0 张；②5 费以上 10 张、均费 3.41 偏高；③跳费/高费包不完整。待所有者确认“最大短板是否就是这三条”。
+
+多轴上下文分析：最新 20 套报告已从单一 board_width 扩展到宽度、曲线、资源、交互/威胁、包完整性、一致性/证据覆盖、原型/主国/tier；见 `owner-decks-context-20261129.md`。
 
 v8 泛化复测（1 次授权调用，2026-11-30 09:17，39.9s，`ai-review/8`）：结果 `artifacts/ai-review/p3-real-v8-generalization.json`（SHA-256 `6e0ba387f75f2b32adf5805ba65bbe95365aafbe8a177adf112ea29036e98a59`）。问题“虎式 E vs 虎王，谁更适合慢速大件”，回答用 unit_viability 判虎式 E（8 费 7/7、油 3、纯身材、无立即影响）为 `not_qualified`，虎王（12 费 10/10、部署/行动获得指挥点）为 `neutral`；虎式 E 没有 owner_note，说明不是复述。另给条件换卡 `tactical_retreat→king_tiger`，`validated=deck_legality_only`；所有者随后 accepted_with_followup（见上）。
 

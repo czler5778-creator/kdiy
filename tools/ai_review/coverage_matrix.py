@@ -25,6 +25,7 @@ P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
 P3_OWNER_V8 = ROOT / "docs/ai-review/p3-owner-v8.json"
 P3_OWNER_V10 = ROOT / "docs/ai-review/p3-owner-v10.json"
+P3_OWNER_V10_FOUR = ROOT / "docs/ai-review/p3-owner-v10-four.json"
 KINDS = {"add_named", "develop", "transform", "copy", "forecast", "shuffle", "random"}
 ARCHETYPES = {"aggro", "midrange", "control", "otk", "ramp"}
 
@@ -172,6 +173,9 @@ def build():
     p3_v10_four_run = (isinstance(p3_v10_four_rows, list) and len(p3_v10_four_rows) == 4
                        and all(row.get("status") == "ok" for row in p3_v10_four_rows)
                        and int(p3_v10_four.get("model_calls") or 0) == 4)
+    owner_v10_four = json.loads(P3_OWNER_V10_FOUR.read_text(encoding="utf-8")) \
+        if P3_OWNER_V10_FOUR.is_file() else {}
+    owner_v10_four_overall = owner_v10_four.get("overall") if p3_v10_four_run else None
     owner = json.loads(P3_OWNER.read_text(encoding="utf-8")) if P3_OWNER.is_file() else {}
     owner_verdict = owner.get("overall") if p3_run else None
     owner_v6 = json.loads(P3_OWNER_V6.read_text(encoding="utf-8")) if P3_OWNER_V6.is_file() else {}
@@ -273,13 +277,18 @@ def build():
                     if p3_v10_four_run else None,
                     "model_calls": p3_v10_four.get("model_calls")
                     if p3_v10_four_run else None,
-                    "quality_verdict": "owner_review_pending" if p3_v10_four_run else "not_run"}},
+                    "quality_verdict": owner_v10_four_overall or
+                    ("owner_review_pending" if p3_v10_four_run else "not_run"),
+                    "owner_review_path": str(P3_OWNER_V10_FOUR.relative_to(ROOT)).replace("\\", "/")
+                    if owner_v10_four_overall else None,
+                    "owner_review_sha256": hashlib.sha256(P3_OWNER_V10_FOUR.read_bytes()).hexdigest()
+                    if owner_v10_four_overall else None}},
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),
                      "derivative_types": sorted(KINDS - covered_with_probe),
                      "owner_blind_review": "not_run",
-                     "four_decision_tasks": "owner_review_pending"
-                     if p3_v10_four_run else latest_verdict},
+                     "four_decision_tasks": owner_v10_four_overall or
+                     ("owner_review_pending" if p3_v10_four_run else latest_verdict)},
             "rows": rows}
 
 

@@ -15,7 +15,8 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertTrue(result["supplemental_probes"][0]["standard_legal"])
         self.assertEqual(result["gaps"]["derivative_types_in_reference"], ["random"])
         self.assertEqual(result["gaps"]["derivative_types"], [])
-        self.assertEqual(result["gaps"]["four_decision_tasks"], "owner_review_pending")
+        self.assertEqual(result["gaps"]["four_decision_tasks"],
+                         "partial_task1_needs_clarification")
         evidence = result["four_decision_task_evidence"]
         self.assertEqual(evidence["path"], "artifacts/ai-review/p3-real-v6.json")
         self.assertEqual(evidence["prompt_version"], "ai-review/6")
@@ -50,7 +51,9 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(evidence["v10_four_tasks"]["prompt_version"], "ai-review/10")
         self.assertEqual(evidence["v10_four_tasks"]["model_calls"], 4)
         self.assertEqual(evidence["v10_four_tasks"]["quality_verdict"],
-                         "owner_review_pending")
+                         "partial_task1_needs_clarification")
+        self.assertEqual(evidence["v10_four_tasks"]["owner_review_path"],
+                         "docs/ai-review/p3-owner-v10-four.json")
 
 
 if __name__ == "__main__":

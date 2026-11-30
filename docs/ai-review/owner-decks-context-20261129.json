@@ -1,8 +1,17 @@
 {
- "schema": "kdiy.owner-deck-context/1",
+ "schema": "kdiy.owner-deck-context/2",
  "source": "data\\quality\\owner-reference-decks-2026-11-29.json",
  "source_note": "用户 2026-11-29 提供的参考卡组",
- "tier_caution": "tier 是所有者强度标记，不是胜率，也不是卡组宽度；t0.5 高于 t3",
+ "tier_caution": "tier 是所有者强度标记，不是胜率，也不是任何单一结构轴；t0.5 高于 t3",
+ "axes": [
+  "board_width（单位/低费/占比/产出/增益）",
+  "curve（均费/≤2/≥5）",
+  "resource（补牌/跳费/天气预报/生成）",
+  "interaction（去除/威胁覆盖）",
+  "package_completeness（包状态）",
+  "consistency（评级/证据覆盖/低置信）",
+  "archetype/nation/tier"
+ ],
  "total_entries": 21,
  "parseable": 20,
  "parse_errors": [
@@ -16,8 +25,9 @@
    "ally": null,
    "hq": null,
    "board_width": "parse_error",
-   "score": null,
+   "width_score": null,
    "width_reason": "",
+   "review_error": "InputError: 卡牌导入ID必须恰为两字符",
    "parse_error": "InputError: 卡牌导入ID必须恰为两字符"
   }
  ],
@@ -25,6 +35,10 @@
   "weak": 3,
   "strong": 8,
   "medium": 9
+ },
+ "archetype_counts": {
+  "中速": 11,
+  "快攻/节奏": 9
  },
  "tier_width_matrix": {
   "t0.5": {
@@ -92,9 +106,76 @@
    "token_sources": 8,
    "buff_sources": 3,
    "board_width": "weak",
-   "score": 1,
+   "width_score": 1,
    "width_reason": "单位数不足、低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.41,
+    "early_le2": 19,
+    "high_5": 10,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 10,
+     "status": "充足",
+     "quality": 3.5
+    },
+    "ramp": {
+     "count": 5,
+     "status": "可用",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 6,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 7,
+     "status": "充足",
+     "quality": 2.5
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    },
+    "buff": {
+     "count": 2,
+     "status": "薄弱",
+     "quality": 0.7
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 7,
+    "wide_answers": 2
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A",
+    "synergy": "B+",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.386
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "su-au-aggro",
@@ -111,9 +192,77 @@
    "token_sources": 8,
    "buff_sources": 7,
    "board_width": "strong",
-   "score": 4,
+   "width_score": 4,
    "width_reason": "单位数/低费/产出/增益足以支撑铺场",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 2.51,
+    "early_le2": 22,
+    "high_5": 4,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 7,
+     "status": "充足",
+     "quality": 3.8
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 6,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 7,
+     "status": "充足",
+     "quality": 2.4
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    },
+    "buff": {
+     "count": 3,
+     "status": "可用",
+     "quality": 1.0
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 4,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A-",
+    "synergy": "B+",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.412
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "de-jp-removal",
@@ -130,9 +279,77 @@
    "token_sources": 5,
    "buff_sources": 11,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 2.85,
+    "early_le2": 18,
+    "high_5": 9,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 10,
+     "status": "充足",
+     "quality": 3.5
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 10,
+     "status": "充足",
+     "quality": 5.9
+    },
+    "buff": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 2,
+    "wide_answers": 2
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.422
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "uk-au-meteor",
@@ -149,9 +366,77 @@
    "token_sources": 12,
    "buff_sources": 2,
    "board_width": "weak",
-   "score": 1,
+   "width_score": 1,
    "width_reason": "单位数不足、低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.18,
+    "early_le2": 18,
+    "high_5": 6,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 8,
+     "status": "充足",
+     "quality": 4.8
+    },
+    "ramp": {
+     "count": 5,
+     "status": "可用",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 4,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 10,
+     "status": "充足",
+     "quality": 3.5
+    },
+    "buff": {
+     "count": 1,
+     "status": "薄弱",
+     "quality": 0.3
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 8,
+    "wide_answers": 3
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A",
+    "synergy": "B+",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.436
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-su-otk",
@@ -168,9 +453,74 @@
    "token_sources": 9,
    "buff_sources": 5,
    "board_width": "strong",
-   "score": 3,
+   "width_score": 3,
    "width_reason": "单位数不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 1.59,
+    "early_le2": 31,
+    "high_5": 0,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 15,
+     "status": "充足",
+     "quality": 8.5
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.5
+    },
+    "buff": {
+     "count": 3,
+     "status": "可用",
+     "quality": 1.0
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 2,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "A-",
+    "structure": "A",
+    "synergy": "B+",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.479
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "uk-de-control",
@@ -187,9 +537,77 @@
    "token_sources": 10,
    "buff_sources": 10,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 2.72,
+    "early_le2": 21,
+    "high_5": 6,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 9,
+     "status": "充足",
+     "quality": 5.1
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 5,
+     "status": "可用",
+     "quality": 1.8
+    },
+    "buff": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 3,
+    "wide_answers": 3
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.4
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-su-aggro",
@@ -206,9 +624,77 @@
    "token_sources": 6,
    "buff_sources": 6,
    "board_width": "strong",
-   "score": 4,
+   "width_score": 4,
    "width_reason": "单位数/低费/产出/增益足以支撑铺场",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 2.59,
+    "early_le2": 18,
+    "high_5": 3,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 4,
+     "status": "可用",
+     "quality": 2.0
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 4,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 5,
+     "status": "可用",
+     "quality": 1.7
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 17,
+     "status": "充足",
+     "quality": 7.7
+    },
+    "buff": {
+     "count": 4,
+     "status": "可用",
+     "quality": 2.1
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 4,
+    "wide_answers": 1
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A-",
+    "synergy": "B",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.429
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-au-aggro",
@@ -225,9 +711,76 @@
    "token_sources": 1,
    "buff_sources": 13,
    "board_width": "strong",
-   "score": 4,
+   "width_score": 4,
    "width_reason": "单位数/低费/产出/增益足以支撑铺场",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.15,
+    "early_le2": 23,
+    "high_5": 2,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 10,
+     "status": "充足",
+     "quality": 6.2
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 11,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 1,
+     "status": "薄弱",
+     "quality": 0.3
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 13,
+     "status": "充足",
+     "quality": 6.0
+    },
+    "buff": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.4
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 6,
+    "wide_answers": 1
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A-",
+    "synergy": "B-",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.492
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "su-us-aggro",
@@ -244,9 +797,77 @@
    "token_sources": 9,
    "buff_sources": 6,
    "board_width": "strong",
-   "score": 4,
+   "width_score": 4,
    "width_reason": "单位数/低费/产出/增益足以支撑铺场",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.38,
+    "early_le2": 20,
+    "high_5": 5,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 4,
+     "status": "可用",
+     "quality": 2.5
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.1
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 5,
+     "status": "可用",
+     "quality": 2.1
+    },
+    "buff": {
+     "count": 8,
+     "status": "充足",
+     "quality": 3.8
+    },
+    "threat_status": {
+     "ground": "未识别",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 0,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.474
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "su-fr-control",
@@ -263,9 +884,79 @@
    "token_sources": 15,
    "buff_sources": 8,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "单位数不足、低费单位不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 4.18,
+    "early_le2": 7,
+    "high_5": 12,
+    "label": "控制/高曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.1
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 5,
+     "status": "可用",
+     "quality": 1.8
+    },
+    "buff": {
+     "count": 4,
+     "status": "可用",
+     "quality": 2.1
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 4,
+    "wide_answers": 2
+   },
+   "grade": {
+    "letter": "B",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "C-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.438
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "OPENING_RISK",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "us-su-aggro",
@@ -282,9 +973,77 @@
    "token_sources": 8,
    "buff_sources": 8,
    "board_width": "strong",
-   "score": 4,
+   "width_score": 4,
    "width_reason": "单位数/低费/产出/增益足以支撑铺场",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.46,
+    "early_le2": 19,
+    "high_5": 8,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 5,
+     "status": "可用",
+     "quality": 3.1
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 1,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 8,
+     "status": "充足",
+     "quality": 2.8
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.8
+    },
+    "buff": {
+     "count": 11,
+     "status": "充足",
+     "quality": 4.5
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 1,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.422
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "de-fi-cars",
@@ -301,9 +1060,77 @@
    "token_sources": 0,
    "buff_sources": 13,
    "board_width": "strong",
-   "score": 3,
+   "width_score": 3,
    "width_reason": "单位数不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.08,
+    "early_le2": 25,
+    "high_5": 3,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 13,
+     "status": "充足",
+     "quality": 5.8
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "buff": {
+     "count": 16,
+     "status": "充足",
+     "quality": 8.0
+    },
+    "threat_status": {
+     "ground": "未识别",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 0,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B",
+    "structure": "B",
+    "synergy": "B-",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.473
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_REMOVAL",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "uk-pl-mill",
@@ -320,9 +1147,77 @@
    "token_sources": 14,
    "buff_sources": 3,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.1,
+    "early_le2": 15,
+    "high_5": 7,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 6,
+     "status": "充足",
+     "quality": 2.1
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 13,
+     "status": "充足",
+     "quality": 4.5
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.1
+    },
+    "buff": {
+     "count": 1,
+     "status": "薄弱",
+     "quality": 0.3
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "有候选答案",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "有候选答案"
+    },
+    "ground_answers": 5,
+    "wide_answers": 5
+   },
+   "grade": {
+    "letter": "B",
+    "structure": "B+",
+    "synergy": "B-",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.359
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-us-death-otk",
@@ -339,9 +1234,79 @@
    "token_sources": 4,
    "buff_sources": 2,
    "board_width": "weak",
-   "score": 1,
+   "width_score": 1,
    "width_reason": "单位数不足、低费单位不足、缺少铺场产出或群体增益",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.15,
+    "early_le2": 19,
+    "high_5": 6,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    },
+    "ramp": {
+     "count": 11,
+     "status": "充足",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 4,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 7,
+     "status": "充足",
+     "quality": 2.4
+    },
+    "buff": {
+     "count": 1,
+     "status": "薄弱",
+     "quality": 0.3
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 3,
+    "wide_answers": 3
+   },
+   "grade": {
+    "letter": "B-",
+    "structure": "B+",
+    "synergy": "B",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.44
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "LOW_UNITS",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-fr-resist",
@@ -358,9 +1323,79 @@
    "token_sources": 13,
    "buff_sources": 1,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "单位数不足、低费单位不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.18,
+    "early_le2": 16,
+    "high_5": 9,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 6,
+     "status": "充足",
+     "quality": 5.3
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 6,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 21,
+     "status": "充足",
+     "quality": 10.1
+    },
+    "buff": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 10,
+    "wide_answers": 3
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B-",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.523
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "jp-pl-bomb",
@@ -377,9 +1412,75 @@
    "token_sources": 3,
    "buff_sources": 12,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "单位数不足、低费单位不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.13,
+    "early_le2": 24,
+    "high_5": 0,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 12,
+     "status": "充足",
+     "quality": 7.0
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 4,
+     "status": "可用",
+     "quality": 1.4
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 2,
+     "status": "薄弱",
+     "quality": 0.7
+    },
+    "buff": {
+     "count": 8,
+     "status": "充足",
+     "quality": 3.5
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 1,
+    "wide_answers": 1
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A-",
+    "synergy": "B",
+    "consistency": "B-",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.528
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "de-it-burn",
@@ -396,9 +1497,77 @@
    "token_sources": 4,
    "buff_sources": 8,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "单位数不足、低费单位不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.49,
+    "early_le2": 26,
+    "high_5": 4,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 15,
+     "status": "充足",
+     "quality": 5.2
+    },
+    "ramp": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 5,
+     "status": "可用",
+     "quality": 1.8
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 5,
+     "status": "可用",
+     "quality": 2.4
+    },
+    "buff": {
+     "count": 8,
+     "status": "充足",
+     "quality": 2.8
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 2,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "A-",
+    "synergy": "B+",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.386
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "NO_RAMP",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "de-fr-miracle",
@@ -415,9 +1584,77 @@
    "token_sources": 5,
    "buff_sources": 5,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "单位数不足、低费单位不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 2.46,
+    "early_le2": 22,
+    "high_5": 7,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 15,
+     "status": "充足",
+     "quality": 6.0
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 3,
+     "status": "可用",
+     "quality": 1.0
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 5,
+     "status": "可用",
+     "quality": 1.7
+    },
+    "buff": {
+     "count": 3,
+     "status": "可用",
+     "quality": 1.0
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 1,
+    "wide_answers": 1
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "C+",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.395
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "de-pl-walk",
@@ -429,8 +1666,9 @@
    "ally": null,
    "hq": null,
    "board_width": "parse_error",
-   "score": null,
+   "width_score": null,
    "width_reason": "",
+   "review_error": "InputError: 卡牌导入ID必须恰为两字符",
    "parse_error": "InputError: 卡牌导入ID必须恰为两字符"
   },
   {
@@ -448,9 +1686,77 @@
    "token_sources": 0,
    "buff_sources": 10,
    "board_width": "strong",
-   "score": 3,
+   "width_score": 3,
    "width_reason": "单位数不足",
-   "parse_error": null
+   "review_archetype": "快攻/节奏",
+   "curve": {
+    "mean_cost": 1.15,
+    "early_le2": 36,
+    "high_5": 0,
+    "label": "快攻/低曲线"
+   },
+   "resource": {
+    "draw": {
+     "count": 9,
+     "status": "充足",
+     "quality": 5.2
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 0,
+     "status": "缺失",
+     "quality": 0
+    },
+    "buff": {
+     "count": 23,
+     "status": "充足",
+     "quality": 10.1
+    },
+    "threat_status": {
+     "ground": "未识别",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "未识别",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 0,
+    "wide_answers": 0
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B-",
+    "consistency": "B",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.458
+   },
+   "flags": [
+    "NOT_SIMULATED",
+    "NO_REMOVAL",
+    "LOW_CONFIDENCE",
+    "PACKAGE_INCOMPLETE",
+    "PARTIAL_THEORY",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   },
   {
    "id": "su-pl-mid",
@@ -467,9 +1773,77 @@
    "token_sources": 11,
    "buff_sources": 6,
    "board_width": "medium",
-   "score": 2,
+   "width_score": 2,
    "width_reason": "低费单位不足、低费单位占比不足",
-   "parse_error": null
+   "review_archetype": "中速",
+   "curve": {
+    "mean_cost": 3.21,
+    "early_le2": 15,
+    "high_5": 8,
+    "label": "中速"
+   },
+   "resource": {
+    "draw": {
+     "count": 9,
+     "status": "充足",
+     "quality": 3.5
+    },
+    "ramp": {
+     "count": 0,
+     "status": "仅副角色",
+     "quality": 0
+    },
+    "weather": {
+     "forecast": 0,
+     "payoff": 0
+    },
+    "generation": {
+     "count": 12,
+     "status": "充足",
+     "quality": 4.2
+    }
+   },
+   "interaction": {
+    "removal": {
+     "count": 6,
+     "status": "充足",
+     "quality": 3.1
+    },
+    "buff": {
+     "count": 5,
+     "status": "可用",
+     "quality": 2.8
+    },
+    "threat_status": {
+     "ground": "有候选答案",
+     "air": "未识别",
+     "order": "未识别",
+     "wide": "有候选答案",
+     "heavy": "未识别",
+     "counter": "未识别"
+    },
+    "ground_answers": 4,
+    "wide_answers": 1
+   },
+   "grade": {
+    "letter": "B+",
+    "structure": "B+",
+    "synergy": "B+",
+    "consistency": "C",
+    "direction": "B",
+    "confidence": "low",
+    "evidence_coverage": 0.438
+   },
+   "flags": [
+    "TEMPLATE_UNMATCHED",
+    "NOT_SIMULATED",
+    "LOW_CONFIDENCE",
+    "HIGH_CURVE_5",
+    "PACKAGE_INCOMPLETE",
+    "ARCHETYPE_GAP"
+   ],
+   "parse_error": null,
+   "review_error": null
   }
  ]
 }

@@ -6,7 +6,7 @@
 最新提交：以 `git log -1 --oneline` 为准（本轮续作提交）  
 最新 Release：`v0.11.2-demo`（G6 正式 Release 仍未发布）
 
-> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；v6 4 次真实复跑 4/4 schema 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9/v10 加组合技/主国/board_width，v10 卡组宽度 accepted；v10 四问已 4 次复跑，任务 1/2/4 待所有者判定。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
+> 现行更正（2026-11-30）：G1 候选卡表已建；天气双方效果纠偏后，G2–G4 为 204/248 条件理论值、44 条明确拒绝。四任务 v5b 已实跑，**所有者判定整体未通过**；v6 4 次真实复跑 4/4 schema 但第 3 问被否决；v7 第 3 问 accepted；v8 泛化 accepted_with_followup；v9/v10 加组合技/主国/board_width，v10 卡组宽度 accepted；v10 四问已 4 次复跑，任务 2/3/4 accepted，任务 1 待重述后判定；最新 20 套卡组已做多轴上下文分析。下文 214/248、34 项拒绝及 G1 待办保留历史交接快照；以任务记录和 `docs/STATE.md` 首段为当前状态。
 
 > 给 ChatGPT：先读完本文件，再读文末列出的 5 份文档。  
 > 不要从 UI / 30/30 开始；先核对 G1 衍生卡表，再做 G2–G4。
@@ -46,11 +46,12 @@ v7：第 3 问 1 次复测明确拒绝，accepted；但只复述 owner_note，�
 v8：unit_viability 泛化 accepted_with_followup；要求组合技/主国上下文
 v9：combo_notes（虎王德国铺场/OTK）+ nation_profiles + context_notes
 v10：board_width（德澳大跳 weak；苏澳/日苏/日澳/美苏/苏美快攻 strong）；卡组宽度 accepted
-v10 四问：4 次复跑 / 117.8s / 4 schema ok；任务 1/2/4 待所有者判定
+v10 四问：4 次复跑 / 117.8s / 4 schema ok；任务 2/3/4 accepted，任务 1 待重述
+多轴上下文：最新 20 套已分析宽度/曲线/资源/交互/包/一致性/原型/主国/tier
 预览包：kdiy-portable-20261130-ai-review-v6-preview（1381 文件；zip 12.2 MB；包内 54/54）
 ```
 
-仍未完成：P3 v10 任务 1/2/4 所有者判定、G3 权重标定、独立盲评、G6 正式 Release。  
+仍未完成：P3 v10 任务 1 重述后判定、G3 权重标定、独立盲评、G6 正式 Release。  
 详细状态见 `docs/ai-review/g2-g5-audit.md` 和 `docs/tasks/2026-11-29-ai-review-v1.md`。
 
 ---
@@ -608,4 +609,4 @@ G6 打包/Release
 
 在此之前，不宣称“AI 评审已完成”。
 
-当前（2026-11-30）：G1 完成；G2–G4 部分（204/44，未校准）；G5 覆盖矩阵完成，P3 v5b/v6 未通过、v7/v8/v10 定向项 accepted、v10 四问任务 1/2/4 待判定；独立盲评未做；G6 未发布。
+当前（2026-11-30）：G1 完成；G2–G4 部分（204/44，未校准）；G5 覆盖矩阵完成，P3 v5b/v6 未通过、v7/v8/v10 定向项 accepted、v10 四问任务 2/3/4 accepted、任务 1 待重述；最新 20 套多轴上下文分析完成；独立盲评未做；G6 未发布。
