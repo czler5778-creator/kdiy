@@ -10,9 +10,10 @@ class DamageModelTests(unittest.TestCase):
     def test_phase1_counts_and_no_writeback(self):
         data = damage_model.build()
         self.assertEqual(data["writeback"], False)
-        self.assertEqual(data["counts"]["modeled"], 134)
+        self.assertEqual(data["counts"]["modeled"], 135)
         self.assertEqual(data["counts"]["random_pending"], 5)
-        self.assertEqual(data["counts"]["conditional_pending"], 167)
+        self.assertEqual(data["counts"]["conditional_pending"], 120)
+        self.assertEqual(data["counts"]["not_damage_instance"], 46)
 
     def test_manhattan_and_hq_values(self):
         data = damage_model.build()
@@ -28,6 +29,7 @@ class DamageModelTests(unittest.TestCase):
         self.assertGreater(rows["crossfire"]["expected"], 5)
         self.assertGreater(rows["stalins_organ"]["expected"], 8)
         self.assertEqual(rows["stalins_organ"]["model"], "random_allocation_mean_split")
+        self.assertAlmostEqual(rows["strategic_focus"]["expected"], 15.825253, places=6)
 
 
 if __name__ == "__main__":

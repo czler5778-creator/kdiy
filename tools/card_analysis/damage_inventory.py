@@ -19,8 +19,7 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/damage-card-inventory-20261201.jso
 RULES = [
     ("random_all_targets", r"随机分配至所有敌方目标"),
     ("all_type_choice", r"对所有陆军\s*或\s*空军造成"),
-    ("all_targets", r"对所有(?:敌方)?目标造成"),
-    ("all_units", r"对所有敌方单位造成"),
+    ("all_targets", r"对所有(?:敌方)?目标造成"),    ("all_units", r"对所有敌方单位造成"),
     ("all_ground", r"对所有陆军造成"),
     ("all_air", r"对所有空军造成"),
     ("single_target", r"对(?:敌方[^，。]*?)?\s*1\s*个(?:敌方)?目标造成"),
@@ -33,9 +32,19 @@ def classify(text):
     for label, pattern in RULES:
         if re.search(pattern, text):
             return label
-    if "造成" in text:
-        return "other_damage"
-    return None
+    if "造成" not in text:
+        return None
+    if "等同于" in text:
+        return "variable_damage"
+    if any(token in text for token in ("造成的伤害", "造成的对战伤害", "改为造成", "翻倍", "双倍")):
+        return "damage_modifier"
+    if "友方总部" in text:
+        return "self_damage"
+    if "若" in text:
+        return "conditional_damage"
+    if "攻击时" in text or "部署：" in text:
+        return "trigger_damage"
+    return "other_damage"
 
 
 def build():

@@ -21,10 +21,13 @@ UNIT_HP_DIST = {1: 85, 2: 105, 3: 91, 4: 84, 5: 44, 6: 15, 7: 6, 8: 7, 9: 3, 10:
 TOTAL_UNITS = sum(UNIT_HP_DIST.values())
 EXPECTED_UNITS = 3.25
 MAX_UNITS = 9
+GROUND_FRACTION = 0.785
+AIR_FRACTION = 0.215
 HQ_STATES = [(20, 0.25), (15, 0.30), (10, 0.25), (5, 0.15), (1, 0.05)]
 DAMAGE_VALUE_PER_POINT = 1.0
 
 NUMBER = {
+    "all_type_choice": r"对所有陆军\s*或\s*空军造成\s*(\d+)\s*点伤害",
     "all_targets": r"对所有(?:敌方)?目标造成\s*(\d+)\s*点伤害",
     "all_units": r"对所有敌方单位造成\s*(\d+)\s*点伤害",
     "hq": r"对\s*(?:敌方)?\s*(?:1\s*个)?\s*总部造成\s*(\d+)\s*点伤害",
@@ -91,10 +94,16 @@ def _damage(scope, text):
 def build():
     inventory = json.loads(INVENTORY.read_text(encoding="utf-8"))
     rows = []
-    counts = {"modeled": 0, "random_pending": 0, "conditional_pending": 0}
+    counts = {"modeled": 0, "random_pending": 0, "conditional_pending": 0,
+              "not_damage_instance": 0}
     for item in inventory["items"]:
         scope = item["scope"]
         text = item["text"]
+        if scope in ("damage_modifier", "self_damage"):
+            rows.append({**item, "status": "not_damage_instance",
+                         "reason": scope})
+            counts["not_damage_instance"] += 1
+            continue
         damage = _damage(scope, text)
         if scope == "random_all_targets":
             if damage is None:
@@ -137,6 +146,13 @@ def build():
             floor = min(unit, hq_floor)
             expected = max(unit, hq_expected)
             ceiling = max(unit, hq_ceiling)
+        elif scope == "all_type_choice":
+            units = max(EXPECTED_UNITS * GROUND_FRACTION,
+                        EXPECTED_UNITS * AIR_FRACTION)
+            fraction = max(GROUND_FRACTION, AIR_FRACTION)
+            floor = 0.0
+            expected = units * unit
+            ceiling = MAX_UNITS * fraction * unit
         else:
             rows.append({**item, "status": "conditional_pending",
                          "reason": "unknown_scope"})

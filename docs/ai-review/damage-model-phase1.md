@@ -6,12 +6,14 @@
 
 ```text
 伤害文本卡：306
-已建模：134
+已建模：135
   fixed scopes：128
+  all_type_choice：1
   random_all_targets（固定伤害）：6
 待补：
   random variable：5（造成等同于……）
-  conditional/variable：167
+  conditional/variable/trigger：120
+  not a damage instance（伤害修正/自伤）：46
 ```
 
 固定范围：
@@ -42,6 +44,7 @@ hq 58
 | 卡 | 范围 | 伤害 | floor | expected | ceiling |
 |---|---|---:|---:|---:|---:|
 | 曼哈顿计划 | all_targets | 6 | 4.2 | 27.085 | 71.590 |
+| 战略重心 | all_type_choice | 5 | 0 | 15.825 | 43.824 |
 | 地毯式轰炸 | all_units | 3 | 0 | 16.568 | 45.882 |
 | 交叉火力 | all_units | 1 | 0 | 6.563 | 18.173 |
 | 斯大林管风琴 | random_all_targets | 8 | 0 | 10.905 | 17.0 |
@@ -51,8 +54,9 @@ hq 58
 ## 一致性问题已消除一部分
 
 - 曼哈顿、地毯式轰炸、交叉火力现在都用同一套 HP/目标数/总部权重；
-- 但 `战略重心`（对所有陆军或空军）仍是 `all_type_choice`，在 167 张 conditional 里；
-- 随机变量伤害（信浓、终焉之行等）仍显式 pending。
+- 战略重心按“陆军 78.5% / 空军 21.5%”取较多的一侧，expected 15.825；
+- 随机变量伤害（信浓、终焉之行等）仍显式 pending；
+- 46 张是伤害修正/自伤，不是独立伤害实例，已单独分类。
 
 ## 下一步
 
@@ -65,5 +69,5 @@ hq 58
 
 ```text
 artifacts/card-analysis/damage-card-model-20261201.json
-SHA-256：328c91464db6f5a676507dfe03ceca96f2a29a6beb00a97335387a3b46b2cb38
+SHA-256：10b5d6c8ce1b29480bb5bdf90228bd1137f6c00a1c2c01e81e3b61c00a80f367
 ```
