@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Apply the 53 three-value preview rows as metadata only.
+"""Apply the 54 three-value preview rows as derivative metadata only.
 
-Writes combined_value (expected), derivative_floor/expected/ceiling.
-Never changes total_points or effects_detail.
+Writes derivative_floor/expected/ceiling. Never writes combined_value,
+total_points, or effects_detail: the preview value is a derivative
+contribution, not a combined card value.
 """
 from __future__ import annotations
 
@@ -51,7 +52,7 @@ def main(argv=None):
                 "total_points": card.get("total_points"),
             }
             after_values = {
-                "combined_value": row["expected"],
+                "combined_value": card.get("combined_value"),
                 "derivative_floor": row["floor"],
                 "derivative_expected": row["expected"],
                 "derivative_ceiling": row["ceiling"],
@@ -94,7 +95,6 @@ def main(argv=None):
         raise SystemExit("missing cards: %s" % missing[:5])
     for row in items:
         card = cards[row["card_id"]]
-        card["combined_value"] = row["expected"]
         card["derivative_floor"] = row["floor"]
         card["derivative_expected"] = row["expected"]
         card["derivative_ceiling"] = row["ceiling"]
@@ -126,7 +126,7 @@ def main(argv=None):
         "preview": str(PREVIEW.relative_to(ROOT)).replace("\\", "/"),
         "preview_sha256": sha(PREVIEW),
         "total_points_changed": False,
-        "note": "metadata only: combined_value + floor/expected/ceiling; total/effects untouched",
+        "note": "metadata only: derivative floor/expected/ceiling; combined/total/effects untouched",
     }
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n",
                       encoding="utf-8")

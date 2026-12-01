@@ -50,6 +50,16 @@ class AxisWeightTests(unittest.TestCase):
         self.assertEqual(axis_weights.priority_for(6, 12), "removal")
         self.assertEqual(axis_weights.priority_for(12, 8), "balanced")
 
+    def test_weighted_score_uses_magnitude_weights(self):
+        checks = [{"axis": "removal", "target": [6, 12]},
+                  {"axis": "draw", "target": [8, 15]},
+                  {"axis": "ramp", "target": [3, 10]}]
+        result = axis_weights.weighted_axis_score(
+            {"removal": 9, "draw": 11, "ramp": 5}, checks, "slow", "slow")
+        self.assertGreater(result["score"], 0)
+        self.assertEqual(result["weights"]["removal"], 1.3)
+        self.assertEqual(len(result["components"]), 3)
+
     def test_germany_slow_vs_fast_cuts_high_cost_first(self):
         decision = axis_weights.cut_priority("slow", "fast", "Germany")
         self.assertEqual(decision["cut_first"], "high_cost_clear")

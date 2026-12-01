@@ -66,4 +66,4 @@ first_run --check ok（key_present=false，符合“密钥不随包”）
 
 ## 边界
 
-与 DEMO V1 相同：G4 177 + 39，G3 幅度权重，情景假设未校准胜率。
+与 DEMO V1 相同：G4 123 + 93（54 combined 写回已回滚），G3 幅度权重，情景假设未校准胜率。

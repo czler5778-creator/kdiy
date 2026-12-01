@@ -68,8 +68,8 @@ gates：11/11 PASS
 
 ## 边界
 
-- G4 的 123 张旧 metadata + 54 张三值 metadata = **177 数值**；剩余 39 张显式未定价。
-- 本次伤害模型只影响 evaluation tools/预览；54 张三值为 metadata-only，不改 total_points。
+- G4 保持 **123 数值 + 93 显式未定价**；54 张 preview 值是 derivative contribution，不能直接写 combined_value，已回滚。
+- 本次伤害模型只影响 evaluation tools/预览；没有再写 occupancy。
 - 31 张变量 + 5 张随机 + yank 是情景假设，未校准胜率。
 
 ## 证据

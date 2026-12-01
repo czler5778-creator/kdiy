@@ -1387,12 +1387,7 @@
    "ratio": 0.776,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 8,
-   "combined_value": 1.6,
-   "derivative_floor": 1.6,
-   "derivative_expected": 1.6,
-   "derivative_ceiling": 12.1,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 8
   },
   {
    "id": "1097_volksgrenadier",
@@ -6754,12 +6749,7 @@
    "ratio": 0.951,
    "band": "同组正常",
    "confidence": "high",
-   "sample_size": 48,
-   "combined_value": 1.6,
-   "derivative_floor": 1.6,
-   "derivative_expected": 1.6,
-   "derivative_ceiling": 11.6,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 48
   },
   {
    "id": "162nd_regiment",
@@ -35137,12 +35127,7 @@
    "ratio": 0.357,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 2,
-   "combined_value": 10.62,
-   "derivative_floor": 10.62,
-   "derivative_expected": 10.62,
-   "derivative_ceiling": 10.62,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 2
   },
   {
    "id": "a_few_good_men",
@@ -35908,12 +35893,7 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0,
-   "combined_value": 1.9,
-   "derivative_floor": 1.0,
-   "derivative_expected": 1.9,
-   "derivative_ceiling": 1.9,
-   "derivative_model": "choice_max"
+   "sample_size": 0
   },
   {
    "id": "advanced_reich_rd",
@@ -36048,12 +36028,7 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0,
-   "combined_value": 4.06,
-   "derivative_floor": 1.0,
-   "derivative_expected": 4.06,
-   "derivative_ceiling": 4.06,
-   "derivative_model": "choice_max"
+   "sample_size": 0
   },
   {
    "id": "advanced_royal_research",
@@ -36321,12 +36296,7 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0,
-   "combined_value": 13.428732,
-   "derivative_floor": 1.9,
-   "derivative_expected": 13.428732,
-   "derivative_ceiling": 13.428732,
-   "derivative_model": "choice_max"
+   "sample_size": 0
   },
   {
    "id": "advanced_us_research",
@@ -36461,12 +36431,7 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0,
-   "combined_value": 26.302354,
-   "derivative_floor": 8.68,
-   "derivative_expected": 26.302354,
-   "derivative_ceiling": 26.302354,
-   "derivative_model": "choice_max"
+   "sample_size": 0
   },
   {
    "id": "aerial_reconnaissance",
@@ -38223,12 +38188,7 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 8.61,
-   "derivative_floor": 8.61,
-   "derivative_expected": 8.61,
-   "derivative_ceiling": 8.61,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 89
   },
   {
    "id": "airstrike",
@@ -40632,12 +40592,7 @@
    "ratio": 1.667,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 4.2,
-   "derivative_floor": 4.2,
-   "derivative_expected": 4.2,
-   "derivative_ceiling": 4.2,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "avro_anson",
@@ -47390,12 +47345,7 @@
    "ratio": 0.538,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 32,
-   "combined_value": 8.569231,
-   "derivative_floor": 6.79,
-   "derivative_expected": 8.569231,
-   "derivative_ceiling": 13.45,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 32
   },
   {
    "id": "c6n_saiun",
@@ -53411,12 +53361,7 @@
    "ratio": 1.804,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 31,
-   "combined_value": 18.12,
-   "derivative_floor": 18.12,
-   "derivative_expected": 18.12,
-   "derivative_ceiling": 18.12,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 31
   },
   {
    "id": "daring_strike",
@@ -54987,12 +54932,7 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 42,
-   "combined_value": 3.6,
-   "derivative_floor": 3.6,
-   "derivative_expected": 3.6,
-   "derivative_ceiling": 3.6,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 42
   },
   {
    "id": "desert_dust",
@@ -55102,12 +55042,7 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 10.5,
-   "derivative_floor": 10.5,
-   "derivative_expected": 10.5,
-   "derivative_ceiling": 10.5,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 89
   },
   {
    "id": "desert_push",
@@ -56511,12 +56446,7 @@
    "ratio": 0.0,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 144,
-   "combined_value": 1.976539,
-   "derivative_floor": 1.976539,
-   "derivative_expected": 1.976539,
-   "derivative_ceiling": 1.976539,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 144
   },
   {
    "id": "dornier_do_17z",
@@ -58821,12 +58751,7 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "medium",
-   "sample_size": 144,
-   "combined_value": 2.0,
-   "derivative_floor": 2.0,
-   "derivative_expected": 2.0,
-   "derivative_ceiling": 2.0,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 144
   },
   {
    "id": "engage_up_close",
@@ -59568,12 +59493,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 9.0,
-   "derivative_floor": 6.899321,
-   "derivative_expected": 9.0,
-   "derivative_ceiling": 9.0,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "evasive_action",
@@ -59921,12 +59841,7 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6,
-   "combined_value": 5.56,
-   "derivative_floor": 1.0,
-   "derivative_expected": 5.56,
-   "derivative_ceiling": 5.56,
-   "derivative_model": "choice_max"
+   "sample_size": 6
   },
   {
    "id": "expanded_reich_rd",
@@ -60060,12 +59975,7 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6,
-   "combined_value": 11.2,
-   "derivative_floor": 1.0,
-   "derivative_expected": 11.2,
-   "derivative_ceiling": 11.2,
-   "derivative_model": "choice_max"
+   "sample_size": 6
   },
   {
    "id": "expanded_royal_research",
@@ -60333,12 +60243,7 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6,
-   "combined_value": 1.3,
-   "derivative_floor": 1.0,
-   "derivative_expected": 1.3,
-   "derivative_ceiling": 1.3,
-   "derivative_model": "choice_max"
+   "sample_size": 6
   },
   {
    "id": "expanded_us_research",
@@ -60472,12 +60377,7 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6,
-   "combined_value": 2.656,
-   "derivative_floor": 1.0,
-   "derivative_expected": 2.656,
-   "derivative_ceiling": 2.656,
-   "derivative_model": "choice_max"
+   "sample_size": 6
   },
   {
    "id": "expansion",
@@ -63181,12 +63081,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "medium",
-   "sample_size": 144,
-   "combined_value": 7.3,
-   "derivative_floor": 7.3,
-   "derivative_expected": 7.3,
-   "derivative_ceiling": 7.3,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 144
   },
   {
    "id": "five_year_plan",
@@ -64412,12 +64307,7 @@
    "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 82,
-   "combined_value": 9.4,
-   "derivative_floor": 9.4,
-   "derivative_expected": 9.4,
-   "derivative_ceiling": 9.4,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 82
   },
   {
    "id": "fortification",
@@ -68396,12 +68286,7 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 82,
-   "combined_value": 4.70905,
-   "derivative_floor": 4.70905,
-   "derivative_expected": 4.70905,
-   "derivative_ceiling": 4.70905,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 82
   },
   {
    "id": "gunboat_run",
@@ -71469,12 +71354,7 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16,
-   "combined_value": 1.5,
-   "derivative_floor": 1.5,
-   "derivative_expected": 1.5,
-   "derivative_ceiling": 1.5,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 16
   },
   {
    "id": "hms_talbot",
@@ -74180,12 +74060,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 1.9,
-   "derivative_floor": 1.0,
-   "derivative_expected": 1.9,
-   "derivative_ceiling": 1.9,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "imperial_strength",
@@ -76096,12 +75971,7 @@
    "ratio": 0.0,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 42,
-   "combined_value": 6.96,
-   "derivative_floor": 2.94,
-   "derivative_expected": 6.96,
-   "derivative_ceiling": 6.96,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 42
   },
   {
    "id": "irregular_recruits",
@@ -76218,12 +76088,7 @@
    "ratio": 0.194,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 1.561539,
-   "derivative_floor": 1.55,
-   "derivative_expected": 1.561539,
-   "derivative_ceiling": 1.561539,
-   "derivative_model": "choice_max"
+   "sample_size": 134
   },
   {
    "id": "is_ii_1944_early",
@@ -77143,12 +77008,7 @@
    "ratio": 0.945,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 31,
-   "combined_value": 1.5,
-   "derivative_floor": 1.5,
-   "derivative_expected": 1.5,
-   "derivative_ceiling": 7.7,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 31
   },
   {
    "id": "jet_prototype",
@@ -79586,12 +79446,7 @@
    "ratio": 0.518,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 23,
-   "combined_value": 5.968,
-   "derivative_floor": 4.81,
-   "derivative_expected": 5.968,
-   "derivative_ceiling": 8.53,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 23
   },
   {
    "id": "ki30_ann",
@@ -81523,12 +81378,7 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 3,
-   "combined_value": 1.5,
-   "derivative_floor": 1.5,
-   "derivative_expected": 1.5,
-   "derivative_ceiling": 1.5,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 3
   },
   {
    "id": "km_tirpitz",
@@ -90807,12 +90657,7 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 2.97267,
-   "derivative_floor": 2.97267,
-   "derivative_expected": 2.97267,
-   "derivative_ceiling": 2.97267,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "meteor",
@@ -92048,12 +91893,7 @@
    "ratio": 0.0,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 82,
-   "combined_value": 16.56,
-   "derivative_floor": 7.38,
-   "derivative_expected": 16.56,
-   "derivative_ceiling": 16.56,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 82
   },
   {
    "id": "monastyr",
@@ -94365,12 +94205,7 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 2.8,
-   "derivative_floor": 1.3,
-   "derivative_expected": 2.8,
-   "derivative_ceiling": 2.8,
-   "derivative_model": "choice_max"
+   "sample_size": 134
   },
   {
    "id": "nebelwerfer_42",
@@ -95799,12 +95634,7 @@
    "ratio": 1.667,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 42,
-   "combined_value": 4.8,
-   "derivative_floor": 4.8,
-   "derivative_expected": 4.8,
-   "derivative_ceiling": 4.8,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 42
   },
   {
    "id": "nzans",
@@ -97319,12 +97149,7 @@
    "ratio": 0.0,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 0.0,
-   "derivative_floor": 0.0,
-   "derivative_expected": 0.0,
-   "derivative_ceiling": 0.0,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "outflank",
@@ -102126,12 +101951,7 @@
    "ratio": 1.174,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 2,
-   "combined_value": 24.59,
-   "derivative_floor": 24.59,
-   "derivative_expected": 24.59,
-   "derivative_ceiling": 24.59,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 2
   },
   {
    "id": "parachute_assault",
@@ -102254,12 +102074,7 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 82,
-   "combined_value": 6.24,
-   "derivative_floor": 6.24,
-   "derivative_expected": 6.24,
-   "derivative_ceiling": 6.24,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 82
   },
   {
    "id": "parade",
@@ -104035,12 +103850,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 144,
-   "combined_value": 2.211539,
-   "derivative_floor": 1.0,
-   "derivative_expected": 2.211539,
-   "derivative_ceiling": 2.211539,
-   "derivative_model": "choice_max"
+   "sample_size": 144
   },
   {
    "id": "polikarpov_po2",
@@ -104867,12 +104677,7 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 7.84,
-   "derivative_floor": 5.26,
-   "derivative_expected": 7.84,
-   "derivative_ceiling": 7.84,
-   "derivative_model": "choice_max"
+   "sample_size": 134
   },
   {
    "id": "prolonged_siege",
@@ -107490,12 +107295,7 @@
    "ratio": 2.5,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 144,
-   "combined_value": 6.44,
-   "derivative_floor": 6.44,
-   "derivative_expected": 6.44,
-   "derivative_ceiling": 6.44,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 144
   },
   {
    "id": "rapid_engagement",
@@ -108242,12 +108042,7 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 2.258778,
-   "derivative_floor": 2.258778,
-   "derivative_expected": 2.258778,
-   "derivative_ceiling": 2.258778,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "red_devils",
@@ -108854,12 +108649,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 2.08,
-   "derivative_floor": 1.0,
-   "derivative_expected": 2.08,
-   "derivative_ceiling": 2.08,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "reichsbank",
@@ -111640,12 +111430,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 4.12,
-   "derivative_floor": 1.0,
-   "derivative_expected": 4.12,
-   "derivative_ceiling": 4.12,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "royal_scots",
@@ -114129,12 +113914,7 @@
    "ratio": 0.556,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16,
-   "combined_value": 12.34,
-   "derivative_floor": 12.34,
-   "derivative_expected": 12.34,
-   "derivative_ceiling": 12.34,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 16
   },
   {
    "id": "sd_kfz_10_pak_38",
@@ -115711,12 +115491,7 @@
    "ratio": 0.0,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 0.0,
-   "derivative_floor": 0.0,
-   "derivative_expected": 0.0,
-   "derivative_ceiling": 0.0,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "sendai_regiment",
@@ -118359,12 +118134,7 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 1.48,
-   "derivative_floor": 1.48,
-   "derivative_expected": 1.48,
-   "derivative_ceiling": 1.48,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "soul_of_old_japan",
@@ -118725,12 +118495,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 5.618099,
-   "derivative_floor": 1.0,
-   "derivative_expected": 5.618099,
-   "derivative_ceiling": 5.618099,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "spars",
@@ -121260,12 +121025,7 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134,
-   "combined_value": 4.56,
-   "derivative_floor": 4.56,
-   "derivative_expected": 4.56,
-   "derivative_ceiling": 4.56,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 134
   },
   {
    "id": "strike_group",
@@ -122288,12 +122048,7 @@
    "ratio": 0.768,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 19,
-   "combined_value": 5.511539,
-   "derivative_floor": 5.511539,
-   "derivative_expected": 5.511539,
-   "derivative_ceiling": 5.511539,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 19
   },
   {
    "id": "su100",
@@ -126262,12 +126017,7 @@
    "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 4.6,
-   "derivative_floor": 4.6,
-   "derivative_expected": 4.6,
-   "derivative_ceiling": 4.6,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 89
   },
   {
    "id": "tank_wedge",
@@ -128375,12 +128125,7 @@
    "ratio": 2.0,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 23,
-   "combined_value": 3.6,
-   "derivative_floor": 3.6,
-   "derivative_expected": 3.6,
-   "derivative_ceiling": 3.6,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 23
   },
   {
    "id": "the_polar_bears",
@@ -129593,12 +129338,7 @@
    "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 82,
-   "combined_value": 7.56,
-   "derivative_floor": 7.56,
-   "derivative_expected": 7.56,
-   "derivative_ceiling": 7.56,
-   "derivative_model": "depth1_portfolio_0.85"
+   "sample_size": 82
   },
   {
    "id": "through_the_breach",
@@ -135273,12 +135013,7 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89,
-   "combined_value": 5.62,
-   "derivative_floor": 1.0,
-   "derivative_expected": 5.62,
-   "derivative_ceiling": 5.62,
-   "derivative_model": "choice_max"
+   "sample_size": 89
   },
   {
    "id": "us_weather_bureau",
@@ -139679,12 +139414,7 @@
    "ratio": 0.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16,
-   "combined_value": 7.42368,
-   "derivative_floor": 0.0,
-   "derivative_expected": 7.42368,
-   "derivative_ceiling": 30.0,
-   "derivative_model": "recurring_engine"
+   "sample_size": 16
   },
   {
    "id": "yokosuka_e14y",

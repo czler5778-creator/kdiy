@@ -24,7 +24,8 @@ import sys
 from collections import Counter
 from desktop.theory_review import evaluate as evaluate_theory
 
-from . import common, deck_archetype, deck_packages, deck_probability, deck_service, deck_threats
+from . import (axis_weights, common, deck_archetype, deck_packages,
+               deck_probability, deck_service, deck_threats)
 
 ROLE_BY_VERB = {
     "draw": "draw", "grant_cp": "resource", "damage": "removal", "destroy": "removal",
@@ -557,6 +558,9 @@ def review(payload):
     archetype_key, archetype_source = deck_archetype.detect(pace, goal, avg_cost)
     archetype = deck_archetype.fit(archetype_key, role_primary_counts, early)
     archetype["source"] = archetype_source
+    deck_speed = "fast" if pace == "快攻/节奏" else "slow"
+    axis_weighted = axis_weights.weighted_axis_score(
+        role_primary_counts, archetype["checks"], deck_speed, "slow", "")
     gaps = [item for item in archetype["checks"] if item["status"] == "低于目标"]
     if gaps:
         findings.append({
@@ -663,6 +667,7 @@ def review(payload):
         "role_primary_weighted": {key: round(value, 1) for key, value in role_primary_weighted.items()},
         "type_counts": dict(type_counts),
         "packages": packages,
+        "axis_weighted": axis_weighted,
         "package_graph": package_graph,
         "threat_coverage": threat_coverage,
         "strengths": strengths,

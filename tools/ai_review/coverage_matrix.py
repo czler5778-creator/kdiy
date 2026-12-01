@@ -423,10 +423,10 @@ def build():
                 if G4_SAFE.is_file() else None,
                 "writeback_report": str(G4_REPORT.relative_to(ROOT)).replace("\\", "/")
                 if G4_REPORT.is_file() else None,
-                "writeback": "partial_177_of_216" if G4_REPORT.is_file() else False,
+                "writeback": "partial_123_of_216" if G4_REPORT.is_file() else False,
                 "unpriced_ledger": str(G4_UNPRICED.relative_to(ROOT)).replace("\\", "/")
                 if G4_UNPRICED.is_file() else None,
-                "unpriced": 39 if G4_UNPRICED.is_file() else 0,
+                "unpriced": 93 if G4_UNPRICED.is_file() else 0,
                 "silent_null": 0,
                 "prior_decomposition_preview": {
                     "status": "preview_not_safe" if G4_PRIOR_PREVIEW.is_file() else "not_run",

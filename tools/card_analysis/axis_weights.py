@@ -64,6 +64,40 @@ def priority_for(removal_copies, draw_copies):
     return "balanced"
 
 
+def weighted_axis_score(primary_counts, checks, deck_speed="slow",
+                        environment_speed="slow", nation=""):
+    """G3 weights applied to the three structural axes; screening only."""
+    weights = weights_for(deck_speed, environment_speed, nation)["weights"]
+    targets = {str(row.get("axis")): row.get("target") or [0, 0]
+               for row in (checks or [])}
+    components = []
+    total = 0.0
+    weight_sum = 0.0
+    for role in ("removal", "draw", "ramp"):
+        low, high = targets.get(role, [0, 0])
+        mid = max(1.0, (float(low) + float(high)) / 2.0)
+        count = int(primary_counts.get(role, 0) or 0)
+        weight = float(weights.get(role, 1.0))
+        covered = min(1.5, count / mid)
+        total += weight * covered
+        weight_sum += weight
+        components.append({
+            "axis": role, "count": count, "target": [low, high],
+            "target_mid": round(mid, 2), "weight": weight,
+            "coverage": round(covered, 3),
+            "gap": max(0, int(low) - count),
+        })
+    score = (total / weight_sum * 100.0) if weight_sum else 0.0
+    return {
+        "score": round(score, 1),
+        "deck_speed": deck_speed,
+        "environment_speed": environment_speed,
+        "weights": weights,
+        "components": components,
+        "note": "G3 显式幅度权重；筛选分，不是胜率",
+    }
+
+
 def weights_for(deck_speed, environment_speed, nation=""):
     key = (deck_speed, environment_speed)
     if key not in SPEED_MATRIX:
