@@ -174,6 +174,16 @@ def deps_status():
     return out
 
 
+def headless_ready(config=None):
+    try:
+        sys.path.insert(0, str(ROOT))
+        from desktop import ai_bridge
+        config = config or load_config()
+        return bool(ai_bridge.resolve_headless_cli(config) and ai_bridge.load_dsh_key())
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def check():
     config = load_config()
     dsh = find_dsh(config)
@@ -181,6 +191,7 @@ def check():
     home = Path(config.get("dsh_home") or (ROOT / ".czlh/ai/dsh-home"))
     profiles_state = "existing" if (home / "profiles").exists() else ("ready:" + source if source else "missing")
     key, key_source = key_present(config)
+    headless = headless_ready(config)
     missing, sqlite_count = data_status()
     deps = deps_status()
     result = {
@@ -193,11 +204,13 @@ def check():
         "profiles": profiles_state,
         "key_present": key,
         "key_source": key_source,
+        "headless_ready": headless,
         "data_missing": missing,
         "sqlite_files": sqlite_count,
-        "ai_ready": bool(dsh and (home / "profiles").exists() and key and deps["deepseek_harness"]),
-        "ai_help": ("AI 评审需要 DSH CLI、DSH profiles、deepseek_harness，以及 "
-                    "DEEPSEEK_API_KEY 或 ai_key.local.json；未配置时程序筛查仍可用。"),
+        "ai_ready": bool((dsh and (home / "profiles").exists() and key and deps["deepseek_harness"])
+                         or headless),
+        "ai_help": ("AI 评审需要 KDIY/DEEPSEEK key，或可用的 DSH headless；"
+                    "两者都不可用时程序筛查仍可用。"),
     }
     print(json.dumps(result, ensure_ascii=False, indent=1))
     return 0 if result["ok"] else 1
@@ -226,7 +239,8 @@ def main(argv=None):
     profiles_state = ensure_profiles(home, source)
     ensure_local_config(dsh, home)
     key, _ = key_present(config)
-    if not key and not args.no_launch:
+    headless = headless_ready(config)
+    if not key and not headless and not args.no_launch:
         prompt_key()
     deps = deps_status()
 
@@ -234,9 +248,12 @@ def main(argv=None):
     print("  DSH CLI   : %s" % (dsh or "未找到（AI 不可用；分析仍可用）"))
     print("  DSH home  : %s" % home)
     print("  profiles  : %s" % profiles_state)
-    print("  API key   : %s" % ("已配置" if key_present(load_config())[0] else "未配置（AI 不可用）"))
-    if not key_present(load_config())[0]:
+    print("  API key   : %s" % ("已配置" if key_present(load_config())[0]
+                                else ("未配置（使用 DSH headless）" if headless else "未配置")))
+    if not key_present(load_config())[0] and not headless:
         print("  AI 配置   : 设置 DEEPSEEK_API_KEY 或 ai_key.local.json；需要 DSH CLI + profiles")
+    elif headless and not key_present(load_config())[0]:
+        print("  AI 配置   : DSH headless 可用（复用 ~/.dsh 凭据）")
     print("  pywebview : %s" % ("有" if deps["webview"] else "无（将用浏览器）"))
     if not deps["deepseek_harness"]:
         print("  提示：pip install -r requirements.txt 安装 AI 依赖")
