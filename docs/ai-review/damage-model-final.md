@@ -59,11 +59,11 @@ per_cycle 2.812 × 4 回合 × 0.6 触发 × 0.8 存活
 
 ```text
 契约/审计测试：16 项通过
-v31 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
+v32 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
 source_unchanged：True
 gates：11/11 PASS
-1013.0s
-预览包：00c68f92…（1412 文件）
+945.4s
+预览包：fa4d422f…（1412 文件）
 ```
 
 ## 边界
@@ -77,4 +77,4 @@ gates：11/11 PASS
 - `artifacts/card-analysis/damage-card-model-merged-20261201.json`
 - `artifacts/card-analysis/derivative-three-value-preview-20261201.json`
 - `artifacts/card-analysis/p3-54-damage-audit-20261201.json`
-- `artifacts/sim/round-kit-ai-review-v31.json`
+- `artifacts/sim/round-kit-ai-review-v32.json`

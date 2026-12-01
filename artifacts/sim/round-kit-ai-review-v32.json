@@ -1,0 +1,76 @@
+[
+  {
+    "step": "py_compile",
+    "failed": 0,
+    "processes": 1
+  },
+  {
+    "step": "deploy_counts_sync",
+    "exit": 0,
+    "drift": [],
+    "synced": true,
+    "passed": true
+  },
+  {
+    "step": "full_pool_1646",
+    "exit": 0,
+    "ok": true,
+    "official_cards": 1646,
+    "compile": {
+      "cards_with_text": 1553,
+      "no_effect_text": 93,
+      "complete": 1646,
+      "partial": 0,
+      "unmatched": 0,
+      "total": 1646,
+      "unknown": 0,
+      "complete_rate": 1.0
+    },
+    "execution": {
+      "total_rows": 1646,
+      "needs_wiring": 0
+    }
+  },
+  {
+    "step": "owner_question_gate",
+    "exit": 0,
+    "ok": true,
+    "cases": 5
+  },
+  {
+    "step": "capability_cycle",
+    "exit": 0,
+    "ok": true,
+    "line": "{\"ok\": true, \"combos\": [\"aura_deathrattle\", \"aura_summon\", \"bie4_otk\", \"counter_deathrattle\", \"counter_weather\", \"engineers_frontline_ramp\", \"ki30_hq_chip\", \"king_tiger_ramp\", \"maus_sweep\", \"michigan_"
+  },
+  {
+    "step": "suite",
+    "line": "{'item': 'ITEM-0091', 'batch': 'ai-review-v32', 'jobs': 8, 'wall_seconds': 945.3991100999992, 'source_hash': '167451f5cf0ab23f760ff6c74caf542e9fa0b1eec04e9c6145",
+    "exit": 0
+  },
+  {
+    "step": "gates",
+    "line": "gates: 11 | passed: 11 | result: PASS",
+    "exit": 0
+  },
+  {
+    "step": "receipt",
+    "summary": {
+      "纳入统计的卡": "1553",
+      "打出即结算": "476",
+      "部署已接线": "236",
+      "卡片规则已接线（授予）": "16"
+    },
+    "exit": 0
+  },
+  {
+    "step": "green_snapshot",
+    "path": "artifacts\\sim\\snapshots\\rollback-latest-green",
+    "immutable_path": "artifacts\\sim\\snapshots\\green-e9da9f50aff434da",
+    "files": 1079,
+    "sha256_16": "e9da9f50aff434da",
+    "exit": 0,
+    "passed": true,
+    "note": "latest-green 为兜底；green-<sha16> 为不可变历史快照"
+  }
+]
