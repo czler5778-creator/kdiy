@@ -39,9 +39,9 @@ choice=max；加入手牌扣打出成本 ×0.6
 
 ```text
 floor 0
-expected 4.04928
+expected 5.39904
 ceiling 30
-per_cycle 2.812 × 3 回合 × 0.6 触发 × 0.8 存活
+per_cycle 2.812 × 4 回合 × 0.6 触发 × 0.8 存活
 ```
 
 ## 仍显式未定价 0 张
