@@ -216,7 +216,7 @@
  "g4_derivative_overlay": {
   "status": "applied_safe_subset",
   "path": "artifacts/card-analysis/derivative-overlay-preview-20261201.json",
-  "sha256": "c19ef7691d817bbdb0524941dfe659de4d8e792daf799376700b0c34880fe759",
+  "sha256": "e57d19d4de6c7d463e55f3c5173c476935698096abad3bde35d619dd7f937f5c",
   "writeback_preview": "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json",
   "safe_writeback_preview": "artifacts/card-analysis/derivative-overlay-safe-writeback-preview-20261201.json",
   "writeback_report": "artifacts/card-analysis/derivative-writeback-report-20261201.json",
@@ -242,9 +242,9 @@
   }
  },
  "g3_axis_weights": {
-  "status": "owner_pairwise_recorded",
-  "path": "docs/ai-review/g3-axis-weights-v1.md",
-  "calibration": "ordinal_and_conditional_not_numeric"
+  "status": "magnitude_calibrated",
+  "path": "docs/ai-review/g3-axis-weights-v2.md",
+  "calibration": "ordinal_and_magnitude_not_numeric"
  },
  "gaps": {
   "archetypes": [],

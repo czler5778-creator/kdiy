@@ -36,7 +36,7 @@ G4_UNPRICED = ROOT / "artifacts/card-analysis/derivative-unpriced-ledger-2026120
 G4_PRIOR_PREVIEW = ROOT / "artifacts/card-analysis/derivative-prior-decomposition-preview-20261201.json"
 G4_THREE_VALUE = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 HQ_SEGMENTED = ROOT / "artifacts/card-analysis/hq-segmented-preview-20261201.json"
-G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v1.md"
+G3_WEIGHTS = ROOT / "docs/ai-review/g3-axis-weights-v2.md"
 P3_OWNER = ROOT / "docs/ai-review/p3-owner-v5b.json"
 P3_OWNER_V6 = ROOT / "docs/ai-review/p3-owner-v6.json"
 P3_OWNER_V7 = ROOT / "docs/ai-review/p3-owner-v7.json"
@@ -449,10 +449,10 @@ def build():
                 },
             },
             "g3_axis_weights": {
-                "status": "owner_pairwise_recorded" if G3_WEIGHTS.is_file() else "not_run",
+                "status": "magnitude_calibrated" if G3_WEIGHTS.is_file() else "not_run",
                 "path": str(G3_WEIGHTS.relative_to(ROOT)).replace("\\", "/")
                 if G3_WEIGHTS.is_file() else None,
-                "calibration": "ordinal_and_conditional_not_numeric",
+                "calibration": "ordinal_and_magnitude_not_numeric",
             },
             "gaps": {"archetypes": sorted(ARCHETYPES - set(archetypes)),
                      "derivative_types_in_reference": sorted(KINDS - set(event_types)),

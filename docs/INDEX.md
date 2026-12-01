@@ -115,6 +115,7 @@
 - [`ai-review/g6-release-readiness.md`](docs/ai-review/g6-release-readiness.md)
 - [`ai-review/g4-boundary-frozen.md`](docs/ai-review/g4-boundary-frozen.md)
 - [`ai-review/g3-pairwise-round2.md`](docs/ai-review/g3-pairwise-round2.md)
+- [`ai-review/g3-axis-weights-v2.md`](docs/ai-review/g3-axis-weights-v2.md)
 - [`ai-review/g3-pairwise-questions.md`](docs/ai-review/g3-pairwise-questions.md)
 - [`ai-review/g3-axis-weights-v1.md`](docs/ai-review/g3-axis-weights-v1.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)

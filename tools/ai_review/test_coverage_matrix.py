@@ -36,7 +36,7 @@ class CoverageMatrixTest(unittest.TestCase):
             result["g4_derivative_overlay"]["hq_segmented_preview"]["status"],
             "preview_ready")
         self.assertEqual(result["g3_axis_weights"]["status"],
-                         "owner_pairwise_recorded")
+                         "magnitude_calibrated")
         evidence = result["four_decision_task_evidence"]
         self.assertEqual(evidence["path"], "artifacts/ai-review/p3-real-v6.json")
         self.assertEqual(evidence["prompt_version"], "ai-review/6")

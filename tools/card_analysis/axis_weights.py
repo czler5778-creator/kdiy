@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""G3 owner pairwise weights v1 (qualitative, explainable).
+"""G3 owner pairwise weights v2 (ordinal + magnitude, explainable).
 
-No automatic fitting, no tier-as-winrate, no occupancy writeback. The owner's
-answers are encoded as ordinal constraints plus a conditional speed matrix.
+No automatic fitting, no tier-as-winrate, no occupancy writeback.
+Magnitudes: slight 1.1x, clear 1.3x, strong 1.6x.
 """
 from __future__ import annotations
 
@@ -30,10 +30,10 @@ PAIRWISE = {
 }
 
 GLOBAL_WEIGHTS = {
-    "draw": 1.10, "ramp": 0.90,
-    "removal": 1.20, "weather": 0.80,
-    "wide_generation": 0.85, "single_removal": 1.15,
-    "nation_prior": 1.05, "deck_fit": 0.95,
+    "draw": 1.00, "ramp": 0.91,
+    "removal": 1.30, "weather": 0.80,
+    "wide_generation": 1.00, "single_removal": 1.30,
+    "nation_prior": 1.10, "deck_fit": 1.00,
 }
 
 SPEED_MATRIX = {
@@ -48,11 +48,20 @@ SPEED_MATRIX = {
 }
 
 ENVIRONMENT_WEIGHTS = {
-    "fast": {"hard_removal": 1.25, "recurring": 0.75,
+    "fast": {"hard_removal": 1.30, "recurring": 1.00,
              "note": "快环境需要硬解立即处理威胁"},
-    "slow": {"hard_removal": 0.80, "recurring": 1.30,
+    "slow": {"hard_removal": 1.00, "recurring": 1.30,
              "note": "慢环境回场循环/无限资源更值钱"},
 }
+
+
+def priority_for(removal_copies, draw_copies):
+    """Owner Q6: abundant removal with thin draw means draw is the gap."""
+    if removal_copies >= 18 and draw_copies <= 6:
+        return "draw"
+    if draw_copies >= 10 and removal_copies < 10:
+        return "removal"
+    return "balanced"
 
 
 def weights_for(deck_speed, environment_speed, nation=""):

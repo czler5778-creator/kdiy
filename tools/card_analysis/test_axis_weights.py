@@ -16,6 +16,12 @@ class AxisWeightTests(unittest.TestCase):
                            global_weights["wide_generation"])
         self.assertGreater(global_weights["nation_prior"],
                            global_weights["deck_fit"])
+        self.assertAlmostEqual(global_weights["removal"] / global_weights["draw"], 1.3)
+        self.assertAlmostEqual(global_weights["draw"] / global_weights["ramp"], 1.0989, places=3)
+        self.assertAlmostEqual(global_weights["single_removal"] /
+                               global_weights["wide_generation"], 1.3)
+        self.assertAlmostEqual(global_weights["nation_prior"] /
+                               global_weights["deck_fit"], 1.1)
 
     def test_speed_matrix(self):
         slow_fast = axis_weights.weights_for("slow", "fast", "Germany")
@@ -36,6 +42,13 @@ class AxisWeightTests(unittest.TestCase):
         slow = axis_weights.weights_for("slow", "slow", "Germany")["weights"]
         self.assertGreater(fast["hard_removal"], fast["recurring"])
         self.assertGreater(slow["recurring"], slow["hard_removal"])
+        self.assertAlmostEqual(fast["hard_removal"] / fast["recurring"], 1.3)
+        self.assertAlmostEqual(slow["recurring"] / slow["hard_removal"], 1.3)
+
+    def test_priority_for_thin_draw(self):
+        self.assertEqual(axis_weights.priority_for(21, 6), "draw")
+        self.assertEqual(axis_weights.priority_for(6, 12), "removal")
+        self.assertEqual(axis_weights.priority_for(12, 8), "balanced")
 
     def test_germany_slow_vs_fast_cuts_high_cost_first(self):
         decision = axis_weights.cut_priority("slow", "fast", "Germany")
