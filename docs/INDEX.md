@@ -117,6 +117,7 @@
 - [`ai-review/g3-pairwise-round2.md`](docs/ai-review/g3-pairwise-round2.md)
 - [`ai-review/g3-axis-weights-v2.md`](docs/ai-review/g3-axis-weights-v2.md)
 - [`ai-review/release-demo-v1.md`](docs/ai-review/release-demo-v1.md)
+- [`ai-review/release-demo-v1.1.md`](docs/ai-review/release-demo-v1.1.md)
 - [`ai-review/g3-pairwise-questions.md`](docs/ai-review/g3-pairwise-questions.md)
 - [`ai-review/g3-axis-weights-v1.md`](docs/ai-review/g3-axis-weights-v1.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)
