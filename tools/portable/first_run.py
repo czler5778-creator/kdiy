@@ -94,7 +94,7 @@ def link_or_copy(src: Path, dst: Path):
     if os.name == "nt":
         try:
             subprocess.run(["cmd", "/c", "mklink", "/J", str(dst), str(src)],
-                           check=True, capture_output=True, text=True)
+                           check=True, capture_output=True)
             return "junction"
         except (OSError, subprocess.CalledProcessError):
             pass
