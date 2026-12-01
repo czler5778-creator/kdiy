@@ -3,7 +3,7 @@
  "scope": "candidate identity and effect text; no derivative valuation",
  "inputs_sha256": {
   "data/cards/official-679fc82de456a9ba2d73a036b5dd1ef39ec29aad8ea2ac2f0c2877ff3388143d.sqlite3": "4bf76deeefc733db477ec37fe7d4adb02863c6bf5eac33b4e6b36e3ec080bc12",
-  "platform/local/card-occupancy-v0.json": "7e7ee8cb993b89280f626fd25b14b3588db7ea66993bae2f8d76ebc916a9170b",
+  "platform/local/card-occupancy-v0.json": "5a529ca57682b965f0b5d93ba1b13703aaa9ea52b74e2d4da6e5b5c1e36a2ff8",
   "tools/sim/weather_cards.py": "9e1749b22cf477cd84f1fa8d342f7a7adc9db1091786c5e2405ff71bbcb08b27",
   "tools/sim/weather_effects.py": "fd59b7b5ede146e6eb7800e963973ad41cb923b652e696792f692ac82826bf37"
  },

@@ -1,26 +1,22 @@
 # G4 三值写回预览（54 张）
 
-状态：**applied_metadata_only**（2026-12-01）
+状态：**rolled_back**（2026-12-02）
 
-## 已执行
+## 为什么回滚
 
-```text
-before：5a529ca57682b965...
-after：7e7ee8cb993b8928...
-cards：54
-total_points_changed：false
-backup：artifacts/card-analysis/backups/card-occupancy-v0-before-three-value-20261201-161853.json
-```
+54 张 preview expected 是 **derivative contribution**，不是 combined card value。  
+写入 `combined_value` 后 `reich_research` 从递归衍生值降到 2.08，回归失败。  
+已恢复 occupancy `5a529ca5`，G4 回到 123 + 93。
 
-写后：
+正确写回只应写：
 
 ```text
-G4：177 数值 + 39 显式未定价
-THEORY_CONSISTENCY PASS
-REVIEW_READINESS_OK
-DERIVED_CARDS_PASS
-v33：571 套件 / 5473 测试 / gates 11/11 PASS
+derivative_floor
+derivative_expected
+derivative_ceiling
 ```
+
+不改 `combined_value` / `total_points`。
 
 ## Diff
 
