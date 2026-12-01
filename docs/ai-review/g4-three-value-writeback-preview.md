@@ -1,6 +1,26 @@
 # G4 三值写回预览（54 张）
 
-状态：**preview_only；未写回**（2026-12-01）
+状态：**applied_metadata_only**（2026-12-01）
+
+## 已执行
+
+```text
+before：5a529ca57682b965...
+after：7e7ee8cb993b8928...
+cards：54
+total_points_changed：false
+backup：artifacts/card-analysis/backups/card-occupancy-v0-before-three-value-20261201-161853.json
+```
+
+写后：
+
+```text
+G4：177 数值 + 39 显式未定价
+THEORY_CONSISTENCY PASS
+REVIEW_READINESS_OK
+DERIVED_CARDS_PASS
+v33：571 套件 / 5473 测试 / gates 11/11 PASS
+```
 
 ## Diff
 

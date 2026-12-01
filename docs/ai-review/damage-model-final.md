@@ -59,17 +59,17 @@ per_cycle 2.812 × 5.5 回合 × 0.6 触发 × 0.8 存活
 
 ```text
 契约/审计测试：16 项通过
-v32 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
+v33 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
 source_unchanged：True
 gates：11/11 PASS
-945.4s
-预览包：6c52fbac…（1412 文件）
+895.9s
+预览包：6f63ebbf…（1412 文件）
 ```
 
 ## 边界
 
-- G4 的 123 张 metadata 写回仍在；53 张三值 metadata 已回滚；没有再写回。
-- 本次伤害模型只影响 evaluation tools/预览，不修改 occupancy。
+- G4 的 123 张旧 metadata + 54 张三值 metadata = **177 数值**；剩余 39 张显式未定价。
+- 本次伤害模型只影响 evaluation tools/预览；54 张三值为 metadata-only，不改 total_points。
 - 31 张变量 + 5 张随机 + yank 是情景假设，未校准胜率。
 
 ## 证据
@@ -77,4 +77,4 @@ gates：11/11 PASS
 - `artifacts/card-analysis/damage-card-model-merged-20261201.json`
 - `artifacts/card-analysis/derivative-three-value-preview-20261201.json`
 - `artifacts/card-analysis/p3-54-damage-audit-20261201.json`
-- `artifacts/sim/round-kit-ai-review-v32.json`
+- `artifacts/sim/round-kit-ai-review-v33.json`
