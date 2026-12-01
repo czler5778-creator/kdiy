@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -39,6 +40,9 @@ DEFAULT_CONFIG = {
     "dsh_cli": "",
     "dsh_home": "",
     "profile": "sdk-minimal",
+    "backend": "auto",
+    "headless_cli": "",
+    "headless_profile": "headless",
     "patch": "dsh-chat.patch.yml",
     "max_tokens": DEFAULT_MAX_TOKENS,
     "reasoning_effort": "low",
@@ -88,16 +92,92 @@ def resolve_dsh_home(config):
 
 def load_api_key(config):
     env_name = str(config.get("key_env") or "").strip()
-    if env_name:
-        import os
-        value = os.environ.get(env_name, "").strip()
-        if value:
-            return value
+    for name in (env_name, "DEEPSEEK_API_KEY"):
+        if name:
+            value = os.environ.get(name, "").strip()
+            if value:
+                return value
     try:
         data = json.loads(KEY_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return ""
     return str((data or {}).get("api_key") or "").strip()
+
+
+def load_dsh_key():
+    """Reuse DSH's local credential ref for headless mode; never logs it."""
+    path = Path.home() / ".dsh" / ".credentials.yaml"
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("DEEPSEEK_API_KEY:"):
+            return stripped.split(":", 1)[1].strip().strip("'\"")
+    return ""
+
+
+def resolve_headless_cli(config):
+    candidates = [
+        config.get("headless_cli"),
+        os.environ.get("KDIY_DSH_HEADLESS_CLI"),
+        r"D:\DSHLL\resources\runtime\cli\bin\dsh.cmd",
+        shutil.which("dsh"),
+    ]
+    for item in candidates:
+        if item and Path(str(item)).is_file():
+            return str(item)
+    return ""
+
+
+def _headless_stream(prompt, config, project_root):
+    cli = resolve_headless_cli(config)
+    key = load_dsh_key()
+    if not cli:
+        yield {"type": "error", "code": "DSH_HEADLESS_CLI_MISSING",
+               "message": "找不到可用的 DSH headless CLI；设置 headless_cli 或 KDIY_DSH_HEADLESS_CLI"}
+        return
+    if not key:
+        yield {"type": "error", "code": "DSH_HEADLESS_KEY_MISSING",
+               "message": "DSH headless 没有可复用凭据（~/.dsh/.credentials.yaml）"}
+        return
+    patch = Path(str(config.get("patch") or "dsh-chat.patch.yml"))
+    if not patch.is_absolute():
+        patch = DESKTOP_DIR / patch
+    env = dict(os.environ)
+    env["DEEPSEEK_API_KEY"] = key
+    env["DSH_HOME"] = str(Path.home() / ".dsh")
+    args = [cli, "--profile", str(config.get("headless_profile") or "headless"),
+            "--patch", str(patch), "--json", "-"]
+    if os.name == "nt" and cli.lower().endswith((".cmd", ".bat")):
+        args = ["cmd.exe", "/c"] + args
+    try:
+        proc = subprocess.run(args, input=prompt.encode("utf-8"),
+                              cwd=str(project_root), env=env,
+                              capture_output=True, timeout=300)
+    except Exception as exc:  # noqa: BLE001
+        yield {"type": "error", "code": "DSH_HEADLESS_FAILED",
+               "message": "%s: %s" % (type(exc).__name__, str(exc)[:300])}
+        return
+    text = ""
+    session = ""
+    for raw in (proc.stdout or b"").splitlines():
+        try:
+            event = json.loads(raw.decode("utf-8", "replace"))
+        except ValueError:
+            continue
+        if event.get("type") == "final":
+            text = str(event.get("text") or "")
+            session = str(event.get("sessionId") or "")
+    if not text.strip():
+        err = (proc.stderr or b"").decode("utf-8", "replace").strip()
+        yield {"type": "error", "code": "DSH_HEADLESS_EMPTY",
+               "message": err[-500:] or "headless 没有返回文本"}
+        return
+    record_usage()
+    yield {"type": "final", "ok": True, "session_id": session,
+           "response": text, "matched": [], "finish_reason": "headless"}
 
 
 def load_usage():
@@ -361,11 +441,6 @@ def stream(project_root, message, session_id, filters=None, max_tokens=None,
                "message": "会话未启用（desktop/ai.config.json enabled=false）"}
         return
     key = load_api_key(config)
-    if not key:
-        yield {"type": "error", "code": "AI_KEY_MISSING",
-               "message": "缺少密钥（ai_key.local.json 或环境变量 %s）"
-                          % (config.get("key_env") or "KDIY_AI_KEY")}
-        return
     allowed, used, limit = check_quota(config)
     if not allowed:
         yield {"type": "error", "code": "AI_QUOTA_EXCEEDED",
@@ -384,6 +459,16 @@ def stream(project_root, message, session_id, filters=None, max_tokens=None,
             + "\n\n---\n用户问题：" + str(message or "").strip()
     else:
         prompt = str(system_prompt) + "\n\n---\n" + str(message or "").strip()
+
+    if not key:
+        backend = str(config.get("backend") or "auto")
+        if backend in ("auto", "dsh"):
+            yield from _headless_stream(prompt, config, root)
+            return
+        yield {"type": "error", "code": "AI_KEY_MISSING",
+               "message": "缺少密钥（ai_key.local.json、DEEPSEEK_API_KEY 或 %s）"
+                          % (config.get("key_env") or "KDIY_AI_KEY")}
+        return
 
     try:
         from deepseek_harness import DeepSeekHarness  # 延迟导入；缺失时报错不崩
@@ -479,9 +564,15 @@ def status(project_root):
     config = load_config()
     key = load_api_key(config)
     allowed, used, limit = check_quota(config)
+    headless_ready = bool(resolve_headless_cli(config) and load_dsh_key())
+    backend = str(config.get("backend") or "auto")
+    ai_ready = bool(key or (backend in ("auto", "dsh") and headless_ready))
     out = {
-        "ok": bool(config.get("enabled") and key and allowed),
+        "ok": bool(config.get("enabled") and ai_ready and allowed),
         "enabled": bool(config.get("enabled")),
+        "backend": backend,
+        "ai_ready": ai_ready,
+        "headless_ready": headless_ready,
         "provider": config.get("provider"),
         "model": config.get("model"),
         "key_present": bool(key),
@@ -495,9 +586,9 @@ def status(project_root):
     if not config.get("enabled"):
         out["code"] = "AI_DISABLED"
         out["message"] = "会话未启用（desktop/ai.config.json）"
-    elif not key:
+    elif not ai_ready:
         out["code"] = "AI_KEY_MISSING"
-        out["message"] = "缺少密钥（ai_key.local.json 或环境变量）"
+        out["message"] = "缺少密钥；DSH headless 也不可用（headless_cli / ~/.dsh/.credentials.yaml）"
     elif not allowed:
         out["code"] = "AI_QUOTA_EXCEEDED"
         out["message"] = "今日调用已达上限 %s 次" % limit
