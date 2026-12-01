@@ -127,9 +127,19 @@ def build():
     records, generated = context_value.load()
     rows = []
     for item in overlay["items"]:
-        if item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed":
+        if (item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed"
+                and item.get("derivative_expected") is None):
             continue
         card = cards[item["card_id"]]
+        if item.get("derivative_expected") is not None:
+            rows.append({"card_id": item["card_id"], "status": "ok",
+                         "legacy_total": card.get("total_points"),
+                         "floor": item["derivative_floor"],
+                         "expected": item["derivative_expected"],
+                         "ceiling": item["derivative_ceiling"],
+                         "method": "written_metadata",
+                         "events": [], "writeback": False})
+            continue
         if item["card_id"] in RECURRING_VALUES:
             recurring = RECURRING_VALUES[item["card_id"]]
             rows.append({"card_id": item["card_id"], "status": "ok",

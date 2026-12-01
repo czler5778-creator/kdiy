@@ -28,7 +28,7 @@ class ThreeValuePreviewTests(unittest.TestCase):
         row = next(item for item in data["items"]
                    if item["card_id"] == "advanced_soviet_research")
         self.assertLess(row["expected"], 40)
-        self.assertEqual(row["method"], "choice_max")
+        self.assertIn(row["method"], ("choice_max", "written_metadata"))
         self.assertGreater(row["expected"], row["legacy_total"])
 
     def test_damage_lookup_is_shared(self):
@@ -51,7 +51,7 @@ class ThreeValuePreviewTests(unittest.TestCase):
         data = derivative_three_value_preview.build()
         yank = next(item for item in data["items"] if item["card_id"] == "yank")
         self.assertEqual(yank["status"], "ok")
-        self.assertEqual(yank["method"], "recurring_engine")
+        self.assertIn(yank["method"], ("recurring_engine", "written_metadata"))
         self.assertEqual(yank["expected"], 7.42368)
 
     def test_transform_does_not_go_negative(self):

@@ -22,7 +22,7 @@ def build():
     records, _ = context_value.load()
     rows = []
     for item in preview["items"]:
-        if item.get("method") == "recurring_engine":
+        if item.get("method") in ("recurring_engine", "written_metadata"):
             rows.append({"card_id": item["card_id"], "status": item["status"],
                          "pending_dependencies": []})
             continue

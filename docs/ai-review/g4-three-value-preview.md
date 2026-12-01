@@ -68,7 +68,7 @@ ceiling  最好合法情景：choice/random 取最大
 ```
 
 单位伤害卡暂不替换本体 total，避免与身材分重复。  
-54 张现在全部有数值；`yank` 用 recurring_engine（floor 0 / expected 7.424 / ceiling 30），不再未定价。  
+54 张现在全部有数值；写回后由 occupancy 的三值字段直接读取（method=written_metadata）。`yank` 为 0 / 7.424 / 30。  
 54 张的伤害依赖审计为 0 pending。
 
 ## 仍需你确认的高值样本
@@ -93,7 +93,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：046fb5d8315591c5dea1646a3a594ed11619b4916b4200b57f7f7300e01f9658
+SHA-256：e1392b040a4ca473bbc2b6687613ca1e2486f7762fb188c38f3c87bf1754c278
 ```
 
 重跑：
