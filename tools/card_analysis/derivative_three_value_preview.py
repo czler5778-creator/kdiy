@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
 DAMAGE_MODEL = ROOT / "artifacts/card-analysis/damage-card-model-merged-20261201.json"
+RECURRING = ROOT / "artifacts/card-analysis/recurring-engine-preview-20261201.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
@@ -38,11 +39,16 @@ if DAMAGE_MODEL.is_file():
     catalog = common.load_catalog()
     damage_data = json.loads(DAMAGE_MODEL.read_text(encoding="utf-8"))
     for item in damage_data.get("items") or []:
-        if item.get("status") not in ("modeled", "variable_scenario"):
+        if item.get("status") not in ("modeled", "variable_scenario", "random_scenario"):
             continue
         card_type = (catalog.cards.get(item["card_id"]) or {}).get("type")
         if card_type == "order":
             DAMAGE_CARD_VALUES[item["card_id"]] = item["expected"]
+
+RECURRING_VALUES = {}
+if RECURRING.is_file():
+    for row in json.loads(RECURRING.read_text(encoding="utf-8")).get("items") or []:
+        RECURRING_VALUES[row["card_id"]] = row
 
 
 def _delivered_value(value, event):
@@ -124,6 +130,16 @@ def build():
         if item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed":
             continue
         card = cards[item["card_id"]]
+        if item["card_id"] in RECURRING_VALUES:
+            recurring = RECURRING_VALUES[item["card_id"]]
+            rows.append({"card_id": item["card_id"], "status": "ok",
+                         "legacy_total": card.get("total_points"),
+                         "floor": recurring["floor"],
+                         "expected": recurring["expected"],
+                         "ceiling": recurring["ceiling"],
+                         "method": "recurring_engine",
+                         "events": [], "writeback": False})
+            continue
         source_events = (records[item["card_id"]].get("derivatives") or {}).get("events") or []
         card_text = str((cards[item["card_id"]] or {}).get("effect") or "")
         choice_mode = "抉择" in card_text or "或" in card_text

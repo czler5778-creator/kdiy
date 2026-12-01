@@ -68,6 +68,20 @@ TARGETED_OVERRIDES = {
     "stz5_katyusha": {"status": "not_damage_instance", "reason": "generation_effect"},
     "24th_uan": {"status": "not_damage_instance", "reason": "self_damage"},
     "cannone_da_47": {"status": "not_damage_instance", "reason": "self_damage"},
+    "cyclone": {"status": "not_damage_instance", "reason": "self_damage"},
+    "overrun": {"status": "not_damage_instance", "reason": "damage_modifier"},
+    "carrier_battle": {"status": "modeled", "scope": "single_target", "damage": 3},
+    "case_yellow": {"status": "modeled", "scope": "single_target", "damage": 1},
+    "commando_raid": {"status": "modeled", "scope": "single_target", "damage": 1},
+    "molotov_cocktail": {"status": "modeled", "scope": "single_target", "damage": 2},
+    "planned_attack": {"status": "modeled", "scope": "single_target", "damage": 2},
+    "retribution_i": {"status": "modeled", "scope": "hq", "damage": 3},
+    "swift_victory": {"status": "modeled", "scope": "single_unit", "damage": 3},
+    "133rd_ironman": {"status": "per_trigger", "scope": "hq", "damage": 3},
+    "push": {"status": "modeled", "scope": "single_target", "damage": 3},
+    "retaliation": {"status": "per_trigger", "scope": "hq", "damage": 3},
+    "bryansk_irregulars": {"status": "modeled", "scope": "multi_target", "damage": 3},
+    "3_7_inch_mountain_howitzer": {"status": "per_trigger", "scope": "multi_target", "damage": 1},
 }
 
 
@@ -174,17 +188,32 @@ def build():
             damage = override["damage"]
             unit = per_unit_value(damage)
             if override["scope"] == "hq":
-                value = hq_bounds(damage)[1]
-                rows.append({**item, "status": "per_trigger", "damage": damage,
-                             "subscope": "hq", "per_trigger_value": round(value, 6),
-                             "note": "value per trigger; occurrence rate not modeled"})
-                counts["per_trigger"] += 1
+                value = hq_bounds(damage)
+                if override["status"] == "per_trigger":
+                    rows.append({**item, "status": "per_trigger", "damage": damage,
+                                 "subscope": "hq",
+                                 "per_trigger_value": round(value[1], 6),
+                                 "note": "value per trigger; occurrence rate not modeled"})
+                    counts["per_trigger"] += 1
+                else:
+                    rows.append({**item, "status": "modeled", "damage": damage,
+                                 "floor": round(value[0], 6),
+                                 "expected": round(value[1], 6),
+                                 "ceiling": round(value[2], 6)})
+                    counts["modeled"] += 1
             elif override["scope"] == "multi_target":
-                rows.append({**item, "status": "modeled", "damage": damage,
-                             "model": "two_adjacent_targets",
-                             "floor": 0.0, "expected": round(2 * unit, 6),
-                             "ceiling": round(2 * UNIT_VALUE, 6)})
-                counts["modeled"] += 1
+                if override["status"] == "per_trigger":
+                    rows.append({**item, "status": "per_trigger", "damage": damage,
+                                 "subscope": "multi_target",
+                                 "per_trigger_value": round(2 * unit, 6),
+                                 "note": "value per trigger; occurrence rate not modeled"})
+                    counts["per_trigger"] += 1
+                else:
+                    rows.append({**item, "status": "modeled", "damage": damage,
+                                 "model": "two_adjacent_targets",
+                                 "floor": 0.0, "expected": round(2 * unit, 6),
+                                 "ceiling": round(2 * UNIT_VALUE, 6)})
+                    counts["modeled"] += 1
             elif override["scope"] == "all_units":
                 rows.append({**item, "status": "modeled", "damage": damage,
                              "model": "all_units",

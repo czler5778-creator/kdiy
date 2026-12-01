@@ -14,8 +14,8 @@ class ThreeValuePreviewTests(unittest.TestCase):
         after = hashlib.sha256(derivative_three_value_preview.OCCUPANCY.read_bytes()).hexdigest()
         self.assertEqual(before, after)
         self.assertEqual(data["cards"], 54)
-        self.assertEqual(data["ok"], 53)
-        self.assertEqual(data["unpriced"], 1)
+        self.assertEqual(data["ok"], 54)
+        self.assertEqual(data["unpriced"], 0)
         self.assertFalse(data["writeback"])
         for item in data["items"]:
             if item["status"] != "ok":
@@ -47,12 +47,12 @@ class ThreeValuePreviewTests(unittest.TestCase):
         self.assertEqual(production["expected"], 7.84)
         self.assertEqual(advanced_us["expected"], 26.302354)
 
-    def test_repeatable_develop_is_explicitly_unpriced(self):
+    def test_repeatable_develop_uses_recurring_engine(self):
         data = derivative_three_value_preview.build()
         yank = next(item for item in data["items"] if item["card_id"] == "yank")
-        self.assertEqual(yank["status"], "unpriced")
-        self.assertEqual(yank["events"][0]["reason"],
-                         "repeatable_each_turn_duration_required")
+        self.assertEqual(yank["status"], "ok")
+        self.assertEqual(yank["method"], "recurring_engine")
+        self.assertEqual(yank["expected"], 4.04928)
 
     def test_transform_does_not_go_negative(self):
         data = derivative_three_value_preview.build()

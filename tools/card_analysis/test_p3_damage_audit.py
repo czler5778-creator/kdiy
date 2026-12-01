@@ -7,14 +7,13 @@ from tools.card_analysis import p3_damage_audit
 
 
 class P3DamageAuditTests(unittest.TestCase):
-    def test_only_yank_has_pending_dependency(self):
+    def test_no_pending_dependency(self):
         data = p3_damage_audit.build()
         self.assertEqual(data["cards"], 54)
-        self.assertEqual(data["numeric"], 53)
-        self.assertEqual(data["unpriced"], 1)
+        self.assertEqual(data["numeric"], 54)
+        self.assertEqual(data["unpriced"], 0)
         self.assertFalse(data["writeback"])
-        pending = data["with_pending_dependencies"]
-        self.assertEqual([row["card_id"] for row in pending], ["yank"])
+        self.assertEqual(data["with_pending_dependencies"], [])
 
 
 if __name__ == "__main__":

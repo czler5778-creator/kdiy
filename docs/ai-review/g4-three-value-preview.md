@@ -46,7 +46,7 @@ ceiling  最好合法情景：choice/random 取最大
 | 卡 | legacy | floor | expected | ceiling | 含义 |
 |---|---:|---:|---:|---:|---|
 | production_order | 1.0 | 5.26 | 7.84 | 7.84 | 1 费抉择：B-24D 18.4 或 B-24J 14.1；扣 7 费打出成本 ×0.6，取较优 6.84 + 基础 1 |
-| yank | 0.0 | — | — | — | 每回合首次开发再开发 1 张惩戒；缺持续回合数，显式未定价 |
+| yank | 0.0 | 0.0 | 4.049 | 30.0 | 每回合首次开发再开发 1 张惩戒；3 回合 × 0.6 触发 × 0.8 存活 |
 | advanced_us_research | 1.0 | 8.68 | 26.302 | 26.302 | 9 费抉择：青霉素 12.8 或 2×曼哈顿；曼哈顿 hand 12.651×2=25.302 + 基础 1 |
 | advanced_soviet_research | 1.0 | 1.9 | 13.429 | 13.429 | 3×斯大林管风琴：随机分配模型后每张 hand 价值 ×0.6 |
 | c47_skytrain | 3.55 | 6.79 | 8.569 | 13.45 | 0/4 身材 3.55 + 随机 1 费美国步兵部署 ×0.9 |
@@ -68,7 +68,8 @@ ceiling  最好合法情景：choice/random 取最大
 ```
 
 单位伤害卡暂不替换本体 total，避免与身材分重复。  
-54 张中只有 `yank` 仍依赖未定价的惩戒变体；它本身就是每回合重复开发，保持未定价。
+54 张现在全部有数值；`yank` 用 recurring_engine（floor 0 / expected 4.049 / ceiling 30），不再未定价。  
+54 张的伤害依赖审计为 0 pending。
 
 ## 仍需你确认的高值样本
 
@@ -92,7 +93,7 @@ production_order 7.84
 
 ```text
 artifacts/card-analysis/derivative-three-value-preview-20261201.json
-SHA-256：efd57c9191bfa47631e19140b6973f6f31c2ff972e1bc8e5df81b1df29b2143b
+SHA-256：d2a14ac1bd8d682cadaf39bd4079038a4fd00295b0d7d3cdd1a34e58e927ebd5
 ```
 
 重跑：

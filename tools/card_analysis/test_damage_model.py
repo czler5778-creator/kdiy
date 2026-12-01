@@ -10,11 +10,11 @@ class DamageModelTests(unittest.TestCase):
     def test_phase1_counts_and_no_writeback(self):
         data = damage_model.build()
         self.assertEqual(data["writeback"], False)
-        self.assertEqual(data["counts"]["modeled"], 159)
+        self.assertEqual(data["counts"]["modeled"], 168)
         self.assertEqual(data["counts"]["random_pending"], 5)
-        self.assertEqual(data["counts"]["conditional_pending"], 45)
-        self.assertEqual(data["counts"]["not_damage_instance"], 70)
-        self.assertEqual(data["counts"]["per_trigger"], 23)
+        self.assertEqual(data["counts"]["conditional_pending"], 31)
+        self.assertEqual(data["counts"]["not_damage_instance"], 72)
+        self.assertEqual(data["counts"]["per_trigger"], 26)
         self.assertEqual(data["counts"]["conditional_value"], 4)
 
     def test_manhattan_and_hq_values(self):
@@ -46,6 +46,9 @@ class DamageModelTests(unittest.TestCase):
         self.assertEqual(rows["125th_rifle_regiment"]["status"], "per_trigger")
         self.assertGreater(rows["shelling"]["expected"], 5)
         self.assertEqual(rows["185th_brigade"]["status"], "not_damage_instance")
+        self.assertGreater(rows["carrier_battle"]["expected"], 5)
+        self.assertEqual(rows["retribution_i"]["status"], "modeled")
+        self.assertEqual(rows["133rd_ironman"]["status"], "per_trigger")
 
 
 if __name__ == "__main__":

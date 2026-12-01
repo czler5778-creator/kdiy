@@ -5,16 +5,15 @@
 ## 306 张伤害文本卡
 
 ```text
-modeled：159
-per_trigger：23
+modeled：168
+per_trigger：26
 conditional_value：4
 variable_scenario：31
-conditional_pending：14
-random_pending：5
-not_damage_instance：70
+random_scenario：5
+not_damage_instance：72
 ```
 
-合计 306，全部有显式状态；没有静默遗漏。
+合计 306，全部有显式状态；merged 模型 **conditional_pending=0 / random_pending=0**。
 
 ## 统一模型
 
@@ -32,45 +31,50 @@ choice=max；加入手牌扣打出成本 ×0.6
 ## 54 张三值
 
 ```text
-54 张：53 数值 + 1 未定价（yank）
-伤害依赖：仅 yank 仍依赖 pending 惩戒变体
+54 张：全部数值（yank 用 recurring_engine）
+伤害依赖：0 张 pending
 ```
 
-## 仍显式未定价 19 张
+洋基周刊：
 
 ```text
-conditional_pending：14
-random_pending：5
+floor 0
+expected 4.04928
+ceiling 30
+per_cycle 2.812 × 3 回合 × 0.6 触发 × 0.8 存活
 ```
 
-主要是：
+## 仍显式未定价 0 张
 
-- 随机变量伤害（信浓、终焉之行、惩戒变体）；
-- 目标不明确的“造成 X 点伤害”；
-- 复合自伤/伤害修正/攻击时触发。
+19 张原 pending 的处置：
 
-这些保留显式未定价，不强行填数。
+- 13 张条件/触发/目标不明确卡已建模或排除；
+- 5 张随机变量已给 random_scenario 值；
+- 1 张 3.7 英寸榴弹炮按每次攻击触发值建模；
+- yank 用 recurring_engine 模型。
+
+这些是**情景假设值**，不是实测概率；但不再有静默或纯 pending 的伤害卡。
 
 ## 验证
 
 ```text
-契约/审计测试：15+ 项通过
-v30 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
+契约/审计测试：16 项通过
+v31 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
 source_unchanged：True
 gates：11/11 PASS
-871.5s
-预览包：c4ac9200…（1408 文件）
+1013.0s
+预览包：00c68f92…（1412 文件）
 ```
 
 ## 边界
 
 - G4 的 123 张 metadata 写回仍在；53 张三值 metadata 已回滚；没有再写回。
 - 本次伤害模型只影响 evaluation tools/预览，不修改 occupancy。
-- 19 张 pending 是显式状态，不是遗漏。
+- 31 张变量 + 5 张随机 + yank 是情景假设，未校准胜率。
 
 ## 证据
 
 - `artifacts/card-analysis/damage-card-model-merged-20261201.json`
 - `artifacts/card-analysis/derivative-three-value-preview-20261201.json`
 - `artifacts/card-analysis/p3-54-damage-audit-20261201.json`
-- `artifacts/sim/round-kit-ai-review-v30.json`
+- `artifacts/sim/round-kit-ai-review-v31.json`

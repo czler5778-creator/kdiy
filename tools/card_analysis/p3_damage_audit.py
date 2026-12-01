@@ -22,6 +22,10 @@ def build():
     records, _ = context_value.load()
     rows = []
     for item in preview["items"]:
+        if item.get("method") == "recurring_engine":
+            rows.append({"card_id": item["card_id"], "status": item["status"],
+                         "pending_dependencies": []})
+            continue
         found = set()
         for event in ((records.get(item["card_id"], {}).get("derivatives") or {}).get("events") or []):
             for candidate in event.get("candidate_ids") or []:
