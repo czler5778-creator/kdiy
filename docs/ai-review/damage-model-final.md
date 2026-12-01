@@ -39,9 +39,9 @@ choice=max；加入手牌扣打出成本 ×0.6
 
 ```text
 floor 0
-expected 5.39904
+expected 7.42368
 ceiling 30
-per_cycle 2.812 × 4 回合 × 0.6 触发 × 0.8 存活
+per_cycle 2.812 × 5.5 回合 × 0.6 触发 × 0.8 存活
 ```
 
 ## 仍显式未定价 0 张
@@ -63,7 +63,7 @@ v32 全量（产品代码）：571 套件 / 5473 测试 / 0 skip
 source_unchanged：True
 gates：11/11 PASS
 945.4s
-预览包：fa4d422f…（1412 文件）
+预览包：6c52fbac…（1412 文件）
 ```
 
 ## 边界

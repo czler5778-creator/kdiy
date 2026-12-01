@@ -10,7 +10,7 @@ DEFAULT_OUT = ROOT / "artifacts/card-analysis/recurring-engine-preview-20261201.
 
 ENGINES = {
     "yank": {
-        "name": "洋基周刊", "per_cycle": 2.812, "expected_cycles": 4.0,
+        "name": "洋基周刊", "per_cycle": 2.812, "expected_cycles": 5.5,
         "trigger_probability": 0.6, "survival_probability": 0.8,
         "floor": 0.0,
         "ceiling_per_cycle": 5.0, "max_cycles": 6,

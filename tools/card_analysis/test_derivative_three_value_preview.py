@@ -52,7 +52,7 @@ class ThreeValuePreviewTests(unittest.TestCase):
         yank = next(item for item in data["items"] if item["card_id"] == "yank")
         self.assertEqual(yank["status"], "ok")
         self.assertEqual(yank["method"], "recurring_engine")
-        self.assertEqual(yank["expected"], 5.39904)
+        self.assertEqual(yank["expected"], 7.42368)
 
     def test_transform_does_not_go_negative(self):
         data = derivative_three_value_preview.build()
