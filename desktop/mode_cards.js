@@ -170,14 +170,13 @@
       .catch(function () { usage = {}; return usage; });
   }
 
-  /* 卡牌库只列“可独立存在”的卡：可收藏、非仅召唤、非老兵形态 */
+  /* 卡牌库只列“可独立存在”的卡：可构筑（官方列表）且不是老兵形态。
+     可构筑资格只认 cards-usage.json 的 collectible；不要用 OnlySpawnable 属性判断
+     ——44 张老兵单位的基础卡 attributes 里也带这个标记，会误伤基础卡。 */
   function isVisible(item) {
     if (isVetCard(item)) return false;
     var meta = usage && usage[String(item && item.id ? item.id : "")];
-    if (meta) {
-      if (meta.collectible === false) return false;
-      if (meta.only_spawnable) return false;
-    }
+    if (meta && meta.collectible === false) return false;
     return true;
   }
 

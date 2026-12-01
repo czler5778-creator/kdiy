@@ -17,7 +17,7 @@ def ids(faction='Germany',rarity='Standard',reserved=False,exile=None):
 
 def base(main='Germany',ally=None):
     selected=ids(main)[:10]; assert len(selected)==10
-    return {'game_version':218,'mode':'standard','deck':{'main':main,'ally':ally,
+    return {'game_version':219,'mode':'standard','deck':{'main':main,'ally':ally,
             'hq':P['nations'][main]['hq'],
             'cards':[{'card_id':i,'count':4 if n<9 else 3} for n,i in enumerate(selected)]}}
 
@@ -75,6 +75,9 @@ class ValidatorTests(unittest.TestCase):
         check('allied_elite',replace(base(ally='USA'),ids('USA','Elite')[0]),'invalid','ALLY_ELITE')
         derived=next(i for i,c in C.items() if not c['collectible'] and c['faction']=='Germany')
         check('generated_card_rejected',replace(base(),derived),'invalid','NOT_CONSTRUCTIBLE')
+        # 老兵单位：基础卡可构筑（一个单位只记一次），老兵形态不可构筑。
+        check('veteran_base_constructible',replace(base(),'102_grenadier'),'valid')
+        check('veteran_form_rejected',replace(base(),'102_grenadier_vet'),'invalid','NOT_CONSTRUCTIBLE')
         check('unknown_card',replace(base(),'invented_card'),'invalid','UNKNOWN_CARD')
         for c in C.values():
             if c['collectible'] and not c['reserved'] and c['exile']=='Britain' and c['faction']=='Poland' and c['rarity']!='Elite': break

@@ -5,6 +5,7 @@ import hashlib
 import unittest
 
 from tools.card_analysis import derivative_three_value_preview
+from tools.card_analysis import context_value
 
 
 class ThreeValuePreviewTests(unittest.TestCase):
@@ -46,6 +47,15 @@ class ThreeValuePreviewTests(unittest.TestCase):
                            if item["card_id"] == "advanced_us_research")
         self.assertEqual(production["expected"], 7.84)
         self.assertEqual(advanced_us["expected"], 26.302354)
+
+    def test_derivative_contribution_is_not_written_as_combined(self):
+        records, generated = context_value.load()
+        source = context_value.source_value("reich_research", records=records,
+                                            generated=generated, theoretical=True)
+        self.assertIsNone(source["combined_value"])
+        self.assertGreater(context_value.card_value(
+            "reich_research", records=records, generated=generated,
+            theoretical=True)["value"], 10)
 
     def test_repeatable_develop_uses_recurring_engine(self):
         data = derivative_three_value_preview.build()

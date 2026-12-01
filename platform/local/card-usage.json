@@ -1,6 +1,6 @@
 {
  "schema": "kdiy.card-usage/1",
- "generated_at": "2026-11-27T23:39:59+08:00",
+ "generated_at": "2026-12-02T02:07:45+08:00",
  "game_version": 219,
  "total": 1646,
  "items": {
@@ -27,22 +27,22 @@
   "102_grenadier": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "102_grenadier_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "102nd_rifles": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "102nd_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "103rd_cavalry_recon": {
    "collectible": true,
@@ -162,12 +162,12 @@
   "119_grenadier": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "119_grenadier_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "11th_infantry_regiment": {
    "collectible": true,
@@ -217,12 +217,12 @@
   "12th_guards_mechanised": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "12th_guards_mechanised_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "12th_infantry_regiment": {
    "collectible": true,
@@ -302,12 +302,12 @@
   "14_panzergrenadier": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "14_panzergrenadier_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "14th_brigade_nz": {
    "collectible": true,
@@ -317,12 +317,12 @@
   "14th_guard_rifles": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "14th_guard_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "151st_infantry_regiment": {
    "collectible": true,
@@ -412,12 +412,12 @@
   "16th_infantry_brigade": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "16th_infantry_brigade_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "16th_rifles": {
    "collectible": true,
@@ -462,12 +462,12 @@
   "179th_tomahawks": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "179th_tomahawks_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "17_pounder": {
    "collectible": true,
@@ -492,12 +492,12 @@
   "182_landwehr": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "182_landwehr_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "185th_brigade": {
    "collectible": true,
@@ -532,17 +532,17 @@
   "18th_bersaglieri": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "190th_guard_rifles": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "190th_guard_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "199th_rifle_regiment": {
    "collectible": true,
@@ -682,12 +682,12 @@
   "216th_guards": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "216th_guards_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "220th_rifles": {
    "collectible": true,
@@ -707,22 +707,22 @@
   "22nd_guards_brigade": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "22nd_guards_brigade_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "22nd_marines": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "22nd_marines_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "22nd_pioneers": {
    "collectible": true,
@@ -747,12 +747,12 @@
   "252nd_rifles": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "252nd_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "25_marines": {
    "collectible": true,
@@ -782,22 +782,22 @@
   "266th_guard_rifles": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "266th_guard_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "269th_rifles": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "269th_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "26_engineer_regiment": {
    "collectible": true,
@@ -912,7 +912,7 @@
   "2nd_parachute": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "2nd_raiding_brigade": {
    "collectible": true,
@@ -967,12 +967,12 @@
   "327th_pathfinders": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "327th_pathfinders_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "329th_engineer_battalion": {
    "collectible": true,
@@ -1032,12 +1032,12 @@
   "35_grenadier": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "35_grenadier_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "35th_infantry_regiment": {
    "collectible": true,
@@ -1102,12 +1102,12 @@
   "392nd_rifles": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "392nd_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "394th_infantry_regiment": {
    "collectible": true,
@@ -1227,7 +1227,7 @@
   "414th_rifles": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "41st_bicycle_regiment": {
    "collectible": true,
@@ -1297,12 +1297,12 @@
   "47th_infantry_regiment": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "47th_infantry_regiment_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "48e_rgiment_dinfanterie": {
    "collectible": true,
@@ -1392,12 +1392,12 @@
   "50_infantry_regiment": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "50_infantry_regiment_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "511th_airborne": {
    "collectible": true,
@@ -1407,12 +1407,12 @@
   "511th_regiment": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "511th_regiment_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "51e_rgiment": {
    "collectible": true,
@@ -1582,22 +1582,22 @@
   "641st_rifles": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "641st_rifles_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "64_panzergrenadier": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "64_panzergrenadier_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "654th_rifles": {
    "collectible": true,
@@ -1642,12 +1642,12 @@
   "6th_brigade_nz": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "6th_brigade_nz_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "6th_infantry_brigade": {
    "collectible": true,
@@ -1677,7 +1677,7 @@
   "7075_aluminium": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "70th_brigade": {
    "collectible": true,
@@ -1787,12 +1787,12 @@
   "7_schtzen": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "7_schtzen_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "7th_alpini_regiment": {
    "collectible": true,
@@ -1802,12 +1802,12 @@
   "7th_brigade": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "7th_brigade_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "7th_recon": {
    "collectible": true,
@@ -2052,12 +2052,12 @@
   "ace_of_spades": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "ace_of_spades_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "act_on_the_intel": {
    "collectible": true,
@@ -2067,7 +2067,7 @@
   "active_sonar": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "admiral_yamamoto": {
    "collectible": true,
@@ -2077,27 +2077,27 @@
   "advanced_imperial_rd": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "advanced_reich_rd": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "advanced_royal_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "advanced_soviet_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "advanced_us_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "aerial_reconnaissance": {
    "collectible": true,
@@ -2107,7 +2107,7 @@
   "aerosani": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "afrika_korps": {
    "collectible": true,
@@ -2187,7 +2187,7 @@
   "air_support": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "airdrop": {
    "collectible": true,
@@ -2272,7 +2272,7 @@
   "armaments": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "arming_the_resistance": {
    "collectible": true,
@@ -2352,12 +2352,12 @@
   "b24d": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "b24j": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "b25_h": {
    "collectible": true,
@@ -2412,7 +2412,7 @@
   "balloon_bombs": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "baltimore_mk_iii": {
    "collectible": true,
@@ -2527,7 +2527,7 @@
   "blast": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "blenheim_mk_i": {
    "collectible": true,
@@ -2542,7 +2542,7 @@
   "bletchley_park": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "blitz_doctrine": {
    "collectible": true,
@@ -2597,7 +2597,7 @@
   "blue_sky": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "bm13n_us6": {
    "collectible": true,
@@ -2662,7 +2662,7 @@
   "brewster_f2a": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "brute_force": {
    "collectible": true,
@@ -2682,12 +2682,12 @@
   "bt7_1937": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "bt7_1937_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "buffs": {
    "collectible": true,
@@ -2812,12 +2812,12 @@
   "cedar_division": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "cedar_division_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "chain_home": {
    "collectible": true,
@@ -2972,7 +2972,7 @@
   "contest_doctrine": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "convoy_attack": {
    "collectible": true,
@@ -3077,17 +3077,17 @@
   "cyclone": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "cyclone_division": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "cyclone_division_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "d4y_suisei": {
    "collectible": true,
@@ -3172,7 +3172,7 @@
   "deluge": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "depot_raid": {
    "collectible": true,
@@ -3182,7 +3182,7 @@
   "depth_charges": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "depths_of_winter": {
    "collectible": true,
@@ -3417,7 +3417,7 @@
   "engage_up_close": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "enigma": {
    "collectible": true,
@@ -3472,27 +3472,27 @@
   "expanded_imperial_rd": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "expanded_reich_rd": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "expanded_royal_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "expanded_soviet_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "expanded_us_research": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "expansion": {
    "collectible": true,
@@ -3767,7 +3767,7 @@
   "frappe": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "free_french_navy": {
    "collectible": true,
@@ -3867,12 +3867,12 @@
   "fw_ta_152": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "fw_ta_152_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "g4m1_betty": {
    "collectible": true,
@@ -3882,7 +3882,7 @@
   "gale": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "gambit": {
    "collectible": true,
@@ -3892,7 +3892,7 @@
   "garrison": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "gathering_storm": {
    "collectible": true,
@@ -3912,7 +3912,7 @@
   "gladiator_escort": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "gladiator_mk_i": {
    "collectible": true,
@@ -3982,7 +3982,7 @@
   "gunboat_hit": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "gunboat_raid": {
    "collectible": true,
@@ -3992,7 +3992,7 @@
   "gunboat_run": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "gunship_mission": {
    "collectible": true,
@@ -4052,7 +4052,7 @@
   "heatwave": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "heinkel_he_111": {
    "collectible": true,
@@ -4252,12 +4252,12 @@
   "hurricane_mk_iic_trop": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "hurricane_mk_iic_trop_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "hurricane_pl": {
    "collectible": true,
@@ -4342,7 +4342,7 @@
   "imperial_weapon_no_2": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "in_hour_of_need": {
    "collectible": true,
@@ -4537,7 +4537,7 @@
   "jungle_fever": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "jungle_warfare": {
    "collectible": true,
@@ -4562,7 +4562,7 @@
   "kamikaze": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "kanazawa_regiment": {
    "collectible": true,
@@ -4657,12 +4657,12 @@
   "ki45_dragon_slayer": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "ki45_dragon_slayer_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "ki46_dinah_iii": {
    "collectible": true,
@@ -4882,7 +4882,7 @@
   "legions": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "lend_lease": {
    "collectible": true,
@@ -4917,7 +4917,7 @@
   "light_infantry": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "lightning_conquest": {
    "collectible": true,
@@ -4957,7 +4957,7 @@
   "long_lance": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "long_range_desert_group": {
    "collectible": true,
@@ -5192,7 +5192,7 @@
   "manhattan_project": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "manpower": {
    "collectible": true,
@@ -5227,7 +5227,7 @@
   "materials": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "matilda_frog": {
    "collectible": true,
@@ -5242,12 +5242,12 @@
   "matilda_mk_iv": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "matilda_mk_iv_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "matsue_regiment": {
    "collectible": true,
@@ -5352,7 +5352,7 @@
   "mist": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "mito_regiment": {
    "collectible": true,
@@ -5392,7 +5392,7 @@
   "monsoon_rain": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "monsoon_rot": {
    "collectible": true,
@@ -5412,7 +5412,7 @@
   "mosquito_f_mk_ii": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "mosquito_fb_mk_vi": {
    "collectible": true,
@@ -5702,7 +5702,7 @@
   "outrage": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "overcast": {
    "collectible": true,
@@ -5882,12 +5882,12 @@
   "panzer_ib": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "panzer_ib_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "panzer_iia": {
    "collectible": true,
@@ -5927,12 +5927,12 @@
   "panzer_iiij_late": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "panzer_iiij_late_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "panzer_iiil": {
    "collectible": true,
@@ -5952,12 +5952,12 @@
   "panzer_ivh": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "panzer_ivh_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "panzer_ivj": {
    "collectible": true,
@@ -6027,7 +6027,7 @@
   "penicillin": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "persian_corridor": {
    "collectible": true,
@@ -6057,7 +6057,7 @@
   "plan": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "plan_d": {
    "collectible": true,
@@ -6082,7 +6082,7 @@
   "polikarpov_po2ii": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "pontoon_bridge": {
    "collectible": true,
@@ -6107,12 +6107,12 @@
   "pressurized_cabin": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "production": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "production_order": {
    "collectible": true,
@@ -6222,17 +6222,17 @@
   "raaf_walrus": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "raaf_walrus_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "radar": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "radar_alert": {
    "collectible": true,
@@ -6387,7 +6387,7 @@
   "resistance_b": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "resistance_council": {
    "collectible": true,
@@ -6417,62 +6417,62 @@
   "retribution": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_b": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_c": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_d": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_e": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_f": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_g": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_h": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_i": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_j": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_k": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "retribution_l": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "ride_of_the_valkyries": {
    "collectible": true,
@@ -6517,7 +6517,7 @@
   "routed_troops": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "royal_fusiliers": {
    "collectible": true,
@@ -6657,7 +6657,7 @@
   "scorching_sun": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "scouting_party": {
    "collectible": true,
@@ -6857,7 +6857,7 @@
   "sissi": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "sissiosasto_5_d": {
    "collectible": true,
@@ -6887,7 +6887,7 @@
   "sloped_armor": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "sneak_attack": {
    "collectible": true,
@@ -7012,7 +7012,7 @@
   "stalins_organ": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "stand_fast": {
    "collectible": true,
@@ -7027,7 +7027,7 @@
   "standard_ammo": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "stars_stripes": {
    "collectible": true,
@@ -7132,12 +7132,12 @@
   "stuka_87g": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "stuka_87g_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "sturmbrigade_rhodos": {
    "collectible": true,
@@ -7282,12 +7282,12 @@
   "synthetic_oil": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "synthetic_rubber": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "t19_howitzer": {
    "collectible": true,
@@ -7332,7 +7332,7 @@
   "t34_1942_b": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "t34_76_pl": {
    "collectible": true,
@@ -7357,7 +7357,7 @@
   "t70_b": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "t80": {
    "collectible": true,
@@ -7402,7 +7402,7 @@
   "tank_maneuver": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "tank_wedge": {
    "collectible": true,
@@ -7552,12 +7552,12 @@
   "the_regulars": {
    "collectible": true,
    "reserved": true,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "the_regulars_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "the_rock_of_gibraltar": {
    "collectible": true,
@@ -7567,12 +7567,12 @@
   "the_silent_seventh": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "the_silent_seventh_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "the_tide_turns": {
    "collectible": true,
@@ -7617,7 +7617,7 @@
   "thunderstorm": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "tiger_ie": {
    "collectible": true,
@@ -7672,7 +7672,7 @@
   "torrential_rain": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "tottori_regiment": {
    "collectible": true,
@@ -7697,17 +7697,17 @@
   "tropic_lightning": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "tropic_lightning_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "tropical_storm": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "tsu_regiment": {
    "collectible": true,
@@ -7832,7 +7832,7 @@
   "type_xxi_uboat": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "typhoon_mk_ib": {
    "collectible": true,
@@ -7917,7 +7917,7 @@
   "uranprojekt": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "urban_fighting": {
    "collectible": true,
@@ -7987,7 +7987,7 @@
   "v1_flying_bomb": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "valentine_mk_ii": {
    "collectible": true,
@@ -8142,12 +8142,12 @@
   "wolfhounds": {
    "collectible": true,
    "reserved": false,
-   "only_spawnable": true
+   "only_spawnable": false
   },
   "wolfhounds_vet": {
    "collectible": false,
    "reserved": false,
-   "only_spawnable": false
+   "only_spawnable": true
   },
   "wolfpack": {
    "collectible": true,

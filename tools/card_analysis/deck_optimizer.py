@@ -649,6 +649,8 @@ def build(payload):
         count = int(entry.get("count") or 0)
         if card_id not in catalog.cards or count < 1:
             raise ValueError("核心卡非法")
+        if not catalog.cards[card_id].get("collectible"):
+            raise ValueError("核心卡不可构筑：%s（衍生卡/老兵形态不能放入卡组）" % card_id)
         counts[card_id] += count
     if sum(counts.values()) > 39:
         raise ValueError("核心超过 39 张")
