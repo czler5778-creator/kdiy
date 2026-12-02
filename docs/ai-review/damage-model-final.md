@@ -68,8 +68,8 @@ gates：11/11 PASS
 
 ## 边界
 
-- G4 保持 **123 数值 + 93 显式未定价**；54 张 preview 值是 derivative contribution，不能直接写 combined_value，已回滚。
-- 本次伤害模型只影响 evaluation tools/预览；没有再写 occupancy。
+- G4：**166 数值 + 50 显式未定价**；43 张 prior 拆解写回，11 张保留（7 partial / 3 negative / yank），39 张 event。
+- 本次伤害模型只影响 evaluation tools/预览。
 - 31 张变量 + 5 张随机 + yank 是情景假设，未校准胜率。
 
 ## 证据

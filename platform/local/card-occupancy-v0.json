@@ -35127,7 +35127,9 @@
    "ratio": 0.357,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 2
+   "sample_size": 2,
+   "combined_value": 11.66,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "a_few_good_men",
@@ -35893,7 +35895,9 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "combined_value": 17.2,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "advanced_reich_rd",
@@ -36028,7 +36032,9 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "combined_value": 6.1,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "advanced_royal_research",
@@ -36296,7 +36302,9 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "combined_value": 46.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "advanced_us_research",
@@ -36431,7 +36439,9 @@
    "ratio": null,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 0
+   "sample_size": 0,
+   "combined_value": 19.8,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "aerial_reconnaissance",
@@ -38188,7 +38198,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 9.4,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "airstrike",
@@ -40592,7 +40604,9 @@
    "ratio": 1.667,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 6.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "avro_anson",
@@ -47345,7 +47359,9 @@
    "ratio": 0.538,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 32
+   "sample_size": 32,
+   "combined_value": 9.126923,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "c6n_saiun",
@@ -53361,7 +53377,9 @@
    "ratio": 1.804,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 31
+   "sample_size": 31,
+   "combined_value": 18.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "daring_strike",
@@ -54932,7 +54950,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 42
+   "sample_size": 42,
+   "combined_value": 3.8,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "desert_dust",
@@ -55042,7 +55062,9 @@
    "ratio": 0.75,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 11.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "desert_push",
@@ -58751,7 +58773,9 @@
    "ratio": 1.0,
    "band": "同组正常",
    "confidence": "medium",
-   "sample_size": 144
+   "sample_size": 144,
+   "combined_value": 3.6,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "engage_up_close",
@@ -59493,7 +59517,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 5.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "evasive_action",
@@ -59841,7 +59867,9 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "combined_value": 16.8,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "expanded_reich_rd",
@@ -59975,7 +60003,9 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "combined_value": 18.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "expanded_royal_research",
@@ -60243,7 +60273,9 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "combined_value": 39.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "expanded_us_research",
@@ -60377,7 +60409,9 @@
    "ratio": 0.971,
    "band": "阶段卡",
    "confidence": "low",
-   "sample_size": 6
+   "sample_size": 6,
+   "combined_value": 32.51,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "expansion",
@@ -63081,7 +63115,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "medium",
-   "sample_size": 144
+   "sample_size": 144,
+   "combined_value": 8.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "five_year_plan",
@@ -64307,7 +64343,9 @@
    "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "combined_value": 10.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "fortification",
@@ -68286,7 +68324,9 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "combined_value": 3.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "gunboat_run",
@@ -71354,7 +71394,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16
+   "sample_size": 16,
+   "combined_value": 2.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "hms_talbot",
@@ -74060,7 +74102,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 13.3,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "imperial_strength",
@@ -76088,7 +76132,9 @@
    "ratio": 0.194,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 2.35,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "is_ii_1944_early",
@@ -79446,7 +79492,9 @@
    "ratio": 0.518,
    "band": "明显低于同组",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "combined_value": 6.94,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "ki30_ann",
@@ -81378,7 +81426,9 @@
    "ratio": 1.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 3
+   "sample_size": 3,
+   "combined_value": 1.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "km_tirpitz",
@@ -90657,7 +90707,9 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 4.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "meteor",
@@ -94205,7 +94257,9 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 4.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "nebelwerfer_42",
@@ -95634,7 +95688,9 @@
    "ratio": 1.667,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 42
+   "sample_size": 42,
+   "combined_value": 5.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "nzans",
@@ -101951,7 +102007,9 @@
    "ratio": 1.174,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 2
+   "sample_size": 2,
+   "combined_value": 25.3,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "parachute_assault",
@@ -102074,7 +102132,9 @@
    "ratio": 1.5,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "combined_value": 6.6,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "parade",
@@ -103850,7 +103910,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "combined_value": 2.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "polikarpov_po2",
@@ -104677,7 +104739,9 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 19.5,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "prolonged_siege",
@@ -107295,7 +107359,9 @@
    "ratio": 2.5,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 144
+   "sample_size": 144,
+   "combined_value": 6.6,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "rapid_engagement",
@@ -108042,7 +108108,9 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 1.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "red_devils",
@@ -108649,7 +108717,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 14.8,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "reichsbank",
@@ -111430,7 +111500,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 6.2,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "royal_scots",
@@ -118134,7 +118206,9 @@
    "ratio": 0.556,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 1.8,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "soul_of_old_japan",
@@ -118495,7 +118569,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 35.4,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "spars",
@@ -121025,7 +121101,9 @@
    "ratio": 0.833,
    "band": "同组正常",
    "confidence": "low",
-   "sample_size": 134
+   "sample_size": 134,
+   "combined_value": 4.9,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "strike_group",
@@ -126017,7 +126095,9 @@
    "ratio": 2.0,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 5.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "tank_wedge",
@@ -128125,7 +128205,9 @@
    "ratio": 2.0,
    "band": "略高",
    "confidence": "low",
-   "sample_size": 23
+   "sample_size": 23,
+   "combined_value": 4.0,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "the_polar_bears",
@@ -129338,7 +129420,9 @@
    "ratio": 2.25,
    "band": "明显高于同组",
    "confidence": "low",
-   "sample_size": 82
+   "sample_size": 82,
+   "combined_value": 7.9,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "through_the_breach",
@@ -135013,7 +135097,9 @@
    "ratio": 0.5,
    "band": "略低",
    "confidence": "low",
-   "sample_size": 89
+   "sample_size": 89,
+   "combined_value": 35.21,
+   "derivative_model": "prior_decomposition"
   },
   {
    "id": "us_weather_bureau",
@@ -139414,7 +139500,8 @@
    "ratio": 0.0,
    "band": "数据不足",
    "confidence": "low",
-   "sample_size": 16
+   "sample_size": 16,
+   "combined_value": null
   },
   {
    "id": "yokosuka_e14y",

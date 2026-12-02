@@ -22,6 +22,8 @@ OCCUPANCY = ROOT / "platform/local/card-occupancy-v0.json"
 OVERLAY = ROOT / "artifacts/card-analysis/derivative-overlay-preview-20261201.json"
 DAMAGE_MODEL = ROOT / "artifacts/card-analysis/damage-card-model-merged-20261201.json"
 RECURRING = ROOT / "artifacts/card-analysis/recurring-engine-preview-20261201.json"
+DECOMP = ROOT / "artifacts/card-analysis/derivative-prior-decomposition-preview-20261201.json"
+PRIOR_WRITEBACK = ROOT / "artifacts/card-analysis/derivative-prior-writeback-preview-20261202.json"
 DEFAULT_OUT = ROOT / "artifacts/card-analysis/derivative-three-value-preview-20261201.json"
 
 CHOICE_SELECTIONS = {"show_three_choose_one", "show_up_to_three_then_choose_one",
@@ -125,9 +127,14 @@ def build():
     occupancy = json.loads(OCCUPANCY.read_text(encoding="utf-8"))
     cards = {card["id"]: card for card in occupancy.get("cards") or []}
     records, generated = context_value.load()
+    prior_ids = {row["card_id"] for row in
+                 json.loads(DECOMP.read_text(encoding="utf-8")).get("items") or []}
+    written_ids = {row["card_id"] for row in
+                   json.loads(PRIOR_WRITEBACK.read_text(encoding="utf-8")).get("items") or []}
     rows = []
     for item in overlay["items"]:
-        if (item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed"
+        if (item["card_id"] not in prior_ids
+                and item.get("combined_unpriced_reason") != "legacy_generation_prior_not_decomposed"
                 and item.get("derivative_expected") is None):
             continue
         card = cards[item["card_id"]]
@@ -138,6 +145,25 @@ def build():
                          "expected": item["derivative_expected"],
                          "ceiling": item["derivative_ceiling"],
                          "method": "written_metadata",
+                         "events": [], "writeback": False})
+            continue
+        if item["card_id"] in RECURRING_VALUES:
+            recurring = RECURRING_VALUES[item["card_id"]]
+            rows.append({"card_id": item["card_id"], "status": "ok",
+                         "legacy_total": card.get("total_points"),
+                         "floor": recurring["floor"],
+                         "expected": recurring["expected"],
+                         "ceiling": recurring["ceiling"],
+                         "method": "recurring_engine",
+                         "events": [], "writeback": False})
+            continue
+        if item["card_id"] in written_ids and item.get("combined_value") is not None:
+            rows.append({"card_id": item["card_id"], "status": "ok",
+                         "legacy_total": card.get("total_points"),
+                         "floor": item["combined_value"],
+                         "expected": item["combined_value"],
+                         "ceiling": item["combined_value"],
+                         "method": "written_combined",
                          "events": [], "writeback": False})
             continue
         if item["card_id"] in RECURRING_VALUES:

@@ -1,63 +1,66 @@
-# G4 边界：123 + 93
+# G4 边界：166 + 50
 
-状态：**frozen；不再写回**（2026-12-02）
+状态：**decomposed_metadata；未继续写回**（2026-12-02）
 
 ## 总账
 
 ```text
 源卡：216
-数值：123
-显式未定价：93
-  legacy_prior：54
+数值：166
+显式未定价：50
+  legacy_prior_held：11
   event_unpriced：39
 静默 null：0
 ```
 
-## 54 张 combined 写回已回滚
+## 已写：43 张 prior 拆解
 
-2026-12-01 曾把 54 张 preview expected 写进 `combined_value`，导致
-`reich_research` 等卡从递归衍生值变成 2.08，`desktop.test_ai_review` 回归失败。
-
-原因：
+使用 `derivative_prior_decomposition` 的 balanced 行，且必须先通过：
 
 ```text
-preview value 是 derivative contribution
-不是 combined card value
+context_value.card_value(card) == new_total ±0.001
 ```
 
-已恢复 `card-occupancy-v0.json` 到写回前：
+才写：
 
 ```text
-5a529ca57682b965...
+combined_value = total_points - generation_prior + Σ event_value
 ```
 
-写回脚本已改为只写：
+写回：
 
 ```text
-derivative_floor
-derivative_expected
-derivative_ceiling
+before：5a529ca5
+after：333d50a7
+backup：platform/local/card-occupancy-v0-before-prior-20261202.json
+total_points_changed=false
 ```
 
-不再写 `combined_value`。
-
-## 为什么仍冻结
-
-- 54 张需要先决定“combined 是否等于 total + derivative”，不能直接写；
-- 39 张缺候选池/对手状态；
-- G4 标准是“有值或显式未定价”，123 + 93 已满足，0 静默 null。
-
-## 写回边界
+## 仍保留 11 张 legacy
 
 ```text
-occupancy：5a529ca5...
-只保留 123 张旧 metadata
-54 张三值未写回
-total_points / effects_detail 未改
+7  partial_theory_prior（card_value=None，无法预检）
+3  negative_effect（event_value 为负）
+1  yank（recurring_engine，用 7.424，不写 combined）
 ```
+
+## 39 张 event_unpriced
+
+```text
+16 candidate_partial_theory_prior
+10 unresolved_state_required
+10 candidate_opposing_or_hand_state_required
+ 3 ambiguous/missing/delivery
+```
+
+## 边界
+
+- 166 是 combined_value 数值，不是胜率；
+- 11 + 39 全部有显式原因；
+- 不再用 preview expected 当 combined。
 
 ## 证据
 
+- `artifacts/card-analysis/derivative-prior-decomposition-preview-20261201.json`
+- `artifacts/card-analysis/derivative-prior-writeback-report-20261202.json`
 - `artifacts/card-analysis/derivative-unpriced-ledger-20261201.json`
-- `artifacts/card-analysis/backups/card-occupancy-v0-before-three-value-20261201-161853.json`
-- `desktop/test_ai_review.py::test_review_deck_recognizes_slot_cards_as_ramp`

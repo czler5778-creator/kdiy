@@ -121,6 +121,7 @@
 - [`ai-review/release-demo-v1.2.md`](docs/ai-review/release-demo-v1.2.md)
 - [`ai-review/release-demo-v1.3.md`](docs/ai-review/release-demo-v1.3.md)
 - [`ai-review/release-demo-v1.4.md`](docs/ai-review/release-demo-v1.4.md)
+- [`ai-review/release-demo-v1.5.md`](docs/ai-review/release-demo-v1.5.md)
 - [`ai-review/g3-pairwise-questions.md`](docs/ai-review/g3-pairwise-questions.md)
 - [`ai-review/g3-axis-weights-v1.md`](docs/ai-review/g3-axis-weights-v1.md)
 - [`ai-review/p3-owner-v5b.json`](docs/ai-review/p3-owner-v5b.json)

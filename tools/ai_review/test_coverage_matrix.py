@@ -23,8 +23,8 @@ class CoverageMatrixTest(unittest.TestCase):
         self.assertEqual(result["g4_derivative_overlay"]["status"],
                          "applied_safe_subset")
         self.assertEqual(result["g4_derivative_overlay"]["writeback"],
-                         "partial_123_of_216")
-        self.assertEqual(result["g4_derivative_overlay"]["unpriced"], 93)
+                         "partial_166_of_216")
+        self.assertEqual(result["g4_derivative_overlay"]["unpriced"], 50)
         self.assertEqual(result["g4_derivative_overlay"]["silent_null"], 0)
         self.assertEqual(
             result["g4_derivative_overlay"]["prior_decomposition_preview"]["status"],

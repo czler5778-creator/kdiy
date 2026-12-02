@@ -1,7 +1,7 @@
 {
  "schema": "kdiy.ai-review-coverage/2",
  "scope": "30 existing reference decks; name-based archetype classification; no quality score",
- "source_sha256": "7e7ee8cb993b89280f626fd25b14b3588db7ea66993bae2f8d76ebc916a9170b",
+ "source_sha256": "333d50a7fb42e4863406a505601feabf3ac48c3f3512752de99bd799d777d488",
  "decks": 30,
  "unique_cards": 291,
  "country_pairs": {
@@ -216,13 +216,13 @@
  "g4_derivative_overlay": {
   "status": "applied_safe_subset",
   "path": "artifacts/card-analysis/derivative-overlay-preview-20261201.json",
-  "sha256": "e57d19d4de6c7d463e55f3c5173c476935698096abad3bde35d619dd7f937f5c",
+  "sha256": "7b06c6c40bef5d546eed916d58a28a9f6f796466b926b689d2ea612716f66a29",
   "writeback_preview": "artifacts/card-analysis/derivative-overlay-writeback-preview-20261201.json",
   "safe_writeback_preview": "artifacts/card-analysis/derivative-overlay-safe-writeback-preview-20261201.json",
   "writeback_report": "artifacts/card-analysis/derivative-writeback-report-20261201.json",
-  "writeback": "partial_177_of_216",
+  "writeback": "partial_166_of_216",
   "unpriced_ledger": "artifacts/card-analysis/derivative-unpriced-ledger-20261201.json",
-  "unpriced": 39,
+  "unpriced": 50,
   "silent_null": 0,
   "prior_decomposition_preview": {
    "status": "preview_not_safe",

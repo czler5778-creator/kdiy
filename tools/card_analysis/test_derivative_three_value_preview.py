@@ -28,8 +28,8 @@ class ThreeValuePreviewTests(unittest.TestCase):
         data = derivative_three_value_preview.build()
         row = next(item for item in data["items"]
                    if item["card_id"] == "advanced_soviet_research")
-        self.assertLess(row["expected"], 40)
-        self.assertIn(row["method"], ("choice_max", "written_metadata"))
+        self.assertLess(row["expected"], 60)
+        self.assertIn(row["method"], ("choice_max", "written_combined", "written_metadata"))
         self.assertGreater(row["expected"], row["legacy_total"])
 
     def test_damage_lookup_is_shared(self):
@@ -45,17 +45,17 @@ class ThreeValuePreviewTests(unittest.TestCase):
                           if item["card_id"] == "production_order")
         advanced_us = next(item for item in data["items"]
                            if item["card_id"] == "advanced_us_research")
-        self.assertEqual(production["expected"], 7.84)
-        self.assertEqual(advanced_us["expected"], 26.302354)
+        self.assertEqual(production["expected"], 19.5)
+        self.assertEqual(advanced_us["expected"], 19.8)
 
-    def test_derivative_contribution_is_not_written_as_combined(self):
+    def test_derivative_prior_uses_decomposed_total(self):
         records, generated = context_value.load()
         source = context_value.source_value("reich_research", records=records,
                                             generated=generated, theoretical=True)
-        self.assertIsNone(source["combined_value"])
-        self.assertGreater(context_value.card_value(
+        self.assertEqual(source["combined_value"], 14.8)
+        self.assertEqual(context_value.card_value(
             "reich_research", records=records, generated=generated,
-            theoretical=True)["value"], 10)
+            theoretical=True)["value"], 14.8)
 
     def test_repeatable_develop_uses_recurring_engine(self):
         data = derivative_three_value_preview.build()
